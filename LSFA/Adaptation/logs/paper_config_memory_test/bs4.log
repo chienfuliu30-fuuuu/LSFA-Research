@@ -1,0 +1,48 @@
+
+===== Test Configuration =====
+Mode: global
+Batch size: 4
+RGB: torch.Size([4, 3137, 768])
+XYZ: torch.Size([4, 3136, 1152])
+Rotation: torch.Size([4, 3136, 768])
+Valid patches: 4774
+
+===== Bank Before Global Test =====
+RGB bank: 60000
+XYZ bank: 60000
+RGB global bank: 4
+XYZ global bank: 4
+Preparation peak allocated (MiB): 3766.84423828125
+Preparation peak reserved (MiB): 5610.0
+/home/fuuuu/workspace/LSFA/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+local_loss 17.920726776123047
+rotation_loss 0.6679048538208008
+memory_loss 0.031050492078065872
+global_loss 0.2772460877895355
+memory_active_samples 4.0
+
+===== Forward Result =====
+Loss: 17.920726776123047
+Finite loss: True
+Forward peak memory (MiB): 20951.5087890625
+
+===== Backward Result =====
+Gradient tensors: 26
+Finite gradients: True
+Gradient norm: 0.4261300265789032
+
+===== Training Result =====
+RGB head updated: True
+Peak GPU memory (MiB): 22360.427734375
+Peak reserved memory (MiB): 27630.0
+Elapsed time (sec): 2.84631609916687
+Start iteration: 0
+RGB bank: 60000
+XYZ bank: 60000
+FIFO capacity check: PASS
+
+Adapter Test: SUCCESS

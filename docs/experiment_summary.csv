@@ -1,0 +1,18 @@
+Version,I-AUROC,P-AUROC,AUPRO,Description
+Paper,97.07,99.30,96.76,Published reference
+No Adapter,92.90,99.02,95.64,Without Adapter
+V1,92.22,98.98,95.87,Baseline
+V2,56.24,94.98,82.28,Paper learning rate
+V3,92.58,99.09,96.04,Larger batch size
+V4 Best,92.96,99.08,96.10,Epoch exploration
+V5-A,93.17,99.12,96.22,Memory-efficient training
+V6,92.66,98.95,95.67,Chunked CLC
+A2,92.64,99.24,96.77,Independent normalization
+A3,92.79,99.15,96.54,Adapter and independent normalization
+V6-F2,95.93,,,Normal-only z-score calibration
+V6-F3,95.63,,,Robust score calibration
+R1,92.82,99.12,96.17,Official implementation reproduction
+R2-A,93.13,98.97,95.89,Gradient accumulation correction
+R2-B,92.92,99.04,96.08,Final window correction
+R2-C,92.75,99.13,96.16,Rotation mapping correction
+H1,93.39,98.99,96.11,Learning rate 0.0001

@@ -1,0 +1,58 @@
+
+============================================================
+N: 2053
+Feature dim: 512
+Temperature: 1.0
+Tile size: 512
+AMP: True
+Bidirectional: False
+Dense Loss: 15.256449699401855
+Chunked Loss: 15.25649356842041
+Loss relative error: 2.8754409413522808e-06
+Q gradient relative error: 0.00047294257092289627
+K gradient relative error: 0.00047336274292320013
+TEST: SUCCESS
+
+============================================================
+N: 2053
+Feature dim: 512
+Temperature: 0.1
+Tile size: 512
+AMP: True
+Bidirectional: False
+Dense Loss: 1.5483382940292358
+Chunked Loss: 1.5483438968658447
+Loss relative error: 3.6186127090331865e-06
+Q gradient relative error: 0.0006648110575042665
+K gradient relative error: 0.0006654407479800284
+TEST: SUCCESS
+
+============================================================
+N: 2053
+Feature dim: 512
+Temperature: 1.0
+Tile size: 512
+AMP: True
+Bidirectional: True
+Dense Loss: 15.257877349853516
+Chunked Loss: 15.25789737701416
+Loss relative error: 1.3125784334988566e-06
+Q gradient relative error: 0.0004732817178592086
+K gradient relative error: 0.0004745668557006866
+TEST: SUCCESS
+
+============================================================
+N: 2053
+Feature dim: 512
+Temperature: 0.1
+Tile size: 512
+AMP: True
+Bidirectional: True
+Dense Loss: 1.5463918447494507
+Chunked Loss: 1.5464000701904297
+Loss relative error: 5.319118372426601e-06
+Q gradient relative error: 0.0006550894468091428
+K gradient relative error: 0.0006541426992043853
+TEST: SUCCESS
+
+ALL CHUNKED CLC TESTS: SUCCESS

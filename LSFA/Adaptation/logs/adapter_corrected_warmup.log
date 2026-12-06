@@ -1,0 +1,29 @@
+
+===== Test Configuration =====
+Mode: warmup
+Batch size: 1
+RGB: torch.Size([1, 3137, 768])
+XYZ: torch.Size([1, 3136, 1152])
+Rotation: torch.Size([1, 3136, 768])
+Valid patches: 1156
+
+===== Forward Result =====
+Loss: 14.634934425354004
+Finite loss: True
+Forward peak memory (MiB): 2771.5927734375
+
+===== Backward Result =====
+Gradient tensors: 26
+Finite gradients: True
+Gradient norm: 0.4791271388530731
+
+===== Training Result =====
+RGB head updated: True
+Peak GPU memory (MiB): 3713.69384765625
+Elapsed time (sec): 0.2390139102935791
+Start iteration: 59
+RGB bank: 3136
+XYZ bank: 1156
+FIFO capacity check: PASS
+
+Adapter Test: SUCCESS

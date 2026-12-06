@@ -1,0 +1,129 @@
+Not using distributed mode
+[20:30:10.294464] job dir: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation
+[20:30:10.294492] Namespace(batch_size=8,
+epochs=100,
+accum_iter=16,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.0003,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='experiments/r1_audit/joint_stress_output',
+log_dir='experiments/r1_audit/joint_stress_tensorboard',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=10,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=0,
+savename='0.pkl',
+distributed=False)
+[20:30:10.300537] <data.mvtec3d.MVTec3DTrainFeaturesALL object at 0x7002b5d9efe0>
+[20:30:10.300557] ./savemodel/0.pkl
+[20:30:10.300572] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x70027691ff40>
+[20:30:10.301154] base lr: 6.00e-04
+[20:30:10.301165] actual lr: 3.00e-04
+[20:30:10.301168] accumulate grad iterations: 16
+[20:30:10.301171] effective batch size: 128
+[20:30:12.172400] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[20:30:12.172487] Start training for 100 epochs
+[20:30:12.172601] ===== R1 JOINT STRESS TEST =====
+[20:30:12.172608] Dataset iterations: 332
+[20:30:12.172612] Diagnostic iterations: 128
+[20:30:12.172615] Initial AMP scale: 65536.0
+[20:30:12.172965] log_dir: experiments/r1_audit/joint_stress_tensorboard
+[20:30:14.154257] Epoch: [0]  [  0/332]  eta: 0:10:57  lr: 0.000000  loss: 17.1396 (17.1396)  time: 1.9809  data: 1.1733  max mem: 3956
+[20:30:14.186863] [Stress] Step=1/128, Allocated=1144.18 MiB, PeakAllocated=3956.45 MiB, PeakReserved=4454.00 MiB, CPU_RSS=1.992 GiB, AMPScale=65536.0, OptimizerSteps=0, IFCActiveBatches=0, IFCActiveSamples=0
+[20:30:14.186895] RGB Queue: [0, 3136, 3136, 3136, 3136, 0, 0, 3136, 6272, 3136]
+[20:30:14.186906] XYZ Queue: [0, 590, 203, 1227, 315, 0, 0, 310, 566, 600]
+[20:30:37.638543] [Stress] Step=16/128, Allocated=1331.89 MiB, PeakAllocated=4572.48 MiB, PeakReserved=5058.00 MiB, CPU_RSS=4.248 GiB, AMPScale=65536.0, OptimizerSteps=1, IFCActiveBatches=0, IFCActiveSamples=0
+[20:30:37.638662] RGB Queue: [31360, 37632, 50176, 21952, 56448, 43904, 40768, 47040, 34496, 37632]
+[20:30:37.638681] XYZ Queue: [12595, 7229, 3911, 8746, 5541, 16885, 9287, 5595, 3168, 7243]
+[20:30:47.653567] Epoch: [0]  [ 20/332]  eta: 0:08:47  lr: 0.000014  loss: 17.6535 (17.6776)  time: 1.6748  data: 1.3605  max mem: 4664
+[20:31:05.095336] [Stress] Step=32/128, Allocated=1331.17 MiB, PeakAllocated=4663.80 MiB, PeakReserved=5058.00 MiB, CPU_RSS=5.648 GiB, AMPScale=65536.0, OptimizerSteps=2, IFCActiveBatches=0, IFCActiveSamples=0
+[20:31:05.095371] RGB Queue: [60000, 59999, 60000, 50176, 60000, 60000, 59999, 59999, 60000, 59999]
+[20:31:05.095382] XYZ Queue: [26170, 14027, 6146, 20148, 11200, 27849, 22800, 11152, 6359, 16887]
+[20:31:17.401074] Epoch: [0]  [ 40/332]  eta: 0:07:44  lr: 0.000029  loss: 17.6426 (17.6702)  time: 1.4873  data: 1.2191  max mem: 4664
+[20:31:28.596849] [Stress] Step=48/128, Allocated=1331.17 MiB, PeakAllocated=4663.80 MiB, PeakReserved=5058.00 MiB, CPU_RSS=6.634 GiB, AMPScale=65536.0, OptimizerSteps=3, IFCActiveBatches=0, IFCActiveSamples=0
+[20:31:28.596886] RGB Queue: [59999, 60000, 60000, 60000, 60000, 59998, 59999, 60000, 60000, 60000]
+[20:31:28.596895] XYZ Queue: [41757, 22009, 8510, 28896, 14303, 40951, 35341, 16267, 13040, 22922]
+/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+[20:31:47.262514] [Stress] Step=60/128, Allocated=1331.17 MiB, PeakAllocated=20911.18 MiB, PeakReserved=21576.00 MiB, CPU_RSS=7.271 GiB, AMPScale=65536.0, OptimizerSteps=3, IFCActiveBatches=1, IFCActiveSamples=8
+[20:31:47.262556] RGB Queue: [60000, 60000, 60000, 60000, 60000, 60000, 60000, 59998, 60000, 60000]
+[20:31:47.262566] XYZ Queue: [55513, 28039, 10045, 35182, 17110, 55257, 48112, 19908, 16238, 24735]
+[20:31:51.412415] Epoch: [0]  [ 60/332]  eta: 0:07:22  lr: 0.000043  loss: 18.0155 (18.1051)  time: 1.7005  data: 1.2554  max mem: 22620
+[20:32:02.710821] [Stress] Step=64/128, Allocated=1331.17 MiB, PeakAllocated=22620.34 MiB, PeakReserved=23732.00 MiB, CPU_RSS=7.609 GiB, AMPScale=65536.0, OptimizerSteps=4, IFCActiveBatches=5, IFCActiveSamples=40
+[20:32:02.710861] RGB Queue: [60000, 60000, 60000, 59999, 60000, 60000, 60000, 60000, 59997, 59999]
+[20:32:02.710871] XYZ Queue: [60000, 29904, 10541, 37701, 17744, 57699, 50138, 21395, 18286, 26557]
+[20:32:51.140448] [Stress] Step=80/128, Allocated=1331.17 MiB, PeakAllocated=23541.61 MiB, PeakReserved=25172.00 MiB, CPU_RSS=8.634 GiB, AMPScale=65536.0, OptimizerSteps=5, IFCActiveBatches=21, IFCActiveSamples=168
+[20:32:51.140483] RGB Queue: [60000, 60000, 60000, 60000, 59998, 60000, 60000, 59998, 60000, 59999]
+[20:32:51.140491] XYZ Queue: [60000, 35460, 15961, 50098, 22685, 60000, 60000, 26772, 22085, 31356]
+[20:32:55.392171] Epoch: [0]  [ 80/332]  eta: 0:08:27  lr: 0.000072  loss: 28.5855 (20.7093)  time: 3.1989  data: 1.3762  max mem: 23542
+[20:33:46.538280] [Stress] Step=96/128, Allocated=1331.17 MiB, PeakAllocated=24493.42 MiB, PeakReserved=25890.00 MiB, CPU_RSS=9.335 GiB, AMPScale=65536.0, OptimizerSteps=6, IFCActiveBatches=37, IFCActiveSamples=296
+[20:33:46.538314] RGB Queue: [60000, 59999, 59999, 60000, 60000, 59999, 60000, 60000, 60000, 60000]
+[20:33:46.538323] XYZ Queue: [60000, 45582, 18020, 60000, 26738, 59999, 60000, 32856, 24994, 37964]
+[20:34:04.938824] Epoch: [0]  [100/332]  eta: 0:08:54  lr: 0.000087  loss: 28.8588 (22.3567)  time: 3.4773  data: 1.3198  max mem: 24978
+[20:34:50.750306] [Stress] Step=112/128, Allocated=1331.17 MiB, PeakAllocated=24978.10 MiB, PeakReserved=26608.00 MiB, CPU_RSS=9.942 GiB, AMPScale=65536.0, OptimizerSteps=7, IFCActiveBatches=53, IFCActiveSamples=424
+[20:34:50.750344] RGB Queue: [60000, 60000, 60000, 59999, 59999, 60000, 59999, 60000, 60000, 59999]
+[20:34:50.750353] XYZ Queue: [60000, 48022, 21727, 59999, 31420, 60000, 59999, 39679, 27297, 44578]
+[20:35:19.157480] Epoch: [0]  [120/332]  eta: 0:08:57  lr: 0.000101  loss: 28.8616 (23.4463)  time: 3.7109  data: 1.4647  max mem: 24978
+[20:35:47.301351] [Stress] Step=128/128, Allocated=1331.17 MiB, PeakAllocated=24978.10 MiB, PeakReserved=26608.00 MiB, CPU_RSS=10.422 GiB, AMPScale=65536.0, OptimizerSteps=8, IFCActiveBatches=69, IFCActiveSamples=552
+[20:35:47.301387] RGB Queue: [60000, 60000, 60000, 59999, 60000, 59999, 60000, 60000, 59999, 60000]
+[20:35:47.301397] XYZ Queue: [60000, 53514, 25403, 59999, 36391, 59999, 60000, 45016, 30790, 51831]
+[20:35:47.301428] Epoch: [0] Total time: 0:05:35 (1.0094 s / it)
+[20:35:47.301435] Averaged stats: lr: 0.000101  loss: 28.8862 (23.7599)
+[20:35:47.312229] ===== FINAL STRESS RESULTS =====
+[20:35:47.312271] Optimizer step calls: 8
+[20:35:47.312277] IFC active batches: 69
+[20:35:47.312281] IFC active samples: 552
+[20:35:47.312526] Final AMP scale: 65536.0
+[20:35:47.312932] Peak allocated GiB: 24.39267635345459
+[20:35:47.316081] Peak reserved GiB: 25.984375
+[20:35:47.316299] Peak CPU RSS GiB: 10.422016143798828
+[20:35:47.316339] R1 JOINT STRESS TEST SUCCESS
+	Command being timed: "python -u -X faulthandler stress_test_r1_joint.py --batch_size 8 --accum_iter 16 --lr 0.0003 --epochs 100 --warmup_epochs 1 --min_lr 0 --classname 0 --seed 0 --output_dir experiments/r1_audit/joint_stress_output --log_dir experiments/r1_audit/joint_stress_tensorboard"
+	User time (seconds): 1349.78
+	System time (seconds): 405.45
+	Percent of CPU this job got: 512%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:42.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10928276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1524
+	Minor (reclaiming a frame) page faults: 191998020
+	Voluntary context switches: 105401
+	Involuntary context switches: 28521
+	Swaps: 0
+	File system inputs: 211083153
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,35 @@
+
+===== Epoch 1 =====
+Normal samples: 22
+Anomaly samples: 92
+xyz_max         AUROC=96.8379%  NormalMean=1.642583  AnomalyMean=3.226983  Separation=2.458962
+rgb_max         AUROC=63.1423%  NormalMean=24.253831  AnomalyMean=25.297980  Separation=0.557704
+xyz_score       AUROC=96.7885%  NormalMean=0.830745  AnomalyMean=1.631855  Separation=2.452158
+rgb_score       AUROC=66.1067%  NormalMean=13.449560  AnomalyMean=14.126591  Separation=0.666990
+fused_score     AUROC=89.9704%  NormalMean=3.131644  AnomalyMean=3.643215  Separation=1.787091
+Fuser intercept: 6.23058162840806e-08
+Reconstruction max error: 1.1095556318174715e-07
+Reconstructed AUROC: 89.9703557312253
+
+===== Epoch 19 =====
+Normal samples: 22
+Anomaly samples: 92
+xyz_max         AUROC=97.5296%  NormalMean=0.335277  AnomalyMean=0.703301  Separation=2.487975
+rgb_max         AUROC=59.9308%  NormalMean=6.907242  AnomalyMean=7.172322  Separation=0.475845
+xyz_score       AUROC=97.5296%  NormalMean=0.168026  AnomalyMean=0.352757  Separation=2.486319
+rgb_score       AUROC=59.8320%  NormalMean=3.568693  AnomalyMean=3.713544  Separation=0.485709
+fused_score     AUROC=81.7688%  NormalMean=0.226857  AnomalyMean=0.253807  Separation=1.314969
+Fuser intercept: 3.7861545146630225e-09
+Reconstruction max error: 7.29527342677805e-09
+Reconstructed AUROC: 81.76877470355731
+
+===== AUROC COMPARISON =====
+Epoch              1       19  Delta_pp
+Score                                  
+fused_score  89.9704  81.7688   -8.2016
+rgb_max      63.1423  59.9308   -3.2115
+rgb_score    66.1067  59.8320   -6.2747
+xyz_max      96.8379  97.5296    0.6917
+xyz_score    96.7885  97.5296    0.7411
+
+ALL ANALYSIS SAVED.

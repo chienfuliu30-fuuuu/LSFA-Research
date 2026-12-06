@@ -1,0 +1,538 @@
+Not using distributed mode
+[13:48:45.113128] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[13:48:45.113157] Namespace(batch_size=16,
+epochs=20,
+accum_iter=2,
+input_size=224,
+weight_decay=0.01,
+lr=0.0003,
+blr=0.002,
+min_lr=1e-06,
+warmup_epochs=1,
+data_path='',
+output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/potato',
+log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+single_class=True,
+classname=7,
+savename='_v6_convergence_potato_20261202_134843.pkl',
+ifc_warmup_iters=0,
+lr_schedule_mode='update',
+distributed=False)
+[13:48:45.123603] [Single Class] Category=potato, Class ID=7, Training images=300
+[13:48:45.123636] <torch.utils.data.dataset.Subset object at 0x7f5e3a64ad40>
+[13:48:45.123642] ./savemodel/_v6_convergence_potato_20261202_134843.pkl
+[13:48:45.123658] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7f5e3a64abc0>
+[13:48:45.124293] base lr: 2.40e-03
+[13:48:45.124307] actual lr: 3.00e-04
+[13:48:45.124310] accumulate grad iterations: 2
+[13:48:45.124312] effective batch size: 32
+[13:48:45.805260] [V5] IFC warm-up iterations: 0
+[13:48:45.805301] [V5] LR schedule mode: update
+[13:48:46.490014] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[13:48:46.490093] Start training for 20 epochs
+[13:48:46.490576] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:48:49.011304] [LR Update] Update=1/180, LR=0.0000333333
+[13:48:50.012244] Epoch: [0]  [ 0/18]  eta: 0:01:03  lr: 0.000033  loss: 18.0877 (18.0877)  time: 3.5211  data: 2.5200  max mem: 7210
+[13:48:52.985126] [Accumulation] Epoch=0, Step=2/18, Window=2
+[13:48:55.355668] [LR Update] Update=2/180, LR=0.0000666667
+[13:49:00.757046] [Accumulation] Epoch=0, Step=4/18, Window=2
+[13:49:03.122439] [LR Update] Update=3/180, LR=0.0001000000
+[13:49:11.469457] [Accumulation] Epoch=0, Step=6/18, Window=2
+[13:49:13.894170] [LR Update] Update=4/180, LR=0.0001333333
+[13:49:19.777682] [Accumulation] Epoch=0, Step=8/18, Window=2
+[13:49:22.137453] [LR Update] Update=5/180, LR=0.0001666667
+[13:49:28.207875] [Accumulation] Epoch=0, Step=10/18, Window=2
+[13:49:30.436762] [LR Update] Update=6/180, LR=0.0002000000
+[13:49:36.653603] [Accumulation] Epoch=0, Step=12/18, Window=2
+[13:49:38.936125] [LR Update] Update=7/180, LR=0.0002333333
+[13:49:48.073389] [Accumulation] Epoch=0, Step=14/18, Window=2
+[13:49:50.338129] [LR Update] Update=8/180, LR=0.0002666667
+[13:49:56.639093] [Accumulation] Epoch=0, Step=16/18, Window=2
+[13:49:59.015797] [LR Update] Update=9/180, LR=0.0003000000
+[13:50:05.451243] [Accumulation] Epoch=0, Step=18/18, Window=2
+[13:50:05.454806] Epoch: [0]  [17/18]  eta: 0:00:04  lr: 0.000300  loss: 29.6431 (28.4567)  time: 4.3868  data: 2.4661  max mem: 7741
+[13:50:05.455038] Epoch: [0] Total time: 0:01:18 (4.3869 s / it)
+[13:50:05.455366] Averaged stats: lr: 0.000300  loss: 29.6431 (28.4567)
+[13:50:05.543000] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:50:07.970586] [LR Update] Update=10/180, LR=0.0003000000
+[13:50:10.095003] Epoch: [1]  [ 0/18]  eta: 0:01:21  lr: 0.000300  loss: 29.4798 (29.4798)  time: 4.5514  data: 2.4275  max mem: 7741
+[13:50:14.241960] [Accumulation] Epoch=1, Step=2/18, Window=2
+[13:50:16.392147] [LR Update] Update=11/180, LR=0.0002999748
+[13:50:25.407698] [Accumulation] Epoch=1, Step=4/18, Window=2
+[13:50:27.571247] [LR Update] Update=12/180, LR=0.0002998991
+[13:50:33.671777] [Accumulation] Epoch=1, Step=6/18, Window=2
+[13:50:35.829870] [LR Update] Update=13/180, LR=0.0002997730
+[13:50:42.063164] [Accumulation] Epoch=1, Step=8/18, Window=2
+[13:50:44.286314] [LR Update] Update=14/180, LR=0.0002995965
+[13:50:50.623679] [Accumulation] Epoch=1, Step=10/18, Window=2
+[13:50:52.756367] [LR Update] Update=15/180, LR=0.0002993697
+[13:51:01.693785] [Accumulation] Epoch=1, Step=12/18, Window=2
+[13:51:03.846937] [LR Update] Update=16/180, LR=0.0002990926
+[13:51:09.869589] [Accumulation] Epoch=1, Step=14/18, Window=2
+[13:51:12.129902] [LR Update] Update=17/180, LR=0.0002987654
+[13:51:18.156478] [Accumulation] Epoch=1, Step=16/18, Window=2
+[13:51:20.412566] [LR Update] Update=18/180, LR=0.0002983882
+[13:51:26.526971] [Accumulation] Epoch=1, Step=18/18, Window=2
+[13:51:26.529714] Epoch: [1]  [17/18]  eta: 0:00:04  lr: 0.000298  loss: 28.3975 (28.5070)  time: 4.4992  data: 2.1690  max mem: 7741
+[13:51:26.529773] Epoch: [1] Total time: 0:01:20 (4.4993 s / it)
+[13:51:26.531494] Averaged stats: lr: 0.000298  loss: 28.3975 (28.5070)
+[13:51:26.615093] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:51:31.767104] [LR Update] Update=19/180, LR=0.0002979610
+[13:51:33.697579] Epoch: [2]  [ 0/18]  eta: 0:02:07  lr: 0.000298  loss: 28.2445 (28.2445)  time: 7.0821  data: 5.1519  max mem: 7741
+[13:51:37.894856] [Accumulation] Epoch=2, Step=2/18, Window=2
+[13:51:40.305328] [LR Update] Update=20/180, LR=0.0002974841
+[13:51:46.402720] [Accumulation] Epoch=2, Step=4/18, Window=2
+[13:51:48.684445] [LR Update] Update=21/180, LR=0.0002969575
+[13:51:54.481299] [Accumulation] Epoch=2, Step=6/18, Window=2
+[13:51:56.647087] [LR Update] Update=22/180, LR=0.0002963816
+[13:52:02.951417] [Accumulation] Epoch=2, Step=8/18, Window=2
+[13:52:08.166979] [LR Update] Update=23/180, LR=0.0002957563
+[13:52:14.524958] [Accumulation] Epoch=2, Step=10/18, Window=2
+[13:52:16.878666] [LR Update] Update=24/180, LR=0.0002950821
+[13:52:23.007766] [Accumulation] Epoch=2, Step=12/18, Window=2
+[13:52:25.249557] [LR Update] Update=25/180, LR=0.0002943591
+[13:52:31.341131] [Accumulation] Epoch=2, Step=14/18, Window=2
+[13:52:33.417310] [LR Update] Update=26/180, LR=0.0002935875
+[13:52:42.664019] [Accumulation] Epoch=2, Step=16/18, Window=2
+[13:52:44.802771] [LR Update] Update=27/180, LR=0.0002927676
+[13:52:50.755123] [Accumulation] Epoch=2, Step=18/18, Window=2
+[13:52:50.765794] Epoch: [2]  [17/18]  eta: 0:00:04  lr: 0.000293  loss: 27.7919 (27.8469)  time: 4.6745  data: 2.5179  max mem: 7741
+[13:52:50.765898] Epoch: [2] Total time: 0:01:24 (4.6750 s / it)
+[13:52:50.766527] Averaged stats: lr: 0.000293  loss: 27.7919 (27.8469)
+[13:52:50.864642] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:52:53.148769] [LR Update] Update=28/180, LR=0.0002918997
+[13:52:55.122989] Epoch: [3]  [ 0/18]  eta: 0:01:16  lr: 0.000292  loss: 27.8720 (27.8720)  time: 4.2579  data: 2.2840  max mem: 7741
+[13:52:59.341082] [Accumulation] Epoch=3, Step=2/18, Window=2
+[13:53:01.514828] [LR Update] Update=29/180, LR=0.0002909840
+[13:53:07.637000] [Accumulation] Epoch=3, Step=4/18, Window=2
+[13:53:09.777281] [LR Update] Update=30/180, LR=0.0002900210
+[13:53:18.630351] [Accumulation] Epoch=3, Step=6/18, Window=2
+[13:53:20.731303] [LR Update] Update=31/180, LR=0.0002890109
+[13:53:26.960464] [Accumulation] Epoch=3, Step=8/18, Window=2
+[13:53:29.264041] [LR Update] Update=32/180, LR=0.0002879540
+[13:53:35.296881] [Accumulation] Epoch=3, Step=10/18, Window=2
+[13:53:37.547149] [LR Update] Update=33/180, LR=0.0002868507
+[13:53:43.316746] [Accumulation] Epoch=3, Step=12/18, Window=2
+[13:53:45.628619] [LR Update] Update=34/180, LR=0.0002857014
+[13:53:54.446620] [Accumulation] Epoch=3, Step=14/18, Window=2
+[13:53:56.746768] [LR Update] Update=35/180, LR=0.0002845065
+[13:54:03.238017] [Accumulation] Epoch=3, Step=16/18, Window=2
+[13:54:05.447275] [LR Update] Update=36/180, LR=0.0002832663
+[13:54:11.979558] [Accumulation] Epoch=3, Step=18/18, Window=2
+[13:54:11.982194] Epoch: [3]  [17/18]  eta: 0:00:04  lr: 0.000283  loss: 27.5455 (27.5872)  time: 4.5065  data: 2.1789  max mem: 7741
+[13:54:11.982250] Epoch: [3] Total time: 0:01:21 (4.5065 s / it)
+[13:54:11.982618] Averaged stats: lr: 0.000283  loss: 27.5455 (27.5872)
+[13:54:12.066820] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:54:14.325886] [LR Update] Update=37/180, LR=0.0002819813
+[13:54:16.189041] Epoch: [4]  [ 0/18]  eta: 0:01:14  lr: 0.000282  loss: 27.7043 (27.7043)  time: 4.1216  data: 2.2590  max mem: 7741
+[13:54:20.522808] [Accumulation] Epoch=4, Step=2/18, Window=2
+[13:54:22.798032] [LR Update] Update=38/180, LR=0.0002806520
+[13:54:32.243094] [Accumulation] Epoch=4, Step=4/18, Window=2
+[13:54:34.334634] [LR Update] Update=39/180, LR=0.0002792787
+[13:54:40.262243] [Accumulation] Epoch=4, Step=6/18, Window=2
+[13:54:42.662894] [LR Update] Update=40/180, LR=0.0002778620
+[13:54:48.721571] [Accumulation] Epoch=4, Step=8/18, Window=2
+[13:54:51.035162] [LR Update] Update=41/180, LR=0.0002764022
+[13:54:56.968718] [Accumulation] Epoch=4, Step=10/18, Window=2
+[13:54:58.822374] [LR Update] Update=42/180, LR=0.0002749000
+[13:55:08.103232] [Accumulation] Epoch=4, Step=12/18, Window=2
+[13:55:10.330308] [LR Update] Update=43/180, LR=0.0002733558
+[13:55:16.212934] [Accumulation] Epoch=4, Step=14/18, Window=2
+[13:55:18.222607] [LR Update] Update=44/180, LR=0.0002717701
+[13:55:24.446868] [Accumulation] Epoch=4, Step=16/18, Window=2
+[13:55:26.565140] [LR Update] Update=45/180, LR=0.0002701435
+[13:55:32.357591] [Accumulation] Epoch=4, Step=18/18, Window=2
+[13:55:32.361621] Epoch: [4]  [17/18]  eta: 0:00:04  lr: 0.000270  loss: 27.3549 (27.4522)  time: 4.4607  data: 2.3145  max mem: 7741
+[13:55:32.361722] Epoch: [4] Total time: 0:01:20 (4.4608 s / it)
+[13:55:32.362082] Averaged stats: lr: 0.000270  loss: 27.3549 (27.4522)
+[13:55:32.454698] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:55:34.709765] [LR Update] Update=46/180, LR=0.0002684765
+[13:55:39.478144] Epoch: [5]  [ 0/18]  eta: 0:02:06  lr: 0.000268  loss: 27.5715 (27.5715)  time: 7.0229  data: 2.2550  max mem: 7741
+[13:55:43.857231] [Accumulation] Epoch=5, Step=2/18, Window=2
+[13:55:46.622926] [LR Update] Update=47/180, LR=0.0002667697
+[13:55:52.550529] [Accumulation] Epoch=5, Step=4/18, Window=2
+[13:55:54.702107] [LR Update] Update=48/180, LR=0.0002650236
+[13:56:01.034763] [Accumulation] Epoch=5, Step=6/18, Window=2
+[13:56:03.285896] [LR Update] Update=49/180, LR=0.0002632389
+[13:56:09.203568] [Accumulation] Epoch=5, Step=8/18, Window=2
+[13:56:11.286097] [LR Update] Update=50/180, LR=0.0002614162
+[13:56:20.382685] [Accumulation] Epoch=5, Step=10/18, Window=2
+[13:56:22.517309] [LR Update] Update=51/180, LR=0.0002595560
+[13:56:28.508970] [Accumulation] Epoch=5, Step=12/18, Window=2
+[13:56:30.573623] [LR Update] Update=52/180, LR=0.0002576590
+[13:56:36.996852] [Accumulation] Epoch=5, Step=14/18, Window=2
+[13:56:39.049625] [LR Update] Update=53/180, LR=0.0002557258
+[13:56:45.083578] [Accumulation] Epoch=5, Step=16/18, Window=2
+[13:56:50.641881] [LR Update] Update=54/180, LR=0.0002537571
+[13:56:57.115249] [Accumulation] Epoch=5, Step=18/18, Window=2
+[13:56:57.124412] Epoch: [5]  [17/18]  eta: 0:00:04  lr: 0.000254  loss: 27.2501 (27.3211)  time: 4.7035  data: 2.3121  max mem: 7741
+[13:56:57.125827] Epoch: [5] Total time: 0:01:24 (4.7039 s / it)
+[13:56:57.126088] Averaged stats: lr: 0.000254  loss: 27.2501 (27.3211)
+[13:56:57.210271] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:56:59.241020] [LR Update] Update=55/180, LR=0.0002517536
+[13:57:01.106955] Epoch: [6]  [ 0/18]  eta: 0:01:10  lr: 0.000252  loss: 27.4472 (27.4472)  time: 3.8963  data: 2.0307  max mem: 7741
+[13:57:04.901511] [Accumulation] Epoch=6, Step=2/18, Window=2
+[13:57:07.291166] [LR Update] Update=56/180, LR=0.0002497159
+[13:57:13.128752] [Accumulation] Epoch=6, Step=4/18, Window=2
+[13:57:15.341294] [LR Update] Update=57/180, LR=0.0002476447
+[13:57:21.542043] [Accumulation] Epoch=6, Step=6/18, Window=2
+[13:57:26.794570] [LR Update] Update=58/180, LR=0.0002455407
+[13:57:32.976010] [Accumulation] Epoch=6, Step=8/18, Window=2
+[13:57:35.185734] [LR Update] Update=59/180, LR=0.0002434046
+[13:57:40.879193] [Accumulation] Epoch=6, Step=10/18, Window=2
+[13:57:42.908723] [LR Update] Update=60/180, LR=0.0002412372
+[13:57:48.749753] [Accumulation] Epoch=6, Step=12/18, Window=2
+[13:57:51.020662] [LR Update] Update=61/180, LR=0.0002390392
+[13:57:59.963342] [Accumulation] Epoch=6, Step=14/18, Window=2
+[13:58:02.259429] [LR Update] Update=62/180, LR=0.0002368112
+[13:58:08.432787] [Accumulation] Epoch=6, Step=16/18, Window=2
+[13:58:10.757186] [LR Update] Update=63/180, LR=0.0002345542
+[13:58:16.608634] [Accumulation] Epoch=6, Step=18/18, Window=2
+[13:58:16.613232] Epoch: [6]  [17/18]  eta: 0:00:04  lr: 0.000235  loss: 27.1493 (27.2280)  time: 4.4111  data: 2.2463  max mem: 7741
+[13:58:16.613299] Epoch: [6] Total time: 0:01:19 (4.4113 s / it)
+[13:58:16.613431] Averaged stats: lr: 0.000235  loss: 27.1493 (27.2280)
+[13:58:16.697757] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:58:19.017301] [LR Update] Update=64/180, LR=0.0002322687
+[13:58:21.005487] Epoch: [7]  [ 0/18]  eta: 0:01:17  lr: 0.000232  loss: 27.3209 (27.3209)  time: 4.3072  data: 2.3195  max mem: 7741
+[13:58:24.872395] [Accumulation] Epoch=7, Step=2/18, Window=2
+[13:58:27.099559] [LR Update] Update=65/180, LR=0.0002299557
+[13:58:36.037863] [Accumulation] Epoch=7, Step=4/18, Window=2
+[13:58:38.083208] [LR Update] Update=66/180, LR=0.0002276159
+[13:58:44.003863] [Accumulation] Epoch=7, Step=6/18, Window=2
+[13:58:46.272741] [LR Update] Update=67/180, LR=0.0002252500
+[13:58:52.284016] [Accumulation] Epoch=7, Step=8/18, Window=2
+[13:58:54.491399] [LR Update] Update=68/180, LR=0.0002228589
+[13:59:00.870509] [Accumulation] Epoch=7, Step=10/18, Window=2
+[13:59:03.111483] [LR Update] Update=69/180, LR=0.0002204434
+[13:59:12.340039] [Accumulation] Epoch=7, Step=12/18, Window=2
+[13:59:14.261223] [LR Update] Update=70/180, LR=0.0002180042
+[13:59:20.115379] [Accumulation] Epoch=7, Step=14/18, Window=2
+[13:59:22.261949] [LR Update] Update=71/180, LR=0.0002155423
+[13:59:28.637872] [Accumulation] Epoch=7, Step=16/18, Window=2
+[13:59:30.860280] [LR Update] Update=72/180, LR=0.0002130585
+[13:59:37.005153] [Accumulation] Epoch=7, Step=18/18, Window=2
+[13:59:37.013599] Epoch: [7]  [17/18]  eta: 0:00:04  lr: 0.000213  loss: 27.0584 (27.1397)  time: 4.4616  data: 2.1210  max mem: 7741
+[13:59:37.013721] Epoch: [7] Total time: 0:01:20 (4.4620 s / it)
+[13:59:37.014485] Averaged stats: lr: 0.000213  loss: 27.0584 (27.1397)
+[13:59:37.111665] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[13:59:39.313639] [LR Update] Update=73/180, LR=0.0002105535
+[13:59:41.240208] Epoch: [8]  [ 0/18]  eta: 0:01:14  lr: 0.000211  loss: 27.2552 (27.2552)  time: 4.1279  data: 2.2019  max mem: 7741
+[13:59:48.759033] [Accumulation] Epoch=8, Step=2/18, Window=2
+[13:59:50.785222] [LR Update] Update=74/180, LR=0.0002080282
+[13:59:56.753854] [Accumulation] Epoch=8, Step=4/18, Window=2
+[13:59:59.006932] [LR Update] Update=75/180, LR=0.0002054835
+[14:00:05.144089] [Accumulation] Epoch=8, Step=6/18, Window=2
+[14:00:07.310279] [LR Update] Update=76/180, LR=0.0002029203
+[14:00:13.382533] [Accumulation] Epoch=8, Step=8/18, Window=2
+[14:00:15.404897] [LR Update] Update=77/180, LR=0.0002003394
+[14:00:24.271787] [Accumulation] Epoch=8, Step=10/18, Window=2
+[14:00:26.157252] [LR Update] Update=78/180, LR=0.0001977417
+[14:00:32.353023] [Accumulation] Epoch=8, Step=12/18, Window=2
+[14:00:34.512183] [LR Update] Update=79/180, LR=0.0001951280
+[14:00:40.859785] [Accumulation] Epoch=8, Step=14/18, Window=2
+[14:00:43.040691] [LR Update] Update=80/180, LR=0.0001924992
+[14:00:49.402834] [Accumulation] Epoch=8, Step=16/18, Window=2
+[14:00:51.501028] [LR Update] Update=81/180, LR=0.0001898563
+[14:01:00.728790] [Accumulation] Epoch=8, Step=18/18, Window=2
+[14:01:00.731250] Epoch: [8]  [17/18]  eta: 0:00:04  lr: 0.000190  loss: 26.9743 (27.0540)  time: 4.6455  data: 2.6297  max mem: 7741
+[14:01:00.731306] Epoch: [8] Total time: 0:01:23 (4.6455 s / it)
+[14:01:00.732009] Averaged stats: lr: 0.000190  loss: 26.9743 (27.0540)
+[14:01:00.829902] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:01:03.190068] [LR Update] Update=82/180, LR=0.0001872001
+[14:01:05.125024] Epoch: [9]  [ 0/18]  eta: 0:01:17  lr: 0.000187  loss: 27.2007 (27.2007)  time: 4.2948  data: 2.3601  max mem: 7741
+[14:01:09.354282] [Accumulation] Epoch=9, Step=2/18, Window=2
+[14:01:11.800030] [LR Update] Update=83/180, LR=0.0001845315
+[14:01:18.009593] [Accumulation] Epoch=9, Step=4/18, Window=2
+[14:01:20.238174] [LR Update] Update=84/180, LR=0.0001818514
+[14:01:26.220925] [Accumulation] Epoch=9, Step=6/18, Window=2
+[14:01:28.414459] [LR Update] Update=85/180, LR=0.0001791607
+[14:01:37.358996] [Accumulation] Epoch=9, Step=8/18, Window=2
+[14:01:39.486681] [LR Update] Update=86/180, LR=0.0001764604
+[14:01:45.807255] [Accumulation] Epoch=9, Step=10/18, Window=2
+[14:01:47.801423] [LR Update] Update=87/180, LR=0.0001737513
+[14:01:53.779018] [Accumulation] Epoch=9, Step=12/18, Window=2
+[14:01:56.017634] [LR Update] Update=88/180, LR=0.0001710344
+[14:02:02.445466] [Accumulation] Epoch=9, Step=14/18, Window=2
+[14:02:04.449462] [LR Update] Update=89/180, LR=0.0001683105
+[14:02:13.496283] [Accumulation] Epoch=9, Step=16/18, Window=2
+[14:02:16.077326] [LR Update] Update=90/180, LR=0.0001655806
+[14:02:22.396422] [Accumulation] Epoch=9, Step=18/18, Window=2
+[14:02:22.404572] Epoch: [9]  [17/18]  eta: 0:00:04  lr: 0.000166  loss: 26.9475 (26.9996)  time: 4.5316  data: 2.1828  max mem: 7741
+[14:02:22.407548] Epoch: [9] Total time: 0:01:21 (4.5321 s / it)
+[14:02:22.409708] Averaged stats: lr: 0.000166  loss: 26.9475 (26.9996)
+[14:02:22.515198] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:02:25.017805] [LR Update] Update=91/180, LR=0.0001628456
+[14:02:27.012574] Epoch: [10]  [ 0/18]  eta: 0:01:20  lr: 0.000163  loss: 27.1341 (27.1341)  time: 4.4968  data: 2.5025  max mem: 7741
+[14:02:31.332100] [Accumulation] Epoch=10, Step=2/18, Window=2
+[14:02:33.818167] [LR Update] Update=92/180, LR=0.0001601065
+[14:02:43.175569] [Accumulation] Epoch=10, Step=4/18, Window=2
+[14:02:45.163644] [LR Update] Update=93/180, LR=0.0001573641
+[14:02:51.307893] [Accumulation] Epoch=10, Step=6/18, Window=2
+[14:02:53.235483] [LR Update] Update=94/180, LR=0.0001546194
+[14:02:59.339191] [Accumulation] Epoch=10, Step=8/18, Window=2
+[14:03:01.258123] [LR Update] Update=95/180, LR=0.0001518733
+[14:03:07.452601] [Accumulation] Epoch=10, Step=10/18, Window=2
+[14:03:09.355356] [LR Update] Update=96/180, LR=0.0001491267
+[14:03:18.042968] [Accumulation] Epoch=10, Step=12/18, Window=2
+[14:03:20.044235] [LR Update] Update=97/180, LR=0.0001463806
+[14:03:26.015331] [Accumulation] Epoch=10, Step=14/18, Window=2
+[14:03:27.713993] [LR Update] Update=98/180, LR=0.0001436359
+[14:03:33.817580] [Accumulation] Epoch=10, Step=16/18, Window=2
+[14:03:35.742393] [LR Update] Update=99/180, LR=0.0001408935
+[14:03:41.730812] [Accumulation] Epoch=10, Step=18/18, Window=2
+[14:03:41.734928] Epoch: [10]  [17/18]  eta: 0:00:04  lr: 0.000141  loss: 26.8897 (26.9517)  time: 4.4010  data: 2.0170  max mem: 7741
+[14:03:41.735424] Epoch: [10] Total time: 0:01:19 (4.4011 s / it)
+[14:03:41.735819] Averaged stats: lr: 0.000141  loss: 26.8897 (26.9517)
+[14:03:41.826422] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:03:43.691202] [LR Update] Update=100/180, LR=0.0001381544
+[14:03:45.549488] Epoch: [11]  [ 0/18]  eta: 0:01:07  lr: 0.000138  loss: 27.0882 (27.0882)  time: 3.7227  data: 1.8647  max mem: 7741
+[14:03:49.876541] [Accumulation] Epoch=11, Step=2/18, Window=2
+[14:03:54.938047] [LR Update] Update=101/180, LR=0.0001354194
+[14:04:00.659420] [Accumulation] Epoch=11, Step=4/18, Window=2
+[14:04:02.475413] [LR Update] Update=102/180, LR=0.0001326895
+[14:04:08.389090] [Accumulation] Epoch=11, Step=6/18, Window=2
+[14:04:10.393997] [LR Update] Update=103/180, LR=0.0001299656
+[14:04:16.211344] [Accumulation] Epoch=11, Step=8/18, Window=2
+[14:04:18.274830] [LR Update] Update=104/180, LR=0.0001272487
+[14:04:24.255799] [Accumulation] Epoch=11, Step=10/18, Window=2
+[14:04:29.268330] [LR Update] Update=105/180, LR=0.0001245396
+[14:04:35.451230] [Accumulation] Epoch=11, Step=12/18, Window=2
+[14:04:37.446797] [LR Update] Update=106/180, LR=0.0001218393
+[14:04:43.583219] [Accumulation] Epoch=11, Step=14/18, Window=2
+[14:04:46.063458] [LR Update] Update=107/180, LR=0.0001191486
+[14:04:52.111000] [Accumulation] Epoch=11, Step=16/18, Window=2
+[14:04:54.217663] [LR Update] Update=108/180, LR=0.0001164685
+[14:05:00.580907] [Accumulation] Epoch=11, Step=18/18, Window=2
+[14:05:00.585233] Epoch: [11]  [17/18]  eta: 0:00:04  lr: 0.000116  loss: 26.8426 (26.9060)  time: 4.3753  data: 2.3633  max mem: 7741
+[14:05:00.586294] Epoch: [11] Total time: 0:01:18 (4.3755 s / it)
+[14:05:00.586553] Averaged stats: lr: 0.000116  loss: 26.8426 (26.9060)
+[14:05:03.589844] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:05:05.955856] [LR Update] Update=109/180, LR=0.0001137999
+[14:05:07.881904] Epoch: [12]  [ 0/18]  eta: 0:01:17  lr: 0.000114  loss: 27.0459 (27.0459)  time: 4.2914  data: 2.3659  max mem: 7741
+[14:05:12.244045] [Accumulation] Epoch=12, Step=2/18, Window=2
+[14:05:14.384700] [LR Update] Update=110/180, LR=0.0001111437
+[14:05:20.517780] [Accumulation] Epoch=12, Step=4/18, Window=2
+[14:05:22.572209] [LR Update] Update=111/180, LR=0.0001085008
+[14:05:29.454599] [Accumulation] Epoch=12, Step=6/18, Window=2
+[14:05:31.758482] [LR Update] Update=112/180, LR=0.0001058720
+[14:05:40.349757] [Accumulation] Epoch=12, Step=8/18, Window=2
+[14:05:42.524230] [LR Update] Update=113/180, LR=0.0001032583
+[14:05:48.261510] [Accumulation] Epoch=12, Step=10/18, Window=2
+[14:05:49.942335] [LR Update] Update=114/180, LR=0.0001006606
+[14:05:55.858752] [Accumulation] Epoch=12, Step=12/18, Window=2
+[14:05:57.964483] [LR Update] Update=115/180, LR=0.0000980797
+[14:06:04.099193] [Accumulation] Epoch=12, Step=14/18, Window=2
+[14:06:06.302133] [LR Update] Update=116/180, LR=0.0000955165
+[14:06:15.519420] [Accumulation] Epoch=12, Step=16/18, Window=2
+[14:06:17.735607] [LR Update] Update=117/180, LR=0.0000929718
+[14:06:23.906614] [Accumulation] Epoch=12, Step=18/18, Window=2
+[14:06:23.912423] Epoch: [12]  [17/18]  eta: 0:00:04  lr: 0.000093  loss: 26.8083 (26.8670)  time: 4.4621  data: 2.1486  max mem: 7741
+[14:06:23.914175] Epoch: [12] Total time: 0:01:20 (4.4625 s / it)
+[14:06:23.914797] Averaged stats: lr: 0.000093  loss: 26.8083 (26.8670)
+[14:06:23.999377] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:06:26.159596] [LR Update] Update=118/180, LR=0.0000904465
+[14:06:28.021699] Epoch: [13]  [ 0/18]  eta: 0:01:12  lr: 0.000090  loss: 27.0185 (27.0185)  time: 4.0219  data: 2.1601  max mem: 7741
+[14:06:32.032168] [Accumulation] Epoch=13, Step=2/18, Window=2
+[14:06:33.904720] [LR Update] Update=119/180, LR=0.0000879415
+[14:06:39.778110] [Accumulation] Epoch=13, Step=4/18, Window=2
+[14:06:42.105892] [LR Update] Update=120/180, LR=0.0000854577
+[14:06:51.567195] [Accumulation] Epoch=13, Step=6/18, Window=2
+[14:06:53.710188] [LR Update] Update=121/180, LR=0.0000829958
+[14:06:59.421084] [Accumulation] Epoch=13, Step=8/18, Window=2
+[14:07:01.387129] [LR Update] Update=122/180, LR=0.0000805566
+[14:07:07.668460] [Accumulation] Epoch=13, Step=10/18, Window=2
+[14:07:10.088393] [LR Update] Update=123/180, LR=0.0000781411
+[14:07:15.937334] [Accumulation] Epoch=13, Step=12/18, Window=2
+[14:07:17.956092] [LR Update] Update=124/180, LR=0.0000757500
+[14:07:27.113202] [Accumulation] Epoch=13, Step=14/18, Window=2
+[14:07:29.222045] [LR Update] Update=125/180, LR=0.0000733841
+[14:07:35.397970] [Accumulation] Epoch=13, Step=16/18, Window=2
+[14:07:37.604874] [LR Update] Update=126/180, LR=0.0000710443
+[14:07:44.506583] [Accumulation] Epoch=13, Step=18/18, Window=2
+[14:07:44.519125] Epoch: [13]  [17/18]  eta: 0:00:04  lr: 0.000071  loss: 26.7697 (26.8327)  time: 4.4727  data: 2.4693  max mem: 7741
+[14:07:44.521401] Epoch: [13] Total time: 0:01:20 (4.4734 s / it)
+[14:07:44.521937] Averaged stats: lr: 0.000071  loss: 26.7697 (26.8327)
+[14:07:44.643838] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:07:46.709599] [LR Update] Update=127/180, LR=0.0000687313
+[14:07:48.598543] Epoch: [14]  [ 0/18]  eta: 0:01:11  lr: 0.000069  loss: 26.9972 (26.9972)  time: 3.9539  data: 2.0656  max mem: 7741
+[14:07:52.621247] [Accumulation] Epoch=14, Step=2/18, Window=2
+[14:07:54.428814] [LR Update] Update=128/180, LR=0.0000664458
+[14:08:03.207707] [Accumulation] Epoch=14, Step=4/18, Window=2
+[14:08:05.271244] [LR Update] Update=129/180, LR=0.0000641888
+[14:08:11.516244] [Accumulation] Epoch=14, Step=6/18, Window=2
+[14:08:13.847064] [LR Update] Update=130/180, LR=0.0000619608
+[14:08:20.343911] [Accumulation] Epoch=14, Step=8/18, Window=2
+[14:08:22.830012] [LR Update] Update=131/180, LR=0.0000597628
+[14:08:29.369807] [Accumulation] Epoch=14, Step=10/18, Window=2
+[14:08:31.206237] [LR Update] Update=132/180, LR=0.0000575954
+[14:08:40.211237] [Accumulation] Epoch=14, Step=12/18, Window=2
+[14:08:42.264561] [LR Update] Update=133/180, LR=0.0000554593
+[14:08:48.154936] [Accumulation] Epoch=14, Step=14/18, Window=2
+[14:08:50.098974] [LR Update] Update=134/180, LR=0.0000533553
+[14:08:56.378358] [Accumulation] Epoch=14, Step=16/18, Window=2
+[14:08:58.412783] [LR Update] Update=135/180, LR=0.0000512841
+[14:09:04.746887] [Accumulation] Epoch=14, Step=18/18, Window=2
+[14:09:04.757084] Epoch: [14]  [17/18]  eta: 0:00:04  lr: 0.000051  loss: 26.7475 (26.8083)  time: 4.4503  data: 2.2155  max mem: 7741
+[14:09:04.757995] Epoch: [14] Total time: 0:01:20 (4.4508 s / it)
+[14:09:04.759318] Averaged stats: lr: 0.000051  loss: 26.7475 (26.8083)
+[14:09:04.854253] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:09:06.987703] [LR Update] Update=136/180, LR=0.0000492464
+[14:09:11.862814] Epoch: [15]  [ 0/18]  eta: 0:02:06  lr: 0.000049  loss: 26.9699 (26.9699)  time: 7.0078  data: 2.1331  max mem: 7741
+[14:09:16.052616] [Accumulation] Epoch=15, Step=2/18, Window=2
+[14:09:18.561407] [LR Update] Update=137/180, LR=0.0000472429
+[14:09:24.333995] [Accumulation] Epoch=15, Step=4/18, Window=2
+[14:09:26.178707] [LR Update] Update=138/180, LR=0.0000452742
+[14:09:31.938856] [Accumulation] Epoch=15, Step=6/18, Window=2
+[14:09:33.872967] [LR Update] Update=139/180, LR=0.0000433410
+[14:09:39.942241] [Accumulation] Epoch=15, Step=8/18, Window=2
+[14:09:41.925032] [LR Update] Update=140/180, LR=0.0000414440
+[14:09:50.887422] [Accumulation] Epoch=15, Step=10/18, Window=2
+[14:09:52.964737] [LR Update] Update=141/180, LR=0.0000395838
+[14:09:59.343047] [Accumulation] Epoch=15, Step=12/18, Window=2
+[14:10:01.703149] [LR Update] Update=142/180, LR=0.0000377611
+[14:10:08.169694] [Accumulation] Epoch=15, Step=14/18, Window=2
+[14:10:09.945305] [LR Update] Update=143/180, LR=0.0000359764
+[14:10:16.155299] [Accumulation] Epoch=15, Step=16/18, Window=2
+[14:10:21.299267] [LR Update] Update=144/180, LR=0.0000342303
+[14:10:27.424362] [Accumulation] Epoch=15, Step=18/18, Window=2
+[14:10:27.427531] Epoch: [15]  [17/18]  eta: 0:00:04  lr: 0.000034  loss: 26.7331 (26.7896)  time: 4.5873  data: 2.2079  max mem: 7741
+[14:10:27.427590] Epoch: [15] Total time: 0:01:22 (4.5874 s / it)
+[14:10:27.427807] Averaged stats: lr: 0.000034  loss: 26.7331 (26.7896)
+[14:10:27.510679] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:10:29.670379] [LR Update] Update=145/180, LR=0.0000325235
+[14:10:31.859593] Epoch: [16]  [ 0/18]  eta: 0:01:18  lr: 0.000033  loss: 26.9429 (26.9429)  time: 4.3485  data: 2.1596  max mem: 7741
+[14:10:35.683524] [Accumulation] Epoch=16, Step=2/18, Window=2
+[14:10:37.610691] [LR Update] Update=146/180, LR=0.0000308565
+[14:10:43.774734] [Accumulation] Epoch=16, Step=4/18, Window=2
+[14:10:45.763977] [LR Update] Update=147/180, LR=0.0000292299
+[14:10:52.250599] [Accumulation] Epoch=16, Step=6/18, Window=2
+[14:10:57.446920] [LR Update] Update=148/180, LR=0.0000276442
+[14:11:03.568630] [Accumulation] Epoch=16, Step=8/18, Window=2
+[14:11:05.542881] [LR Update] Update=149/180, LR=0.0000261000
+[14:11:11.952186] [Accumulation] Epoch=16, Step=10/18, Window=2
+[14:11:13.881374] [LR Update] Update=150/180, LR=0.0000245978
+[14:11:19.805533] [Accumulation] Epoch=16, Step=12/18, Window=2
+[14:11:21.707339] [LR Update] Update=151/180, LR=0.0000231380
+[14:11:27.677259] [Accumulation] Epoch=16, Step=14/18, Window=2
+[14:11:32.464058] [LR Update] Update=152/180, LR=0.0000217213
+[14:11:38.350991] [Accumulation] Epoch=16, Step=16/18, Window=2
+[14:11:40.044512] [LR Update] Update=153/180, LR=0.0000203480
+[14:11:46.053824] [Accumulation] Epoch=16, Step=18/18, Window=2
+[14:11:46.056581] Epoch: [16]  [17/18]  eta: 0:00:04  lr: 0.000020  loss: 26.7165 (26.7737)  time: 4.3635  data: 2.3014  max mem: 7741
+[14:11:46.058157] Epoch: [16] Total time: 0:01:18 (4.3637 s / it)
+[14:11:46.058328] Averaged stats: lr: 0.000020  loss: 26.7165 (26.7737)
+[14:11:46.136738] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:11:48.331372] [LR Update] Update=154/180, LR=0.0000190187
+[14:11:50.299827] Epoch: [17]  [ 0/18]  eta: 0:01:14  lr: 0.000019  loss: 26.9260 (26.9260)  time: 4.1627  data: 2.1945  max mem: 7741
+[14:11:54.641020] [Accumulation] Epoch=17, Step=2/18, Window=2
+[14:11:56.944314] [LR Update] Update=155/180, LR=0.0000177337
+[14:12:03.373412] [Accumulation] Epoch=17, Step=4/18, Window=2
+[14:12:08.248898] [LR Update] Update=156/180, LR=0.0000164935
+[14:12:14.021333] [Accumulation] Epoch=17, Step=6/18, Window=2
+[14:12:15.858377] [LR Update] Update=157/180, LR=0.0000152986
+[14:12:22.088083] [Accumulation] Epoch=17, Step=8/18, Window=2
+[14:12:23.916619] [LR Update] Update=158/180, LR=0.0000141493
+[14:12:29.575431] [Accumulation] Epoch=17, Step=10/18, Window=2
+[14:12:31.697968] [LR Update] Update=159/180, LR=0.0000130460
+[14:12:37.822484] [Accumulation] Epoch=17, Step=12/18, Window=2
+[14:12:43.003371] [LR Update] Update=160/180, LR=0.0000119891
+[14:12:49.032640] [Accumulation] Epoch=17, Step=14/18, Window=2
+[14:12:51.088224] [LR Update] Update=161/180, LR=0.0000109790
+[14:12:57.249422] [Accumulation] Epoch=17, Step=16/18, Window=2
+[14:12:59.615445] [LR Update] Update=162/180, LR=0.0000100160
+[14:13:05.646510] [Accumulation] Epoch=17, Step=18/18, Window=2
+[14:13:05.652577] Epoch: [17]  [17/18]  eta: 0:00:04  lr: 0.000010  loss: 26.7146 (26.7629)  time: 4.4172  data: 2.3549  max mem: 7741
+[14:13:05.655035] Epoch: [17] Total time: 0:01:19 (4.4177 s / it)
+[14:13:05.655450] Averaged stats: lr: 0.000010  loss: 26.7146 (26.7629)
+[14:13:05.738123] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:13:07.932568] [LR Update] Update=163/180, LR=0.0000091003
+[14:13:09.864714] Epoch: [18]  [ 0/18]  eta: 0:01:14  lr: 0.000009  loss: 26.9224 (26.9224)  time: 4.1246  data: 2.1943  max mem: 7741
+[14:13:13.761590] [Accumulation] Epoch=18, Step=2/18, Window=2
+[14:13:18.579814] [LR Update] Update=164/180, LR=0.0000082324
+[14:13:24.527913] [Accumulation] Epoch=18, Step=4/18, Window=2
+[14:13:26.668217] [LR Update] Update=165/180, LR=0.0000074125
+[14:13:33.407327] [Accumulation] Epoch=18, Step=6/18, Window=2
+[14:13:35.731046] [LR Update] Update=166/180, LR=0.0000066409
+[14:13:41.860682] [Accumulation] Epoch=18, Step=8/18, Window=2
+[14:13:44.048141] [LR Update] Update=167/180, LR=0.0000059179
+[14:13:50.082788] [Accumulation] Epoch=18, Step=10/18, Window=2
+[14:13:54.996779] [LR Update] Update=168/180, LR=0.0000052437
+[14:14:00.674953] [Accumulation] Epoch=18, Step=12/18, Window=2
+[14:14:02.577459] [LR Update] Update=169/180, LR=0.0000046184
+[14:14:08.448186] [Accumulation] Epoch=18, Step=14/18, Window=2
+[14:14:10.489676] [LR Update] Update=170/180, LR=0.0000040425
+[14:14:16.230010] [Accumulation] Epoch=18, Step=16/18, Window=2
+[14:14:18.024771] [LR Update] Update=171/180, LR=0.0000035159
+[14:14:23.986358] [Accumulation] Epoch=18, Step=18/18, Window=2
+[14:14:23.998342] Epoch: [18]  [17/18]  eta: 0:00:04  lr: 0.000004  loss: 26.7142 (26.7586)  time: 4.3472  data: 2.3522  max mem: 7741
+[14:14:23.998578] Epoch: [18] Total time: 0:01:18 (4.3478 s / it)
+[14:14:23.998936] Averaged stats: lr: 0.000004  loss: 26.7142 (26.7586)
+[14:14:24.089383] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843
+[14:14:29.146290] [LR Update] Update=172/180, LR=0.0000030390
+[14:14:31.100682] Epoch: [19]  [ 0/18]  eta: 0:02:06  lr: 0.000003  loss: 26.9177 (26.9177)  time: 7.0109  data: 5.0568  max mem: 7741
+[14:14:35.031581] [Accumulation] Epoch=19, Step=2/18, Window=2
+[14:14:37.092131] [LR Update] Update=173/180, LR=0.0000026118
+[14:14:42.958057] [Accumulation] Epoch=19, Step=4/18, Window=2
+[14:14:44.747917] [LR Update] Update=174/180, LR=0.0000022346
+[14:14:50.828810] [Accumulation] Epoch=19, Step=6/18, Window=2
+[14:14:52.842665] [LR Update] Update=175/180, LR=0.0000019074
+[14:14:58.857509] [Accumulation] Epoch=19, Step=8/18, Window=2
+[14:15:00.738055] [LR Update] Update=176/180, LR=0.0000016303
+[14:15:09.371292] [Accumulation] Epoch=19, Step=10/18, Window=2
+[14:15:11.612818] [LR Update] Update=177/180, LR=0.0000014035
+[14:15:18.132242] [Accumulation] Epoch=19, Step=12/18, Window=2
+[14:15:20.312188] [LR Update] Update=178/180, LR=0.0000012270
+[14:15:26.373630] [Accumulation] Epoch=19, Step=14/18, Window=2
+[14:15:28.527006] [LR Update] Update=179/180, LR=0.0000011009
+[14:15:34.781798] [Accumulation] Epoch=19, Step=16/18, Window=2
+[14:15:40.065082] [LR Update] Update=180/180, LR=0.0000010252
+[14:15:46.393875] [Accumulation] Epoch=19, Step=18/18, Window=2
+[14:15:46.398070] Epoch: [19]  [17/18]  eta: 0:00:04  lr: 0.000001  loss: 26.7126 (26.7563)  time: 4.5725  data: 2.3885  max mem: 7741
+[14:15:46.398965] Epoch: [19] Total time: 0:01:22 (4.5728 s / it)
+[14:15:46.400213] Averaged stats: lr: 0.000001  loss: 26.7126 (26.7563)
+[14:15:46.503266] Training time 0:27:00
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v6.py --single_class --classname 7 --batch_size 16 --accum_iter 2 --epochs 20 --lr 0.0003 --min_lr 0.000001 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 0 --lr_schedule_mode update --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/potato --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/potato/20261202_134843 --savename _v6_convergence_potato_20261202_134843.pkl"
+	User time (seconds): 7628.98
+	System time (seconds): 1793.78
+	Percent of CPU this job got: 578%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 27:09.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5003040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 46960
+	Minor (reclaiming a frame) page faults: 772834403
+	Voluntary context switches: 588383
+	Involuntary context switches: 355755
+	Swaps: 0
+	File system inputs: 567135409
+	File system outputs: 78166712
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

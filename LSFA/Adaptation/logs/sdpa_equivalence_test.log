@@ -1,0 +1,131 @@
+
+===== dim=768, AMP=False, scale=1.0 =====
+Param qkv.weight: 0.000104%
+Param proj.weight: 0.000057%
+Param proj.bias: 0.000023%
+Loss original: 0.0009008096531033516
+Loss optimized: 0.000900809362065047
+Output relative error: 4.583174302297266e-07
+Input gradient error: 1.0195476534136105e-06
+Parameter gradient error: 1.0396729521744419e-06
+Input gradient norm original: 4.2205538193229586e-05
+Input gradient norm optimized: 4.2205501813441515e-05
+Original zero gradient ratio: 0.0
+Optimized zero gradient ratio: 0.0
+Finite: True
+Result: PASS
+
+===== dim=768, AMP=True, scale=1.0 =====
+Param qkv.weight: 3.621491%
+Param proj.weight: 0.301739%
+Param proj.bias: 0.053398%
+Loss original: 0.0009008119814097881
+Loss optimized: 0.0009008119814097881
+Output relative error: 0.00040082671330310404
+Input gradient error: 0.1370309293270111
+Parameter gradient error: 0.036214906722307205
+Input gradient norm original: 4.434157017385587e-05
+Input gradient norm optimized: 4.431504203239456e-05
+Original zero gradient ratio: 0.34302014112472534
+Optimized zero gradient ratio: 0.3433125913143158
+Finite: True
+Result: FAIL
+
+===== dim=768, AMP=True, scale=1024.0 =====
+Param qkv.weight: 0.038756%
+Param proj.weight: 0.014380%
+Param proj.bias: 0.010706%
+Loss original: 0.0009008119814097881
+Loss optimized: 0.0009008119814097881
+Output relative error: 0.00040082671330310404
+Input gradient error: 0.00045533597585745156
+Parameter gradient error: 0.0003875568218063563
+Input gradient norm original: 4.220553455525078e-05
+Input gradient norm optimized: 4.2205603676848114e-05
+Original zero gradient ratio: 0.00031026205397211015
+Optimized zero gradient ratio: 0.0003153483266942203
+Finite: True
+Result: PASS
+
+===== dim=768, AMP=True, scale=65536.0 =====
+Param qkv.weight: 0.025367%
+Param proj.weight: 0.014342%
+Param proj.bias: 0.010196%
+Loss original: 0.0009008119814097881
+Loss optimized: 0.0009008119814097881
+Output relative error: 0.00040082671330310404
+Input gradient error: 0.0002357280027354136
+Parameter gradient error: 0.0002536732645239681
+Input gradient norm original: 4.22054436057806e-05
+Input gradient norm optimized: 4.22055454691872e-05
+Original zero gradient ratio: 5.086263172415784e-06
+Optimized zero gradient ratio: 5.086263172415784e-06
+Finite: True
+Result: PASS
+
+===== dim=1152, AMP=False, scale=1.0 =====
+Param qkv.weight: 0.000110%
+Param proj.weight: 0.000066%
+Param proj.bias: 0.000028%
+Loss original: 0.0008073084172792733
+Loss optimized: 0.0008073080680333078
+Output relative error: 5.453862286231015e-07
+Input gradient error: 1.1674470670186565e-06
+Parameter gradient error: 1.0956205187540036e-06
+Input gradient norm original: 3.648183337645605e-05
+Input gradient norm optimized: 3.648180063464679e-05
+Original zero gradient ratio: 0.0
+Optimized zero gradient ratio: 0.0
+Finite: True
+Result: PASS
+
+===== dim=1152, AMP=True, scale=1.0 =====
+Param qkv.weight: 5.557828%
+Param proj.weight: 0.413989%
+Param proj.bias: 0.071046%
+Loss original: 0.0008073056815192103
+Loss optimized: 0.0008073073695413768
+Output relative error: 0.0004183113051112741
+Input gradient error: 0.20016668736934662
+Parameter gradient error: 0.055578283965587616
+Input gradient norm original: 3.95727256545797e-05
+Input gradient norm optimized: 3.95992465200834e-05
+Original zero gradient ratio: 0.4677107036113739
+Optimized zero gradient ratio: 0.4677954912185669
+Finite: True
+Result: FAIL
+
+===== dim=1152, AMP=True, scale=1024.0 =====
+Param qkv.weight: 0.327684%
+Param proj.weight: 0.014550%
+Param proj.bias: 0.012346%
+Loss original: 0.0008073056815192103
+Loss optimized: 0.0008073073695413768
+Output relative error: 0.0004183113051112741
+Input gradient error: 0.002835427178069949
+Parameter gradient error: 0.003276837756857276
+Input gradient norm original: 3.64819607057143e-05
+Input gradient norm optimized: 3.6482018913375214e-05
+Original zero gradient ratio: 0.0006239149370230734
+Optimized zero gradient ratio: 0.0006306965951807797
+Finite: True
+Result: PASS
+
+===== dim=1152, AMP=True, scale=65536.0 =====
+Param qkv.weight: 0.026422%
+Param proj.weight: 0.014420%
+Param proj.bias: 0.012365%
+Loss original: 0.0008073056815192103
+Loss optimized: 0.0008073073695413768
+Output relative error: 0.0004183113051112741
+Input gradient error: 0.00027717475313693285
+Parameter gradient error: 0.00026421764050610363
+Input gradient norm original: 3.648187703220174e-05
+Input gradient norm optimized: 3.648194615379907e-05
+Original zero gradient ratio: 1.0172526344831567e-05
+Optimized zero gradient ratio: 1.1867947250721045e-05
+Finite: True
+Result: PASS
+
+===== FINAL RESULT =====
+Scaled SDPA Equivalence Test: SUCCESS

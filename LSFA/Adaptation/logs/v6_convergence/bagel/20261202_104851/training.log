@@ -1,0 +1,498 @@
+Not using distributed mode
+[10:48:52.994378] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[10:48:52.994407] Namespace(batch_size=16,
+epochs=20,
+accum_iter=2,
+input_size=224,
+weight_decay=0.01,
+lr=0.0003,
+blr=0.002,
+min_lr=1e-06,
+warmup_epochs=1,
+data_path='',
+output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/bagel',
+log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+single_class=True,
+classname=0,
+savename='_v6_convergence_bagel_20261202_104851.pkl',
+ifc_warmup_iters=0,
+lr_schedule_mode='update',
+distributed=False)
+[10:48:53.000087] [Single Class] Category=bagel, Class ID=0, Training images=244
+[10:48:53.000106] <torch.utils.data.dataset.Subset object at 0x7a9da7a3ed10>
+[10:48:53.000111] ./savemodel/_v6_convergence_bagel_20261202_104851.pkl
+[10:48:53.000123] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7a9da7a3eb90>
+[10:48:53.000837] base lr: 2.40e-03
+[10:48:53.000865] actual lr: 3.00e-04
+[10:48:53.000873] accumulate grad iterations: 2
+[10:48:53.000878] effective batch size: 32
+[10:48:53.754511] [V5] IFC warm-up iterations: 0
+[10:48:53.754549] [V5] LR schedule mode: update
+[10:48:54.479196] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[10:48:54.479289] Start training for 20 epochs
+[10:48:54.479596] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:48:57.392700] [LR Update] Update=1/160, LR=0.0000375000
+[10:48:58.474715] Epoch: [0]  [ 0/15]  eta: 0:00:59  lr: 0.000037  loss: 20.5689 (20.5689)  time: 3.9944  data: 2.9125  max mem: 7300
+[10:49:01.590381] [Accumulation] Epoch=0, Step=2/15, Window=2
+[10:49:04.004574] [LR Update] Update=2/160, LR=0.0000750000
+[10:49:13.761686] [Accumulation] Epoch=0, Step=4/15, Window=2
+[10:49:16.500421] [LR Update] Update=3/160, LR=0.0001125000
+[10:49:23.083228] [Accumulation] Epoch=0, Step=6/15, Window=2
+[10:49:26.136141] [LR Update] Update=4/160, LR=0.0001500000
+[10:49:33.108495] [Accumulation] Epoch=0, Step=8/15, Window=2
+[10:49:35.675929] [LR Update] Update=5/160, LR=0.0001875000
+[10:49:42.682763] [Accumulation] Epoch=0, Step=10/15, Window=2
+[10:49:48.285554] [LR Update] Update=6/160, LR=0.0002250000
+[10:49:55.383296] [Accumulation] Epoch=0, Step=12/15, Window=2
+[10:49:58.230733] [LR Update] Update=7/160, LR=0.0002625000
+[10:50:05.257138] [Accumulation] Epoch=0, Step=14/15, Window=2
+[10:50:08.011387] [LR Update] Update=8/160, LR=0.0003000000
+[10:50:10.204311] [Accumulation] Epoch=0, Step=15/15, Window=1
+[10:50:10.210588] Epoch: [0]  [14/15]  eta: 0:00:05  lr: 0.000300  loss: 31.3173 (30.2405)  time: 5.0486  data: 2.9200  max mem: 7971
+[10:50:10.210678] Epoch: [0] Total time: 0:01:15 (5.0487 s / it)
+[10:50:10.210957] Averaged stats: lr: 0.000300  loss: 31.3173 (30.2405)
+[10:50:10.282558] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:50:12.836030] [LR Update] Update=9/160, LR=0.0003000000
+[10:50:14.856093] Epoch: [1]  [ 0/15]  eta: 0:01:08  lr: 0.000300  loss: 31.8753 (31.8753)  time: 4.5730  data: 2.5534  max mem: 7971
+[10:50:19.409957] [Accumulation] Epoch=1, Step=2/15, Window=2
+[10:50:24.619666] [LR Update] Update=10/160, LR=0.0002999681
+[10:50:31.210105] [Accumulation] Epoch=1, Step=4/15, Window=2
+[10:50:33.537510] [LR Update] Update=11/160, LR=0.0002998723
+[10:50:40.723101] [Accumulation] Epoch=1, Step=6/15, Window=2
+[10:50:43.392032] [LR Update] Update=12/160, LR=0.0002997127
+[10:50:50.692773] [Accumulation] Epoch=1, Step=8/15, Window=2
+[10:50:53.437717] [LR Update] Update=13/160, LR=0.0002994894
+[10:51:02.779290] [Accumulation] Epoch=1, Step=10/15, Window=2
+[10:51:05.367255] [LR Update] Update=14/160, LR=0.0002992024
+[10:51:11.908980] [Accumulation] Epoch=1, Step=12/15, Window=2
+[10:51:14.589238] [LR Update] Update=15/160, LR=0.0002988519
+[10:51:21.176229] [Accumulation] Epoch=1, Step=14/15, Window=2
+[10:51:23.721197] [LR Update] Update=16/160, LR=0.0002984381
+[10:51:25.698192] [Accumulation] Epoch=1, Step=15/15, Window=1
+[10:51:25.702389] Epoch: [1]  [14/15]  eta: 0:00:05  lr: 0.000298  loss: 30.4701 (30.5585)  time: 5.0278  data: 2.7474  max mem: 7971
+[10:51:25.702498] Epoch: [1] Total time: 0:01:15 (5.0280 s / it)
+[10:51:25.702658] Averaged stats: lr: 0.000298  loss: 30.4701 (30.5585)
+[10:51:25.779155] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:51:28.427999] [LR Update] Update=17/160, LR=0.0002979610
+[10:51:33.517202] Epoch: [2]  [ 0/15]  eta: 0:01:56  lr: 0.000298  loss: 30.1745 (30.1745)  time: 7.7376  data: 2.6488  max mem: 7971
+[10:51:37.925732] [Accumulation] Epoch=2, Step=2/15, Window=2
+[10:51:40.162956] [LR Update] Update=18/160, LR=0.0002974210
+[10:51:46.526786] [Accumulation] Epoch=2, Step=4/15, Window=2
+[10:51:48.764507] [LR Update] Update=19/160, LR=0.0002968182
+[10:51:55.691496] [Accumulation] Epoch=2, Step=6/15, Window=2
+[10:51:58.411831] [LR Update] Update=20/160, LR=0.0002961529
+[10:52:08.705997] [Accumulation] Epoch=2, Step=8/15, Window=2
+[10:52:11.602404] [LR Update] Update=21/160, LR=0.0002954253
+[10:52:18.244104] [Accumulation] Epoch=2, Step=10/15, Window=2
+[10:52:20.899310] [LR Update] Update=22/160, LR=0.0002946359
+[10:52:27.646148] [Accumulation] Epoch=2, Step=12/15, Window=2
+[10:52:30.141948] [LR Update] Update=23/160, LR=0.0002937849
+[10:52:36.426273] [Accumulation] Epoch=2, Step=14/15, Window=2
+[10:52:39.057432] [LR Update] Update=24/160, LR=0.0002928727
+[10:52:44.063733] [Accumulation] Epoch=2, Step=15/15, Window=1
+[10:52:44.067155] Epoch: [2]  [14/15]  eta: 0:00:05  lr: 0.000293  loss: 29.7949 (29.7987)  time: 5.2191  data: 2.5839  max mem: 7971
+[10:52:44.067243] Epoch: [2] Total time: 0:01:18 (5.2192 s / it)
+[10:52:44.067823] Averaged stats: lr: 0.000293  loss: 29.7949 (29.7987)
+[10:52:44.147458] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:52:46.638892] [LR Update] Update=25/160, LR=0.0002918997
+[10:52:48.658607] Epoch: [3]  [ 0/15]  eta: 0:01:07  lr: 0.000292  loss: 29.6636 (29.6636)  time: 4.5103  data: 2.4913  max mem: 7971
+[10:52:52.876990] [Accumulation] Epoch=3, Step=2/15, Window=2
+[10:52:54.935794] [LR Update] Update=26/160, LR=0.0002908663
+[10:53:01.260717] [Accumulation] Epoch=3, Step=4/15, Window=2
+[10:53:03.414772] [LR Update] Update=27/160, LR=0.0002897729
+[10:53:10.320059] [Accumulation] Epoch=3, Step=6/15, Window=2
+[10:53:13.133402] [LR Update] Update=28/160, LR=0.0002886200
+[10:53:22.775125] [Accumulation] Epoch=3, Step=8/15, Window=2
+[10:53:25.571499] [LR Update] Update=29/160, LR=0.0002874081
+[10:53:32.349516] [Accumulation] Epoch=3, Step=10/15, Window=2
+[10:53:34.789351] [LR Update] Update=30/160, LR=0.0002861378
+[10:53:41.158145] [Accumulation] Epoch=3, Step=12/15, Window=2
+[10:53:44.136927] [LR Update] Update=31/160, LR=0.0002848095
+[10:53:53.898313] [Accumulation] Epoch=3, Step=14/15, Window=2
+[10:53:56.240598] [LR Update] Update=32/160, LR=0.0002834238
+[10:53:58.213963] [Accumulation] Epoch=3, Step=15/15, Window=1
+[10:53:58.216525] Epoch: [3]  [14/15]  eta: 0:00:04  lr: 0.000283  loss: 29.5017 (29.5016)  time: 4.9379  data: 2.6899  max mem: 7971
+[10:53:58.216580] Epoch: [3] Total time: 0:01:14 (4.9379 s / it)
+[10:53:58.216959] Averaged stats: lr: 0.000283  loss: 29.5017 (29.5016)
+[10:53:58.281892] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:54:01.086068] [LR Update] Update=33/160, LR=0.0002819813
+[10:54:03.180374] Epoch: [4]  [ 0/15]  eta: 0:01:13  lr: 0.000282  loss: 29.4935 (29.4935)  time: 4.8982  data: 2.8041  max mem: 7971
+[10:54:07.572391] [Accumulation] Epoch=4, Step=2/15, Window=2
+[10:54:10.512529] [LR Update] Update=34/160, LR=0.0002804827
+[10:54:17.366611] [Accumulation] Epoch=4, Step=4/15, Window=2
+[10:54:19.746943] [LR Update] Update=35/160, LR=0.0002789286
+[10:54:29.737313] [Accumulation] Epoch=4, Step=6/15, Window=2
+[10:54:32.533110] [LR Update] Update=36/160, LR=0.0002773196
+[10:54:39.229998] [Accumulation] Epoch=4, Step=8/15, Window=2
+[10:54:41.896611] [LR Update] Update=37/160, LR=0.0002756564
+[10:54:48.663667] [Accumulation] Epoch=4, Step=10/15, Window=2
+[10:54:51.411103] [LR Update] Update=38/160, LR=0.0002739398
+[10:54:58.637870] [Accumulation] Epoch=4, Step=12/15, Window=2
+[10:55:04.289387] [LR Update] Update=39/160, LR=0.0002721704
+[10:55:11.337696] [Accumulation] Epoch=4, Step=14/15, Window=2
+[10:55:14.325735] [LR Update] Update=40/160, LR=0.0002703490
+[10:55:16.306535] [Accumulation] Epoch=4, Step=15/15, Window=1
+[10:55:16.318168] Epoch: [4]  [14/15]  eta: 0:00:05  lr: 0.000270  loss: 29.3309 (29.3298)  time: 5.2018  data: 2.9353  max mem: 7971
+[10:55:16.318284] Epoch: [4] Total time: 0:01:18 (5.2024 s / it)
+[10:55:16.318499] Averaged stats: lr: 0.000270  loss: 29.3309 (29.3298)
+[10:55:16.386785] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:55:19.038445] [LR Update] Update=41/160, LR=0.0002684765
+[10:55:21.060215] Epoch: [5]  [ 0/15]  eta: 0:01:10  lr: 0.000268  loss: 29.3396 (29.3396)  time: 4.6731  data: 2.6516  max mem: 7971
+[10:55:26.132347] [Accumulation] Epoch=5, Step=2/15, Window=2
+[10:55:28.773057] [LR Update] Update=42/160, LR=0.0002665536
+[10:55:35.301171] [Accumulation] Epoch=5, Step=4/15, Window=2
+[10:55:40.412489] [LR Update] Update=43/160, LR=0.0002645811
+[10:55:47.246793] [Accumulation] Epoch=5, Step=6/15, Window=2
+[10:55:50.086240] [LR Update] Update=44/160, LR=0.0002625598
+[10:55:57.111740] [Accumulation] Epoch=5, Step=8/15, Window=2
+[10:55:59.827285] [LR Update] Update=45/160, LR=0.0002604907
+[10:56:06.662981] [Accumulation] Epoch=5, Step=10/15, Window=2
+[10:56:09.478035] [LR Update] Update=46/160, LR=0.0002583746
+[10:56:19.175835] [Accumulation] Epoch=5, Step=12/15, Window=2
+[10:56:22.021397] [LR Update] Update=47/160, LR=0.0002562125
+[10:56:29.099634] [Accumulation] Epoch=5, Step=14/15, Window=2
+[10:56:31.753963] [LR Update] Update=48/160, LR=0.0002540051
+[10:56:33.845797] [Accumulation] Epoch=5, Step=15/15, Window=1
+[10:56:33.856004] Epoch: [5]  [14/15]  eta: 0:00:05  lr: 0.000254  loss: 29.1761 (29.1787)  time: 5.1641  data: 3.0603  max mem: 7971
+[10:56:33.856589] Epoch: [5] Total time: 0:01:17 (5.1646 s / it)
+[10:56:33.857355] Averaged stats: lr: 0.000254  loss: 29.1761 (29.1787)
+[10:56:33.922188] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:56:36.595393] [LR Update] Update=49/160, LR=0.0002517536
+[10:56:38.666854] Epoch: [6]  [ 0/15]  eta: 0:01:11  lr: 0.000252  loss: 29.1816 (29.1816)  time: 4.7441  data: 2.6731  max mem: 7971
+[10:56:43.373089] [Accumulation] Epoch=6, Step=2/15, Window=2
+[10:56:46.280819] [LR Update] Update=50/160, LR=0.0002494588
+[10:56:56.501231] [Accumulation] Epoch=6, Step=4/15, Window=2
+[10:56:59.180435] [LR Update] Update=51/160, LR=0.0002471217
+[10:57:06.257610] [Accumulation] Epoch=6, Step=6/15, Window=2
+[10:57:09.310486] [LR Update] Update=52/160, LR=0.0002447434
+[10:57:16.292628] [Accumulation] Epoch=6, Step=8/15, Window=2
+[10:57:19.148147] [LR Update] Update=53/160, LR=0.0002423248
+[10:57:29.088906] [Accumulation] Epoch=6, Step=10/15, Window=2
+[10:57:32.007710] [LR Update] Update=54/160, LR=0.0002398670
+[10:57:38.751109] [Accumulation] Epoch=6, Step=12/15, Window=2
+[10:57:41.699996] [LR Update] Update=55/160, LR=0.0002373710
+[10:57:48.907753] [Accumulation] Epoch=6, Step=14/15, Window=2
+[10:57:51.874954] [LR Update] Update=56/160, LR=0.0002348379
+[10:57:54.112499] [Accumulation] Epoch=6, Step=15/15, Window=1
+[10:57:54.117007] Epoch: [6]  [14/15]  eta: 0:00:05  lr: 0.000235  loss: 29.0538 (29.0468)  time: 5.3461  data: 3.0533  max mem: 7971
+[10:57:54.117072] Epoch: [6] Total time: 0:01:20 (5.3463 s / it)
+[10:57:54.117381] Averaged stats: lr: 0.000235  loss: 29.0538 (29.0468)
+[10:57:54.184753] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:57:56.896356] [LR Update] Update=57/160, LR=0.0002322687
+[10:58:01.935676] Epoch: [7]  [ 0/15]  eta: 0:01:56  lr: 0.000232  loss: 29.0895 (29.0895)  time: 7.7506  data: 2.7115  max mem: 7971
+[10:58:06.754591] [Accumulation] Epoch=7, Step=2/15, Window=2
+[10:58:09.538139] [LR Update] Update=58/160, LR=0.0002296647
+[10:58:16.046258] [Accumulation] Epoch=7, Step=4/15, Window=2
+[10:58:19.404306] [LR Update] Update=59/160, LR=0.0002270268
+[10:58:26.436847] [Accumulation] Epoch=7, Step=6/15, Window=2
+[10:58:29.374685] [LR Update] Update=60/160, LR=0.0002243562
+[10:58:39.402612] [Accumulation] Epoch=7, Step=8/15, Window=2
+[10:58:42.147029] [LR Update] Update=61/160, LR=0.0002216541
+[10:58:49.061738] [Accumulation] Epoch=7, Step=10/15, Window=2
+[10:58:51.831714] [LR Update] Update=62/160, LR=0.0002189216
+[10:58:58.680516] [Accumulation] Epoch=7, Step=12/15, Window=2
+[10:59:01.566522] [LR Update] Update=63/160, LR=0.0002161599
+[10:59:11.332932] [Accumulation] Epoch=7, Step=14/15, Window=2
+[10:59:14.208834] [LR Update] Update=64/160, LR=0.0002133701
+[10:59:16.312026] [Accumulation] Epoch=7, Step=15/15, Window=1
+[10:59:16.315549] Epoch: [7]  [14/15]  eta: 0:00:05  lr: 0.000213  loss: 28.9280 (28.9299)  time: 5.4753  data: 3.0184  max mem: 7971
+[10:59:16.315610] Epoch: [7] Total time: 0:01:22 (5.4754 s / it)
+[10:59:16.317380] Averaged stats: lr: 0.000213  loss: 28.9280 (28.9299)
+[10:59:16.386372] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[10:59:19.227100] [LR Update] Update=65/160, LR=0.0002105535
+[10:59:21.231913] Epoch: [8]  [ 0/15]  eta: 0:01:12  lr: 0.000211  loss: 29.0119 (29.0119)  time: 4.8449  data: 2.8406  max mem: 7971
+[10:59:25.893963] [Accumulation] Epoch=8, Step=2/15, Window=2
+[10:59:28.839501] [LR Update] Update=66/160, LR=0.0002077112
+[10:59:35.910727] [Accumulation] Epoch=8, Step=4/15, Window=2
+[10:59:38.514166] [LR Update] Update=67/160, LR=0.0002048444
+[10:59:48.420683] [Accumulation] Epoch=8, Step=6/15, Window=2
+[10:59:51.374318] [LR Update] Update=68/160, LR=0.0002019545
+[10:59:58.461487] [Accumulation] Epoch=8, Step=8/15, Window=2
+[11:00:01.575387] [LR Update] Update=69/160, LR=0.0001990426
+[11:00:08.523269] [Accumulation] Epoch=8, Step=10/15, Window=2
+[11:00:11.389176] [LR Update] Update=70/160, LR=0.0001961099
+[11:00:21.422091] [Accumulation] Epoch=8, Step=12/15, Window=2
+[11:00:24.297338] [LR Update] Update=71/160, LR=0.0001931578
+[11:00:31.387287] [Accumulation] Epoch=8, Step=14/15, Window=2
+[11:00:34.083722] [LR Update] Update=72/160, LR=0.0001901874
+[11:00:36.251708] [Accumulation] Epoch=8, Step=15/15, Window=1
+[11:00:36.263081] Epoch: [8]  [14/15]  eta: 0:00:05  lr: 0.000190  loss: 28.8365 (28.8286)  time: 5.3245  data: 3.0614  max mem: 7971
+[11:00:36.264789] Epoch: [8] Total time: 0:01:19 (5.3252 s / it)
+[11:00:36.265833] Averaged stats: lr: 0.000190  loss: 28.8365 (28.8286)
+[11:00:36.353907] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:00:39.115749] [LR Update] Update=73/160, LR=0.0001872001
+[11:00:41.043647] Epoch: [9]  [ 0/15]  eta: 0:01:10  lr: 0.000187  loss: 28.8617 (28.8617)  time: 4.6893  data: 2.7617  max mem: 7971
+[11:00:45.954963] [Accumulation] Epoch=9, Step=2/15, Window=2
+[11:00:48.817226] [LR Update] Update=74/160, LR=0.0001841971
+[11:00:58.684256] [Accumulation] Epoch=9, Step=4/15, Window=2
+[11:01:01.269673] [LR Update] Update=75/160, LR=0.0001811797
+[11:01:08.313070] [Accumulation] Epoch=9, Step=6/15, Window=2
+[11:01:11.247218] [LR Update] Update=76/160, LR=0.0001781492
+[11:01:18.441908] [Accumulation] Epoch=9, Step=8/15, Window=2
+[11:01:21.476575] [LR Update] Update=77/160, LR=0.0001751069
+[11:01:31.380338] [Accumulation] Epoch=9, Step=10/15, Window=2
+[11:01:34.495924] [LR Update] Update=78/160, LR=0.0001720541
+[11:01:41.412352] [Accumulation] Epoch=9, Step=12/15, Window=2
+[11:01:44.372746] [LR Update] Update=79/160, LR=0.0001689920
+[11:01:51.531893] [Accumulation] Epoch=9, Step=14/15, Window=2
+[11:01:54.532974] [LR Update] Update=80/160, LR=0.0001659221
+[11:01:56.619730] [Accumulation] Epoch=9, Step=15/15, Window=1
+[11:01:56.622672] Epoch: [9]  [14/15]  eta: 0:00:05  lr: 0.000166  loss: 28.7347 (28.7272)  time: 5.3512  data: 3.0539  max mem: 7971
+[11:01:56.622728] Epoch: [9] Total time: 0:01:20 (5.3513 s / it)
+[11:01:56.624459] Averaged stats: lr: 0.000166  loss: 28.7347 (28.7272)
+[11:01:56.694765] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:01:59.665814] [LR Update] Update=81/160, LR=0.0001628456
+[11:02:01.712258] Epoch: [10]  [ 0/15]  eta: 0:01:15  lr: 0.000163  loss: 28.7449 (28.7449)  time: 5.0172  data: 2.9710  max mem: 7971
+[11:02:09.684637] [Accumulation] Epoch=10, Step=2/15, Window=2
+[11:02:12.331832] [LR Update] Update=82/160, LR=0.0001597638
+[11:02:19.277477] [Accumulation] Epoch=10, Step=4/15, Window=2
+[11:02:22.087507] [LR Update] Update=83/160, LR=0.0001566781
+[11:02:29.029179] [Accumulation] Epoch=10, Step=6/15, Window=2
+[11:02:31.893239] [LR Update] Update=84/160, LR=0.0001535897
+[11:02:41.907102] [Accumulation] Epoch=10, Step=8/15, Window=2
+[11:02:44.795316] [LR Update] Update=85/160, LR=0.0001505000
+[11:02:51.871337] [Accumulation] Epoch=10, Step=10/15, Window=2
+[11:02:54.729377] [LR Update] Update=86/160, LR=0.0001474103
+[11:03:01.678732] [Accumulation] Epoch=10, Step=12/15, Window=2
+[11:03:04.587826] [LR Update] Update=87/160, LR=0.0001443219
+[11:03:11.811858] [Accumulation] Epoch=10, Step=14/15, Window=2
+[11:03:17.389990] [LR Update] Update=88/160, LR=0.0001412362
+[11:03:19.500703] [Accumulation] Epoch=10, Step=15/15, Window=1
+[11:03:19.503282] Epoch: [10]  [14/15]  eta: 0:00:05  lr: 0.000141  loss: 28.6559 (28.6447)  time: 5.5205  data: 3.2080  max mem: 7971
+[11:03:19.503331] Epoch: [10] Total time: 0:01:22 (5.5206 s / it)
+[11:03:19.503849] Averaged stats: lr: 0.000141  loss: 28.6559 (28.6447)
+[11:03:19.575985] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:03:22.451048] [LR Update] Update=89/160, LR=0.0001381544
+[11:03:24.482509] Epoch: [11]  [ 0/15]  eta: 0:01:13  lr: 0.000138  loss: 28.6542 (28.6542)  time: 4.9061  data: 2.8750  max mem: 7971
+[11:03:29.309723] [Accumulation] Epoch=11, Step=2/15, Window=2
+[11:03:32.017359] [LR Update] Update=90/160, LR=0.0001350779
+[11:03:39.453081] [Accumulation] Epoch=11, Step=4/15, Window=2
+[11:03:42.240095] [LR Update] Update=91/160, LR=0.0001320080
+[11:03:52.405505] [Accumulation] Epoch=11, Step=6/15, Window=2
+[11:03:55.383915] [LR Update] Update=92/160, LR=0.0001289459
+[11:04:02.667969] [Accumulation] Epoch=11, Step=8/15, Window=2
+[11:04:05.896641] [LR Update] Update=93/160, LR=0.0001258931
+[11:04:13.206650] [Accumulation] Epoch=11, Step=10/15, Window=2
+[11:04:15.951340] [LR Update] Update=94/160, LR=0.0001228508
+[11:04:22.722642] [Accumulation] Epoch=11, Step=12/15, Window=2
+[11:04:28.289001] [LR Update] Update=95/160, LR=0.0001198203
+[11:04:35.756088] [Accumulation] Epoch=11, Step=14/15, Window=2
+[11:04:38.735229] [LR Update] Update=96/160, LR=0.0001168029
+[11:04:40.918110] [Accumulation] Epoch=11, Step=15/15, Window=1
+[11:04:40.925460] Epoch: [11]  [14/15]  eta: 0:00:05  lr: 0.000117  loss: 28.5899 (28.5766)  time: 5.4230  data: 3.0902  max mem: 7971
+[11:04:40.926272] Epoch: [11] Total time: 0:01:21 (5.4233 s / it)
+[11:04:40.926658] Averaged stats: lr: 0.000117  loss: 28.5899 (28.5766)
+[11:04:41.010797] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:04:43.878964] [LR Update] Update=97/160, LR=0.0001137999
+[11:04:45.813761] Epoch: [12]  [ 0/15]  eta: 0:01:12  lr: 0.000114  loss: 28.5882 (28.5882)  time: 4.8018  data: 2.8681  max mem: 7971
+[11:04:50.541184] [Accumulation] Epoch=12, Step=2/15, Window=2
+[11:04:53.420357] [LR Update] Update=98/160, LR=0.0001108126
+[11:05:03.136041] [Accumulation] Epoch=12, Step=4/15, Window=2
+[11:05:05.963631] [LR Update] Update=99/160, LR=0.0001078422
+[11:05:13.112207] [Accumulation] Epoch=12, Step=6/15, Window=2
+[11:05:15.965620] [LR Update] Update=100/160, LR=0.0001048901
+[11:05:22.794963] [Accumulation] Epoch=12, Step=8/15, Window=2
+[11:05:25.713874] [LR Update] Update=101/160, LR=0.0001019574
+[11:05:32.722899] [Accumulation] Epoch=12, Step=10/15, Window=2
+[11:05:38.396436] [LR Update] Update=102/160, LR=0.0000990455
+[11:05:45.567515] [Accumulation] Epoch=12, Step=12/15, Window=2
+[11:05:48.452508] [LR Update] Update=103/160, LR=0.0000961556
+[11:05:55.611879] [Accumulation] Epoch=12, Step=14/15, Window=2
+[11:05:58.363056] [LR Update] Update=104/160, LR=0.0000932888
+[11:06:00.572700] [Accumulation] Epoch=12, Step=15/15, Window=1
+[11:06:00.576313] Epoch: [12]  [14/15]  eta: 0:00:05  lr: 0.000093  loss: 28.5298 (28.5182)  time: 5.3042  data: 3.0071  max mem: 7971
+[11:06:00.578082] Epoch: [12] Total time: 0:01:19 (5.3045 s / it)
+[11:06:00.578430] Averaged stats: lr: 0.000093  loss: 28.5298 (28.5182)
+[11:06:00.655155] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:06:03.560288] [LR Update] Update=105/160, LR=0.0000904465
+[11:06:05.585800] Epoch: [13]  [ 0/15]  eta: 0:01:13  lr: 0.000090  loss: 28.5212 (28.5212)  time: 4.9302  data: 2.9050  max mem: 7971
+[11:06:13.567161] [Accumulation] Epoch=13, Step=2/15, Window=2
+[11:06:16.466117] [LR Update] Update=106/160, LR=0.0000876299
+[11:06:23.473894] [Accumulation] Epoch=13, Step=4/15, Window=2
+[11:06:26.295600] [LR Update] Update=107/160, LR=0.0000848401
+[11:06:33.084585] [Accumulation] Epoch=13, Step=6/15, Window=2
+[11:06:36.199147] [LR Update] Update=108/160, LR=0.0000820784
+[11:06:43.276738] [Accumulation] Epoch=13, Step=8/15, Window=2
+[11:06:49.059552] [LR Update] Update=109/160, LR=0.0000793459
+[11:06:56.467043] [Accumulation] Epoch=13, Step=10/15, Window=2
+[11:06:59.309293] [LR Update] Update=110/160, LR=0.0000766438
+[11:07:05.928855] [Accumulation] Epoch=13, Step=12/15, Window=2
+[11:07:08.530671] [LR Update] Update=111/160, LR=0.0000739732
+[11:07:15.665915] [Accumulation] Epoch=13, Step=14/15, Window=2
+[11:07:18.652361] [LR Update] Update=112/160, LR=0.0000713353
+[11:07:23.788182] [Accumulation] Epoch=13, Step=15/15, Window=1
+[11:07:23.789307] Epoch: [13]  [14/15]  eta: 0:00:05  lr: 0.000071  loss: 28.4819 (28.4722)  time: 5.5422  data: 3.0471  max mem: 7971
+[11:07:23.789867] Epoch: [13] Total time: 0:01:23 (5.5423 s / it)
+[11:07:23.790039] Averaged stats: lr: 0.000071  loss: 28.4819 (28.4722)
+[11:07:23.868230] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:07:26.733179] [LR Update] Update=113/160, LR=0.0000687313
+[11:07:28.855258] Epoch: [14]  [ 0/15]  eta: 0:01:14  lr: 0.000069  loss: 28.4885 (28.4885)  time: 4.9864  data: 2.8649  max mem: 7971
+[11:07:33.724741] [Accumulation] Epoch=14, Step=2/15, Window=2
+[11:07:36.597037] [LR Update] Update=114/160, LR=0.0000661621
+[11:07:43.675171] [Accumulation] Epoch=14, Step=4/15, Window=2
+[11:07:46.790940] [LR Update] Update=115/160, LR=0.0000636290
+[11:07:53.941120] [Accumulation] Epoch=14, Step=6/15, Window=2
+[11:07:59.751685] [LR Update] Update=116/160, LR=0.0000611330
+[11:08:06.729926] [Accumulation] Epoch=14, Step=8/15, Window=2
+[11:08:09.687572] [LR Update] Update=117/160, LR=0.0000586752
+[11:08:16.722178] [Accumulation] Epoch=14, Step=10/15, Window=2
+[11:08:19.649174] [LR Update] Update=118/160, LR=0.0000562566
+[11:08:26.673869] [Accumulation] Epoch=14, Step=12/15, Window=2
+[11:08:32.649662] [LR Update] Update=119/160, LR=0.0000538783
+[11:08:40.020669] [Accumulation] Epoch=14, Step=14/15, Window=2
+[11:08:42.737260] [LR Update] Update=120/160, LR=0.0000515412
+[11:08:44.977039] [Accumulation] Epoch=14, Step=15/15, Window=1
+[11:08:44.980794] Epoch: [14]  [14/15]  eta: 0:00:05  lr: 0.000052  loss: 28.4500 (28.4337)  time: 5.4074  data: 3.0550  max mem: 7971
+[11:08:44.982115] Epoch: [14] Total time: 0:01:21 (5.4076 s / it)
+[11:08:44.983174] Averaged stats: lr: 0.000052  loss: 28.4500 (28.4337)
+[11:08:45.072629] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:08:47.917921] [LR Update] Update=121/160, LR=0.0000492464
+[11:08:49.979667] Epoch: [15]  [ 0/15]  eta: 0:01:13  lr: 0.000049  loss: 28.4127 (28.4127)  time: 4.9067  data: 2.8452  max mem: 7971
+[11:08:55.141048] [Accumulation] Epoch=15, Step=2/15, Window=2
+[11:08:57.957405] [LR Update] Update=122/160, LR=0.0000469949
+[11:09:07.960539] [Accumulation] Epoch=15, Step=4/15, Window=2
+[11:09:10.685668] [LR Update] Update=123/160, LR=0.0000447875
+[11:09:17.818936] [Accumulation] Epoch=15, Step=6/15, Window=2
+[11:09:20.824657] [LR Update] Update=124/160, LR=0.0000426254
+[11:09:27.633247] [Accumulation] Epoch=15, Step=8/15, Window=2
+[11:09:30.309192] [LR Update] Update=125/160, LR=0.0000405093
+[11:09:37.383044] [Accumulation] Epoch=15, Step=10/15, Window=2
+[11:09:43.183673] [LR Update] Update=126/160, LR=0.0000384402
+[11:09:50.400682] [Accumulation] Epoch=15, Step=12/15, Window=2
+[11:09:53.223210] [LR Update] Update=127/160, LR=0.0000364189
+[11:10:00.238746] [Accumulation] Epoch=15, Step=14/15, Window=2
+[11:10:03.139342] [LR Update] Update=128/160, LR=0.0000344464
+[11:10:05.187264] [Accumulation] Epoch=15, Step=15/15, Window=1
+[11:10:05.191807] Epoch: [15]  [14/15]  eta: 0:00:05  lr: 0.000034  loss: 28.4127 (28.3989)  time: 5.3411  data: 3.0351  max mem: 7971
+[11:10:05.193138] Epoch: [15] Total time: 0:01:20 (5.3414 s / it)
+[11:10:05.193950] Averaged stats: lr: 0.000034  loss: 28.4127 (28.3989)
+[11:10:05.277211] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:10:08.118356] [LR Update] Update=129/160, LR=0.0000325235
+[11:10:10.320012] Epoch: [16]  [ 0/15]  eta: 0:01:15  lr: 0.000033  loss: 28.3888 (28.3888)  time: 5.0420  data: 2.8411  max mem: 7971
+[11:10:18.386205] [Accumulation] Epoch=16, Step=2/15, Window=2
+[11:10:21.022166] [LR Update] Update=130/160, LR=0.0000306510
+[11:10:28.048335] [Accumulation] Epoch=16, Step=4/15, Window=2
+[11:10:30.875663] [LR Update] Update=131/160, LR=0.0000288296
+[11:10:38.193641] [Accumulation] Epoch=16, Step=6/15, Window=2
+[11:10:40.938117] [LR Update] Update=132/160, LR=0.0000270602
+[11:10:47.656205] [Accumulation] Epoch=16, Step=8/15, Window=2
+[11:10:53.597529] [LR Update] Update=133/160, LR=0.0000253436
+[11:11:00.770742] [Accumulation] Epoch=16, Step=10/15, Window=2
+[11:11:03.593552] [LR Update] Update=134/160, LR=0.0000236804
+[11:11:10.801906] [Accumulation] Epoch=16, Step=12/15, Window=2
+[11:11:13.536541] [LR Update] Update=135/160, LR=0.0000220714
+[11:11:20.606054] [Accumulation] Epoch=16, Step=14/15, Window=2
+[11:11:23.309762] [LR Update] Update=136/160, LR=0.0000205173
+[11:11:25.489539] [Accumulation] Epoch=16, Step=15/15, Window=1
+[11:11:25.492438] Epoch: [16]  [14/15]  eta: 0:00:05  lr: 0.000021  loss: 28.3920 (28.3791)  time: 5.3475  data: 3.0002  max mem: 7971
+[11:11:25.492992] Epoch: [16] Total time: 0:01:20 (5.3477 s / it)
+[11:11:25.493500] Averaged stats: lr: 0.000021  loss: 28.3920 (28.3791)
+[11:11:25.579537] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:11:31.322644] [LR Update] Update=137/160, LR=0.0000190187
+[11:11:33.290485] Epoch: [17]  [ 0/15]  eta: 0:01:55  lr: 0.000019  loss: 28.3807 (28.3807)  time: 7.7104  data: 5.7430  max mem: 7971
+[11:11:38.584994] [Accumulation] Epoch=17, Step=2/15, Window=2
+[11:11:41.640175] [LR Update] Update=138/160, LR=0.0000175762
+[11:11:48.785435] [Accumulation] Epoch=17, Step=4/15, Window=2
+[11:11:51.614277] [LR Update] Update=139/160, LR=0.0000161905
+[11:11:58.536223] [Accumulation] Epoch=17, Step=6/15, Window=2
+[11:12:04.580874] [LR Update] Update=140/160, LR=0.0000148622
+[11:12:11.700454] [Accumulation] Epoch=17, Step=8/15, Window=2
+[11:12:14.534726] [LR Update] Update=141/160, LR=0.0000135919
+[11:12:21.699182] [Accumulation] Epoch=17, Step=10/15, Window=2
+[11:12:24.440369] [LR Update] Update=142/160, LR=0.0000123800
+[11:12:31.388978] [Accumulation] Epoch=17, Step=12/15, Window=2
+[11:12:34.262253] [LR Update] Update=143/160, LR=0.0000112271
+[11:12:44.212606] [Accumulation] Epoch=17, Step=14/15, Window=2
+[11:12:47.457324] [LR Update] Update=144/160, LR=0.0000101337
+[11:12:49.747689] [Accumulation] Epoch=17, Step=15/15, Window=1
+[11:12:49.753350] Epoch: [17]  [14/15]  eta: 0:00:05  lr: 0.000010  loss: 28.3792 (28.3651)  time: 5.6115  data: 3.2680  max mem: 7971
+[11:12:49.754806] Epoch: [17] Total time: 0:01:24 (5.6117 s / it)
+[11:12:49.756059] Averaged stats: lr: 0.000010  loss: 28.3792 (28.3651)
+[11:12:49.855820] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:12:52.779263] [LR Update] Update=145/160, LR=0.0000091003
+[11:12:54.882543] Epoch: [18]  [ 0/15]  eta: 0:01:15  lr: 0.000009  loss: 28.3570 (28.3570)  time: 5.0263  data: 2.9234  max mem: 7971
+[11:13:00.131990] [Accumulation] Epoch=18, Step=2/15, Window=2
+[11:13:02.804304] [LR Update] Update=146/160, LR=0.0000081273
+[11:13:09.886735] [Accumulation] Epoch=18, Step=4/15, Window=2
+[11:13:15.737656] [LR Update] Update=147/160, LR=0.0000072151
+[11:13:23.404374] [Accumulation] Epoch=18, Step=6/15, Window=2
+[11:13:26.295459] [LR Update] Update=148/160, LR=0.0000063641
+[11:13:33.403534] [Accumulation] Epoch=18, Step=8/15, Window=2
+[11:13:36.286538] [LR Update] Update=149/160, LR=0.0000055747
+[11:13:43.066653] [Accumulation] Epoch=18, Step=10/15, Window=2
+[11:13:45.957854] [LR Update] Update=150/160, LR=0.0000048471
+[11:13:56.183368] [Accumulation] Epoch=18, Step=12/15, Window=2
+[11:13:58.815932] [LR Update] Update=151/160, LR=0.0000041818
+[11:14:05.665869] [Accumulation] Epoch=18, Step=14/15, Window=2
+[11:14:08.398791] [LR Update] Update=152/160, LR=0.0000035790
+[11:14:10.434007] [Accumulation] Epoch=18, Step=15/15, Window=1
+[11:14:10.437474] Epoch: [18]  [14/15]  eta: 0:00:05  lr: 0.000004  loss: 28.3698 (28.3552)  time: 5.3719  data: 3.0071  max mem: 7971
+[11:14:10.438748] Epoch: [18] Total time: 0:01:20 (5.3722 s / it)
+[11:14:10.439724] Averaged stats: lr: 0.000004  loss: 28.3698 (28.3552)
+[11:14:10.537688] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851
+[11:14:13.595327] [LR Update] Update=153/160, LR=0.0000030390
+[11:14:15.617218] Epoch: [19]  [ 0/15]  eta: 0:01:16  lr: 0.000003  loss: 28.3484 (28.3484)  time: 5.0721  data: 3.0575  max mem: 7971
+[11:14:20.858370] [Accumulation] Epoch=19, Step=2/15, Window=2
+[11:14:26.653157] [LR Update] Update=154/160, LR=0.0000025619
+[11:14:33.675924] [Accumulation] Epoch=19, Step=4/15, Window=2
+[11:14:36.370633] [LR Update] Update=155/160, LR=0.0000021481
+[11:14:43.193849] [Accumulation] Epoch=19, Step=6/15, Window=2
+[11:14:46.270642] [LR Update] Update=156/160, LR=0.0000017976
+[11:14:53.126014] [Accumulation] Epoch=19, Step=8/15, Window=2
+[11:14:55.989301] [LR Update] Update=157/160, LR=0.0000015106
+[11:15:06.034867] [Accumulation] Epoch=19, Step=10/15, Window=2
+[11:15:08.834832] [LR Update] Update=158/160, LR=0.0000012873
+[11:15:15.885784] [Accumulation] Epoch=19, Step=12/15, Window=2
+[11:15:18.522807] [LR Update] Update=159/160, LR=0.0000011277
+[11:15:25.366059] [Accumulation] Epoch=19, Step=14/15, Window=2
+[11:15:28.137390] [LR Update] Update=160/160, LR=0.0000010319
+[11:15:30.185914] [Accumulation] Epoch=19, Step=15/15, Window=1
+[11:15:30.191714] Epoch: [19]  [14/15]  eta: 0:00:05  lr: 0.000001  loss: 28.3697 (28.3533)  time: 5.3097  data: 2.9889  max mem: 7971
+[11:15:30.193761] Epoch: [19] Total time: 0:01:19 (5.3104 s / it)
+[11:15:30.195139] Averaged stats: lr: 0.000001  loss: 28.3697 (28.3533)
+[11:15:30.310719] Training time 0:26:35
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v6.py --single_class --classname 0 --batch_size 16 --accum_iter 2 --epochs 20 --lr 0.0003 --min_lr 0.000001 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 0 --lr_schedule_mode update --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/bagel --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/bagel/20261202_104851 --savename _v6_convergence_bagel_20261202_104851.pkl"
+	User time (seconds): 6992.49
+	System time (seconds): 1684.28
+	Percent of CPU this job got: 539%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 26:48.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5047524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 57511
+	Minor (reclaiming a frame) page faults: 720655631
+	Voluntary context switches: 543041
+	Involuntary context switches: 214056
+	Swaps: 0
+	File system inputs: 853529777
+	File system outputs: 106376432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

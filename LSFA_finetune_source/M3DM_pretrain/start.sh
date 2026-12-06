@@ -1,0 +1,16 @@
+export http_proxy="http://star-proxy.oa.com:3128";
+export https_proxy="http://star-proxy.oa.com:3128";
+pip install -r requirements.txt;
+# pip install tensorboard;
+# pip install setuptools==59.5.0;
+mkdir /root/.cache/torch/;
+mkdir /root/.cache/torch/hub/;
+mkdir /root/.cache/torch/hub/checkpoints/;
+# cp ./wide_resnet50_racm-8234f177.pth /root/.cache/torch/hub/checkpoints/wide_resnet50_racm-8234f177.pth;
+cp ./ckpt/dino_vitbase8_pretrain.pth /root/.cache/torch/hub/checkpoints/dino_vitbase8_pretrain.pth;
+cp ./ckpt/dino_deitsmall8_pretrain.pth /root/.cache/torch/hub/checkpoints/dino_deitsmall8_pretrain.pth;
+cp ./ckpt/pointmae_pretrain.pth checkpoints;
+cp ./ckpt/Point-BERT.pth checkpoints;
+cp ./ssl_outputv31/checkpoint-0.pth checkpoints;
+python3 main.py --memory_bank single --method_name Point_MAE --xyz_backbone_name Point_Bert;
+# cp -rf pred_maps ./results/pred_maps_preprocessed_3d_ads;

@@ -1,0 +1,81 @@
+Not using distributed mode
+[15:15:28.227387] job dir: /home/fuuuu/workspace/LSFA_finetune_source/M3DM_pretrain
+[15:15:28.227423] Namespace(batch_size=8,
+epochs=5,
+accum_iter=16,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.0003,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='./ssl_outputv2/cable_gland',
+log_dir='./output_dir/cable_gland',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=1,
+distributed=False)
+[15:15:28.228171] cable_gland
+[15:15:28.228191] <data.mvtec3d.MVTec3DTrain object at 0x70fa661994e0>
+[15:15:28.228211] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x70f99745e710>
+[15:15:28.228969] base lr: 6.00e-04
+[15:15:28.228986] actual lr: 3.00e-04
+[15:15:28.228989] accumulate grad iterations: 16
+[15:15:28.228992] effective batch size: 128
+[15:15:28.666183] unexpected_keys
+[15:15:28.666214] ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
+[15:15:28.666224] [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
+[15:15:28.679182] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[15:15:28.679294] Start training for 5 epochs
+[15:15:28.679939] log_dir: ./output_dir/cable_gland
+[15:15:31.837556] Epoch: [0]  [ 0/27]  eta: 0:01:25  lr: 0.000000  time: 3.1573  data: 0.1469  max mem: 9341
+[15:16:17.950932] Epoch: [0]  [20/27]  eta: 0:00:16  lr: 0.000178  time: 2.3056  data: 0.1002  max mem: 9341
+[15:16:33.766678] Epoch: [0]  [26/27]  eta: 0:00:02  lr: 0.000178  time: 2.4576  data: 0.0812  max mem: 9341
+[15:16:33.766765] Epoch: [0] Total time: 0:01:05 (2.4106 s / it)
+[15:16:33.766772] Averaged stats: lr: 0.000178
+[15:16:34.144354] log_dir: ./output_dir/cable_gland
+[15:16:36.298331] Epoch: [1]  [ 0/27]  eta: 0:00:58  lr: 0.000300  time: 2.1537  data: 0.0441  max mem: 9341
+[15:17:22.335682] Epoch: [1]  [20/27]  eta: 0:00:16  lr: 0.000284  time: 2.3018  data: 0.0502  max mem: 9341
+[15:17:38.197945] Epoch: [1]  [26/27]  eta: 0:00:02  lr: 0.000284  time: 2.4511  data: 0.0473  max mem: 9341
+[15:17:38.198035] Epoch: [1] Total time: 0:01:04 (2.3724 s / it)
+[15:17:38.198043] Averaged stats: lr: 0.000284
+[15:17:38.587315] log_dir: ./output_dir/cable_gland
+[15:17:40.952133] Epoch: [2]  [ 0/27]  eta: 0:01:03  lr: 0.000256  time: 2.3646  data: 0.0592  max mem: 9341
+[15:18:24.226298] Epoch: [2]  [20/27]  eta: 0:00:15  lr: 0.000197  time: 2.1637  data: 0.0550  max mem: 9341
+[15:18:37.200750] Epoch: [2]  [26/27]  eta: 0:00:02  lr: 0.000197  time: 2.1668  data: 0.0513  max mem: 9341
+[15:18:37.200837] Epoch: [2] Total time: 0:00:58 (2.1709 s / it)
+[15:18:37.200844] Averaged stats: lr: 0.000197
+[15:18:37.575924] log_dir: ./output_dir/cable_gland
+[15:18:45.774465] Epoch: [3]  [ 0/27]  eta: 0:03:41  lr: 0.000150  time: 8.1983  data: 0.0515  max mem: 9341
+[15:19:32.007403] Epoch: [3]  [20/27]  eta: 0:00:18  lr: 0.000083  time: 2.3116  data: 0.0517  max mem: 9341
+[15:19:46.081632] Epoch: [3]  [26/27]  eta: 0:00:02  lr: 0.000083  time: 2.3714  data: 0.0552  max mem: 9341
+[15:19:46.081725] Epoch: [3] Total time: 0:01:08 (2.5373 s / it)
+[15:19:46.081733] Averaged stats: lr: 0.000083
+[15:19:46.484887] log_dir: ./output_dir/cable_gland
+[15:19:48.802567] Epoch: [4]  [ 0/27]  eta: 0:01:02  lr: 0.000044  time: 2.3174  data: 0.0555  max mem: 9341
+[15:20:36.116362] Epoch: [4]  [20/27]  eta: 0:00:16  lr: 0.000008  time: 2.3657  data: 0.0563  max mem: 9341
+[15:20:49.013854] Epoch: [4]  [26/27]  eta: 0:00:02  lr: 0.000008  time: 2.3029  data: 0.0514  max mem: 9341
+[15:20:49.013945] Epoch: [4] Total time: 0:01:02 (2.3159 s / it)
+[15:20:49.013954] Averaged stats: lr: 0.000008
+[15:20:49.385476] Training time 0:05:20

@@ -1,0 +1,621 @@
+Class: potato
+Training images: 300
+GPU: NVIDIA GeForce RTX 4090
+unexpected_keys
+['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
+[Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
+point: <All keys matched successfully>
+Raw feature extraction: skip Adapter loading
+Loaded class: potato
+encoder.first_conv.1.num_batches_tracked 98612
+encoder.second_conv.1.num_batches_tracked 98612
+Extracting train features for class potato:   0%|          | 0/300 [00:00<?, ?it/s]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/000pointfull.pth
+Extracting train features for class potato:   0%|          | 1/300 [00:01<08:29,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/001pointfull.pth
+Extracting train features for class potato:   1%|          | 2/300 [00:03<07:25,  1.50s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/002pointfull.pth
+Extracting train features for class potato:   1%|          | 3/300 [00:04<07:06,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/003pointfull.pth
+Extracting train features for class potato:   1%|▏         | 4/300 [00:05<06:47,  1.38s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/004pointfull.pth
+Extracting train features for class potato:   2%|▏         | 5/300 [00:07<07:30,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/005pointfull.pth
+Extracting train features for class potato:   2%|▏         | 6/300 [00:09<07:50,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/006pointfull.pth
+Extracting train features for class potato:   2%|▏         | 7/300 [00:11<08:19,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/007pointfull.pth
+Extracting train features for class potato:   3%|▎         | 8/300 [00:14<10:36,  2.18s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/008pointfull.pth
+Extracting train features for class potato:   3%|▎         | 9/300 [00:16<09:46,  2.02s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/009pointfull.pth
+Extracting train features for class potato:   3%|▎         | 10/300 [00:17<09:10,  1.90s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/010pointfull.pth
+Extracting train features for class potato:   4%|▎         | 11/300 [00:19<08:30,  1.77s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/011pointfull.pth
+Extracting train features for class potato:   4%|▍         | 12/300 [00:20<08:09,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/012pointfull.pth
+Extracting train features for class potato:   4%|▍         | 13/300 [00:22<07:46,  1.63s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/013pointfull.pth
+Extracting train features for class potato:   5%|▍         | 14/300 [00:23<07:30,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/014pointfull.pth
+Extracting train features for class potato:   5%|▌         | 15/300 [00:25<07:37,  1.61s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/015pointfull.pth
+Extracting train features for class potato:   5%|▌         | 16/300 [00:26<07:39,  1.62s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/016pointfull.pth
+Extracting train features for class potato:   6%|▌         | 17/300 [00:28<07:50,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/017pointfull.pth
+Extracting train features for class potato:   6%|▌         | 18/300 [00:30<08:08,  1.73s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/018pointfull.pth
+Extracting train features for class potato:   6%|▋         | 19/300 [00:31<07:41,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/019pointfull.pth
+Extracting train features for class potato:   7%|▋         | 20/300 [00:33<07:24,  1.59s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/020pointfull.pth
+Extracting train features for class potato:   7%|▋         | 21/300 [00:34<07:15,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/021pointfull.pth
+Extracting train features for class potato:   7%|▋         | 22/300 [00:36<07:10,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/022pointfull.pth
+Extracting train features for class potato:   8%|▊         | 23/300 [00:38<07:52,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/023pointfull.pth
+Extracting train features for class potato:   8%|▊         | 24/300 [00:40<08:16,  1.80s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/024pointfull.pth
+Extracting train features for class potato:   8%|▊         | 25/300 [00:42<07:51,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/025pointfull.pth
+Extracting train features for class potato:   9%|▊         | 26/300 [00:43<07:33,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/026pointfull.pth
+Extracting train features for class potato:   9%|▉         | 27/300 [00:45<07:14,  1.59s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/027pointfull.pth
+Extracting train features for class potato:   9%|▉         | 28/300 [00:47<08:48,  1.94s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/028pointfull.pth
+Extracting train features for class potato:  10%|▉         | 29/300 [00:49<08:27,  1.87s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/029pointfull.pth
+Extracting train features for class potato:  10%|█         | 30/300 [00:51<08:03,  1.79s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/030pointfull.pth
+Extracting train features for class potato:  10%|█         | 31/300 [00:52<07:38,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/031pointfull.pth
+Extracting train features for class potato:  11%|█         | 32/300 [00:54<07:14,  1.62s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/032pointfull.pth
+Extracting train features for class potato:  11%|█         | 33/300 [00:55<07:21,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/033pointfull.pth
+Extracting train features for class potato:  11%|█▏        | 34/300 [00:57<07:24,  1.67s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/034pointfull.pth
+Extracting train features for class potato:  12%|█▏        | 35/300 [00:58<06:59,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/035pointfull.pth
+Extracting train features for class potato:  12%|█▏        | 36/300 [01:00<06:46,  1.54s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/036pointfull.pth
+Extracting train features for class potato:  12%|█▏        | 37/300 [01:01<06:40,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/037pointfull.pth
+Extracting train features for class potato:  13%|█▎        | 38/300 [01:03<06:36,  1.51s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/038pointfull.pth
+Extracting train features for class potato:  13%|█▎        | 39/300 [01:05<06:53,  1.59s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/039pointfull.pth
+Extracting train features for class potato:  13%|█▎        | 40/300 [01:06<07:05,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/040pointfull.pth
+Extracting train features for class potato:  14%|█▎        | 41/300 [01:08<07:05,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/041pointfull.pth
+Extracting train features for class potato:  14%|█▍        | 42/300 [01:10<07:03,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/042pointfull.pth
+Extracting train features for class potato:  14%|█▍        | 43/300 [01:11<06:45,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/043pointfull.pth
+Extracting train features for class potato:  15%|█▍        | 44/300 [01:12<06:33,  1.54s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/044pointfull.pth
+Extracting train features for class potato:  15%|█▌        | 45/300 [01:14<06:19,  1.49s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/045pointfull.pth
+Extracting train features for class potato:  15%|█▌        | 46/300 [01:15<06:08,  1.45s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/046pointfull.pth
+Extracting train features for class potato:  16%|█▌        | 47/300 [01:17<06:09,  1.46s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/047pointfull.pth
+Extracting train features for class potato:  16%|█▌        | 48/300 [01:18<06:04,  1.45s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/048pointfull.pth
+Extracting train features for class potato:  16%|█▋        | 49/300 [01:21<07:38,  1.83s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/049pointfull.pth
+Extracting train features for class potato:  17%|█▋        | 50/300 [01:22<07:07,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/050pointfull.pth
+Extracting train features for class potato:  17%|█▋        | 51/300 [01:24<06:56,  1.67s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/051pointfull.pth
+Extracting train features for class potato:  17%|█▋        | 52/300 [01:25<06:51,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/052pointfull.pth
+Extracting train features for class potato:  18%|█▊        | 53/300 [01:27<06:22,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/053pointfull.pth
+Extracting train features for class potato:  18%|█▊        | 54/300 [01:28<06:02,  1.47s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/054pointfull.pth
+Extracting train features for class potato:  18%|█▊        | 55/300 [01:30<06:02,  1.48s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/055pointfull.pth
+Extracting train features for class potato:  19%|█▊        | 56/300 [01:31<06:01,  1.48s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/056pointfull.pth
+Extracting train features for class potato:  19%|█▉        | 57/300 [01:33<06:08,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/057pointfull.pth
+Extracting train features for class potato:  19%|█▉        | 58/300 [01:34<06:19,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/058pointfull.pth
+Extracting train features for class potato:  20%|█▉        | 59/300 [01:36<06:17,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/059pointfull.pth
+Extracting train features for class potato:  20%|██        | 60/300 [01:37<06:17,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/060pointfull.pth
+Extracting train features for class potato:  20%|██        | 61/300 [01:39<06:15,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/061pointfull.pth
+Extracting train features for class potato:  21%|██        | 62/300 [01:41<06:37,  1.67s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/062pointfull.pth
+Extracting train features for class potato:  21%|██        | 63/300 [01:43<06:54,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/063pointfull.pth
+Extracting train features for class potato:  21%|██▏       | 64/300 [01:44<06:41,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/064pointfull.pth
+Extracting train features for class potato:  22%|██▏       | 65/300 [01:46<06:26,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/065pointfull.pth
+Extracting train features for class potato:  22%|██▏       | 66/300 [01:47<06:15,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/066pointfull.pth
+Extracting train features for class potato:  22%|██▏       | 67/300 [01:49<06:07,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/067pointfull.pth
+Extracting train features for class potato:  23%|██▎       | 68/300 [01:50<05:51,  1.51s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/068pointfull.pth
+Extracting train features for class potato:  23%|██▎       | 69/300 [01:52<05:30,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/069pointfull.pth
+Extracting train features for class potato:  23%|██▎       | 70/300 [01:54<06:41,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/070pointfull.pth
+Extracting train features for class potato:  24%|██▎       | 71/300 [01:55<06:04,  1.59s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/071pointfull.pth
+Extracting train features for class potato:  24%|██▍       | 72/300 [01:57<06:03,  1.59s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/072pointfull.pth
+Extracting train features for class potato:  24%|██▍       | 73/300 [01:58<05:59,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/073pointfull.pth
+Extracting train features for class potato:  25%|██▍       | 74/300 [02:00<05:49,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/074pointfull.pth
+Extracting train features for class potato:  25%|██▌       | 75/300 [02:01<05:41,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/075pointfull.pth
+Extracting train features for class potato:  25%|██▌       | 76/300 [02:03<05:47,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/076pointfull.pth
+Extracting train features for class potato:  26%|██▌       | 77/300 [02:05<05:50,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/077pointfull.pth
+Extracting train features for class potato:  26%|██▌       | 78/300 [02:06<05:16,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/078pointfull.pth
+Extracting train features for class potato:  26%|██▋       | 79/300 [02:07<04:59,  1.36s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/079pointfull.pth
+Extracting train features for class potato:  27%|██▋       | 80/300 [02:09<05:52,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/080pointfull.pth
+Extracting train features for class potato:  27%|██▋       | 81/300 [02:11<06:24,  1.76s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/081pointfull.pth
+Extracting train features for class potato:  27%|██▋       | 82/300 [02:13<06:16,  1.73s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/082pointfull.pth
+Extracting train features for class potato:  28%|██▊       | 83/300 [02:14<05:57,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/083pointfull.pth
+Extracting train features for class potato:  28%|██▊       | 84/300 [02:16<05:45,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/084pointfull.pth
+Extracting train features for class potato:  28%|██▊       | 85/300 [02:18<05:53,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/085pointfull.pth
+Extracting train features for class potato:  29%|██▊       | 86/300 [02:19<05:58,  1.67s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/086pointfull.pth
+Extracting train features for class potato:  29%|██▉       | 87/300 [02:21<05:54,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/087pointfull.pth
+Extracting train features for class potato:  29%|██▉       | 88/300 [02:23<05:58,  1.69s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/088pointfull.pth
+Extracting train features for class potato:  30%|██▉       | 89/300 [02:25<06:38,  1.89s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/089pointfull.pth
+Extracting train features for class potato:  30%|███       | 90/300 [02:29<08:32,  2.44s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/090pointfull.pth
+Extracting train features for class potato:  30%|███       | 91/300 [02:31<07:54,  2.27s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/091pointfull.pth
+Extracting train features for class potato:  31%|███       | 92/300 [02:32<07:23,  2.13s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/092pointfull.pth
+Extracting train features for class potato:  31%|███       | 93/300 [02:34<06:30,  1.89s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/093pointfull.pth
+Extracting train features for class potato:  31%|███▏      | 94/300 [02:35<05:48,  1.69s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/094pointfull.pth
+Extracting train features for class potato:  32%|███▏      | 95/300 [02:37<05:40,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/095pointfull.pth
+Extracting train features for class potato:  32%|███▏      | 96/300 [02:38<05:36,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/096pointfull.pth
+Extracting train features for class potato:  32%|███▏      | 97/300 [02:40<05:24,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/097pointfull.pth
+Extracting train features for class potato:  33%|███▎      | 98/300 [02:41<05:14,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/098pointfull.pth
+Extracting train features for class potato:  33%|███▎      | 99/300 [02:43<05:14,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/099pointfull.pth
+Extracting train features for class potato:  33%|███▎      | 100/300 [02:44<05:14,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/100pointfull.pth
+Extracting train features for class potato:  34%|███▎      | 101/300 [02:46<05:02,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/101pointfull.pth
+Extracting train features for class potato:  34%|███▍      | 102/300 [02:47<04:49,  1.46s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/102pointfull.pth
+Extracting train features for class potato:  34%|███▍      | 103/300 [02:49<05:26,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/103pointfull.pth
+Extracting train features for class potato:  35%|███▍      | 104/300 [02:51<05:55,  1.82s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/104pointfull.pth
+Extracting train features for class potato:  35%|███▌      | 105/300 [02:53<05:39,  1.74s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/105pointfull.pth
+Extracting train features for class potato:  35%|███▌      | 106/300 [02:54<05:29,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/106pointfull.pth
+Extracting train features for class potato:  36%|███▌      | 107/300 [02:56<05:15,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/107pointfull.pth
+Extracting train features for class potato:  36%|███▌      | 108/300 [02:57<05:05,  1.59s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/108pointfull.pth
+Extracting train features for class potato:  36%|███▋      | 109/300 [02:59<04:59,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/109pointfull.pth
+Extracting train features for class potato:  37%|███▋      | 110/300 [03:02<06:08,  1.94s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/110pointfull.pth
+Extracting train features for class potato:  37%|███▋      | 111/300 [03:03<05:35,  1.77s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/111pointfull.pth
+Extracting train features for class potato:  37%|███▋      | 112/300 [03:05<05:11,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/112pointfull.pth
+Extracting train features for class potato:  38%|███▊      | 113/300 [03:07<05:40,  1.82s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/113pointfull.pth
+Extracting train features for class potato:  38%|███▊      | 114/300 [03:09<05:56,  1.92s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/114pointfull.pth
+Extracting train features for class potato:  38%|███▊      | 115/300 [03:11<05:44,  1.86s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/115pointfull.pth
+Extracting train features for class potato:  39%|███▊      | 116/300 [03:12<05:33,  1.81s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/116pointfull.pth
+Extracting train features for class potato:  39%|███▉      | 117/300 [03:14<05:36,  1.84s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/117pointfull.pth
+Extracting train features for class potato:  39%|███▉      | 118/300 [03:16<05:35,  1.84s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/118pointfull.pth
+Extracting train features for class potato:  40%|███▉      | 119/300 [03:18<05:21,  1.78s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/119pointfull.pth
+Extracting train features for class potato:  40%|████      | 120/300 [03:19<05:15,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/120pointfull.pth
+Extracting train features for class potato:  40%|████      | 121/300 [03:21<05:12,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/121pointfull.pth
+Extracting train features for class potato:  41%|████      | 122/300 [03:23<05:13,  1.76s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/122pointfull.pth
+Extracting train features for class potato:  41%|████      | 123/300 [03:25<05:04,  1.72s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/123pointfull.pth
+Extracting train features for class potato:  41%|████▏     | 124/300 [03:26<04:56,  1.68s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/124pointfull.pth
+Extracting train features for class potato:  42%|████▏     | 125/300 [03:28<05:04,  1.74s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/125pointfull.pth
+Extracting train features for class potato:  42%|████▏     | 126/300 [03:30<05:08,  1.77s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/126pointfull.pth
+Extracting train features for class potato:  42%|████▏     | 127/300 [03:31<04:42,  1.63s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/127pointfull.pth
+Extracting train features for class potato:  43%|████▎     | 128/300 [03:33<04:29,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/128pointfull.pth
+Extracting train features for class potato:  43%|████▎     | 129/300 [03:35<05:29,  1.93s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/129pointfull.pth
+Extracting train features for class potato:  43%|████▎     | 130/300 [03:37<05:01,  1.77s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/130pointfull.pth
+Extracting train features for class potato:  44%|████▎     | 131/300 [03:39<05:12,  1.85s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/131pointfull.pth
+Extracting train features for class potato:  44%|████▍     | 132/300 [03:41<05:19,  1.90s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/132pointfull.pth
+Extracting train features for class potato:  44%|████▍     | 133/300 [03:43<05:18,  1.91s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/133pointfull.pth
+Extracting train features for class potato:  45%|████▍     | 134/300 [03:45<05:18,  1.92s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/134pointfull.pth
+Extracting train features for class potato:  45%|████▌     | 135/300 [03:46<05:00,  1.82s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/135pointfull.pth
+Extracting train features for class potato:  45%|████▌     | 136/300 [03:48<04:53,  1.79s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/136pointfull.pth
+Extracting train features for class potato:  46%|████▌     | 137/300 [03:49<04:26,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/137pointfull.pth
+Extracting train features for class potato:  46%|████▌     | 138/300 [03:51<04:07,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/138pointfull.pth
+Extracting train features for class potato:  46%|████▋     | 139/300 [03:52<03:53,  1.45s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/139pointfull.pth
+Extracting train features for class potato:  47%|████▋     | 140/300 [03:53<03:44,  1.40s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/140pointfull.pth
+Extracting train features for class potato:  47%|████▋     | 141/300 [03:54<03:35,  1.36s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/141pointfull.pth
+Extracting train features for class potato:  47%|████▋     | 142/300 [03:56<03:31,  1.34s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/142pointfull.pth
+Extracting train features for class potato:  48%|████▊     | 143/300 [03:58<03:58,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/143pointfull.pth
+Extracting train features for class potato:  48%|████▊     | 144/300 [04:00<04:17,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/144pointfull.pth
+Extracting train features for class potato:  48%|████▊     | 145/300 [04:02<04:29,  1.74s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/145pointfull.pth
+Extracting train features for class potato:  49%|████▊     | 146/300 [04:03<04:36,  1.79s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/146pointfull.pth
+Extracting train features for class potato:  49%|████▉     | 147/300 [04:05<04:11,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/147pointfull.pth
+Extracting train features for class potato:  49%|████▉     | 148/300 [04:06<03:58,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/148pointfull.pth
+Extracting train features for class potato:  50%|████▉     | 149/300 [04:09<04:47,  1.90s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/149pointfull.pth
+Extracting train features for class potato:  50%|█████     | 150/300 [04:10<04:32,  1.82s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/150pointfull.pth
+Extracting train features for class potato:  50%|█████     | 151/300 [04:12<04:33,  1.84s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/151pointfull.pth
+Extracting train features for class potato:  51%|█████     | 152/300 [04:14<04:33,  1.84s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/152pointfull.pth
+Extracting train features for class potato:  51%|█████     | 153/300 [04:16<04:25,  1.81s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/153pointfull.pth
+Extracting train features for class potato:  51%|█████▏    | 154/300 [04:18<04:22,  1.80s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/154pointfull.pth
+Extracting train features for class potato:  52%|█████▏    | 155/300 [04:19<04:13,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/155pointfull.pth
+Extracting train features for class potato:  52%|█████▏    | 156/300 [04:21<04:06,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/156pointfull.pth
+Extracting train features for class potato:  52%|█████▏    | 157/300 [04:23<04:02,  1.69s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/157pointfull.pth
+Extracting train features for class potato:  53%|█████▎    | 158/300 [04:24<04:05,  1.73s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/158pointfull.pth
+Extracting train features for class potato:  53%|█████▎    | 159/300 [04:26<04:19,  1.84s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/159pointfull.pth
+Extracting train features for class potato:  53%|█████▎    | 160/300 [04:29<04:28,  1.92s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/160pointfull.pth
+Extracting train features for class potato:  54%|█████▎    | 161/300 [04:31<04:40,  2.02s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/161pointfull.pth
+Extracting train features for class potato:  54%|█████▍    | 162/300 [04:33<04:46,  2.07s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/162pointfull.pth
+Extracting train features for class potato:  54%|█████▍    | 163/300 [04:34<04:14,  1.86s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/163pointfull.pth
+Extracting train features for class potato:  55%|█████▍    | 164/300 [04:36<03:51,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/164pointfull.pth
+Extracting train features for class potato:  55%|█████▌    | 165/300 [04:38<03:53,  1.73s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/165pointfull.pth
+Extracting train features for class potato:  55%|█████▌    | 166/300 [04:39<03:56,  1.76s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/166pointfull.pth
+Extracting train features for class potato:  56%|█████▌    | 167/300 [04:42<04:31,  2.04s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/167pointfull.pth
+Extracting train features for class potato:  56%|█████▌    | 168/300 [04:44<04:34,  2.08s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/168pointfull.pth
+Extracting train features for class potato:  56%|█████▋    | 169/300 [04:46<04:35,  2.10s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/169pointfull.pth
+Extracting train features for class potato:  57%|█████▋    | 170/300 [04:48<04:09,  1.92s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/170pointfull.pth
+Extracting train features for class potato:  57%|█████▋    | 171/300 [04:49<03:51,  1.80s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/171pointfull.pth
+Extracting train features for class potato:  57%|█████▋    | 172/300 [04:51<03:47,  1.78s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/172pointfull.pth
+Extracting train features for class potato:  58%|█████▊    | 173/300 [04:53<03:40,  1.74s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/173pointfull.pth
+Extracting train features for class potato:  58%|█████▊    | 174/300 [04:54<03:34,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/174pointfull.pth
+Extracting train features for class potato:  58%|█████▊    | 175/300 [04:57<03:50,  1.85s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/175pointfull.pth
+Extracting train features for class potato:  59%|█████▊    | 176/300 [04:59<03:59,  1.93s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/176pointfull.pth
+Extracting train features for class potato:  59%|█████▉    | 177/300 [05:00<03:37,  1.77s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/177pointfull.pth
+Extracting train features for class potato:  59%|█████▉    | 178/300 [05:01<03:20,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/178pointfull.pth
+Extracting train features for class potato:  60%|█████▉    | 179/300 [05:03<03:09,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/179pointfull.pth
+Extracting train features for class potato:  60%|██████    | 180/300 [05:04<03:00,  1.50s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/180pointfull.pth
+Extracting train features for class potato:  60%|██████    | 181/300 [05:06<02:55,  1.47s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/181pointfull.pth
+Extracting train features for class potato:  61%|██████    | 182/300 [05:07<02:52,  1.47s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/182pointfull.pth
+Extracting train features for class potato:  61%|██████    | 183/300 [05:08<02:46,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/183pointfull.pth
+Extracting train features for class potato:  61%|██████▏   | 184/300 [05:10<02:42,  1.40s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/184pointfull.pth
+Extracting train features for class potato:  62%|██████▏   | 185/300 [05:11<02:35,  1.35s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/185pointfull.pth
+Extracting train features for class potato:  62%|██████▏   | 186/300 [05:12<02:31,  1.33s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/186pointfull.pth
+Extracting train features for class potato:  62%|██████▏   | 187/300 [05:13<02:27,  1.30s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/187pointfull.pth
+Extracting train features for class potato:  63%|██████▎   | 188/300 [05:16<03:03,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/188pointfull.pth
+Extracting train features for class potato:  63%|██████▎   | 189/300 [05:18<03:04,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/189pointfull.pth
+Extracting train features for class potato:  63%|██████▎   | 190/300 [05:19<03:03,  1.67s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/190pointfull.pth
+Extracting train features for class potato:  64%|██████▎   | 191/300 [05:21<02:47,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/191pointfull.pth
+Extracting train features for class potato:  64%|██████▍   | 192/300 [05:22<02:34,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/192pointfull.pth
+Extracting train features for class potato:  64%|██████▍   | 193/300 [05:23<02:28,  1.39s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/193pointfull.pth
+Extracting train features for class potato:  65%|██████▍   | 194/300 [05:24<02:24,  1.36s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/194pointfull.pth
+Extracting train features for class potato:  65%|██████▌   | 195/300 [05:26<02:25,  1.39s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/195pointfull.pth
+Extracting train features for class potato:  65%|██████▌   | 196/300 [05:27<02:27,  1.41s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/196pointfull.pth
+Extracting train features for class potato:  66%|██████▌   | 197/300 [05:29<02:29,  1.45s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/197pointfull.pth
+Extracting train features for class potato:  66%|██████▌   | 198/300 [05:30<02:30,  1.48s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/198pointfull.pth
+Extracting train features for class potato:  66%|██████▋   | 199/300 [05:32<02:37,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/199pointfull.pth
+Extracting train features for class potato:  67%|██████▋   | 200/300 [05:34<02:42,  1.62s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/200pointfull.pth
+Extracting train features for class potato:  67%|██████▋   | 201/300 [05:35<02:38,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/201pointfull.pth
+Extracting train features for class potato:  67%|██████▋   | 202/300 [05:37<02:33,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/202pointfull.pth
+Extracting train features for class potato:  68%|██████▊   | 203/300 [05:38<02:31,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/203pointfull.pth
+Extracting train features for class potato:  68%|██████▊   | 204/300 [05:40<02:41,  1.68s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/204pointfull.pth
+Extracting train features for class potato:  68%|██████▊   | 205/300 [05:42<02:44,  1.73s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/205pointfull.pth
+Extracting train features for class potato:  69%|██████▊   | 206/300 [05:44<02:39,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/206pointfull.pth
+Extracting train features for class potato:  69%|██████▉   | 207/300 [05:45<02:36,  1.68s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/207pointfull.pth
+Extracting train features for class potato:  69%|██████▉   | 208/300 [05:47<02:34,  1.68s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/208pointfull.pth
+Extracting train features for class potato:  70%|██████▉   | 209/300 [05:50<03:08,  2.08s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/209pointfull.pth
+Extracting train features for class potato:  70%|███████   | 210/300 [05:52<02:59,  2.00s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/210pointfull.pth
+Extracting train features for class potato:  70%|███████   | 211/300 [05:53<02:36,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/211pointfull.pth
+Extracting train features for class potato:  71%|███████   | 212/300 [05:54<02:18,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/212pointfull.pth
+Extracting train features for class potato:  71%|███████   | 213/300 [05:56<02:14,  1.54s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/213pointfull.pth
+Extracting train features for class potato:  71%|███████▏  | 214/300 [05:57<02:09,  1.50s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/214pointfull.pth
+Extracting train features for class potato:  72%|███████▏  | 215/300 [05:59<02:05,  1.48s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/215pointfull.pth
+Extracting train features for class potato:  72%|███████▏  | 216/300 [06:00<02:04,  1.48s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/216pointfull.pth
+Extracting train features for class potato:  72%|███████▏  | 217/300 [06:01<01:56,  1.41s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/217pointfull.pth
+Extracting train features for class potato:  73%|███████▎  | 218/300 [06:03<01:54,  1.39s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/218pointfull.pth
+Extracting train features for class potato:  73%|███████▎  | 219/300 [06:04<01:52,  1.39s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/219pointfull.pth
+Extracting train features for class potato:  73%|███████▎  | 220/300 [06:05<01:44,  1.30s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/220pointfull.pth
+Extracting train features for class potato:  74%|███████▎  | 221/300 [06:06<01:39,  1.25s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/221pointfull.pth
+Extracting train features for class potato:  74%|███████▍  | 222/300 [06:08<01:39,  1.27s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/222pointfull.pth
+Extracting train features for class potato:  74%|███████▍  | 223/300 [06:09<01:38,  1.28s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/223pointfull.pth
+Extracting train features for class potato:  75%|███████▍  | 224/300 [06:10<01:41,  1.34s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/224pointfull.pth
+Extracting train features for class potato:  75%|███████▌  | 225/300 [06:12<01:44,  1.39s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/225pointfull.pth
+Extracting train features for class potato:  75%|███████▌  | 226/300 [06:14<01:53,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/226pointfull.pth
+Extracting train features for class potato:  76%|███████▌  | 227/300 [06:16<01:59,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/227pointfull.pth
+Extracting train features for class potato:  76%|███████▌  | 228/300 [06:17<01:51,  1.54s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/228pointfull.pth
+Extracting train features for class potato:  76%|███████▋  | 229/300 [06:18<01:45,  1.49s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/229pointfull.pth
+Extracting train features for class potato:  77%|███████▋  | 230/300 [06:20<01:48,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/230pointfull.pth
+Extracting train features for class potato:  77%|███████▋  | 231/300 [06:23<02:13,  1.94s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/231pointfull.pth
+Extracting train features for class potato:  77%|███████▋  | 232/300 [06:25<02:07,  1.87s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/232pointfull.pth
+Extracting train features for class potato:  78%|███████▊  | 233/300 [06:26<02:01,  1.81s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/233pointfull.pth
+Extracting train features for class potato:  78%|███████▊  | 234/300 [06:28<01:53,  1.72s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/234pointfull.pth
+Extracting train features for class potato:  78%|███████▊  | 235/300 [06:29<01:47,  1.65s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/235pointfull.pth
+Extracting train features for class potato:  79%|███████▊  | 236/300 [06:31<01:45,  1.64s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/236pointfull.pth
+Extracting train features for class potato:  79%|███████▉  | 237/300 [06:33<01:44,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/237pointfull.pth
+Extracting train features for class potato:  79%|███████▉  | 238/300 [06:34<01:39,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/238pointfull.pth
+Extracting train features for class potato:  80%|███████▉  | 239/300 [06:36<01:36,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/239pointfull.pth
+Extracting train features for class potato:  80%|████████  | 240/300 [06:37<01:34,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/240pointfull.pth
+Extracting train features for class potato:  80%|████████  | 241/300 [06:39<01:32,  1.57s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/241pointfull.pth
+Extracting train features for class potato:  81%|████████  | 242/300 [06:40<01:31,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/242pointfull.pth
+Extracting train features for class potato:  81%|████████  | 243/300 [06:42<01:28,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/243pointfull.pth
+Extracting train features for class potato:  81%|████████▏ | 244/300 [06:43<01:25,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/244pointfull.pth
+Extracting train features for class potato:  82%|████████▏ | 245/300 [06:45<01:31,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/245pointfull.pth
+Extracting train features for class potato:  82%|████████▏ | 246/300 [06:47<01:34,  1.75s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/246pointfull.pth
+Extracting train features for class potato:  82%|████████▏ | 247/300 [06:49<01:29,  1.68s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/247pointfull.pth
+Extracting train features for class potato:  83%|████████▎ | 248/300 [06:50<01:24,  1.62s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/248pointfull.pth
+Extracting train features for class potato:  83%|████████▎ | 249/300 [06:52<01:25,  1.67s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/249pointfull.pth
+Extracting train features for class potato:  83%|████████▎ | 250/300 [06:54<01:25,  1.71s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/250pointfull.pth
+Extracting train features for class potato:  84%|████████▎ | 251/300 [06:56<01:38,  2.02s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/251pointfull.pth
+Extracting train features for class potato:  84%|████████▍ | 252/300 [06:58<01:28,  1.85s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/252pointfull.pth
+Extracting train features for class potato:  84%|████████▍ | 253/300 [07:00<01:29,  1.91s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/253pointfull.pth
+Extracting train features for class potato:  85%|████████▍ | 254/300 [07:02<01:29,  1.94s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/254pointfull.pth
+Extracting train features for class potato:  85%|████████▌ | 255/300 [07:03<01:16,  1.70s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/255pointfull.pth
+Extracting train features for class potato:  85%|████████▌ | 256/300 [07:04<01:06,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/256pointfull.pth
+Extracting train features for class potato:  86%|████████▌ | 257/300 [07:06<01:05,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/257pointfull.pth
+Extracting train features for class potato:  86%|████████▌ | 258/300 [07:07<01:05,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/258pointfull.pth
+Extracting train features for class potato:  86%|████████▋ | 259/300 [07:09<01:02,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/259pointfull.pth
+Extracting train features for class potato:  87%|████████▋ | 260/300 [07:10<00:58,  1.47s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/260pointfull.pth
+Extracting train features for class potato:  87%|████████▋ | 261/300 [07:12<00:55,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/261pointfull.pth
+Extracting train features for class potato:  87%|████████▋ | 262/300 [07:13<00:53,  1.41s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/262pointfull.pth
+Extracting train features for class potato:  88%|████████▊ | 263/300 [07:14<00:51,  1.40s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/263pointfull.pth
+Extracting train features for class potato:  88%|████████▊ | 264/300 [07:16<00:51,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/264pointfull.pth
+Extracting train features for class potato:  88%|████████▊ | 265/300 [07:17<00:50,  1.44s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/265pointfull.pth
+Extracting train features for class potato:  89%|████████▊ | 266/300 [07:19<00:52,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/266pointfull.pth
+Extracting train features for class potato:  89%|████████▉ | 267/300 [07:21<00:52,  1.58s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/267pointfull.pth
+Extracting train features for class potato:  89%|████████▉ | 268/300 [07:23<00:55,  1.73s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/268pointfull.pth
+Extracting train features for class potato:  90%|████████▉ | 269/300 [07:25<00:56,  1.83s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/269pointfull.pth
+Extracting train features for class potato:  90%|█████████ | 270/300 [07:26<00:53,  1.77s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/270pointfull.pth
+Extracting train features for class potato:  90%|█████████ | 271/300 [07:29<01:00,  2.10s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/271pointfull.pth
+Extracting train features for class potato:  91%|█████████ | 272/300 [07:31<00:51,  1.86s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/272pointfull.pth
+Extracting train features for class potato:  91%|█████████ | 273/300 [07:32<00:44,  1.66s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/273pointfull.pth
+Extracting train features for class potato:  91%|█████████▏| 274/300 [07:33<00:42,  1.62s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/274pointfull.pth
+Extracting train features for class potato:  92%|█████████▏| 275/300 [07:35<00:39,  1.60s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/275pointfull.pth
+Extracting train features for class potato:  92%|█████████▏| 276/300 [07:36<00:36,  1.52s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/276pointfull.pth
+Extracting train features for class potato:  92%|█████████▏| 277/300 [07:38<00:33,  1.47s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/277pointfull.pth
+Extracting train features for class potato:  93%|█████████▎| 278/300 [07:39<00:31,  1.42s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/278pointfull.pth
+Extracting train features for class potato:  93%|█████████▎| 279/300 [07:40<00:29,  1.39s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/279pointfull.pth
+Extracting train features for class potato:  93%|█████████▎| 280/300 [07:42<00:29,  1.48s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/280pointfull.pth
+Extracting train features for class potato:  94%|█████████▎| 281/300 [07:44<00:28,  1.51s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/281pointfull.pth
+Extracting train features for class potato:  94%|█████████▍| 282/300 [07:45<00:27,  1.50s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/282pointfull.pth
+Extracting train features for class potato:  94%|█████████▍| 283/300 [07:47<00:26,  1.53s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/283pointfull.pth
+Extracting train features for class potato:  95%|█████████▍| 284/300 [07:48<00:25,  1.56s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/284pointfull.pth
+Extracting train features for class potato:  95%|█████████▌| 285/300 [07:49<00:21,  1.46s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/285pointfull.pth
+Extracting train features for class potato:  95%|█████████▌| 286/300 [07:51<00:19,  1.40s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/286pointfull.pth
+Extracting train features for class potato:  96%|█████████▌| 287/300 [07:52<00:18,  1.42s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/287pointfull.pth
+Extracting train features for class potato:  96%|█████████▌| 288/300 [07:54<00:16,  1.42s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/288pointfull.pth
+Extracting train features for class potato:  96%|█████████▋| 289/300 [07:55<00:15,  1.43s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/289pointfull.pth
+Extracting train features for class potato:  97%|█████████▋| 290/300 [07:56<00:13,  1.37s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/290pointfull.pth
+Extracting train features for class potato:  97%|█████████▋| 291/300 [07:58<00:11,  1.33s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/291pointfull.pth
+Extracting train features for class potato:  97%|█████████▋| 292/300 [07:59<00:11,  1.47s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/292pointfull.pth
+Extracting train features for class potato:  98%|█████████▊| 293/300 [08:01<00:10,  1.55s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/293pointfull.pth
+Extracting train features for class potato:  98%|█████████▊| 294/300 [08:04<00:11,  1.92s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/294pointfull.pth
+Extracting train features for class potato:  98%|█████████▊| 295/300 [08:05<00:09,  1.82s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/295pointfull.pth
+Extracting train features for class potato:  99%|█████████▊| 296/300 [08:08<00:07,  1.90s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/296pointfull.pth
+Extracting train features for class potato:  99%|█████████▉| 297/300 [08:10<00:05,  1.93s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/297pointfull.pth
+Extracting train features for class potato:  99%|█████████▉| 298/300 [08:12<00:04,  2.10s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/298pointfull.pth
+Extracting train features for class potato: 100%|█████████▉| 299/300 [08:14<00:01,  1.94s/it]torch.Size([3137, 768])
+/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/potato/train/good/xyz/299pointfull.pth
+Extracting train features for class potato: 100%|█████████▉| 299/300 [08:15<00:01,  1.66s/it]
+
+===== Extraction Summary =====
+Class: potato
+Expected files: 300
+Missing files: 0
+Elapsed time (sec): 496.8941695690155
+Peak GPU memory (MiB): 1205.42626953125
+Total feature size (GiB): 23.76303094625473
+Feature Extraction: SUCCESS

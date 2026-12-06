@@ -1,0 +1,458 @@
+Not using distributed mode
+[11:15:43.289460] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[11:15:43.289489] Namespace(batch_size=16,
+epochs=20,
+accum_iter=2,
+input_size=224,
+weight_decay=0.01,
+lr=0.0003,
+blr=0.002,
+min_lr=1e-06,
+warmup_epochs=1,
+data_path='',
+output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/cable_gland',
+log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+single_class=True,
+classname=1,
+savename='_v6_convergence_cable_gland_20261202_111541.pkl',
+ifc_warmup_iters=0,
+lr_schedule_mode='update',
+distributed=False)
+[11:15:43.313674] [Single Class] Category=cable_gland, Class ID=1, Training images=223
+[11:15:43.313701] <torch.utils.data.dataset.Subset object at 0x7a4ea9f62d70>
+[11:15:43.313706] ./savemodel/_v6_convergence_cable_gland_20261202_111541.pkl
+[11:15:43.313719] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7a4ea9f62bf0>
+[11:15:43.314341] base lr: 2.40e-03
+[11:15:43.314357] actual lr: 3.00e-04
+[11:15:43.314361] accumulate grad iterations: 2
+[11:15:43.314364] effective batch size: 32
+[11:15:43.978385] [V5] IFC warm-up iterations: 0
+[11:15:43.978426] [V5] LR schedule mode: update
+[11:15:44.815436] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[11:15:44.815508] Start training for 20 epochs
+[11:15:44.815847] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:15:47.551197] [LR Update] Update=1/140, LR=0.0000428571
+[11:15:48.660946] Epoch: [0]  [ 0/13]  eta: 0:00:49  lr: 0.000043  loss: 19.0789 (19.0789)  time: 3.8441  data: 2.7345  max mem: 7243
+[11:15:51.931837] [Accumulation] Epoch=0, Step=2/13, Window=2
+[11:15:54.181150] [LR Update] Update=2/140, LR=0.0000857143
+[11:16:00.001917] [Accumulation] Epoch=0, Step=4/13, Window=2
+[11:16:02.319956] [LR Update] Update=3/140, LR=0.0001285714
+[11:16:11.140366] [Accumulation] Epoch=0, Step=6/13, Window=2
+[11:16:13.582052] [LR Update] Update=4/140, LR=0.0001714286
+[11:16:20.051168] [Accumulation] Epoch=0, Step=8/13, Window=2
+[11:16:22.545476] [LR Update] Update=5/140, LR=0.0002142857
+[11:16:29.084691] [Accumulation] Epoch=0, Step=10/13, Window=2
+[11:16:31.401943] [LR Update] Update=6/140, LR=0.0002571429
+[11:16:37.892635] [Accumulation] Epoch=0, Step=12/13, Window=2
+[11:16:40.141933] [LR Update] Update=7/140, LR=0.0003000000
+[11:16:42.170016] [Accumulation] Epoch=0, Step=13/13, Window=1
+[11:16:42.173779] Epoch: [0]  [12/13]  eta: 0:00:04  lr: 0.000300  loss: 30.5236 (29.0444)  time: 4.4120  data: 2.3889  max mem: 7799
+[11:16:42.173839] Epoch: [0] Total time: 0:00:57 (4.4122 s / it)
+[11:16:42.174326] Averaged stats: lr: 0.000300  loss: 30.5236 (29.0444)
+[11:16:45.189937] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:16:47.609464] [LR Update] Update=8/140, LR=0.0003000000
+[11:16:49.592349] Epoch: [1]  [ 0/13]  eta: 0:00:57  lr: 0.000300  loss: 30.9834 (30.9834)  time: 4.4020  data: 2.4194  max mem: 7799
+[11:16:53.972664] [Accumulation] Epoch=1, Step=2/13, Window=2
+[11:16:56.408179] [LR Update] Update=9/140, LR=0.0002999583
+[11:17:02.732814] [Accumulation] Epoch=1, Step=4/13, Window=2
+[11:17:05.036714] [LR Update] Update=10/140, LR=0.0002998332
+[11:17:11.393444] [Accumulation] Epoch=1, Step=6/13, Window=2
+[11:17:14.012774] [LR Update] Update=11/140, LR=0.0002996248
+[11:17:23.203185] [Accumulation] Epoch=1, Step=8/13, Window=2
+[11:17:25.478215] [LR Update] Update=12/140, LR=0.0002993332
+[11:17:31.867904] [Accumulation] Epoch=1, Step=10/13, Window=2
+[11:17:34.088587] [LR Update] Update=13/140, LR=0.0002989585
+[11:17:40.179120] [Accumulation] Epoch=1, Step=12/13, Window=2
+[11:17:42.351726] [LR Update] Update=14/140, LR=0.0002985011
+[11:17:44.159360] [Accumulation] Epoch=1, Step=13/13, Window=1
+[11:17:44.162263] Epoch: [1]  [12/13]  eta: 0:00:04  lr: 0.000299  loss: 29.7211 (29.8098)  time: 4.5363  data: 2.5249  max mem: 7799
+[11:17:44.162323] Epoch: [1] Total time: 0:00:58 (4.5363 s / it)
+[11:17:44.162424] Averaged stats: lr: 0.000299  loss: 29.7211 (29.8098)
+[11:17:44.245195] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:17:46.658765] [LR Update] Update=15/140, LR=0.0002979610
+[11:17:48.773348] Epoch: [2]  [ 0/13]  eta: 0:00:58  lr: 0.000298  loss: 29.1226 (29.1226)  time: 4.5276  data: 2.4135  max mem: 7799
+[11:17:55.850120] [Accumulation] Epoch=2, Step=2/13, Window=2
+[11:17:58.055444] [LR Update] Update=16/140, LR=0.0002973387
+[11:18:04.015105] [Accumulation] Epoch=2, Step=4/13, Window=2
+[11:18:05.955820] [LR Update] Update=17/140, LR=0.0002966344
+[11:18:11.667884] [Accumulation] Epoch=2, Step=6/13, Window=2
+[11:18:13.883172] [LR Update] Update=18/140, LR=0.0002958487
+[11:18:20.426848] [Accumulation] Epoch=2, Step=8/13, Window=2
+[11:18:22.866682] [LR Update] Update=19/140, LR=0.0002949818
+[11:18:32.081991] [Accumulation] Epoch=2, Step=10/13, Window=2
+[11:18:34.487696] [LR Update] Update=20/140, LR=0.0002940343
+[11:18:40.708764] [Accumulation] Epoch=2, Step=12/13, Window=2
+[11:18:43.076225] [LR Update] Update=21/140, LR=0.0002930067
+[11:18:45.178719] [Accumulation] Epoch=2, Step=13/13, Window=1
+[11:18:45.181795] Epoch: [2]  [12/13]  eta: 0:00:04  lr: 0.000293  loss: 28.9669 (28.9414)  time: 4.6874  data: 2.1885  max mem: 7799
+[11:18:45.181851] Epoch: [2] Total time: 0:01:00 (4.6874 s / it)
+[11:18:45.182886] Averaged stats: lr: 0.000293  loss: 28.9669 (28.9414)
+[11:18:45.265021] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:18:47.526082] [LR Update] Update=22/140, LR=0.0002918997
+[11:18:49.486468] Epoch: [3]  [ 0/13]  eta: 0:00:54  lr: 0.000292  loss: 28.6271 (28.6271)  time: 4.2212  data: 2.2610  max mem: 7799
+[11:18:53.784385] [Accumulation] Epoch=3, Step=2/13, Window=2
+[11:18:56.028331] [LR Update] Update=23/140, LR=0.0002907137
+[11:19:02.154935] [Accumulation] Epoch=3, Step=4/13, Window=2
+[11:19:07.282901] [LR Update] Update=24/140, LR=0.0002894495
+[11:19:13.602183] [Accumulation] Epoch=3, Step=6/13, Window=2
+[11:19:15.420569] [LR Update] Update=25/140, LR=0.0002881078
+[11:19:21.166000] [Accumulation] Epoch=3, Step=8/13, Window=2
+[11:19:22.853364] [LR Update] Update=26/140, LR=0.0002866893
+[11:19:28.510253] [Accumulation] Epoch=3, Step=10/13, Window=2
+[11:19:30.966165] [LR Update] Update=27/140, LR=0.0002851948
+[11:19:37.218314] [Accumulation] Epoch=3, Step=12/13, Window=2
+[11:19:42.270748] [LR Update] Update=28/140, LR=0.0002836252
+[11:19:44.254153] [Accumulation] Epoch=3, Step=13/13, Window=1
+[11:19:44.256001] Epoch: [3]  [12/13]  eta: 0:00:04  lr: 0.000284  loss: 28.5558 (28.5531)  time: 4.5377  data: 2.5199  max mem: 7799
+[11:19:44.256076] Epoch: [3] Total time: 0:00:58 (4.5378 s / it)
+[11:19:44.256802] Averaged stats: lr: 0.000284  loss: 28.5558 (28.5531)
+[11:19:44.332241] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:19:46.447958] [LR Update] Update=29/140, LR=0.0002819813
+[11:19:48.528311] Epoch: [4]  [ 0/13]  eta: 0:00:54  lr: 0.000282  loss: 28.3612 (28.3612)  time: 4.1958  data: 2.1156  max mem: 7799
+[11:19:53.123917] [Accumulation] Epoch=4, Step=2/13, Window=2
+[11:19:54.997668] [LR Update] Update=30/140, LR=0.0002802641
+[11:20:00.810855] [Accumulation] Epoch=4, Step=4/13, Window=2
+[11:20:02.774790] [LR Update] Update=31/140, LR=0.0002784744
+[11:20:08.936555] [Accumulation] Epoch=4, Step=6/13, Window=2
+[11:20:11.130010] [LR Update] Update=32/140, LR=0.0002766134
+[11:20:20.309278] [Accumulation] Epoch=4, Step=8/13, Window=2
+[11:20:22.566349] [LR Update] Update=33/140, LR=0.0002746820
+[11:20:29.148203] [Accumulation] Epoch=4, Step=10/13, Window=2
+[11:20:31.586518] [LR Update] Update=34/140, LR=0.0002726813
+[11:20:37.254589] [Accumulation] Epoch=4, Step=12/13, Window=2
+[11:20:39.214172] [LR Update] Update=35/140, LR=0.0002706124
+[11:20:41.096371] [Accumulation] Epoch=4, Step=13/13, Window=1
+[11:20:41.104674] Epoch: [4]  [12/13]  eta: 0:00:04  lr: 0.000271  loss: 28.3208 (28.3062)  time: 4.3666  data: 2.2843  max mem: 7799
+[11:20:41.104763] Epoch: [4] Total time: 0:00:56 (4.3671 s / it)
+[11:20:41.105062] Averaged stats: lr: 0.000271  loss: 28.3208 (28.3062)
+[11:20:41.197460] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:20:43.085344] [LR Update] Update=36/140, LR=0.0002684765
+[11:20:45.093292] Epoch: [5]  [ 0/13]  eta: 0:00:50  lr: 0.000268  loss: 28.1527 (28.1527)  time: 3.8955  data: 1.8878  max mem: 7799
+[11:20:51.974966] [Accumulation] Epoch=5, Step=2/13, Window=2
+[11:20:53.984909] [LR Update] Update=37/140, LR=0.0002662748
+[11:21:00.527983] [Accumulation] Epoch=5, Step=4/13, Window=2
+[11:21:02.764411] [LR Update] Update=38/140, LR=0.0002640085
+[11:21:08.942636] [Accumulation] Epoch=5, Step=6/13, Window=2
+[11:21:10.805812] [LR Update] Update=39/140, LR=0.0002616789
+[11:21:16.558559] [Accumulation] Epoch=5, Step=8/13, Window=2
+[11:21:18.457270] [LR Update] Update=40/140, LR=0.0002592872
+[11:21:27.136161] [Accumulation] Epoch=5, Step=10/13, Window=2
+[11:21:29.169122] [LR Update] Update=41/140, LR=0.0002568349
+[11:21:34.979512] [Accumulation] Epoch=5, Step=12/13, Window=2
+[11:21:37.066922] [LR Update] Update=42/140, LR=0.0002543232
+[11:21:39.223043] [Accumulation] Epoch=5, Step=13/13, Window=1
+[11:21:39.228957] Epoch: [5]  [12/13]  eta: 0:00:04  lr: 0.000254  loss: 28.1381 (28.1245)  time: 4.4637  data: 1.9760  max mem: 7799
+[11:21:39.230753] Epoch: [5] Total time: 0:00:58 (4.4641 s / it)
+[11:21:39.232207] Averaged stats: lr: 0.000254  loss: 28.1381 (28.1245)
+[11:21:39.314552] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:21:41.294788] [LR Update] Update=43/140, LR=0.0002517536
+[11:21:43.303990] Epoch: [6]  [ 0/13]  eta: 0:00:51  lr: 0.000252  loss: 28.0710 (28.0710)  time: 3.9873  data: 1.9802  max mem: 7799
+[11:21:47.410968] [Accumulation] Epoch=6, Step=2/13, Window=2
+[11:21:49.384255] [LR Update] Update=44/140, LR=0.0002491275
+[11:21:55.536000] [Accumulation] Epoch=6, Step=4/13, Window=2
+[11:21:57.657542] [LR Update] Update=45/140, LR=0.0002464464
+[11:22:06.528714] [Accumulation] Epoch=6, Step=6/13, Window=2
+[11:22:08.852394] [LR Update] Update=46/140, LR=0.0002437117
+[11:22:14.996381] [Accumulation] Epoch=6, Step=8/13, Window=2
+[11:22:17.055515] [LR Update] Update=47/140, LR=0.0002409251
+[11:22:23.201411] [Accumulation] Epoch=6, Step=10/13, Window=2
+[11:22:24.989038] [LR Update] Update=48/140, LR=0.0002380880
+[11:22:30.567845] [Accumulation] Epoch=6, Step=12/13, Window=2
+[11:22:32.376458] [LR Update] Update=49/140, LR=0.0002352020
+[11:22:37.383658] [Accumulation] Epoch=6, Step=13/13, Window=1
+[11:22:37.387692] Epoch: [6]  [12/13]  eta: 0:00:04  lr: 0.000235  loss: 28.0231 (28.0111)  time: 4.4670  data: 1.9478  max mem: 7799
+[11:22:37.388980] Epoch: [6] Total time: 0:00:58 (4.4673 s / it)
+[11:22:37.389822] Averaged stats: lr: 0.000235  loss: 28.0231 (28.0111)
+[11:22:37.468744] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:22:39.272569] [LR Update] Update=50/140, LR=0.0002322687
+[11:22:41.246239] Epoch: [7]  [ 0/13]  eta: 0:00:49  lr: 0.000232  loss: 27.8232 (27.8232)  time: 3.7771  data: 1.8037  max mem: 7799
+[11:22:45.523733] [Accumulation] Epoch=7, Step=2/13, Window=2
+[11:22:47.425840] [LR Update] Update=51/140, LR=0.0002292899
+[11:22:53.100081] [Accumulation] Epoch=7, Step=4/13, Window=2
+[11:22:54.852128] [LR Update] Update=52/140, LR=0.0002262671
+[11:23:00.844555] [Accumulation] Epoch=7, Step=6/13, Window=2
+[11:23:02.577450] [LR Update] Update=53/140, LR=0.0002232020
+[11:23:08.668945] [Accumulation] Epoch=7, Step=8/13, Window=2
+[11:23:13.414423] [LR Update] Update=54/140, LR=0.0002200963
+[11:23:19.075567] [Accumulation] Epoch=7, Step=10/13, Window=2
+[11:23:20.853623] [LR Update] Update=55/140, LR=0.0002169519
+[11:23:26.502491] [Accumulation] Epoch=7, Step=12/13, Window=2
+[11:23:28.433910] [LR Update] Update=56/140, LR=0.0002137703
+[11:23:30.440149] [Accumulation] Epoch=7, Step=13/13, Window=1
+[11:23:30.442090] Epoch: [7]  [12/13]  eta: 0:00:04  lr: 0.000214  loss: 27.8232 (27.8541)  time: 4.0748  data: 2.0665  max mem: 7799
+[11:23:30.446568] Epoch: [7] Total time: 0:00:52 (4.0752 s / it)
+[11:23:30.447976] Averaged stats: lr: 0.000214  loss: 27.8232 (27.8541)
+[11:23:30.536486] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:23:32.544876] [LR Update] Update=57/140, LR=0.0002105535
+[11:23:34.486127] Epoch: [8]  [ 0/13]  eta: 0:00:51  lr: 0.000211  loss: 27.8440 (27.8440)  time: 3.9493  data: 2.0083  max mem: 7799
+[11:23:38.334217] [Accumulation] Epoch=8, Step=2/13, Window=2
+[11:23:40.213416] [LR Update] Update=58/140, LR=0.0002073031
+[11:23:48.838028] [Accumulation] Epoch=8, Step=4/13, Window=2
+[11:23:50.631907] [LR Update] Update=59/140, LR=0.0002040211
+[11:23:57.148302] [Accumulation] Epoch=8, Step=6/13, Window=2
+[11:23:58.955159] [LR Update] Update=60/140, LR=0.0002007091
+[11:24:05.027013] [Accumulation] Epoch=8, Step=8/13, Window=2
+[11:24:06.931226] [LR Update] Update=61/140, LR=0.0001973692
+[11:24:12.628273] [Accumulation] Epoch=8, Step=10/13, Window=2
+[11:24:14.508868] [LR Update] Update=62/140, LR=0.0001940031
+[11:24:23.240706] [Accumulation] Epoch=8, Step=12/13, Window=2
+[11:24:24.905506] [LR Update] Update=63/140, LR=0.0001906128
+[11:24:26.941034] [Accumulation] Epoch=8, Step=13/13, Window=1
+[11:24:26.941944] Epoch: [8]  [12/13]  eta: 0:00:04  lr: 0.000191  loss: 27.7795 (27.7788)  time: 4.3388  data: 1.8705  max mem: 7799
+[11:24:26.942783] Epoch: [8] Total time: 0:00:56 (4.3389 s / it)
+[11:24:26.943028] Averaged stats: lr: 0.000191  loss: 27.7795 (27.7788)
+[11:24:27.026099] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:24:28.887072] [LR Update] Update=64/140, LR=0.0001872001
+[11:24:30.893158] Epoch: [9]  [ 0/13]  eta: 0:00:50  lr: 0.000187  loss: 27.6360 (27.6360)  time: 3.8665  data: 1.8609  max mem: 7799
+[11:24:35.106550] [Accumulation] Epoch=9, Step=2/13, Window=2
+[11:24:37.097743] [LR Update] Update=65/140, LR=0.0001837669
+[11:24:42.820508] [Accumulation] Epoch=9, Step=4/13, Window=2
+[11:24:44.733028] [LR Update] Update=66/140, LR=0.0001803151
+[11:24:50.760072] [Accumulation] Epoch=9, Step=6/13, Window=2
+[11:24:52.739985] [LR Update] Update=67/140, LR=0.0001768467
+[11:25:01.284561] [Accumulation] Epoch=9, Step=8/13, Window=2
+[11:25:03.107211] [LR Update] Update=68/140, LR=0.0001733636
+[11:25:08.761157] [Accumulation] Epoch=9, Step=10/13, Window=2
+[11:25:10.519835] [LR Update] Update=69/140, LR=0.0001698678
+[11:25:16.088978] [Accumulation] Epoch=9, Step=12/13, Window=2
+[11:25:18.005408] [LR Update] Update=70/140, LR=0.0001663611
+[11:25:20.089944] [Accumulation] Epoch=9, Step=13/13, Window=1
+[11:25:20.093001] Epoch: [9]  [12/13]  eta: 0:00:04  lr: 0.000166  loss: 27.6360 (27.6657)  time: 4.0819  data: 1.8175  max mem: 7799
+[11:25:20.093079] Epoch: [9] Total time: 0:00:53 (4.0821 s / it)
+[11:25:20.095002] Averaged stats: lr: 0.000166  loss: 27.6360 (27.6657)
+[11:25:20.178382] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:25:22.027512] [LR Update] Update=71/140, LR=0.0001628456
+[11:25:23.910764] Epoch: [10]  [ 0/13]  eta: 0:00:48  lr: 0.000163  loss: 27.5483 (27.5483)  time: 3.7320  data: 1.8490  max mem: 7799
+[11:25:27.778793] [Accumulation] Epoch=10, Step=2/13, Window=2
+[11:25:29.640041] [LR Update] Update=72/140, LR=0.0001593232
+[11:25:38.353709] [Accumulation] Epoch=10, Step=4/13, Window=2
+[11:25:40.106194] [LR Update] Update=73/140, LR=0.0001557959
+[11:25:46.016681] [Accumulation] Epoch=10, Step=6/13, Window=2
+[11:25:47.879155] [LR Update] Update=74/140, LR=0.0001522656
+[11:25:53.698525] [Accumulation] Epoch=10, Step=8/13, Window=2
+[11:25:55.535719] [LR Update] Update=75/140, LR=0.0001487344
+[11:26:01.747594] [Accumulation] Epoch=10, Step=10/13, Window=2
+[11:26:03.843302] [LR Update] Update=76/140, LR=0.0001452041
+[11:26:12.428924] [Accumulation] Epoch=10, Step=12/13, Window=2
+[11:26:14.465855] [LR Update] Update=77/140, LR=0.0001416768
+[11:26:16.523915] [Accumulation] Epoch=10, Step=13/13, Window=1
+[11:26:16.528736] Epoch: [10]  [12/13]  eta: 0:00:04  lr: 0.000142  loss: 27.5549 (27.5973)  time: 4.3346  data: 1.8373  max mem: 7799
+[11:26:16.529397] Epoch: [10] Total time: 0:00:56 (4.3347 s / it)
+[11:26:16.530291] Averaged stats: lr: 0.000142  loss: 27.5549 (27.5973)
+[11:26:16.619539] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:26:18.538357] [LR Update] Update=78/140, LR=0.0001381544
+[11:26:20.650603] Epoch: [11]  [ 0/13]  eta: 0:00:52  lr: 0.000138  loss: 27.4804 (27.4804)  time: 4.0305  data: 1.9187  max mem: 7799
+[11:26:24.779514] [Accumulation] Epoch=11, Step=2/13, Window=2
+[11:26:26.776396] [LR Update] Update=79/140, LR=0.0001346389
+[11:26:32.826511] [Accumulation] Epoch=11, Step=4/13, Window=2
+[11:26:34.737274] [LR Update] Update=80/140, LR=0.0001311322
+[11:26:43.373228] [Accumulation] Epoch=11, Step=6/13, Window=2
+[11:26:45.063316] [LR Update] Update=81/140, LR=0.0001276364
+[11:26:50.871015] [Accumulation] Epoch=11, Step=8/13, Window=2
+[11:26:52.634317] [LR Update] Update=82/140, LR=0.0001241533
+[11:26:58.602360] [Accumulation] Epoch=11, Step=10/13, Window=2
+[11:27:00.534775] [LR Update] Update=83/140, LR=0.0001206849
+[11:27:06.662579] [Accumulation] Epoch=11, Step=12/13, Window=2
+[11:27:08.545895] [LR Update] Update=84/140, LR=0.0001172331
+[11:27:10.618766] [Accumulation] Epoch=11, Step=13/13, Window=1
+[11:27:10.621464] Epoch: [11]  [12/13]  eta: 0:00:04  lr: 0.000117  loss: 27.4804 (27.5281)  time: 4.1539  data: 1.8692  max mem: 7799
+[11:27:10.621717] Epoch: [11] Total time: 0:00:54 (4.1540 s / it)
+[11:27:10.621894] Averaged stats: lr: 0.000117  loss: 27.4804 (27.5281)
+[11:27:10.714673] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:27:12.564670] [LR Update] Update=85/140, LR=0.0001137999
+[11:27:14.496512] Epoch: [12]  [ 0/13]  eta: 0:00:49  lr: 0.000114  loss: 27.4382 (27.4382)  time: 3.7814  data: 1.8499  max mem: 7799
+[11:27:21.326522] [Accumulation] Epoch=12, Step=2/13, Window=2
+[11:27:23.429981] [LR Update] Update=86/140, LR=0.0001103872
+[11:27:29.487960] [Accumulation] Epoch=12, Step=4/13, Window=2
+[11:27:31.459154] [LR Update] Update=87/140, LR=0.0001069969
+[11:27:37.294206] [Accumulation] Epoch=12, Step=6/13, Window=2
+[11:27:39.153907] [LR Update] Update=88/140, LR=0.0001036308
+[11:27:45.224081] [Accumulation] Epoch=12, Step=8/13, Window=2
+[11:27:46.875537] [LR Update] Update=89/140, LR=0.0001002909
+[11:27:55.131377] [Accumulation] Epoch=12, Step=10/13, Window=2
+[11:27:56.916462] [LR Update] Update=90/140, LR=0.0000969789
+[11:28:02.789864] [Accumulation] Epoch=12, Step=12/13, Window=2
+[11:28:04.787528] [LR Update] Update=91/140, LR=0.0000936969
+[11:28:06.891922] [Accumulation] Epoch=12, Step=13/13, Window=1
+[11:28:06.893783] Epoch: [12]  [12/13]  eta: 0:00:04  lr: 0.000094  loss: 27.4382 (27.4710)  time: 4.3214  data: 2.0600  max mem: 7799
+[11:28:06.894326] Epoch: [12] Total time: 0:00:56 (4.3215 s / it)
+[11:28:06.894748] Averaged stats: lr: 0.000094  loss: 27.4382 (27.4710)
+[11:28:06.974508] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:28:09.050191] [LR Update] Update=92/140, LR=0.0000904465
+[11:28:10.932668] Epoch: [13]  [ 0/13]  eta: 0:00:51  lr: 0.000090  loss: 27.3688 (27.3688)  time: 3.9577  data: 2.0756  max mem: 7799
+[11:28:14.819736] [Accumulation] Epoch=13, Step=2/13, Window=2
+[11:28:16.574251] [LR Update] Update=93/140, LR=0.0000872297
+[11:28:22.020940] [Accumulation] Epoch=13, Step=4/13, Window=2
+[11:28:23.825951] [LR Update] Update=94/140, LR=0.0000840481
+[11:28:32.202577] [Accumulation] Epoch=13, Step=6/13, Window=2
+[11:28:34.405954] [LR Update] Update=95/140, LR=0.0000809037
+[11:28:39.973046] [Accumulation] Epoch=13, Step=8/13, Window=2
+[11:28:42.028437] [LR Update] Update=96/140, LR=0.0000777980
+[11:28:47.760261] [Accumulation] Epoch=13, Step=10/13, Window=2
+[11:28:49.531208] [LR Update] Update=97/140, LR=0.0000747329
+[11:28:55.192330] [Accumulation] Epoch=13, Step=12/13, Window=2
+[11:28:56.896856] [LR Update] Update=98/140, LR=0.0000717101
+[11:28:58.916545] [Accumulation] Epoch=13, Step=13/13, Window=1
+[11:28:58.923783] Epoch: [13]  [12/13]  eta: 0:00:03  lr: 0.000072  loss: 27.3688 (27.4215)  time: 3.9958  data: 1.8359  max mem: 7799
+[11:28:58.923855] Epoch: [13] Total time: 0:00:51 (3.9961 s / it)
+[11:28:58.924016] Averaged stats: lr: 0.000072  loss: 27.3688 (27.4215)
+[11:28:59.011435] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:29:03.746535] [LR Update] Update=99/140, LR=0.0000687313
+[11:29:05.585337] Epoch: [14]  [ 0/13]  eta: 0:01:25  lr: 0.000069  loss: 27.3300 (27.3300)  time: 6.5733  data: 4.7350  max mem: 7799
+[11:29:09.635432] [Accumulation] Epoch=14, Step=2/13, Window=2
+[11:29:11.830500] [LR Update] Update=100/140, LR=0.0000657980
+[11:29:17.369993] [Accumulation] Epoch=14, Step=4/13, Window=2
+[11:29:19.209840] [LR Update] Update=101/140, LR=0.0000629120
+[11:29:25.199853] [Accumulation] Epoch=14, Step=6/13, Window=2
+[11:29:27.006733] [LR Update] Update=102/140, LR=0.0000600749
+[11:29:33.188750] [Accumulation] Epoch=14, Step=8/13, Window=2
+[11:29:34.957175] [LR Update] Update=103/140, LR=0.0000572883
+[11:29:43.802259] [Accumulation] Epoch=14, Step=10/13, Window=2
+[11:29:45.654520] [LR Update] Update=104/140, LR=0.0000545536
+[11:29:51.700442] [Accumulation] Epoch=14, Step=12/13, Window=2
+[11:29:53.309962] [LR Update] Update=105/140, LR=0.0000518725
+[11:29:55.183866] [Accumulation] Epoch=14, Step=13/13, Window=1
+[11:29:55.193344] Epoch: [14]  [12/13]  eta: 0:00:04  lr: 0.000052  loss: 27.3417 (27.3844)  time: 4.3211  data: 2.0636  max mem: 7799
+[11:29:55.194081] Epoch: [14] Total time: 0:00:56 (4.3217 s / it)
+[11:29:55.194283] Averaged stats: lr: 0.000052  loss: 27.3417 (27.3844)
+[11:29:55.269073] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:29:57.043998] [LR Update] Update=106/140, LR=0.0000492464
+[11:29:58.901534] Epoch: [15]  [ 0/13]  eta: 0:00:47  lr: 0.000049  loss: 27.2940 (27.2940)  time: 3.6322  data: 1.7748  max mem: 7799
+[11:30:02.678172] [Accumulation] Epoch=15, Step=2/13, Window=2
+[11:30:04.748920] [LR Update] Update=107/140, LR=0.0000466768
+[11:30:10.469630] [Accumulation] Epoch=15, Step=4/13, Window=2
+[11:30:15.293281] [LR Update] Update=108/140, LR=0.0000441651
+[11:30:21.459402] [Accumulation] Epoch=15, Step=6/13, Window=2
+[11:30:23.153463] [LR Update] Update=109/140, LR=0.0000417128
+[11:30:29.407906] [Accumulation] Epoch=15, Step=8/13, Window=2
+[11:30:31.050914] [LR Update] Update=110/140, LR=0.0000393211
+[11:30:36.711704] [Accumulation] Epoch=15, Step=10/13, Window=2
+[11:30:38.349167] [LR Update] Update=111/140, LR=0.0000369915
+[11:30:43.701536] [Accumulation] Epoch=15, Step=12/13, Window=2
+[11:30:45.569808] [LR Update] Update=112/140, LR=0.0000347252
+[11:30:50.511062] [Accumulation] Epoch=15, Step=13/13, Window=1
+[11:30:50.512991] Epoch: [15]  [12/13]  eta: 0:00:04  lr: 0.000035  loss: 27.3155 (27.3512)  time: 4.2495  data: 2.0255  max mem: 7799
+[11:30:50.513835] Epoch: [15] Total time: 0:00:55 (4.2496 s / it)
+[11:30:50.513978] Averaged stats: lr: 0.000035  loss: 27.3155 (27.3512)
+[11:30:50.606274] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:30:52.497474] [LR Update] Update=113/140, LR=0.0000325235
+[11:30:54.376202] Epoch: [16]  [ 0/13]  eta: 0:00:49  lr: 0.000033  loss: 27.2653 (27.2653)  time: 3.7693  data: 1.8911  max mem: 7799
+[11:30:58.523476] [Accumulation] Epoch=16, Step=2/13, Window=2
+[11:31:00.109290] [LR Update] Update=114/140, LR=0.0000303876
+[11:31:05.700471] [Accumulation] Epoch=16, Step=4/13, Window=2
+[11:31:07.401681] [LR Update] Update=115/140, LR=0.0000283187
+[11:31:13.290212] [Accumulation] Epoch=16, Step=6/13, Window=2
+[11:31:15.047651] [LR Update] Update=116/140, LR=0.0000263180
+[11:31:20.419373] [Accumulation] Epoch=16, Step=8/13, Window=2
+[11:31:25.278132] [LR Update] Update=117/140, LR=0.0000243866
+[11:31:31.790716] [Accumulation] Epoch=16, Step=10/13, Window=2
+[11:31:33.689855] [LR Update] Update=118/140, LR=0.0000225256
+[11:31:39.235999] [Accumulation] Epoch=16, Step=12/13, Window=2
+[11:31:41.221483] [LR Update] Update=119/140, LR=0.0000207359
+[11:31:43.315189] [Accumulation] Epoch=16, Step=13/13, Window=1
+[11:31:43.341095] Epoch: [16]  [12/13]  eta: 0:00:04  lr: 0.000021  loss: 27.3035 (27.3270)  time: 4.0562  data: 2.0663  max mem: 7799
+[11:31:43.342274] Epoch: [16] Total time: 0:00:52 (4.0566 s / it)
+[11:31:43.342483] Averaged stats: lr: 0.000021  loss: 27.3035 (27.3270)
+[11:31:43.419414] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:31:45.466985] [LR Update] Update=120/140, LR=0.0000190187
+[11:31:47.303555] Epoch: [17]  [ 0/13]  eta: 0:00:50  lr: 0.000019  loss: 27.2497 (27.2497)  time: 3.8838  data: 2.0475  max mem: 7799
+[11:31:51.558162] [Accumulation] Epoch=17, Step=2/13, Window=2
+[11:31:54.004295] [LR Update] Update=121/140, LR=0.0000173748
+[11:32:02.806290] [Accumulation] Epoch=17, Step=4/13, Window=2
+[11:32:04.907192] [LR Update] Update=122/140, LR=0.0000158052
+[11:32:10.444216] [Accumulation] Epoch=17, Step=6/13, Window=2
+[11:32:12.352017] [LR Update] Update=123/140, LR=0.0000143107
+[11:32:17.756416] [Accumulation] Epoch=17, Step=8/13, Window=2
+[11:32:19.336940] [LR Update] Update=124/140, LR=0.0000128922
+[11:32:24.780592] [Accumulation] Epoch=17, Step=10/13, Window=2
+[11:32:26.611128] [LR Update] Update=125/140, LR=0.0000115505
+[11:32:35.366476] [Accumulation] Epoch=17, Step=12/13, Window=2
+[11:32:37.391924] [LR Update] Update=126/140, LR=0.0000102863
+[11:32:39.192842] [Accumulation] Epoch=17, Step=13/13, Window=1
+[11:32:39.197658] Epoch: [17]  [12/13]  eta: 0:00:04  lr: 0.000010  loss: 27.2907 (27.3139)  time: 4.2904  data: 2.1142  max mem: 7799
+[11:32:39.197717] Epoch: [17] Total time: 0:00:55 (4.2906 s / it)
+[11:32:39.198069] Averaged stats: lr: 0.000010  loss: 27.2907 (27.3139)
+[11:32:39.302312] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:32:41.152564] [LR Update] Update=127/140, LR=0.0000091003
+[11:32:43.105422] Epoch: [18]  [ 0/13]  eta: 0:00:49  lr: 0.000009  loss: 27.2395 (27.2395)  time: 3.8028  data: 1.8502  max mem: 7799
+[11:32:47.098962] [Accumulation] Epoch=18, Step=2/13, Window=2
+[11:32:49.297255] [LR Update] Update=128/140, LR=0.0000079933
+[11:32:54.839291] [Accumulation] Epoch=18, Step=4/13, Window=2
+[11:32:57.220656] [LR Update] Update=129/140, LR=0.0000069657
+[11:33:02.999562] [Accumulation] Epoch=18, Step=6/13, Window=2
+[11:33:04.614350] [LR Update] Update=130/140, LR=0.0000060182
+[11:33:13.432930] [Accumulation] Epoch=18, Step=8/13, Window=2
+[11:33:15.258837] [LR Update] Update=131/140, LR=0.0000051513
+[11:33:20.998535] [Accumulation] Epoch=18, Step=10/13, Window=2
+[11:33:22.945414] [LR Update] Update=132/140, LR=0.0000043656
+[11:33:28.790958] [Accumulation] Epoch=18, Step=12/13, Window=2
+[11:33:30.648446] [LR Update] Update=133/140, LR=0.0000036613
+[11:33:32.616346] [Accumulation] Epoch=18, Step=13/13, Window=1
+[11:33:32.620629] Epoch: [18]  [12/13]  eta: 0:00:04  lr: 0.000004  loss: 27.2803 (27.3070)  time: 4.1012  data: 1.8872  max mem: 7799
+[11:33:32.620719] Epoch: [18] Total time: 0:00:53 (4.1014 s / it)
+[11:33:32.624576] Averaged stats: lr: 0.000004  loss: 27.2803 (27.3070)
+[11:33:32.708688] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541
+[11:33:34.627700] [LR Update] Update=134/140, LR=0.0000030390
+[11:33:36.425933] Epoch: [19]  [ 0/13]  eta: 0:00:48  lr: 0.000003  loss: 27.2350 (27.2350)  time: 3.7167  data: 1.9189  max mem: 7799
+[11:33:40.335666] [Accumulation] Epoch=19, Step=2/13, Window=2
+[11:33:45.064797] [LR Update] Update=135/140, LR=0.0000024989
+[11:33:50.927943] [Accumulation] Epoch=19, Step=4/13, Window=2
+[11:33:52.772789] [LR Update] Update=136/140, LR=0.0000020415
+[11:33:58.606697] [Accumulation] Epoch=19, Step=6/13, Window=2
+[11:34:00.696761] [LR Update] Update=137/140, LR=0.0000016668
+[11:34:06.708325] [Accumulation] Epoch=19, Step=8/13, Window=2
+[11:34:08.431385] [LR Update] Update=138/140, LR=0.0000013752
+[11:34:14.206961] [Accumulation] Epoch=19, Step=10/13, Window=2
+[11:34:16.003395] [LR Update] Update=139/140, LR=0.0000011668
+[11:34:24.839730] [Accumulation] Epoch=19, Step=12/13, Window=2
+[11:34:26.471379] [LR Update] Update=140/140, LR=0.0000010417
+[11:34:28.456383] [Accumulation] Epoch=19, Step=13/13, Window=1
+[11:34:28.460472] Epoch: [19]  [12/13]  eta: 0:00:04  lr: 0.000001  loss: 27.2756 (27.3041)  time: 4.2884  data: 2.0524  max mem: 7799
+[11:34:28.462106] Epoch: [19] Total time: 0:00:55 (4.2887 s / it)
+[11:34:28.462904] Averaged stats: lr: 0.000001  loss: 27.2756 (27.3041)
+[11:34:28.543515] Training time 0:18:43
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v6.py --single_class --classname 1 --batch_size 16 --accum_iter 2 --epochs 20 --lr 0.0003 --min_lr 0.000001 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 0 --lr_schedule_mode update --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/cable_gland --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cable_gland/20261202_111541 --savename _v6_convergence_cable_gland_20261202_111541.pkl"
+	User time (seconds): 5373.01
+	System time (seconds): 1243.61
+	Percent of CPU this job got: 583%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:53.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5026348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 50984
+	Minor (reclaiming a frame) page faults: 555567798
+	Voluntary context switches: 393415
+	Involuntary context switches: 144635
+	Swaps: 0
+	File system inputs: 227684465
+	File system outputs: 51889744
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

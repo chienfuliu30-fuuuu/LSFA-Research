@@ -1,0 +1,62 @@
+diff --git a/Adaptation/data/mvtec3d.py b/Adaptation/data/mvtec3d.py
+index a027f39..1db6a7b 100644
+--- a/Adaptation/data/mvtec3d.py
++++ b/Adaptation/data/mvtec3d.py
+@@ -8,7 +8,14 @@ from torch.utils.data import DataLoader
+ import numpy as np
+ import random
+ import torch
+-DATASETS_PATH = './dataset/mvtec3d_preprocessed'
++DATASETS_PATH = os.path.abspath(
++    os.path.expanduser(
++        os.environ.get(
++            "LSFA_DATASET_ROOT",
++            "~/workspace/datasets/mvtec3d_preprocessed"
++        )
++    )
++)
+ RGB_SIZE = 224
+ 
+ 
+diff --git a/Adaptation/fusion_pretrain.py b/Adaptation/fusion_pretrain.py
+index 5bcd8a8..53905ed 100644
+--- a/Adaptation/fusion_pretrain.py
++++ b/Adaptation/fusion_pretrain.py
+@@ -181,10 +181,20 @@ class FeatureFusionBlock(nn.Module):
+                 lossm/=count
+                 lossc += lossm*0.9
+ 
+-        global_feat1, global_feat2 = torch.cat(global_feat1, dim=0), torch.cat(global_feat2, dim=0)
+-        global_feat1, global_feat2 = self.rgb_head(global_feat1.reshape(-1, 768)), self.xyz_head(global_feat1.reshape(-1, 1152))
+-        lg = self.contrastive_loss(global_feat1.squeeze(), global_feat2.squeeze()) * 0.1
+-        lossc+=lg
++        # R1: minimum Global Contrastive Loss repair.
++        if len(global_feat1) > 0:
++
++            global_feat1 = torch.stack(global_feat1, dim=0)
++            global_feat2 = torch.stack(global_feat2, dim=0)
++
++            global_feat1 = self.rgb_head(global_feat1)
++            global_feat2 = self.xyz_head(global_feat2)
++
++            lg = self.contrastive_loss(
++                global_feat1, global_feat2
++            ) * 0.1
++
++            lossc += lg
+         xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+         for i in range(10):
+             if len(idx_class[i])!=0:
+diff --git a/Adaptation/utils/misc.py b/Adaptation/utils/misc.py
+index f40235f..be5936c 100644
+--- a/Adaptation/utils/misc.py
++++ b/Adaptation/utils/misc.py
+@@ -7,7 +7,7 @@ from pathlib import Path
+ 
+ import torch
+ import torch.distributed as dist
+-from torch._six import inf
++inf = float("inf")
+ 
+ 
+ class SmoothedValue(object):

@@ -1,0 +1,38 @@
+Trainable parameters: 24006400
+
+===== WARMUP =====
+Class labels: [0, 1, 2, 3]
+XYZ shape: (4, 3136, 1152)
+RGB shape: (4, 3137, 768)
+Expected active IFC samples: 0
+Loss: 16.79884910583496
+Finite gradient tensors: 26
+Peak allocated MiB: 13459.552734375
+Peak reserved MiB: 15054.0
+RGB queue sizes: [3136, 3136, 3136, 3136, 0, 0, 0, 0, 0, 0]
+WARMUP SUCCESS
+
+ALL R1 DENSE SMOKE TESTS PASSED
+	Command being timed: "python -u -X faulthandler stress_test_r1_dense.py --batch-size 4 --warmup-only"
+	User time (seconds): 11.85
+	System time (seconds): 3.34
+	Percent of CPU this job got: 196%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1674084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 856
+	Minor (reclaiming a frame) page faults: 822336
+	Voluntary context switches: 7578
+	Involuntary context switches: 116
+	Swaps: 0
+	File system inputs: 4122161
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

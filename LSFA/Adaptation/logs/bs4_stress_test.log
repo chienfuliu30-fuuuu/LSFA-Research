@@ -1,0 +1,83 @@
+Not using distributed mode
+[17:56:37.547357] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[17:56:37.547392] Namespace(batch_size=4,
+epochs=2,
+accum_iter=1,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.002,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='./experiments/bs4_stress_test',
+log_dir='./logs/bs4_stress_test',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=0,
+savename='_bs4_stress_test.pkl',
+distributed=False)
+[17:56:37.553764] <data.mvtec3d.MVTec3DTrainFeaturesALL object at 0x75879afba710>
+[17:56:37.553785] ./savemodel/_bs4_stress_test.pkl
+[17:56:37.553802] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x75875b702080>
+[17:56:37.554380] base lr: 1.28e-01
+[17:56:37.554392] actual lr: 2.00e-03
+[17:56:37.554396] accumulate grad iterations: 1
+[17:56:37.554399] effective batch size: 4
+[17:56:38.843270] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.002
+    maximize: False
+    weight_decay: 0.01
+)
+[17:56:38.843356] Start training for 2 epochs
+[17:56:38.843445] 
+===== BS4 STRESS TEST =====
+[17:56:38.843456] Maximum steps: 300
+[17:56:38.843471] Original loader length: 664
+[17:56:38.843805] log_dir: ./logs/bs4_stress_test
+[17:56:40.464591] Epoch: [0]  [  0/664]  eta: 0:17:55  lr: 0.000000  loss: 15.1451 (15.1451)  time: 1.6202  data: 0.6123  max mem: 13462
+[17:56:56.032450] Epoch: [0]  [ 20/664]  eta: 0:08:47  lr: 0.000060  loss: 16.1114 (15.9650)  time: 0.7783  data: 0.5829  max mem: 13650
+[17:57:14.502636] Epoch: [0]  [ 40/664]  eta: 0:09:02  lr: 0.000120  loss: 15.8897 (15.8926)  time: 0.9235  data: 0.6808  max mem: 13650
+fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+[17:57:32.764539] Epoch: [0]  [ 60/664]  eta: 0:08:53  lr: 0.000181  loss: 15.0855 (16.1086)  time: 0.9130  data: 0.6337  max mem: 19400
+[17:58:00.594957] Epoch: [0]  [ 80/664]  eta: 0:09:49  lr: 0.000241  loss: 27.8995 (19.1172)  time: 1.3915  data: 0.5990  max mem: 20476
+[17:58:30.190242] Epoch: [0]  [100/664]  eta: 0:10:21  lr: 0.000301  loss: 27.6988 (20.8268)  time: 1.4797  data: 0.6645  max mem: 20881
+[17:59:00.960390] Epoch: [0]  [120/664]  eta: 0:10:38  lr: 0.000361  loss: 27.3975 (21.9054)  time: 1.5385  data: 0.6116  max mem: 21145
+[17:59:32.562834] Epoch: [0]  [140/664]  eta: 0:10:45  lr: 0.000422  loss: 26.6826 (22.6168)  time: 1.5801  data: 0.6023  max mem: 21575
+[18:00:07.256730] Epoch: [0]  [160/664]  eta: 0:10:52  lr: 0.000482  loss: 26.7455 (23.1514)  time: 1.7346  data: 0.6183  max mem: 21575
+[18:00:43.322354] Epoch: [0]  [180/664]  eta: 0:10:53  lr: 0.000542  loss: 27.1027 (23.5993)  time: 1.8033  data: 0.6302  max mem: 21825
+[18:01:25.693613] Epoch: [0]  [200/664]  eta: 0:11:02  lr: 0.000602  loss: 27.0400 (23.9521)  time: 2.1185  data: 0.6523  max mem: 22191
+[18:02:07.449506] Epoch: [0]  [220/664]  eta: 0:11:00  lr: 0.000663  loss: 26.8994 (24.2243)  time: 2.0878  data: 0.6633  max mem: 22191
+[18:02:50.711970] Epoch: [0]  [240/664]  eta: 0:10:54  lr: 0.000723  loss: 26.5596 (24.4212)  time: 2.1631  data: 0.6557  max mem: 22191
+[18:03:33.703986] Epoch: [0]  [260/664]  eta: 0:10:42  lr: 0.000783  loss: 27.3114 (24.6301)  time: 2.1496  data: 0.6365  max mem: 22191
+[18:04:17.387416] Epoch: [0]  [280/664]  eta: 0:10:26  lr: 0.000843  loss: 26.7557 (24.7881)  time: 2.1841  data: 0.6225  max mem: 22191
+[18:04:59.430912] Epoch: [0] Total time: 0:08:20 (0.7539 s / it)
+[18:04:59.431673] Averaged stats: lr: 0.000901  loss: 27.0130 (24.9241)
+[18:04:59.440794] 
+===== STRESS TEST RESULT =====
+[18:04:59.441323] Peak allocated (MiB): 22241.8125
+[18:04:59.441907] Peak reserved (MiB): 24436.0
+[18:04:59.441940] RGB bank sizes: [60000, 60000, 60000, 60000, 60000, 60000, 60000, 60000, 60000, 60000]
+[18:04:59.441952] XYZ bank sizes: [60000, 60000, 31344, 60000, 42335, 60000, 60000, 48706, 35736, 60000]
+[18:04:59.441956] Last loss components: {'local_loss': tensor(14.8444, device='cuda:0'), 'rotation_loss': tensor(0.5640, device='cuda:0'), 'memory_loss': tensor(12.6821, device='cuda:0'), 'global_loss': tensor(0.1854, device='cuda:0'), 'memory_active_samples': 4}
+[18:04:59.470735] BS4 Stress Test: SUCCESS

@@ -1,0 +1,1606 @@
+]633;E;echo "===== OFFICIAL COMMIT =====";0588428e-6076-4cc9-9f27-891418a5946c]633;C===== OFFICIAL COMMIT =====
+a8dd6d73e01819f2a703f77d867776d1b7c035b2
+===== GIT STATUS =====
+ M ../Adaptation/data/mvtec3d.py
+ M ../Adaptation/fusion_pretrain.py
+ M ../Adaptation/utils/misc.py
+?? ../Adaptation/__pycache__/NTXentLoss.cpython-310.pyc
+?? ../Adaptation/__pycache__/engine_fusion_pretrain.cpython-310.pyc
+?? ../Adaptation/__pycache__/fusion_pretrain.cpython-310.pyc
+?? ../Adaptation/__pycache__/fusion_pretrain_r1_ifc.cpython-310.pyc
+?? ../Adaptation/__pycache__/loss.cpython-310.pyc
+?? ../Adaptation/__pycache__/randaugment.cpython-310.pyc
+?? ../Adaptation/__pycache__/stress_test_r1_dense.cpython-310.pyc
+?? ../Adaptation/__pycache__/stress_test_r1_fullbank.cpython-310.pyc
+?? ../Adaptation/__pycache__/stress_test_r1_joint.cpython-310.pyc
+?? ../Adaptation/__pycache__/stress_test_r1_joint_ifc.cpython-310.pyc
+?? ../Adaptation/__pycache__/stress_test_r1_sdpa.cpython-310.pyc
+?? ../Adaptation/__pycache__/train_r1_final.cpython-310.pyc
+?? ../Adaptation/__pycache__/verify_r1_ifc_equivalence.cpython-310.pyc
+?? ../Adaptation/__pycache__/verify_r1_sdpa_equivalence.cpython-310.pyc
+?? ../Adaptation/data/__pycache__/data_utils.cpython-310.pyc
+?? ../Adaptation/data/__pycache__/mvtec3d.cpython-310.pyc
+?? ../Adaptation/experiments/
+?? ../Adaptation/fusion_pretrain_r1_ifc.py
+?? ../Adaptation/models/__pycache__/feature_fusion.cpython-310.pyc
+?? ../Adaptation/models/__pycache__/models.cpython-310.pyc
+?? ../Adaptation/models/__pycache__/models_r1_sdpa.cpython-310.pyc
+?? ../Adaptation/models/__pycache__/pointnet2_utils.cpython-310.pyc
+?? ../Adaptation/models/models_r1_sdpa.py
+?? ../Adaptation/savemodelnew/
+?? ../Adaptation/stress_test_r1_dense.py
+?? ../Adaptation/stress_test_r1_fullbank.py
+?? ../Adaptation/stress_test_r1_joint.py
+?? ../Adaptation/stress_test_r1_joint_ifc.py
+?? ../Adaptation/stress_test_r1_sdpa.py
+?? ../Adaptation/train_r1_final.py
+?? ../Adaptation/utils/__pycache__/lr_sched.cpython-310.pyc
+?? ../Adaptation/utils/__pycache__/misc.cpython-310.pyc
+?? ../Adaptation/utils/__pycache__/mvtec3d_util.cpython-310.pyc
+?? ../Adaptation/verify_r1_ifc_equivalence.py
+?? ../Adaptation/verify_r1_sdpa_equivalence.py
+?? ../Adaptation/verify_r1_sdpa_equivalence.py.before_fp64_fix
+?? experiments/
+===== PYTHON FILES =====
+./data/mvtec3d.py
+./engine_fusion_pretrain.py
+./feature_extractors/dino_features.py
+./feature_extractors/dino_pointmae_features.py
+./feature_extractors/dino_pointmae_features_double_lib.py
+./feature_extractors/dino_pointmae_features_fusion.py
+./feature_extractors/dino_pointmae_features_triple_lib.py
+./feature_extractors/features_dino.py
+./feature_extractors/features_dino_fusion.py
+./feature_extractors/features_double_lib.py
+./feature_extractors/features_triple_lib.py
+./feature_extractors/pointmae_features.py
+./fusion_pretrain.py
+./m3dm_runner.py
+./main.py
+./models/feature_fusion.py
+./models/models.py
+./models/pointnet2_utils.py
+./reformat/configs/point.py
+./reformat/data/mvtec3d.py
+./reformat/main.py
+./reformat/mvtec3d.py
+./reformat/rmain.py
+./reformat/show.py
+./utils/au_pro_util.py
+./utils/lr_sched.py
+./utils/misc.py
+./utils/mvtec3d_util.py
+./utils/preprocessing.py
+./utils/utils.py
+
+===== main.py =====
+     1	import argparse
+     2	
+     3	import pandas as pd
+     4	
+     5	from data.mvtec3d import mvtec3d_classes
+     6	from m3dm_runner import M3DM
+     7	
+     8	
+     9	def run_3d_ads(args):
+    10	    
+    11	    classes = mvtec3d_classes()
+    12	    METHOD_NAMES = [args.method_name]
+    13	    allclass = [
+    14	        "bagel",
+    15	        "cable_gland",
+    16	        "carrot",
+    17	        "cookie",
+    18	        "dowel",
+    19	        "foam",
+    20	        "peach",
+    21	        "potato",
+    22	        "rope",
+    23	        "tire",
+    24	    ]
+    25	    classes = [allclass[args.classname]]
+    26	    image_rocaucs_df = pd.DataFrame(METHOD_NAMES, columns=['Method'])
+    27	    pixel_rocaucs_df = pd.DataFrame(METHOD_NAMES, columns=['Method'])
+    28	    au_pros_df = pd.DataFrame(METHOD_NAMES, columns=['Method'])
+    29	    for cls in classes:
+    30	        model = M3DM(args)
+    31	        model.fit(cls)
+    32	        image_rocaucs, pixel_rocaucs, au_pros = model.evaluate(cls)
+    33	        image_rocaucs_df[cls.title()] = image_rocaucs_df['Method'].map(image_rocaucs)
+    34	        pixel_rocaucs_df[cls.title()] = pixel_rocaucs_df['Method'].map(pixel_rocaucs)
+    35	        au_pros_df[cls.title()] = au_pros_df['Method'].map(au_pros)
+    36	
+    37	        print(f"\nFinished running on class {cls}")
+    38	        print("################################################################################\n\n")
+    39	
+    40	    image_rocaucs_df['Mean'] = round(image_rocaucs_df.iloc[:, 1:].mean(axis=1), 3)
+    41	    pixel_rocaucs_df['Mean'] = round(pixel_rocaucs_df.iloc[:, 1:].mean(axis=1), 3)
+    42	    au_pros_df['Mean'] = round(au_pros_df.iloc[:, 1:].mean(axis=1), 3)
+    43	
+    44	    print("\n\n################################################################################")
+    45	    print("############################# Image ROCAUC Results #############################")
+    46	    print("################################################################################\n")
+    47	    print(image_rocaucs_df.to_markdown(index=False))
+    48	
+    49	    print("\n\n################################################################################")
+    50	    print("############################# Pixel ROCAUC Results #############################")
+    51	    print("################################################################################\n")
+    52	    print(pixel_rocaucs_df.to_markdown(index=False))
+    53	
+    54	    print("\n\n##########################################################################")
+    55	    print("############################# AU PRO Results #############################")
+    56	    print("##########################################################################\n")
+    57	    print(au_pros_df.to_markdown(index=False))
+    58	
+    59	    with open("results/image_rocauc_results.md", "w") as tf:
+    60	        tf.write(image_rocaucs_df.to_markdown(index=False))
+    61	    with open("results/pixel_rocauc_results.md", "w") as tf:
+    62	        tf.write(pixel_rocaucs_df.to_markdown(index=False))
+    63	    with open("results/aupro_results.md", "w") as tf:
+    64	        tf.write(au_pros_df.to_markdown(index=False))
+    65	
+    66	
+    67	if __name__ == '__main__':
+    68	    parser = argparse.ArgumentParser(description='Process some integers.')
+    69	
+    70	    parser.add_argument('--method_name', default='Point_MAE', type=str,
+    71	                        choices=['DINO', 'Point_MAE', 'DINO+Point_MAE+cat', 'Fusion', 'DINO+Point_MAE',
+    72	                                 'DINO+Point_MAE+Fusion'],
+    73	                        help='Anomaly detection modal name.')
+    74	    parser.add_argument('--max_sample', default=400, type=int,
+    75	                        help='Max sample number.')
+    76	    parser.add_argument('--memory_bank', default='single', type=str,
+    77	                        choices=["multiple", "single"],
+    78	                        help='memory bank mode: "multiple", "single".')
+    79	    parser.add_argument('--rgb_backbone_name', default='vit_base_patch8_224_dino', type=str,
+    80	                        choices=['vit_base_patch8_224_dino', 'vit_base_patch8_224', 'vit_base_patch8_224_in21k',
+    81	                                 'vit_small_patch8_224_dino'],
+    82	                        help='Timm checkpoints name of RGB backbone.')
+    83	    parser.add_argument('--xyz_backbone_name', default='Point_MAE', type=str, choices=['Point_MAE', 'Point_Bert'],
+    84	                        help='Checkpoints name of RGB backbone[Point_MAE, Point_Bert].')
+    85	    parser.add_argument('--fusion_module_path', default='checkpoints/checkpoint-0.pth', type=str,
+    86	                        help='Checkpoints for fusion module.')
+    87	    parser.add_argument('--save_feature', default=False, type=bool,
+    88	                        help='Save feature for training fusion block.')
+    89	    parser.add_argument('--group_size', default=128, type=int,
+    90	                        help='Point group size of Point Transformer.')
+    91	    parser.add_argument('--num_group', default=1024, type=int,
+    92	                        help='Point groups number of Point Transformer.')
+    93	    parser.add_argument('--classname', default=0, type=int,
+    94	                        help='Point groups number of Point Transformer.')
+    95	    parser.add_argument('--epoch', default=0, type=int,
+    96	                        help='Point groups number of Point Transformer.')
+    97	    parser.add_argument('--caption', default='no caption', type=str,
+    98	                        help='Point groups number of Point Transformer.') 
+    99	    parser.add_argument('--weightpath', default='no caption', type=str,
+   100	                        help='Point groups number of Point Transformer.')        
+   101	    parser.add_argument('--modality', default='xyz', type=str,
+   102	                        help='Point groups number of Point Transformer.')    
+   103	    parser.add_argument('--accfile', default='./results/acc.txt', type=str,
+   104	                        help='File for accuracy input.')       
+   105	    args = parser.parse_args()
+   106	
+   107	    run_3d_ads(args)
+
+===== m3dm_runner.py =====
+     1	import torch
+     2	from tqdm import tqdm
+     3	
+     4	from data.mvtec3d import get_data_loader
+     5	from feature_extractors.dino_features import RGBFeatures
+     6	from feature_extractors.dino_pointmae_features import RGBPointFeatures
+     7	from feature_extractors.dino_pointmae_features_double_lib import DoubleRGBPointFeatures
+     8	from feature_extractors.dino_pointmae_features_fusion import FusionFeatures
+     9	from feature_extractors.dino_pointmae_features_triple_lib import TripleFeatures
+    10	from feature_extractors.pointmae_features import PointFeatures
+    11	
+    12	
+    13	class M3DM():
+    14	    def __init__(self, args, image_size=224):
+    15	        self.args = args
+    16	        self.image_size = image_size
+    17	        self.count = args.max_sample
+    18	        if args.method_name == 'DINO':
+    19	            self.methods = {
+    20	                "DINO": RGBFeatures(args),
+    21	            }
+    22	        elif args.method_name == 'Point_MAE':
+    23	            self.methods = {
+    24	                "Point_MAE": PointFeatures(args),
+    25	            }
+    26	        elif args.method_name == 'DINO+Point_MAE+cat':
+    27	            self.methods = {
+    28	                "DINO+Point_MAE+cat": RGBPointFeatures(args),
+    29	            }
+    30	        elif args.method_name == 'Fusion':
+    31	            self.methods = {
+    32	                "Fusion": FusionFeatures(args),
+    33	            }
+    34	        elif args.method_name == 'DINO+Point_MAE':
+    35	            self.methods = {
+    36	                "DINO+Point_MAE": DoubleRGBPointFeatures(args),
+    37	            }
+    38	        elif args.method_name == 'DINO+Point_MAE+Fusion':
+    39	            self.methods = {
+    40	                "DINO+Point_MAE+Fusion": TripleFeatures(args),
+    41	            }
+    42	
+    43	    def fit(self, class_name):
+    44	        train_loader = get_data_loader("train", class_name=class_name, img_size=self.image_size)
+    45	
+    46	        flag = 0
+    47	        for sample, _ in tqdm(train_loader, desc=f'Extracting train features for class {class_name}'):
+    48	            for method in self.methods.values():
+    49	                if self.args.save_feature:
+    50	                    method.add_sample_to_mem_bank(sample, class_name=class_name)
+    51	                else:
+    52	                    method.add_sample_to_mem_bank(sample)
+    53	                flag += 1
+    54	            if flag > self.count:
+    55	                flag = 0
+    56	                break
+    57	
+    58	        for method_name, method in self.methods.items():
+    59	            print(f'\n\nRunning coreset for {method_name} on class {class_name}...')
+    60	            method.run_coreset()
+    61	
+    62	        if self.args.memory_bank == 'multiple':
+    63	            flag = 0
+    64	            for sample, _ in tqdm(train_loader, desc=f'Extracting training set score for class {class_name}'):
+    65	                for method_name, method in self.methods.items():
+    66	                    print(f'\n\nRunning late fusion for {method_name} on class {class_name}...')
+    67	                    method.add_sample_to_late_fusion_mem_bank(sample)
+    68	                    flag += 1
+    69	                if flag > self.count:
+    70	                    flag = 0
+    71	                    break
+    72	
+    73	            for method_name, method in self.methods.items():
+    74	                print(f'\n\nTraining Dicision Layer Fusion for {method_name} on class {class_name}...')
+    75	                method.run_late_fusion()
+    76	
+    77	    def evaluate(self, class_name):
+    78	        image_rocaucs = dict()
+    79	        pixel_rocaucs = dict()
+    80	        au_pros = dict()
+    81	        test_loader = get_data_loader("test", class_name=class_name, img_size=self.image_size)
+    82	        path_list = []
+    83	        with torch.no_grad():
+    84	            for sample, mask, label, rgb_path in tqdm(test_loader,
+    85	                                                      desc=f'Extracting test features for class {class_name}'):
+    86	                for method in self.methods.values():
+    87	                    method.predict(sample, mask, label)
+    88	                    path_list.append(rgb_path)
+    89	
+    90	        for method_name, method in self.methods.items():
+    91	            method.calculate_metrics()
+    92	            image_rocaucs[method_name] = round(method.image_rocauc, 3)
+    93	            pixel_rocaucs[method_name] = round(method.pixel_rocauc, 3)
+    94	            au_pros[method_name] = round(method.au_pro, 3)
+    95	            print(
+    96	                f'Class: {class_name}, {method_name} Image ROCAUC: {image_rocaucs[method_name]:.3f}, {method_name} Pixel ROCAUC: {pixel_rocaucs[method_name]:.3f}, {method_name} AU-PRO: {au_pros[method_name]:.3f}')
+    97	            method.save_prediction_maps('./pred_maps', path_list)
+    98	
+    99	        return image_rocaucs, pixel_rocaucs, au_pros
+
+===== data/mvtec3d.py =====
+     1	import glob
+     2	import os
+     3	
+     4	import numpy as np
+     5	from PIL import Image
+     6	from torch.utils.data import DataLoader
+     7	from torch.utils.data import Dataset
+     8	from torchvision import transforms
+     9	
+    10	from utils.mvtec3d_util import *
+    11	
+    12	DATASETS_PATH = './dataset/mvtec3d_preprocessed'
+    13	RGB_SIZE = 224
+    14	
+    15	from torchvision.transforms.functional import rotate
+    16	
+    17	def mvtec3d_classes():
+    18	    return [
+    19	        "bagel",
+    20	        "cable_gland",
+    21	        "carrot",
+    22	        "cookie",
+    23	        "dowel",
+    24	        "foam",
+    25	        "peach",
+    26	        "potato",
+    27	        "rope",
+    28	        "tire",
+    29	    ]
+    30	
+    31	
+    32	class MVTec3D(Dataset):
+    33	
+    34	    def __init__(self, split, class_name, img_size):
+    35	        self.IMAGENET_MEAN = [0.485, 0.456, 0.406]
+    36	        self.IMAGENET_STD = [0.229, 0.224, 0.225]
+    37	        self.cls = class_name
+    38	        self.size = img_size
+    39	        self.img_path = os.path.join(DATASETS_PATH, self.cls, split)
+    40	        self.rgb_transform = transforms.Compose(
+    41	            [transforms.Resize((RGB_SIZE, RGB_SIZE), interpolation=transforms.InterpolationMode.BICUBIC),
+    42	             transforms.ToTensor(),
+    43	             transforms.Normalize(mean=self.IMAGENET_MEAN, std=self.IMAGENET_STD)])
+    44	
+    45	
+    46	class MVTec3DPreTrainTensor(Dataset):
+    47	    def __init__(self, root_path):
+    48	        super().__init__()
+    49	        self.root_path = root_path
+    50	        self.tensor_paths = os.listdir(self.root_path)
+    51	
+    52	    def __len__(self):
+    53	        return len(self.tensor_paths)
+    54	
+    55	    def __getitem__(self, idx):
+    56	        tensor_path = self.tensor_paths[idx]
+    57	
+    58	        tensor = torch.load(os.path.join(self.root_path, tensor_path))
+    59	
+    60	        label = 0
+    61	
+    62	        return tensor, label
+    63	
+    64	
+    65	class MVTec3DTrain(MVTec3D):
+    66	    def __init__(self, class_name, img_size):
+    67	        super().__init__(split="train", class_name=class_name, img_size=img_size)
+    68	        self.img_paths, self.labels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+    69	
+    70	    def load_dataset(self):
+    71	        img_tot_paths = []
+    72	        tot_labels = []
+    73	        rgb_paths = glob.glob(os.path.join(self.img_path, 'good', 'rgb') + "/*.png")
+    74	        tiff_paths = glob.glob(os.path.join(self.img_path, 'good', 'xyz') + "/*.tiff")
+    75	        rgb_paths.sort()
+    76	        tiff_paths.sort()
+    77	        sample_paths = list(zip(rgb_paths, tiff_paths))
+    78	        img_tot_paths.extend(sample_paths)
+    79	        tot_labels.extend([0] * len(sample_paths))
+    80	        return img_tot_paths, tot_labels
+    81	
+    82	    def __len__(self):
+    83	        return len(self.img_paths)
+    84	
+    85	    def __getitem__(self, idx):
+    86	        img_path, label = self.img_paths[idx], self.labels[idx]
+    87	        rgb_path = img_path[0]
+    88	        tiff_path = img_path[1]
+    89	        img = Image.open(rgb_path).convert('RGB')
+    90	
+    91	        img = self.rgb_transform(img)
+    92	        organized_pc = read_tiff_organized_pc(tiff_path)
+    93	        
+    94	        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+    95	        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+    96	        resized_organized_pc = resize_organized_pc(organized_pc)
+    97	
+    98	        img_rotate = torch.rot90(img, k=-1, dims=[1,2])
+    99	        resized_organized_pc_rotate = torch.rot90(resized_organized_pc, k=-1, dims=[1,2])
+   100	
+   101	
+   102	
+   103	        
+   104	        path_img = rgb_path.replace('.png', 'rgb.pt')
+   105	        path_point = tiff_path.replace('.tiff', 'point.pt')
+   106	        path_point = path_point.replace('.', 'full.')
+   107	        path_point = path_point.replace('.pt', '.pth')
+   108	        point_savedict = torch.load(path_point,map_location ='cpu')
+   109	
+   110	
+   111	        xyz_feat = point_savedict['xyz_feat']
+   112	        center = point_savedict['center']
+   113	        neighbor_idx = point_savedict['neighbor_idx']
+   114	        nonzero_indices = point_savedict['nonzero_indices']
+   115	        unorganized_pc_no_zeros = point_savedict['unorganized_pc_no_zeros']
+   116	        center_idx = point_savedict['center_idx']
+   117	        rgb_patch = point_savedict['rgb_patch'][1:]
+   118	        interpolated_pc = point_savedict['interpolated_pc']
+   119	
+   120	
+   121	        return (img, resized_organized_pc, resized_depth_map_3channel, img_rotate, resized_organized_pc_rotate, \
+   122	            (xyz_feat,center,neighbor_idx,nonzero_indices,unorganized_pc_no_zeros,center_idx, rgb_patch, interpolated_pc), rgb_path.replace('.png', 'rgb.pt'),tiff_path.replace('.tiff', 'point.pt')), label
+   123	
+   124	
+   125	class MVTec3DTest(MVTec3D):
+   126	    def __init__(self, class_name, img_size):
+   127	        super().__init__(split="test", class_name=class_name, img_size=img_size)
+   128	        self.gt_transform = transforms.Compose([
+   129	            transforms.Resize((RGB_SIZE, RGB_SIZE), interpolation=transforms.InterpolationMode.NEAREST),
+   130	            transforms.ToTensor()])
+   131	        self.img_paths, self.gt_paths, self.labels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+   132	
+   133	    def load_dataset(self):
+   134	        img_tot_paths = []
+   135	        gt_tot_paths = []
+   136	        tot_labels = []
+   137	        defect_types = os.listdir(self.img_path)
+   138	
+   139	        for defect_type in defect_types:
+   140	            if defect_type == 'good':
+   141	                rgb_paths = glob.glob(os.path.join(self.img_path, defect_type, 'rgb') + "/*.png")
+   142	                tiff_paths = glob.glob(os.path.join(self.img_path, defect_type, 'xyz') + "/*.tiff")
+   143	                rgb_paths.sort()
+   144	                tiff_paths.sort()
+   145	                sample_paths = list(zip(rgb_paths, tiff_paths))
+   146	                img_tot_paths.extend(sample_paths)
+   147	                gt_tot_paths.extend([0] * len(sample_paths))
+   148	                tot_labels.extend([0] * len(sample_paths))
+   149	            else:
+   150	                rgb_paths = glob.glob(os.path.join(self.img_path, defect_type, 'rgb') + "/*.png")
+   151	                tiff_paths = glob.glob(os.path.join(self.img_path, defect_type, 'xyz') + "/*.tiff")
+   152	                gt_paths = glob.glob(os.path.join(self.img_path, defect_type, 'gt') + "/*.png")
+   153	                rgb_paths.sort()
+   154	                tiff_paths.sort()
+   155	                gt_paths.sort()
+   156	                sample_paths = list(zip(rgb_paths, tiff_paths))
+   157	
+   158	                img_tot_paths.extend(sample_paths)
+   159	                gt_tot_paths.extend(gt_paths)
+   160	                tot_labels.extend([1] * len(sample_paths))
+   161	
+   162	        assert len(img_tot_paths) == len(gt_tot_paths), "Something wrong with test and ground truth pair!"
+   163	
+   164	        return img_tot_paths, gt_tot_paths, tot_labels
+   165	
+   166	    def __len__(self):
+   167	        return len(self.img_paths)
+   168	
+   169	    def __getitem__(self, idx):
+   170	        img_path, gt, label = self.img_paths[idx], self.gt_paths[idx], self.labels[idx]
+   171	        rgb_path = img_path[0]
+   172	        tiff_path = img_path[1]
+   173	        img_original = Image.open(rgb_path).convert('RGB')
+   174	        img = self.rgb_transform(img_original)
+   175	
+   176	        organized_pc = read_tiff_organized_pc(tiff_path)
+   177	        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+   178	        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+   179	        resized_organized_pc = resize_organized_pc(organized_pc)
+   180	
+   181	        if gt == 0:
+   182	            gt = torch.zeros(
+   183	                [1, resized_depth_map_3channel.size()[-2], resized_depth_map_3channel.size()[-2]])
+   184	        else:
+   185	            gt = Image.open(gt).convert('L')
+   186	            gt = self.gt_transform(gt)
+   187	            gt = torch.where(gt > 0.5, 1., .0)
+   188	
+   189	        path_img = rgb_path.replace('.png', 'rgb.pt')
+   190	        path_point = tiff_path.replace('.tiff', 'point.pt')
+   191	        path_point = path_point.replace('.', 'full.')
+   192	        path_point = path_point.replace('.pt', '.pth')
+   193	        point_savedict = torch.load(path_point,map_location ='cpu')
+   194	
+   195	
+   196	        xyz_feat = point_savedict['xyz_feat']
+   197	        center = point_savedict['center']
+   198	        neighbor_idx = point_savedict['neighbor_idx']
+   199	        nonzero_indices = point_savedict['nonzero_indices']
+   200	        unorganized_pc_no_zeros = point_savedict['unorganized_pc_no_zeros']
+   201	        center_idx = point_savedict['center_idx']
+   202	        rgb_patch = point_savedict['rgb_patch'][1:]
+   203	        interpolated_pc = point_savedict['interpolated_pc']
+   204	
+   205	
+   206	        return (img, resized_organized_pc, resized_depth_map_3channel, (xyz_feat,center,neighbor_idx,nonzero_indices,unorganized_pc_no_zeros,center_idx, rgb_patch, interpolated_pc), img_path[0].replace('.png', 'rgb.pt'), img_path[1].replace('.tiff', 'point.pt')), gt[:1], label, rgb_path
+   207	
+   208	
+   209	def get_data_loader(split, class_name, img_size):
+   210	    if split in ['train']:
+   211	        dataset = MVTec3DTrain(class_name=class_name, img_size=img_size)
+   212	    elif split in ['test']:
+   213	        dataset = MVTec3DTest(class_name=class_name, img_size=img_size)
+   214	
+   215	    data_loader = DataLoader(dataset=dataset, batch_size=1, shuffle=False, num_workers=1, drop_last=False,
+   216	                             pin_memory=True)
+   217	    return data_loader
+
+===== models/models.py =====
+     1	import timm
+     2	import torch
+     3	import torch.nn as nn
+     4	from knn_cuda import KNN
+     5	from pointnet2_ops import pointnet2_utils
+     6	from timm.models.layers import DropPath
+     7	class Model_Recon(torch.nn.Module):
+     8	      def __init__(self, device):
+     9	          super().__init__()
+    10	          self.device = device
+    11	          #model_base = timm.create_model(model_name='vit_base_patch8_224_dino', pretrained=True, drop_path_rate=0)
+    12	          self.model_rgb = nn.Sequential(nn.LayerNorm(768), Block(768, 12), Block(768, 12))#nn.Sequential(nn.LayerNorm(768), Block(768, 12), Block(768, 12))
+    13	          self.model_point = nn.Sequential(nn.LayerNorm(1152), Block(1152, 12), Block(1152, 12))
+    14	
+    15	
+    16	      def forward(self, img_feats, point_feats):
+    17	          img_feats = self.model_rgb(img_feats)
+    18	          point_feats = self.model_point(point_feats)
+    19	          return img_feats, point_feats
+    20	
+    21	class Mlp(nn.Module):
+    22	    def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
+    23	        super().__init__()
+    24	        out_features = out_features or in_features
+    25	        hidden_features = hidden_features or in_features
+    26	        self.fc1 = nn.Linear(in_features, hidden_features)
+    27	        self.act = act_layer()
+    28	        self.fc2 = nn.Linear(hidden_features, out_features)
+    29	        self.drop = nn.Dropout(drop)
+    30	
+    31	    def forward(self, x):
+    32	        x = self.fc1(x)
+    33	        x = self.act(x)
+    34	        x = self.drop(x)
+    35	        x = self.fc2(x)
+    36	        x = self.drop(x)
+    37	        return x
+    38	
+    39	class FeatureFusionBlock(nn.Module):
+    40	    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+    41	        super().__init__()
+    42	
+    43	        self.xyz_dim = xyz_dim
+    44	        self.rgb_dim = rgb_dim
+    45	
+    46	        self.xyz_norm = nn.LayerNorm(xyz_dim)
+    47	        self.xyz_mlp = Mlp(in_features=xyz_dim, hidden_features=int(xyz_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+    48	
+    49	        self.rgb_norm = nn.LayerNorm(rgb_dim)
+    50	        self.rgb_mlp = Mlp(in_features=rgb_dim, hidden_features=int(rgb_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+    51	
+    52	        self.rgb_head = nn.Linear(rgb_dim, 512)
+    53	        self.xyz_head = nn.Linear(xyz_dim, 512)
+    54	        
+    55	        self.T = 1
+    56	
+    57	    def feature_fusion(self, xyz_feature, rgb_feature):
+    58	
+    59	        xyz_feature  = self.xyz_mlp(self.xyz_norm(xyz_feature))
+    60	        rgb_feature  = self.rgb_mlp(self.rgb_norm(rgb_feature))
+    61	
+    62	        feature = rgb_feature#torch.cat([xyz_feature, rgb_feature], dim=2)
+    63	
+    64	        return feature
+    65	from models.pointnet2_utils import interpolating_points
+    66	class Model(torch.nn.Module):
+    67	
+    68	    def __init__(self, device, rgb_backbone_name='vit_base_patch8_224_dino', out_indices=None, checkpoint_path='',
+    69	                 pool_last=False, xyz_backbone_name='Point_MAE', group_size=128, num_group=1024, classname = 'bagel'):
+    70	        super().__init__()
+    71	        # 'vit_base_patch8_224_dino'
+    72	        # Determine if to output features.
+    73	        self.device = device
+    74	
+    75	        kwargs = {'features_only': True if out_indices else False}
+    76	        if out_indices:
+    77	            kwargs.update({'out_indices': out_indices})
+    78	
+    79	        ## RGB backbone
+    80	        self.rgb_backbone = timm.create_model(model_name=rgb_backbone_name, pretrained=True,
+    81	                                              checkpoint_path=checkpoint_path,
+    82	                                              **kwargs)
+    83	        if xyz_backbone_name == 'Point_MAE':
+    84	            self.xyz_backbone = PointTransformer(group_size=group_size, num_group=num_group)
+    85	            self.xyz_backbone.load_model_from_ckpt("checkpoints/pointmae_pretrain.pth")
+    86	        elif xyz_backbone_name == 'Point_Bert':
+    87	            self.xyz_backbone = PointTransformer(group_size=group_size, num_group=num_group, encoder_dims=256)
+    88	            self.xyz_backbone.load_model_from_pb_ckpt("checkpoints/Point-BERT.pth")
+    89	        
+    90	        newdict = torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrain/savemodel/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewv'+classname+'.pkl')
+    91	        parm = {}
+    92	        for key in newdict.keys():
+    93	            if key.startswith("point_encoder."):
+    94	               parm[key.replace('point_encoder.', '')] = newdict[key]
+    95	        msg = self.xyz_backbone.load_state_dict(parm, strict=False)
+    96	        print("point:", msg)
+    97	        self.pool = torch.nn.AdaptiveAvgPool2d((56, 56))
+    98	        self.rgb_backbone = self.rgb_backbone.cuda()
+    99	        self.xyz_backbone = self.xyz_backbone.cuda()
+   100	
+   101	
+   102	
+   103	    def forward_rgb_features(self, x):
+   104	        x = self.rgb_backbone.patch_embed(x)
+   105	        x = self.rgb_backbone._pos_embed(x)
+   106	        x = self.rgb_backbone.norm_pre(x)
+   107	        if self.rgb_backbone.grad_checkpointing and not torch.jit.is_scripting():
+   108	            x = checkpoint_seq(self.blocks, x)
+   109	        else:
+   110	            x = self.rgb_backbone.blocks(x)
+   111	        x = self.rgb_backbone.norm(x)
+   112	
+   113	        feat = x[:, 1:].permute(0, 2, 1).view(1, -1, 28, 28)
+   114	        feat = self.pool(feat)
+   115	        return feat
+   116	    def forward_rgb_resnet50(self, x):
+   117	        x = self.rgb_backbone.conv1(x)
+   118	        x = self.rgb_backbone.bn1(x)
+   119	        x = self.rgb_backbone.act1(x)
+   120	        x = self.rgb_backbone.maxpool(x)
+   121	        x = self.rgb_backbone.layer1(x)
+   122	        x = self.rgb_backbone.layer2(x)
+   123	        x = self.rgb_backbone.layer3(x)
+   124	        x = self.rgb_backbone.layer4(x)        
+   125	        return x
+   126	    def forward(self, rgb, xyz):
+   127	        self.rgb_backbone.eval()
+   128	        rgb_features = self.forward_rgb_features(rgb)
+   129	        self.xyz_backbone.eval()
+   130	        xyz_features, center, ori_idx, center_idx = self.xyz_backbone(xyz)
+   131	        return rgb_features, xyz_features, center, ori_idx, center_idx
+   132	
+   133	
+   134	def fps(data, number):  # Group
+   135	    '''
+   136	        data B N 3
+   137	        number int
+   138	    '''
+   139	    fps_idx = pointnet2_utils.furthest_point_sample(data, number)
+   140	    fps_data = pointnet2_utils.gather_operation(data.transpose(1, 2).contiguous(), fps_idx).transpose(1, 2).contiguous()
+   141	    return fps_data, fps_idx
+   142	
+   143	
+   144	class Group(nn.Module):  # PointTransformer
+   145	    def __init__(self, num_group, group_size):
+   146	        super().__init__()
+   147	        self.num_group = num_group
+   148	        self.group_size = group_size
+   149	        self.knn = KNN(k=self.group_size, transpose_mode=True)
+   150	
+   151	    def forward(self, xyz):
+   152	        '''
+   153	            input: B N 3
+   154	            ---------------------------
+   155	            output: B G M 3
+   156	            center : B G 3
+   157	        '''
+   158	        batch_size, num_points, _ = xyz.shape
+   159	        # fps the centers out
+   160	        center, center_idx = fps(xyz.contiguous(), self.num_group)  # B G 3
+   161	        # knn to get the neighborhood
+   162	        _, idx = self.knn(xyz, center)  # B G M
+   163	        assert idx.size(1) == self.num_group
+   164	        assert idx.size(2) == self.group_size
+   165	        ori_idx = idx
+   166	        idx_base = torch.arange(0, batch_size, device=xyz.device).view(-1, 1, 1) * num_points
+   167	        idx = idx + idx_base
+   168	        idx = idx.view(-1)
+   169	        neighborhood = xyz.reshape(batch_size * num_points, -1)[idx, :]
+   170	        neighborhood = neighborhood.reshape(batch_size, self.num_group, self.group_size, 3).contiguous()
+   171	        # normalize
+   172	        neighborhood = neighborhood - center.unsqueeze(2)
+   173	        return neighborhood, center, ori_idx, center_idx
+   174	
+   175	
+   176	class Encoder(nn.Module):  # PointTransformer
+   177	    def __init__(self, encoder_channel):
+   178	        super().__init__()
+   179	        self.encoder_channel = encoder_channel
+   180	        self.first_conv = nn.Sequential(
+   181	            nn.Conv1d(3, 128, 1),
+   182	            nn.BatchNorm1d(128),
+   183	            nn.ReLU(inplace=True),
+   184	            nn.Conv1d(128, 256, 1)
+   185	        )
+   186	        self.second_conv = nn.Sequential(
+   187	            nn.Conv1d(512, 512, 1),
+   188	            nn.BatchNorm1d(512),
+   189	            nn.ReLU(inplace=True),
+   190	            nn.Conv1d(512, self.encoder_channel, 1)
+   191	        )
+   192	
+   193	    def forward(self, point_groups):
+   194	        '''
+   195	            point_groups : B G N 3
+   196	            -----------------
+   197	            feature_global : B G C
+   198	        '''
+   199	        bs, g, n, _ = point_groups.shape
+   200	        point_groups = point_groups.reshape(bs * g, n, 3)   # BGxGsx3
+   201	        # encoder
+   202	        feature = self.first_conv(point_groups.transpose(2, 1))
+   203	        feature_global = torch.max(feature, dim=2, keepdim=True)[0]
+   204	        feature = torch.cat([feature_global.expand(-1, -1, n), feature], dim=1)
+   205	        feature = self.second_conv(feature)
+   206	        feature_global = torch.max(feature, dim=2, keepdim=False)[0]
+   207	        return feature_global.reshape(bs, g, self.encoder_channel)
+   208	
+   209	
+   210	class Mlp(nn.Module):  # Block, FeatureFusionBlock
+   211	    def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
+   212	        super().__init__()
+   213	        out_features = out_features or in_features
+   214	        hidden_features = hidden_features or in_features
+   215	        self.fc1 = nn.Linear(in_features, hidden_features)
+   216	        self.act = act_layer()
+   217	        self.fc2 = nn.Linear(hidden_features, out_features)
+   218	        self.drop = nn.Dropout(drop)
+   219	
+   220	    def forward(self, x):
+   221	        x = self.fc1(x)
+   222	        x = self.act(x)
+   223	        x = self.drop(x)
+   224	        x = self.fc2(x)
+   225	        x = self.drop(x)
+   226	        return x
+   227	
+   228	
+   229	class Attention(nn.Module):  # Block
+   230	    def __init__(self, dim, num_heads=8, qkv_bias=False, qk_scale=None, attn_drop=0., proj_drop=0.):
+   231	        super().__init__()
+   232	        self.num_heads = num_heads
+   233	        head_dim = dim // num_heads
+   234	        # NOTE scale factor was wrong in my original version, can set manually to be compat with prev weights
+   235	        self.scale = qk_scale or head_dim ** -0.5
+   236	
+   237	        self.qkv = nn.Linear(dim, dim * 3, bias=qkv_bias)
+   238	        self.attn_drop = nn.Dropout(attn_drop)
+   239	        self.proj = nn.Linear(dim, dim)
+   240	        self.proj_drop = nn.Dropout(proj_drop)
+   241	
+   242	    def forward(self, x):
+   243	        B, N, C = x.shape
+   244	        qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads).permute(2, 0, 3, 1, 4)
+   245	        q, k, v = qkv[0], qkv[1], qkv[2]  # make torchscript happy (cannot use tensor as tuple)
+   246	
+   247	        attn = (q * self.scale) @ k.transpose(-2, -1)
+   248	        attn = attn.softmax(dim=-1)
+   249	        attn = self.attn_drop(attn)
+   250	
+   251	        x = (attn @ v).transpose(1, 2).reshape(B, N, C)
+   252	        x = self.proj(x)
+   253	        x = self.proj_drop(x)
+   254	        return x
+   255	
+   256	
+   257	class Block(nn.Module):  # TransformerEncoder
+   258	    def __init__(self, dim, num_heads, mlp_ratio=4., qkv_bias=False, qk_scale=None, drop=0., attn_drop=0.,
+   259	                 drop_path=0., act_layer=nn.GELU, norm_layer=nn.LayerNorm):
+   260	        super().__init__()
+   261	        self.norm1 = norm_layer(dim)
+   262	        self.drop_path = DropPath(drop_path) if drop_path > 0. else nn.Identity()
+   263	        self.norm2 = norm_layer(dim)
+   264	        mlp_hidden_dim = int(dim * mlp_ratio)
+   265	        self.mlp = Mlp(in_features=dim, hidden_features=mlp_hidden_dim, act_layer=act_layer, drop=drop)
+   266	
+   267	        self.attn = Attention(
+   268	            dim, num_heads=num_heads, qkv_bias=qkv_bias, qk_scale=qk_scale, attn_drop=attn_drop, proj_drop=drop)
+   269	
+   270	    def forward(self, x):
+   271	        x = x + self.drop_path(self.attn(self.norm1(x)))
+   272	        x = x + self.drop_path(self.mlp(self.norm2(x)))
+   273	        return x
+   274	
+   275	
+   276	class TransformerEncoder(nn.Module):  # PointTransformer
+   277	    """ Transformer Encoder without hierarchical structure
+   278	    """
+   279	
+   280	    def __init__(self, embed_dim=768, depth=4, num_heads=12, mlp_ratio=4., qkv_bias=False, qk_scale=None,
+   281	                 drop_rate=0., attn_drop_rate=0., drop_path_rate=0.):
+   282	        super().__init__()
+   283	
+   284	        self.blocks = nn.ModuleList([
+   285	            Block(
+   286	                dim=embed_dim, num_heads=num_heads, mlp_ratio=mlp_ratio, qkv_bias=qkv_bias, qk_scale=qk_scale,
+   287	                drop=drop_rate, attn_drop=attn_drop_rate,
+   288	                drop_path=drop_path_rate[i] if isinstance(drop_path_rate, list) else drop_path_rate
+   289	            )
+   290	            for i in range(depth)])
+   291	
+   292	    def forward(self, x, pos):
+   293	        feature_list = []
+   294	        fetch_idx = [3, 7, 11]
+   295	        for i, block in enumerate(self.blocks):
+   296	            x = block(x + pos)
+   297	            if i in fetch_idx:
+   298	                feature_list.append(x)
+   299	        return feature_list
+   300	
+   301	
+   302	class PointTransformer(nn.Module):  # Model
+   303	    def __init__(self, group_size=128, num_group=1024, encoder_dims=384):
+   304	        super().__init__()
+   305	
+   306	        self.trans_dim = 384
+   307	        self.depth = 12
+   308	        self.drop_path_rate = 0.0
+   309	        self.num_heads = 6
+   310	
+   311	        self.group_size = group_size
+   312	        self.num_group = num_group
+   313	        # grouper
+   314	        self.group_divider = Group(num_group=self.num_group, group_size=self.group_size)
+   315	        # define the encoder
+   316	        self.encoder_dims = encoder_dims
+   317	        if self.encoder_dims != self.trans_dim:
+   318	            self.cls_token = nn.Parameter(torch.zeros(1, 1, self.trans_dim))
+   319	            self.cls_pos = nn.Parameter(torch.randn(1, 1, self.trans_dim))
+   320	            self.reduce_dim = nn.Linear(self.encoder_dims, self.trans_dim)
+   321	        self.encoder = Encoder(encoder_channel=self.encoder_dims)
+   322	        # bridge encoder and transformer
+   323	
+   324	        self.pos_embed = nn.Sequential(
+   325	            nn.Linear(3, 128),
+   326	            nn.GELU(),
+   327	            nn.Linear(128, self.trans_dim)
+   328	        )
+   329	
+   330	        dpr = [x.item() for x in torch.linspace(0, self.drop_path_rate, self.depth)]
+   331	        self.blocks = TransformerEncoder(
+   332	            embed_dim=self.trans_dim,
+   333	            depth=self.depth,
+   334	            drop_path_rate=dpr,
+   335	            num_heads=self.num_heads
+   336	        )
+   337	
+   338	        self.norm = nn.LayerNorm(self.trans_dim)
+   339	
+   340	    def load_model_from_ckpt(self, bert_ckpt_path):
+   341	        if bert_ckpt_path is not None:
+   342	            ckpt = torch.load(bert_ckpt_path)
+   343	            base_ckpt = {k.replace("module.", ""): v for k, v in ckpt['base_model'].items()}
+   344	
+   345	            for k in list(base_ckpt.keys()):
+   346	                if k.startswith('MAE_encoder'):
+   347	                    base_ckpt[k[len('MAE_encoder.'):]] = base_ckpt[k]
+   348	                    del base_ckpt[k]
+   349	                elif k.startswith('base_model'):
+   350	                    base_ckpt[k[len('base_model.'):]] = base_ckpt[k]
+   351	                    del base_ckpt[k]
+   352	
+   353	            incompatible = self.load_state_dict(base_ckpt, strict=False)
+   354	
+   355	            if incompatible.missing_keys:
+   356	                print('missing_keys')
+   357	                print(
+   358	                    incompatible.missing_keys
+   359	                )
+   360	            if incompatible.unexpected_keys:
+   361	                print('unexpected_keys')
+   362	                print(
+   363	                    incompatible.unexpected_keys
+   364	
+   365	                )
+   366	
+   367	            print(f'[Transformer] Successful Loading the ckpt from {bert_ckpt_path}')
+   368	
+   369	    def load_model_from_pb_ckpt(self, bert_ckpt_path):
+   370	        ckpt = torch.load(bert_ckpt_path)
+   371	        base_ckpt = {k.replace("module.", ""): v for k, v in ckpt['base_model'].items()}
+   372	        for k in list(base_ckpt.keys()):
+   373	            if k.startswith('transformer_q') and not k.startswith('transformer_q.cls_head'):
+   374	                base_ckpt[k[len('transformer_q.'):]] = base_ckpt[k]
+   375	            elif k.startswith('base_model'):
+   376	                base_ckpt[k[len('base_model.'):]] = base_ckpt[k]
+   377	            del base_ckpt[k]
+   378	
+   379	        incompatible = self.load_state_dict(base_ckpt, strict=False)
+   380	
+   381	        if incompatible.missing_keys:
+   382	            print('missing_keys')
+   383	            print(
+   384	                incompatible.missing_keys
+   385	            )
+   386	        if incompatible.unexpected_keys:
+   387	            print('unexpected_keys')
+   388	            print(
+   389	                incompatible.unexpected_keys
+   390	
+   391	            )
+   392	
+   393	        print(f'[Transformer] Successful Loading the ckpt from {bert_ckpt_path}')
+   394	
+   395	    def forward(self, pts):
+   396	        if self.encoder_dims != self.trans_dim:
+   397	            B, C, N = pts.shape
+   398	            pts = pts.transpose(-1, -2)  # B N 3
+   399	            # divide the point clo  ud in the same form. This is important
+   400	            neighborhood, center, ori_idx, center_idx = self.group_divider(pts)
+   401	            # # generate mask
+   402	            # bool_masked_pos = self._mask_center(center, no_mask = False) # B G
+   403	            # encoder the input cloud blocks
+   404	            group_input_tokens = self.encoder(neighborhood)  # B G N
+   405	            group_input_tokens = self.reduce_dim(group_input_tokens)
+   406	            # prepare cls
+   407	            cls_tokens = self.cls_token.expand(group_input_tokens.size(0), -1, -1)
+   408	            cls_pos = self.cls_pos.expand(group_input_tokens.size(0), -1, -1)
+   409	            # add pos embedding
+   410	            pos = self.pos_embed(center)
+   411	            # final input
+   412	            x = torch.cat((cls_tokens, group_input_tokens), dim=1)
+   413	            pos = torch.cat((cls_pos, pos), dim=1)
+   414	            # transformer
+   415	            feature_list = self.blocks(x, pos)
+   416	            feature_list = [self.norm(x)[:, 1:].transpose(-1, -2).contiguous() for x in feature_list]
+   417	            x = torch.cat((feature_list[0], feature_list[1], feature_list[2]), dim=1)  # 1152
+   418	            return x, center, ori_idx, center_idx
+   419	        else:
+   420	            B, C, N = pts.shape
+   421	            pts = pts.transpose(-1, -2)  # B N 3
+   422	            # divide the point cloud in the same form. This is important
+   423	            neighborhood, center, ori_idx, center_idx = self.group_divider(pts)  # BxGxGsx3
+   424	
+   425	            group_input_tokens = self.encoder(neighborhood)  # B G N
+   426	
+   427	            pos = self.pos_embed(center)
+   428	            # final input
+   429	            x = group_input_tokens
+   430	            # transformer
+   431	            feature_list = self.blocks(x, pos)
+   432	            feature_list = [self.norm(x).transpose(-1, -2).contiguous() for x in feature_list]
+   433	            x = torch.cat((feature_list[0], feature_list[1], feature_list[2]), dim=1)  # 1152
+   434	            return x, center, ori_idx, center_idx
+
+===== models/feature_fusion.py =====
+     1	import torch
+     2	import torch.nn as nn
+     3	
+     4	from models.models import PointTransformer, Group, Block
+     5	class Mlp(nn.Module):
+     6	    def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
+     7	        super().__init__()
+     8	        out_features = out_features or in_features
+     9	        hidden_features = hidden_features or in_features
+    10	        self.fc1 = nn.Linear(in_features, hidden_features)
+    11	        self.act = act_layer()
+    12	        self.fc2 = nn.Linear(hidden_features, out_features)
+    13	        self.drop = nn.Dropout(drop)
+    14	
+    15	    def forward(self, x):
+    16	        x = self.fc1(x)
+    17	        x = self.act(x)
+    18	        x = self.drop(x)
+    19	        x = self.fc2(x)
+    20	        x = self.drop(x)
+    21	        return x
+    22	
+    23	"""
+    24	class FeatureFusionBlock(nn.Module):
+    25	    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+    26	        super().__init__()
+    27	
+    28	        self.xyz_dim = xyz_dim
+    29	        self.rgb_dim = rgb_dim
+    30	
+    31	        self.xyz_norm = nn.LayerNorm(xyz_dim)
+    32	        self.xyz_mlp = Mlp(in_features=xyz_dim, hidden_features=int(xyz_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+    33	
+    34	        self.rgb_norm = nn.LayerNorm(rgb_dim)
+    35	        self.rgb_mlp = Mlp(in_features=rgb_dim, hidden_features=int(rgb_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+    36	
+    37	        self.rgb_head = nn.Linear(rgb_dim, 512)
+    38	        self.xyz_head = nn.Linear(xyz_dim, 512)
+    39	
+    40	        self.T = 1
+    41	
+    42	    def feature_fusion(self, xyz_feature, rgb_feature):
+    43	        xyz_feature = self.xyz_mlp(self.xyz_norm(xyz_feature))
+    44	        rgb_feature = self.rgb_mlp(self.rgb_norm(rgb_feature))
+    45	
+    46	        feature = torch.cat([xyz_feature, rgb_feature], dim=2)
+    47	
+    48	        return xyz_feature, rgb_feature
+    49	"""
+    50	class FeatureFusionBlock(nn.Module):
+    51	    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+    52	        super().__init__()
+    53	
+    54	        self.xyz_dim = xyz_dim
+    55	        self.rgb_dim = rgb_dim
+    56	        self.xyz_mlp = nn.Sequential(Block(1152, 12))
+    57	        self.rgb_mlp = nn.Sequential(Block(768, 12))
+    58	
+    59	        self.rgb_head = nn.Linear(rgb_dim, 512)
+    60	        self.xyz_head = nn.Linear(xyz_dim, 512)
+    61	        
+    62	        self.T = 1
+    63	
+    64	    def feature_fusion(self, xyz_feature, rgb_feature):
+    65	        xyz_feature = self.xyz_mlp(xyz_feature)
+    66	        rgb_feature = self.rgb_mlp(rgb_feature)
+    67	        feature = torch.cat([xyz_feature, rgb_feature], dim=2)
+    68	
+    69	        return xyz_feature, rgb_feature#
+    70	    def contrastive_loss(self, q, k):
+    71	        # normalize
+    72	        q = nn.functional.normalize(q, dim=1)
+    73	        k = nn.functional.normalize(k, dim=1)
+    74	        # gather all targets
+    75	        # Einstein sum is more intuitive
+    76	        logits = torch.einsum('nc,mc->nm', [q, k]) / self.T
+    77	        N = logits.shape[0]  # batch size per GPU
+    78	        labels = (torch.arange(N, dtype=torch.long) + N * torch.distributed.get_rank()).cuda()
+    79	        return nn.CrossEntropyLoss()(logits, labels) * (2 * self.T)
+    80	
+    81	    def reparameterize(self, mu, logvar):
+    82	        """
+    83	        Will a single z be enough ti compute the expectation
+    84	        for the loss??
+    85	        :param mu: (Tensor) Mean of the latent Gaussian
+    86	        :param logvar: (Tensor) Standard deviation of the latent Gaussian
+    87	        :return:
+    88	        """
+    89	        std = torch.exp(0.5 * logvar)
+    90	        eps = torch.randn_like(std)
+    91	        return eps * std + mu
+    92	
+    93	    def forward(self, xyz_feature, rgb_feature):
+    94	        feature = self.feature_fusion(xyz_feature, rgb_feature)
+    95	
+    96	        feature_xyz = feature[:, :, :self.xyz_dim]
+    97	        feature_rgb = feature[:, :, self.xyz_dim:]
+    98	
+    99	        q = self.rgb_head(feature_rgb.view(-1, feature_rgb.shape[2]))
+   100	        k = self.xyz_head(feature_xyz.view(-1, feature_xyz.shape[2]))
+   101	
+   102	        xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+   103	        rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+   104	
+   105	        patch_no_zeros_indices = torch.nonzero(torch.all(xyz_feature != 0, dim=1))
+   106	
+   107	        loss = self.contrastive_loss(q[patch_no_zeros_indices, :].squeeze(), k[patch_no_zeros_indices, :].squeeze())
+   108	
+   109	        return loss
+   110	
+   111	
+   112	
+   113	
+   114	
+   115	class newFeatureFusionBlock(nn.Module):
+   116	    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+   117	        super().__init__()
+   118	
+   119	        self.xyz_dim = xyz_dim
+   120	        self.rgb_dim = rgb_dim
+   121	
+   122	        #self.xyz_norm = nn.LayerNorm(xyz_dim)
+   123	        #self.xyz_mlp = Mlp(in_features=xyz_dim, hidden_features=int(xyz_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+   124	        self.xyz_mlp = nn.Sequential(Block(1152, 12),Block(1152, 12))
+   125	        #self.rgb_norm = nn.LayerNorm(rgb_dim)
+   126	        #self.rgb_mlp = Mlp(in_features=rgb_dim, hidden_features=int(rgb_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+   127	        self.rgb_mlp = nn.Sequential(Block(768, 12), Block(768, 12))
+   128	
+   129	        self.rgb_head = nn.Linear(rgb_dim, 512)
+   130	        self.xyz_head = nn.Linear(xyz_dim, 512)
+   131	        
+   132	        self.T = 1
+   133	
+   134	    def feature_fusion(self, xyz_feature, rgb_feature):
+   135	
+   136	        #xyz_feature  = self.xyz_mlp(self.xyz_norm(xyz_feature))
+   137	        #rgb_feature  = self.rgb_mlp(self.rgb_norm(rgb_feature))
+   138	        xyz_feature = self.xyz_mlp(xyz_feature)
+   139	        rgb_feature = self.rgb_mlp(rgb_feature)
+   140	        feature = torch.cat([xyz_feature, rgb_feature], dim=2)
+   141	
+   142	        return xyz_feature, rgb_feature#
+
+===== feature_extractors/features_double_lib.py =====
+     1	"""
+     2	PatchCore logic based on https://github.com/rvorias/ind_knn_ad
+     3	"""
+     4	
+     5	import math
+     6	import os
+     7	
+     8	import numpy as np
+     9	import torch
+    10	from matplotlib import pyplot as plt
+    11	from sklearn import linear_model
+    12	from sklearn.metrics import roc_auc_score
+    13	
+    14	from models.models import Model
+    15	from models.pointnet2_utils import interpolating_points
+    16	from utils.au_pro_util import calculate_au_pro
+    17	from utils.utils import KNNGaussianBlur
+    18	from utils.utils import get_coreset_idx_randomp
+    19	from utils.utils import set_seeds
+    20	
+    21	from models.feature_fusion import FeatureFusionBlock, newFeatureFusionBlock
+    22	
+    23	class Features(torch.nn.Module):
+    24	
+    25	    def __init__(self, args, image_size=224, f_coreset=0.1, coreset_eps=0.9):
+    26	        super().__init__()
+    27	        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+    28	        self.deep_feature_extractor = Model(
+    29	            device=self.device,
+    30	            rgb_backbone_name=args.rgb_backbone_name,
+    31	            xyz_backbone_name=args.xyz_backbone_name,
+    32	            group_size=args.group_size,
+    33	            num_group=args.num_group
+    34	        )
+    35	        allclass = [
+    36	            "bagel",
+    37	            "cable_gland",
+    38	            "carrot",
+    39	            "cookie",
+    40	            "dowel",
+    41	            "foam",
+    42	            "peach",
+    43	            "potato",
+    44	            "rope",
+    45	            "tire",
+    46	        ]
+    47	        self.classname = allclass[args.classname]
+    48	        self.deep_feature_extractor.to(self.device)
+    49	
+    50	        self.image_size = image_size
+    51	        self.f_coreset = f_coreset
+    52	        self.coreset_eps = coreset_eps
+    53	
+    54	        self.blur = KNNGaussianBlur(4)
+    55	        self.n_reweight = 3
+    56	        set_seeds(0)
+    57	        self.patch_xyz_lib = []
+    58	        self.patch_rgb_lib = []
+    59	        self.patch_lib = []
+    60	
+    61	        self.xyz_dim = 0
+    62	        self.rgb_dim = 0
+    63	
+    64	        self.xyz_mean = 0
+    65	        self.xyz_std = 0
+    66	        self.rgb_mean = 0
+    67	        self.rgb_std = 0
+    68	
+    69	        self.average = torch.nn.AvgPool2d(3, stride=1)
+    70	        self.resize = torch.nn.AdaptiveAvgPool2d((56, 56))
+    71	
+    72	        self.image_preds = list()
+    73	        self.image_labels = list()
+    74	        self.pixel_preds = list()
+    75	        self.pixel_labels = list()
+    76	        self.gts = []
+    77	        self.predictions = []
+    78	        self.image_rocauc = 0
+    79	        self.pixel_rocauc = 0
+    80	        self.au_pro = 0
+    81	        self.ins_id = 0
+    82	
+    83	        self.image_preds_ori = list()
+    84	        self.predictions_ori = []        
+    85	        self.pixel_preds_ori = list()
+    86	
+    87	
+    88	        self.fusion_block = FeatureFusionBlock()
+    89	        """
+    90	        if args.epoch == 0:
+    91	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb900_finetuneblock.pkl'), strict=False)
+    92	            print("rgb point all rotate 90 0fusion_block:", msg)
+    93	        elif args.epoch ==1:
+    94	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb901_finetuneblock.pkl'), strict=False)
+    95	            print("rgb point all rotate 90 1fusion_block:", msg)
+    96	        elif args.epoch == 2:
+    97	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180_rgb901800_finetuneblock.pkl'), strict=False)
+    98	            print("rgb point all rotate 90180 0fusion_block:", msg)
+    99	        elif args.epoch == 3:
+   100	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180_rgb901801_finetuneblock.pkl'), strict=False)
+   101	            print("rgb point all rotate 90180 1fusion_block:", msg)
+   102	        elif args.epoch == 4:
+   103	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180270_rgb901802700_finetuneblock.pkl'), strict=False)
+   104	            print("rgb point all rotate 90180270 0fusion_block:", msg)
+   105	        elif args.epoch == 5:
+   106	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180270_rgb901802701_finetuneblock.pkl'), strict=False)
+   107	            print("rgb point all rotate 90180270 1fusion_block:", msg)
+   108	        elif args.epoch == 6:
+   109	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb901800_finetuneblock.pkl'), strict=False)
+   110	            print("rgb90180 point90 all rotate 0fusion_block:", msg)
+   111	        elif args.epoch == 7:
+   112	            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb901801_finetuneblock.pkl'), strict=False)
+   113	            print("rgb90180 point90 all rotate 1fusion_block:", msg)
+   114	        """
+   115	
+   116	        weightpath = args.weightpath
+   117	        msg = self.fusion_block.load_state_dict(torch.load(weightpath), strict=False)
+   118	        print("fusion_block true:", msg)
+   119	        self.detect_fuser = linear_model.SGDOneClassSVM(random_state=42)
+   120	        self.seg_fuser = linear_model.SGDOneClassSVM(random_state=42)
+   121	
+   122	        self.detect_fuser_ori = linear_model.SGDOneClassSVM(random_state=42)
+   123	        self.seg_fuser_ori = linear_model.SGDOneClassSVM(random_state=42)
+   124	
+   125	        self.s_lib = []
+   126	        self.s_map_lib = []
+   127	
+   128	        self.s_lib_ori = []
+   129	        self.s_map_lib_ori = []
+   130	
+   131	
+   132	    def __call__(self, rgb, xyz):
+   133	        # Extract the desired feature maps using the backbone model.
+   134	        rgb = rgb.to(self.device)
+   135	        xyz = xyz.to(self.device)
+   136	        with torch.no_grad():
+   137	            rgb_feat, xyz_feat, center, ori_idx, center_idx = self.deep_feature_extractor(rgb, xyz)
+   138	
+   139	        interpolate = True
+   140	        if interpolate:
+   141	            interpolated_feat = interpolating_points(xyz, center.permute(0, 2, 1), xyz_feat).to("cpu")
+   142	
+   143	        xyz_feat = [fmap.to("cpu") for fmap in [xyz_feat]]
+   144	        rgb_feat = [fmap.to("cpu") for fmap in [rgb_feat]]
+   145	
+   146	        if interpolate:
+   147	            return rgb_feat, xyz_feat, center, ori_idx, center_idx, interpolated_feat
+   148	        else:
+   149	            return rgb_feat, xyz_feat, center, ori_idx, center_idx
+   150	
+   151	    def add_sample_to_mem_bank(self, sample):
+   152	        raise NotImplementedError
+   153	
+   154	    def predict(self, sample, mask, label):
+   155	        raise NotImplementedError
+   156	
+   157	    def add_sample_to_late_fusion_mem_bank(self, sample):
+   158	        raise NotImplementedError
+   159	
+   160	    def compute_s_s_map(self, xyz_patch, rgb_patch, feature_map_dims, mask, label, center, neighbour_idx,
+   161	                        nonzero_indices, xyz, center_idx):
+   162	        '''
+   163	        center: point group center position
+   164	        neighbour_idx: each group point index
+   165	        nonzero_indices: point indices of original point clouds
+   166	        xyz: nonzero point clouds
+   167	        '''
+   168	
+   169	        # 2D dist 
+   170	        xyz_patch = (xyz_patch - self.xyz_mean) / self.xyz_std
+   171	        rgb_patch = (rgb_patch - self.rgb_mean) / self.rgb_std
+   172	        dist_xyz = torch.cdist(xyz_patch, self.patch_xyz_lib)
+   173	        dist_rgb = torch.cdist(rgb_patch, self.patch_rgb_lib)
+   174	
+   175	        rgb_feat_size = (int(math.sqrt(rgb_patch.shape[0])), int(math.sqrt(rgb_patch.shape[0])))
+   176	        xyz_feat_size = (int(math.sqrt(xyz_patch.shape[0])), int(math.sqrt(xyz_patch.shape[0])))
+   177	        s_xyz, s_map_xyz = self.compute_single_s_s_map(xyz_patch, dist_xyz, xyz_feat_size, modal='xyz')
+   178	        s_rgb, s_map_rgb = self.compute_single_s_s_map(rgb_patch, dist_rgb, rgb_feat_size, modal='rgb')
+   179	
+   180	        s = torch.tensor([[s_xyz, 0.1 * s_rgb]])
+   181	        s_map = torch.cat([s_map_xyz, 0.1 * s_map_rgb], dim=0).squeeze().reshape(2, -1).permute(1, 0)
+   182	
+   183	
+   184	        s_ori = torch.tensor(self.detect_fuser_ori.score_samples(s))
+   185	        s_map_ori = torch.tensor(self.seg_fuser_ori.score_samples(s_map))
+   186	        s_map_ori = s_map_ori.view(1, self.image_size, self.image_size)
+   187	
+   188	        s = torch.tensor(self.detect_fuser.score_samples(s))
+   189	        s_map = torch.tensor(self.seg_fuser.score_samples(s_map))
+   190	        s_map = s_map.view(1, self.image_size, self.image_size)
+   191	
+   192	
+   193	
+   194	
+   195	
+   196	        self.image_preds.append(s.numpy())
+   197	        self.image_labels.append(label)
+   198	        self.pixel_preds.extend(s_map.flatten().numpy())
+   199	        self.pixel_labels.extend(mask.flatten().numpy())
+   200	        self.predictions.append(s_map.detach().cpu().squeeze().numpy())
+   201	        self.gts.append(mask.detach().cpu().squeeze().numpy())
+   202	
+   203	        self.image_preds_ori.append(s_ori.numpy())
+   204	        self.pixel_preds_ori.extend(s_map_ori.flatten().numpy())
+   205	        self.predictions_ori.append(s_map_ori.detach().cpu().squeeze().numpy())
+   206	
+   207	
+   208	    def compute_single_s_s_map(self, patch, dist, feature_map_dims, modal='xyz'):
+   209	
+   210	        min_val, min_idx = torch.min(dist, dim=1)
+   211	
+   212	        # print(min_val.shape)
+   213	        s_idx = torch.argmax(min_val)
+   214	        s_star = torch.max(min_val)
+   215	
+   216	        # reweighting
+   217	        m_test = patch[s_idx].unsqueeze(0)  # anomalous patch
+   218	
+   219	        if modal == 'xyz':
+   220	            m_star = self.patch_xyz_lib[min_idx[s_idx]].unsqueeze(0)  # closest neighbour
+   221	            w_dist = torch.cdist(m_star, self.patch_xyz_lib)  # find knn to m_star pt.1
+   222	        else:
+   223	            m_star = self.patch_rgb_lib[min_idx[s_idx]].unsqueeze(0)  # closest neighbour
+   224	            w_dist = torch.cdist(m_star, self.patch_rgb_lib)  # find knn to m_star pt.1
+   225	
+   226	        _, nn_idx = torch.topk(w_dist, k=self.n_reweight, largest=False)  # pt.2
+   227	
+   228	        if modal == 'xyz':
+   229	            m_star_knn = torch.linalg.norm(m_test - self.patch_xyz_lib[nn_idx[0, 1:]], dim=1)
+   230	        else:
+   231	            m_star_knn = torch.linalg.norm(m_test - self.patch_rgb_lib[nn_idx[0, 1:]], dim=1)
+   232	
+   233	        D = torch.sqrt(torch.tensor(patch.shape[1]))
+   234	        w = 1 - (torch.exp(s_star / D) / (torch.sum(torch.exp(m_star_knn / D))))
+   235	        # print(w)
+   236	        s = w * s_star
+   237	        print(modal, s)
+   238	
+   239	        # segmentation map
+   240	        s_map = min_val.view(1, 1, *feature_map_dims)
+   241	        s_map = torch.nn.functional.interpolate(s_map, size=(self.image_size, self.image_size), mode='bilinear')
+   242	        s_map = self.blur(s_map)
+   243	        print(modal, s_map.mean())
+   244	
+   245	        return s, s_map
+   246	
+   247	    def calculate_metrics(self):
+   248	        self.image_preds = np.stack(self.image_preds)
+   249	        self.image_labels = np.stack(self.image_labels)
+   250	        self.pixel_preds = np.array(self.pixel_preds)
+   251	
+   252	        self.image_rocauc = roc_auc_score(self.image_labels, self.image_preds)
+   253	        self.pixel_rocauc = roc_auc_score(self.pixel_labels, self.pixel_preds)
+   254	        self.au_pro, _ = calculate_au_pro(self.gts, self.predictions)
+   255	
+   256	
+   257	        self.image_preds_ori = np.stack(self.image_preds_ori)
+   258	        self.pixel_preds_ori = np.array(self.pixel_preds_ori)
+   259	
+   260	        self.image_rocauc_ori = roc_auc_score(self.image_labels, self.image_preds_ori)
+   261	        self.pixel_rocauc_ori = roc_auc_score(self.pixel_labels, self.pixel_preds_ori)
+   262	        self.au_pro_ori, _ = calculate_au_pro(self.gts, self.predictions_ori)
+   263	
+   264	
+   265	    def save_prediction_maps(self, output_path, rgb_path, save_num=5):
+   266	        for i in range(max(save_num, len(self.predictions))):
+   267	
+   268	            fig = plt.figure()
+   269	            ax = fig.add_subplot(1, 3, 1)
+   270	            im = ax.imshow(self.predictions[i], cmap=plt.cm.jet)
+   271	            plt.colorbar(im)
+   272	            ax2 = fig.add_subplot(1, 3, 2)
+   273	            im2 = ax2.imshow(self.gts[i], cmap=plt.cm.gray)
+   274	            ax3 = fig.add_subplot(1, 3, 3)
+   275	            gt = plt.imread(rgb_path[i][0])
+   276	            ax3.imshow(gt)
+   277	
+   278	            class_dir = os.path.join(output_path, rgb_path[i][0].split('/')[-5])
+   279	            if not os.path.exists(class_dir):
+   280	                os.mkdir(class_dir)
+   281	
+   282	            ad_dir = os.path.join(class_dir, rgb_path[i][0].split('/')[-3])
+   283	            if not os.path.exists(ad_dir):
+   284	                os.mkdir(ad_dir)
+   285	
+   286	            plt.savefig(os.path.join(ad_dir, str(self.image_preds[i]) + '_' + rgb_path[i][0].split('/')[-1] + '.jpg'))
+   287	
+   288	    def run_coreset(self):
+   289	        self.patch_xyz_lib = torch.cat(self.patch_xyz_lib, 0).detach().cpu()
+   290	        self.patch_rgb_lib = torch.cat(self.patch_rgb_lib, 0).detach().cpu()
+   291	
+   292	        self.xyz_mean = torch.mean(self.patch_xyz_lib).detach().cpu()
+   293	        self.xyz_std = torch.std(self.patch_rgb_lib).detach().cpu()
+   294	        self.rgb_mean = torch.mean(self.patch_xyz_lib).detach().cpu()
+   295	        self.rgb_std = torch.std(self.patch_rgb_lib).detach().cpu()
+   296	
+   297	        self.patch_xyz_lib = (self.patch_xyz_lib - self.xyz_mean) / self.xyz_std
+   298	
+   299	        self.patch_rgb_lib = (self.patch_rgb_lib - self.rgb_mean) / self.rgb_std
+   300	
+   301	        if self.f_coreset < 1:
+   302	            self.coreset_idx = get_coreset_idx_randomp(self.patch_xyz_lib.detach().cpu(),
+   303	                                                       n=int(self.f_coreset * self.patch_xyz_lib.shape[0]),
+   304	                                                       eps=self.coreset_eps, )
+   305	            self.patch_xyz_lib = self.patch_xyz_lib[self.coreset_idx]
+   306	            self.coreset_idx = get_coreset_idx_randomp(self.patch_rgb_lib,
+   307	                                                       n=int(self.f_coreset * self.patch_xyz_lib.shape[0]),
+   308	                                                       eps=self.coreset_eps, )
+   309	            self.patch_rgb_lib = self.patch_rgb_lib[self.coreset_idx]
+   310	
+   311	    def run_late_fusion(self):
+   312	
+   313	        self.s_lib = torch.cat(self.s_lib, 0)
+   314	        self.s_map_lib = torch.cat(self.s_map_lib, 0)
+   315	        self.detect_fuser.fit(self.s_lib)
+   316	        self.seg_fuser.fit(self.s_map_lib)
+   317	
+   318	        self.s_lib_ori = torch.cat(self.s_lib_ori, 0)
+   319	        self.s_map_lib_ori = torch.cat(self.s_map_lib_ori, 0)
+   320	        self.detect_fuser_ori.fit(self.s_lib_ori)
+   321	        self.seg_fuser_ori.fit(self.s_map_lib_ori)
+
+===== feature_extractors/dino_pointmae_features_double_lib.py =====
+     1	import math
+     2	import os
+     3	
+     4	import numpy as np
+     5	
+     6	from feature_extractors.features_double_lib import Features
+     7	from utils.mvtec3d_util import *
+     8	
+     9	
+    10	class DoubleRGBPointFeatures(Features):
+    11	    def preprocess(self, sample):
+    12	        organized_pc = sample
+    13	        organized_pc_np = organized_pc.squeeze().permute(1, 2, 0).numpy()
+    14	        unorganized_pc = organized_pc_to_unorganized_pc(organized_pc=organized_pc_np)
+    15	        nonzero_indices = np.nonzero(np.all(unorganized_pc != 0, axis=1))[0]
+    16	        unorganized_pc_no_zeros = torch.tensor(unorganized_pc[nonzero_indices, :]).unsqueeze(dim=0).permute(0, 2, 1)
+    17	        return unorganized_pc_no_zeros, nonzero_indices
+    18	
+    19	    def xyz_feat_to_patch(self, xyz_feat, interpolated_pc, nonzero_indices):
+    20	        xyz_patch = torch.cat(xyz_feat, 1)
+    21	        #xyz_patch = xyz_patch.squeeze(0)
+    22	        xyz_patch_full = torch.zeros((1, interpolated_pc.shape[1], self.image_size * self.image_size),
+    23	                                     dtype=xyz_patch.dtype)
+    24	        xyz_patch_full[:, :, nonzero_indices] = interpolated_pc
+    25	
+    26	        xyz_patch_full_2d = xyz_patch_full.view(1, interpolated_pc.shape[1], self.image_size, self.image_size)
+    27	        xyz_patch_full_resized = self.resize(self.average(xyz_patch_full_2d))
+    28	        xyz_patch = xyz_patch_full_resized.reshape(xyz_patch_full_resized.shape[1], -1).T
+    29	        return xyz_patch, xyz_patch_full_resized
+    30	
+    31	    def forward(self, sample, mask=None, label=None, training=True, class_name=None):
+    32	        unorganized_pc_no_zeros, nonzero_indices = self.preprocess(sample[1])
+    33	        rgb_feat, xyz_feat, center, neighbor_idx, center_idx, interpolated_pc = self(sample[0],unorganized_pc_no_zeros.contiguous())
+    34	        rgb_patch = torch.cat(rgb_feat, 1)
+    35	        rgb_patch = rgb_patch.reshape(rgb_patch.shape[1], -1).T
+    36	
+    37	
+    38	        """
+    39	        point_savedict = sample[-3]
+    40	        xyz_feat = point_savedict[0]
+    41	        center = point_savedict[1].squeeze(0)
+    42	        neighbor_idx = point_savedict[2].squeeze(0)
+    43	        nonzero_indices = point_savedict[3].squeeze(0)
+    44	        unorganized_pc_no_zeros = point_savedict[4].squeeze(0)
+    45	        center_idx = point_savedict[5].squeeze(0)
+    46	        rgb_patch = point_savedict[6].squeeze(0)
+    47	        interpolated_pc = point_savedict[7].squeeze(0)
+    48	        """
+    49	        xyz_patch, xyz_patch_full_resized = self.xyz_feat_to_patch(xyz_feat, interpolated_pc, nonzero_indices)
+    50	
+    51	
+    52	        self.fusion_block= self.fusion_block.cuda()
+    53	        self.fusion_block.eval()
+    54	        rgb_patch = rgb_patch.reshape(1, 3136, 768)
+    55	        xyz_patch = xyz_patch.reshape(1, 3136, 1152)
+    56	        with torch.no_grad():
+    57	            xyz_patch, rgb_patch = self.fusion_block.feature_fusion(xyz_patch.cuda(), rgb_patch.cuda())
+    58	        rgb_patch = rgb_patch.squeeze(0).cpu()
+    59	        xyz_patch = xyz_patch.squeeze(0).cpu()
+    60	
+    61	        if training:
+    62	            rgb_patch_resize = rgb_patch.repeat(4, 1).reshape(784, 4, -1).permute(1, 0, 2).reshape(784 * 4, -1)
+    63	            patch = torch.cat([xyz_patch, rgb_patch_resize], dim=1)
+    64	            if class_name is not None:
+    65	                torch.save(patch, os.path.join('datasets/patch_lib', class_name + str(self.ins_id) + '.pt'))
+    66	                self.ins_id += 1
+    67	            self.patch_xyz_lib.append(xyz_patch)
+    68	            self.patch_rgb_lib.append(rgb_patch)
+    69	        else:
+    70	            self.compute_s_s_map(xyz_patch, rgb_patch, xyz_patch_full_resized[0].shape[-2:], mask, label, center,
+    71	                                 neighbor_idx, nonzero_indices, unorganized_pc_no_zeros.contiguous(), center_idx)
+    72	
+    73	    def add_sample_to_mem_bank(self, sample, class_name=None):
+    74	        self.forward(sample, class_name=class_name)
+    75	
+    76	    def predict(self, sample, mask, label):
+    77	        self.forward(sample, mask, label, training=False)
+    78	
+    79	    def add_sample_to_late_fusion_mem_bank(self, sample):
+    80	        unorganized_pc_no_zeros, nonzero_indices = self.preprocess(sample[1])
+    81	        rgb_feat, xyz_feat, center, neighbor_idx, center_idx, interpolated_pc = self(sample[0],
+    82	                                                                                     unorganized_pc_no_zeros.contiguous())
+    83	
+    84	        rgb_patch = torch.cat(rgb_feat, 1)
+    85	        rgb_patch = rgb_patch.reshape(rgb_patch.shape[1], -1).T
+    86	
+    87	        xyz_patch, xyz_patch_full_resized = self.xyz_feat_to_patch(xyz_feat, interpolated_pc, nonzero_indices)
+    88	        """
+    89	        point_savedict = sample[-3]
+    90	        xyz_feat = point_savedict[0]
+    91	        center = point_savedict[1].squeeze(0)
+    92	        neighbor_idx = point_savedict[2].squeeze(0)
+    93	        nonzero_indices = point_savedict[3].squeeze(0)
+    94	        unorganized_pc_no_zeros = point_savedict[4].squeeze(0)
+    95	        center_idx = point_savedict[5].squeeze(0)
+    96	        rgb_patch = point_savedict[6].squeeze(0)
+    97	        interpolated_pc = point_savedict[7].squeeze(0)
+    98	
+    99	        xyz_patch, xyz_patch_full_resized = self.xyz_feat_to_patch(xyz_feat, interpolated_pc, nonzero_indices)
+   100	        """
+   101	
+   102	        #if self.classname == 'cable_gland' or self.classname == 'foam' or self.classname == 'bagel':
+   103	        self.fusion_block= self.fusion_block.cuda()
+   104	        self.fusion_block.eval()
+   105	        rgb_patch = rgb_patch.reshape(1, 3136, 768)
+   106	        xyz_patch = xyz_patch.reshape(1, 3136, 1152)
+   107	        rgb_patch_ori, xyz_patch_ori = rgb_patch, xyz_patch
+   108	        with torch.no_grad():
+   109	            xyz_patch, rgb_patch = self.fusion_block.feature_fusion(xyz_patch.cuda(), rgb_patch.cuda())
+   110	        rgb_patch = rgb_patch.squeeze(0).cpu()
+   111	        xyz_patch = xyz_patch.squeeze(0).cpu()
+   112	
+   113	        # 2D dist 
+   114	        xyz_patch = (xyz_patch - self.xyz_mean) / self.xyz_std
+   115	        rgb_patch = (rgb_patch - self.rgb_mean) / self.rgb_std
+   116	        dist_xyz = torch.cdist(xyz_patch, self.patch_xyz_lib)
+   117	        dist_rgb = torch.cdist(rgb_patch, self.patch_rgb_lib)
+   118	
+   119	        rgb_feat_size = (int(math.sqrt(rgb_patch.shape[0])), int(math.sqrt(rgb_patch.shape[0])))
+   120	        xyz_feat_size = (int(math.sqrt(xyz_patch.shape[0])), int(math.sqrt(xyz_patch.shape[0])))
+   121	
+   122	
+   123	
+   124	        s_xyz, s_map_xyz = self.compute_single_s_s_map(xyz_patch, dist_xyz, xyz_feat_size, modal='xyz')
+   125	        s_rgb, s_map_rgb = self.compute_single_s_s_map(rgb_patch, dist_rgb, rgb_feat_size, modal='rgb')
+   126	
+   127	        s = torch.tensor([[s_xyz, 0.1 * s_rgb]])
+   128	        s_map = torch.cat([s_map_xyz, 0.1 * s_map_rgb], dim=0).squeeze().reshape(2, -1).permute(1, 0)
+   129	
+   130	
+   131	
+   132	        #2D dist2
+   133	        
+   134	        rgb_patch_ori = rgb_patch_ori.squeeze(0).cpu()
+   135	        xyz_patch_ori = xyz_patch_ori.squeeze(0).cpu()
+   136	        xyz_patch_ori = (xyz_patch_ori - self.xyz_mean) / self.xyz_std
+   137	        rgb_patch_ori = (rgb_patch_ori - self.rgb_mean) / self.rgb_std
+   138	        dist_xyz_ori = torch.cdist(xyz_patch_ori, self.patch_xyz_lib)
+   139	        dist_rgb_ori = torch.cdist(rgb_patch_ori, self.patch_rgb_lib)
+   140	
+   141	        rgb_feat_size_ori = (int(math.sqrt(rgb_patch_ori.shape[0])), int(math.sqrt(rgb_patch_ori.shape[0])))
+   142	        xyz_feat_size_ori = (int(math.sqrt(xyz_patch_ori.shape[0])), int(math.sqrt(xyz_patch_ori.shape[0])))
+   143	
+   144	
+   145	
+   146	        s_xyz_ori, s_map_xyz_ori = self.compute_single_s_s_map(xyz_patch_ori, dist_xyz_ori, xyz_feat_size_ori, modal='xyz')
+   147	        s_rgb_ori, s_map_rgb_ori = self.compute_single_s_s_map(rgb_patch_ori, dist_rgb_ori, rgb_feat_size_ori, modal='rgb')
+   148	
+   149	        s_ori = torch.tensor([[s_xyz_ori, 0.1 * s_rgb_ori]])
+   150	        s_map_ori = torch.cat([s_map_xyz_ori, 0.1 * s_map_rgb_ori], dim=0).squeeze().reshape(2, -1).permute(1, 0)
+   151	
+   152	
+   153	
+   154	        self.s_lib.append(s)
+   155	        self.s_map_lib.append(s_map)
+   156	
+   157	        self.s_lib_ori.append(s_ori)
+   158	        self.s_map_lib_ori.append(s_map_ori)
+
+===== CHECKPOINT PATH REFERENCES =====
+models/models.py:68:    def __init__(self, device, rgb_backbone_name='vit_base_patch8_224_dino', out_indices=None, checkpoint_path='',
+models/models.py:81:                                              checkpoint_path=checkpoint_path,
+models/models.py:85:            self.xyz_backbone.load_model_from_ckpt("checkpoints/pointmae_pretrain.pth")
+models/models.py:88:            self.xyz_backbone.load_model_from_pb_ckpt("checkpoints/Point-BERT.pth")
+models/models.py:90:        newdict = torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrain/savemodel/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewv'+classname+'.pkl')
+models/models.py:107:        if self.rgb_backbone.grad_checkpointing and not torch.jit.is_scripting():
+models/models.py:108:            x = checkpoint_seq(self.blocks, x)
+models/models.py:342:            ckpt = torch.load(bert_ckpt_path)
+models/models.py:370:        ckpt = torch.load(bert_ckpt_path)
+data/mvtec3d.py:12:DATASETS_PATH = './dataset/mvtec3d_preprocessed'
+data/mvtec3d.py:39:        self.img_path = os.path.join(DATASETS_PATH, self.cls, split)
+data/mvtec3d.py:58:        tensor = torch.load(os.path.join(self.root_path, tensor_path))
+data/mvtec3d.py:108:        point_savedict = torch.load(path_point,map_location ='cpu')
+data/mvtec3d.py:193:        point_savedict = torch.load(path_point,map_location ='cpu')
+feature_extractors/features_dino.py:51:        #msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeat/savemodel/wangblocks_distill'+self.classname+'_finetuneblock'+'.pkl'), strict=False)
+feature_extractors/features_dino.py:53:        weightpath = args.weightpath
+feature_extractors/features_dino.py:54:        msg = self.fusion_block.load_state_dict(torch.load(weightpath), strict=False)
+feature_extractors/features_triple_lib.py:76:        ckpt = torch.load(args.fusion_module_path)['model']
+feature_extractors/features_double_lib.py:91:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb900_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:94:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb901_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:97:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180_rgb901800_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:100:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180_rgb901801_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:103:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180270_rgb901802700_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:106:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90180270_rgb901802701_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:109:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb901800_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:112:            msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeatv2/savemodel/wangblocksALLepoch_pointrotateall90_rgb901801_finetuneblock.pkl'), strict=False)
+feature_extractors/features_double_lib.py:116:        weightpath = args.weightpath
+feature_extractors/features_double_lib.py:117:        msg = self.fusion_block.load_state_dict(torch.load(weightpath), strict=False)
+feature_extractors/dino_features.py:38:        #rgb_patch = torch.load(sample[-1][0])
+feature_extractors/features_dino_fusion.py:54:        msg = self.fusion_block.load_state_dict(torch.load(args.weightpath), strict=False)
+feature_extractors/features_dino_fusion.py:55:        print("fusion block:", msg, args.weightpath)
+feature_extractors/features_dino_fusion.py:57:        #    msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeat/savemodel/wangblocksALLepoch0_finetuneblock.pkl'),strict=False)
+feature_extractors/features_dino_fusion.py:60:        #    msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeat/savemodel/wangblocksALLepoch1_finetuneblock.pkl'),strict=False)
+feature_extractors/features_dino_fusion.py:63:        #    msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeat/savemodel/wangblocksALLepoch2_finetuneblock.pkl'),strict=False)
+feature_extractors/features_dino_fusion.py:65:        #ckpt = torch.load(args.fusion_module_path)['model']
+main.py:82:                        help='Timm checkpoints name of RGB backbone.')
+main.py:85:    parser.add_argument('--fusion_module_path', default='checkpoints/checkpoint-0.pth', type=str,
+main.py:99:    parser.add_argument('--weightpath', default='no caption', type=str,

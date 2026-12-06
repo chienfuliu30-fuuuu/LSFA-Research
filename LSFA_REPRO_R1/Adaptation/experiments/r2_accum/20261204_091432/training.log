@@ -1,0 +1,107 @@
+===== R2-A FINAL CONFIGURATION =====
+Attention: SDPA
+CLC: Original Dense
+IFC: Dense + Activation Checkpointing
+Queue: Original List
+Actual epochs: 2
+Scheduler epochs: 100
+Not using distributed mode
+[09:14:34.826410] job dir: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation
+[09:14:34.826446] Namespace(batch_size=8,
+epochs=100,
+accum_iter=16,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.0003,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='experiments/r2_accum/20261204_091432',
+log_dir='experiments/r2_accum/20261204_091432/tensorboard',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=10,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=0,
+savename='_r2_accum_20261204_091432.pkl',
+distributed=False)
+[09:14:34.832120] <data.mvtec3d.MVTec3DTrainFeaturesALL object at 0x7428ff315ab0>
+[09:14:34.832138] ./savemodel/_r2_accum_20261204_091432.pkl
+[09:14:34.832152] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7428bf4a9120>
+[09:14:34.832786] base lr: 6.00e-04
+[09:14:34.832801] actual lr: 3.00e-04
+[09:14:34.832805] accumulate grad iterations: 16
+[09:14:34.832807] effective batch size: 128
+[09:14:36.759364] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[09:14:36.759440] Start training for 100 epochs
+[09:14:36.759561] ===== R1 EPOCH 1/2 =====
+[09:14:36.759838] log_dir: experiments/r2_accum/20261204_091432/tensorboard
+[09:14:38.630907] Epoch: [0]  [  0/332]  eta: 0:10:21  lr: 0.000000  loss: 17.1397 (17.1397)  time: 1.8707  data: 1.0783  max mem: 3956
+[09:15:08.787787] Epoch: [0]  [ 20/332]  eta: 0:07:55  lr: 0.000014  loss: 17.6536 (17.6776)  time: 1.5078  data: 1.1715  max mem: 4665
+[09:15:38.549937] Epoch: [0]  [ 40/332]  eta: 0:07:20  lr: 0.000029  loss: 17.6418 (17.6700)  time: 1.4880  data: 1.2793  max mem: 4665
+/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+[09:16:10.790383] Epoch: [0]  [ 60/332]  eta: 0:06:59  lr: 0.000043  loss: 18.0144 (18.1047)  time: 1.6119  data: 1.2704  max mem: 10750
+[09:17:12.257480] Epoch: [0]  [ 80/332]  eta: 0:08:03  lr: 0.000072  loss: 28.5461 (20.6984)  time: 3.0733  data: 1.2726  max mem: 11002
+Traceback (most recent call last):
+  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/train_r2_accum.py", line 164, in <module>
+    r1.main(args)
+  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py", line 444, in main
+    train_stats = train_one_epoch(
+  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/train_r2_accum.py", line 57, in monitored_train
+    stats = original_train(
+  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/engine_fusion_pretrain_r2.py", line 125, in train_one_epoch
+    loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
+  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/utils/misc.py", line 247, in __call__
+    self._scaler.scale(loss).backward(create_graph=create_graph)
+  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/_tensor.py", line 492, in backward
+    torch.autograd.backward(
+  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/autograd/__init__.py", line 251, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+RuntimeError: CUDA error: CUBLAS_STATUS_EXECUTION_FAILED when calling `cublasGemmStridedBatchedExFix( handle, opa, opb, m, n, k, (void*)(&falpha), a, CUDA_R_16F, lda, stridea, b, CUDA_R_16F, ldb, strideb, (void*)(&fbeta), c, CUDA_R_16F, ldc, stridec, num_batches, CUDA_R_32F, CUBLAS_GEMM_DEFAULT_TENSOR_OP)`
+Command exited with non-zero status 1
+	Command being timed: "python -u -X faulthandler train_r2_accum.py --batch_size 8 --accum_iter 16 --lr 0.0003 --epochs 100 --warmup_epochs 1 --min_lr 0 --classname 0 --seed 0 --output_dir experiments/r2_accum/20261204_091432 --log_dir experiments/r2_accum/20261204_091432/tensorboard --savename _r2_accum_20261204_091432.pkl"
+	User time (seconds): 954.83
+	System time (seconds): 272.23
+	Percent of CPU this job got: 574%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:33.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10033832
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1643
+	Minor (reclaiming a frame) page faults: 134438787
+	Voluntary context switches: 77023
+	Involuntary context switches: 18794
+	Swaps: 0
+	File system inputs: 160767217
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

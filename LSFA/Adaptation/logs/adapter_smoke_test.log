@@ -1,0 +1,30 @@
+Rotation map: torch.Size([1, 768, 56, 56])
+
+===== Adapter Inputs =====
+RGB: torch.Size([1, 3137, 768])
+XYZ: torch.Size([1, 3136, 1152])
+Rotation: torch.Size([1, 3136, 768])
+Class: tensor([0])
+Valid patches: 1156
+
+===== Forward Result =====
+Loss: 14.63881778717041
+Finite loss: True
+Forward peak memory (MiB): 2771.5927734375
+Forward: SUCCESS
+
+===== Backward Result =====
+Gradient tensors: 26
+Finite gradients: True
+Gradient norm: 0.47975197434425354
+Backward: SUCCESS
+
+===== Optimizer Result =====
+RGB head updated: True
+Peak GPU memory (MiB): 3713.88134765625
+Elapsed time (sec): 0.34206676483154297
+RGB bank: 3136
+XYZ bank: 1156
+Start iteration: 59
+
+Adapter Training Smoke Test: SUCCESS

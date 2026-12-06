@@ -1,0 +1,151 @@
+AMP Initial Scale: 1024.0
+Effective Loss Scale: 64.0
+
+===== DENSE_WARMUP =====
+Loss: 15.481674194335938
+Gradient tensors: 26
+Peak allocated MiB: 6652.31103515625
+Queue sizes: {'queue_rgb': [3136, 3136, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point': [1135, 598, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_rgb_global': [1, 1, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point_global': [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+===== SDPA_WARMUP =====
+Loss: 15.481668472290039
+Gradient tensors: 26
+Peak allocated MiB: 1039.64697265625
+Queue sizes: {'queue_rgb': [3136, 3136, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point': [1135, 598, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_rgb_global': [1, 1, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point_global': [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+===== WARMUP COMPARISON =====
+Loss relative error: 0.00003696%
+Gradient relative error: 2.09938659%
+Gradient cosine similarity: 0.99977960
+Update relative error: 22.26157332%
+Queue sizes identical: True
+Memory reduction: 84.37164216823439 %
+
+Per-parameter gradient errors:
+xyz_mlp.0.norm1.weight: 10.005513%
+xyz_mlp.0.norm1.bias: 3.058500%
+xyz_mlp.0.norm2.weight: 0.055904%
+xyz_mlp.0.norm2.bias: 0.057702%
+xyz_mlp.0.mlp.fc1.weight: 0.045775%
+xyz_mlp.0.mlp.fc1.bias: 0.050732%
+xyz_mlp.0.mlp.fc2.weight: 0.045173%
+xyz_mlp.0.mlp.fc2.bias: 0.033022%
+xyz_mlp.0.attn.qkv.weight: 10.633088%
+xyz_mlp.0.attn.proj.weight: 0.042230%
+xyz_mlp.0.attn.proj.bias: 0.042422%
+rgb_mlp.0.norm1.weight: 0.354195%
+rgb_mlp.0.norm1.bias: 0.447013%
+rgb_mlp.0.norm2.weight: 0.151841%
+rgb_mlp.0.norm2.bias: 0.230541%
+rgb_mlp.0.mlp.fc1.weight: 0.105454%
+rgb_mlp.0.mlp.fc1.bias: 0.156850%
+rgb_mlp.0.mlp.fc2.weight: 0.056575%
+rgb_mlp.0.mlp.fc2.bias: 0.217537%
+rgb_mlp.0.attn.qkv.weight: 0.157037%
+rgb_mlp.0.attn.proj.weight: 0.096334%
+rgb_mlp.0.attn.proj.bias: 0.161763%
+rgb_head.weight: 0.039495%
+rgb_head.bias: 0.122048%
+xyz_head.weight: 0.052048%
+xyz_head.bias: 0.027634%
+
+QKV Gradient Diagnostics:
+XYZ Q: Error=34.684650%, DenseNorm=1.00542266e-03, SDPANorm=9.56302049e-04, DenseZero=0.017482%, SDPAZero=0.022907%
+XYZ K: Error=33.534085%, DenseNorm=1.03851217e-03, SDPANorm=9.64224845e-04, DenseZero=0.016351%, SDPAZero=0.027428%
+XYZ V: Error=0.046442%, DenseNorm=4.40386450e-03, SDPANorm=4.40394458e-03, DenseZero=0.002487%, SDPAZero=0.002562%
+RGB Q: Error=0.680759%, DenseNorm=8.66165924e-05, SDPANorm=8.66125713e-05, DenseZero=0.035604%, SDPAZero=0.034756%
+RGB K: Error=0.563095%, DenseNorm=8.22947427e-05, SDPANorm=8.23058946e-05, DenseZero=0.034587%, SDPAZero=0.033230%
+RGB V: Error=0.105714%, DenseNorm=6.25274490e-04, SDPANorm=6.25286853e-04, DenseZero=0.007629%, SDPAZero=0.006782%
+Update cosine similarity: 0.9751630194461448
+DIAGNOSTIC PASS: False
+/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+
+===== DENSE_FULL_BANK =====
+Loss: 28.552133560180664
+Gradient tensors: 26
+Peak allocated MiB: 11773.40185546875
+Queue sizes: {'queue_rgb': [60000, 60000, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point': [60000, 60000, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_rgb_global': [100, 100, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point_global': [100, 100, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+===== SDPA_FULL_BANK =====
+Loss: 28.55211067199707
+Gradient tensors: 26
+Peak allocated MiB: 7721.904296875
+Queue sizes: {'queue_rgb': [60000, 60000, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point': [60000, 60000, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_rgb_global': [100, 100, 0, 0, 0, 0, 0, 0, 0, 0], 'queue_point_global': [100, 100, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+===== FULL_BANK COMPARISON =====
+Loss relative error: 0.00008016%
+Gradient relative error: 0.18780933%
+Gradient cosine similarity: 0.99999824
+Update relative error: 5.40161099%
+Queue sizes identical: True
+Memory reduction: 34.412293136089865 %
+
+Per-parameter gradient errors:
+xyz_mlp.0.norm1.weight: 0.402625%
+xyz_mlp.0.norm1.bias: 0.394020%
+xyz_mlp.0.norm2.weight: 0.151845%
+xyz_mlp.0.norm2.bias: 0.132254%
+xyz_mlp.0.mlp.fc1.weight: 0.142988%
+xyz_mlp.0.mlp.fc1.bias: 0.131438%
+xyz_mlp.0.mlp.fc2.weight: 0.132602%
+xyz_mlp.0.mlp.fc2.bias: 0.118764%
+xyz_mlp.0.attn.qkv.weight: 0.516148%
+xyz_mlp.0.attn.proj.weight: 0.273999%
+xyz_mlp.0.attn.proj.bias: 0.211129%
+rgb_mlp.0.norm1.weight: 0.010286%
+rgb_mlp.0.norm1.bias: 0.003853%
+rgb_mlp.0.norm2.weight: 0.005755%
+rgb_mlp.0.norm2.bias: 0.005603%
+rgb_mlp.0.mlp.fc1.weight: 0.019589%
+rgb_mlp.0.mlp.fc1.bias: 0.016532%
+rgb_mlp.0.mlp.fc2.weight: 0.015120%
+rgb_mlp.0.mlp.fc2.bias: 0.012984%
+rgb_mlp.0.attn.qkv.weight: 0.013061%
+rgb_mlp.0.attn.proj.weight: 0.015021%
+rgb_mlp.0.attn.proj.bias: 0.006956%
+rgb_head.weight: 0.040800%
+rgb_head.bias: 0.141700%
+xyz_head.weight: 0.052731%
+xyz_head.bias: 0.028792%
+
+QKV Gradient Diagnostics:
+XYZ Q: Error=1.340640%, DenseNorm=4.99658156e-02, SDPANorm=4.99634646e-02, DenseZero=0.001055%, SDPAZero=0.000603%
+XYZ K: Error=1.460787%, DenseNorm=4.68030232e-02, SDPANorm=4.68457074e-02, DenseZero=0.000678%, SDPAZero=0.000452%
+XYZ V: Error=0.312351%, DenseNorm=2.16481506e-01, SDPANorm=2.16589811e-01, DenseZero=0.000151%, SDPAZero=0.000226%
+RGB Q: Error=0.029309%, DenseNorm=4.23275765e-03, SDPANorm=4.23275270e-03, DenseZero=0.001865%, SDPAZero=0.002035%
+RGB K: Error=0.031122%, DenseNorm=3.99392695e-03, SDPANorm=3.99392526e-03, DenseZero=0.001356%, SDPAZero=0.002204%
+RGB V: Error=0.012954%, DenseNorm=9.51265263e-02, SDPANorm=9.51269994e-02, DenseZero=0.000000%, SDPAZero=0.000339%
+Update cosine similarity: 0.9985411261857036
+DIAGNOSTIC PASS: True
+Traceback (most recent call last):
+  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/verify_r1_sdpa_equivalence.py", line 439, in <module>
+    assert warmup_pass and fullbank_pass
+AssertionError
+Command exited with non-zero status 1
+	Command being timed: "python -u -X faulthandler verify_r1_sdpa_equivalence.py"
+	User time (seconds): 26.33
+	System time (seconds): 7.18
+	Percent of CPU this job got: 347%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2888784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 877
+	Minor (reclaiming a frame) page faults: 2840486
+	Voluntary context switches: 10194
+	Involuntary context switches: 136211
+	Swaps: 0
+	File system inputs: 4551073
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

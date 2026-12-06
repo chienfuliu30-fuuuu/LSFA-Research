@@ -1,0 +1,458 @@
+Not using distributed mode
+[11:59:11.383228] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[11:59:11.383256] Namespace(batch_size=16,
+epochs=20,
+accum_iter=2,
+input_size=224,
+weight_decay=0.01,
+lr=0.0003,
+blr=0.002,
+min_lr=1e-06,
+warmup_epochs=1,
+data_path='',
+output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/cookie',
+log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+single_class=True,
+classname=3,
+savename='_v6_convergence_cookie_20261202_115909.pkl',
+ifc_warmup_iters=0,
+lr_schedule_mode='update',
+distributed=False)
+[11:59:11.403429] [Single Class] Category=cookie, Class ID=3, Training images=210
+[11:59:11.403453] <torch.utils.data.dataset.Subset object at 0x784330612c80>
+[11:59:11.403459] ./savemodel/_v6_convergence_cookie_20261202_115909.pkl
+[11:59:11.403470] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x784330612b00>
+[11:59:11.404067] base lr: 2.40e-03
+[11:59:11.404085] actual lr: 3.00e-04
+[11:59:11.404089] accumulate grad iterations: 2
+[11:59:11.404092] effective batch size: 32
+[11:59:12.103964] [V5] IFC warm-up iterations: 0
+[11:59:12.104001] [V5] LR schedule mode: update
+[11:59:12.776933] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[11:59:12.777007] Start training for 20 epochs
+[11:59:12.777331] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[11:59:15.953965] [LR Update] Update=1/140, LR=0.0000428571
+[11:59:17.031003] Epoch: [0]  [ 0/13]  eta: 0:00:55  lr: 0.000043  loss: 20.6169 (20.6169)  time: 4.2533  data: 3.1760  max mem: 7303
+[11:59:20.467138] [Accumulation] Epoch=0, Step=2/13, Window=2
+[11:59:23.307290] [LR Update] Update=2/140, LR=0.0000857143
+[11:59:33.173357] [Accumulation] Epoch=0, Step=4/13, Window=2
+[11:59:36.171731] [LR Update] Update=3/140, LR=0.0001285714
+[11:59:43.223637] [Accumulation] Epoch=0, Step=6/13, Window=2
+[11:59:46.002839] [LR Update] Update=4/140, LR=0.0001714286
+[11:59:53.077231] [Accumulation] Epoch=0, Step=8/13, Window=2
+[11:59:55.661838] [LR Update] Update=5/140, LR=0.0002142857
+[12:00:02.468865] [Accumulation] Epoch=0, Step=10/13, Window=2
+[12:00:08.208548] [LR Update] Update=6/140, LR=0.0002571429
+[12:00:15.372872] [Accumulation] Epoch=0, Step=12/13, Window=2
+[12:00:17.962542] [LR Update] Update=7/140, LR=0.0003000000
+[12:00:20.067332] [Accumulation] Epoch=0, Step=13/13, Window=1
+[12:00:20.070189] Epoch: [0]  [12/13]  eta: 0:00:05  lr: 0.000300  loss: 31.6062 (30.3870)  time: 5.1763  data: 2.9845  max mem: 7978
+[12:00:20.070246] Epoch: [0] Total time: 0:01:07 (5.1764 s / it)
+[12:00:20.070396] Averaged stats: lr: 0.000300  loss: 31.6062 (30.3870)
+[12:00:20.152627] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:00:22.971832] [LR Update] Update=8/140, LR=0.0003000000
+[12:00:24.893907] Epoch: [1]  [ 0/13]  eta: 0:01:01  lr: 0.000300  loss: 32.9036 (32.9036)  time: 4.7408  data: 2.8191  max mem: 7978
+[12:00:29.688412] [Accumulation] Epoch=1, Step=2/13, Window=2
+[12:00:32.564050] [LR Update] Update=9/140, LR=0.0002999583
+[12:00:39.542536] [Accumulation] Epoch=1, Step=4/13, Window=2
+[12:00:45.173180] [LR Update] Update=10/140, LR=0.0002998332
+[12:00:52.349334] [Accumulation] Epoch=1, Step=6/13, Window=2
+[12:00:54.857337] [LR Update] Update=11/140, LR=0.0002996248
+[12:01:01.613260] [Accumulation] Epoch=1, Step=8/13, Window=2
+[12:01:04.276129] [LR Update] Update=12/140, LR=0.0002993332
+[12:01:11.104884] [Accumulation] Epoch=1, Step=10/13, Window=2
+[12:01:13.688646] [LR Update] Update=13/140, LR=0.0002989585
+[12:01:23.626525] [Accumulation] Epoch=1, Step=12/13, Window=2
+[12:01:26.465812] [LR Update] Update=14/140, LR=0.0002985011
+[12:01:28.616537] [Accumulation] Epoch=1, Step=13/13, Window=1
+[12:01:28.617830] Epoch: [1]  [12/13]  eta: 0:00:05  lr: 0.000299  loss: 30.9130 (31.1299)  time: 5.2665  data: 2.9232  max mem: 7978
+[12:01:28.617884] Epoch: [1] Total time: 0:01:08 (5.2666 s / it)
+[12:01:28.619944] Averaged stats: lr: 0.000299  loss: 30.9130 (31.1299)
+[12:01:28.718591] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:01:31.383477] [LR Update] Update=15/140, LR=0.0002979610
+[12:01:33.552812] Epoch: [2]  [ 0/13]  eta: 0:01:02  lr: 0.000298  loss: 30.7727 (30.7727)  time: 4.8339  data: 2.6648  max mem: 7978
+[12:01:38.584584] [Accumulation] Epoch=2, Step=2/13, Window=2
+[12:01:41.263617] [LR Update] Update=16/140, LR=0.0002973387
+[12:01:49.050103] [Accumulation] Epoch=2, Step=4/13, Window=2
+[12:01:54.784922] [LR Update] Update=17/140, LR=0.0002966344
+[12:02:01.845141] [Accumulation] Epoch=2, Step=6/13, Window=2
+[12:02:04.698903] [LR Update] Update=18/140, LR=0.0002958487
+[12:02:11.790265] [Accumulation] Epoch=2, Step=8/13, Window=2
+[12:02:14.495716] [LR Update] Update=19/140, LR=0.0002949818
+[12:02:21.727844] [Accumulation] Epoch=2, Step=10/13, Window=2
+[12:02:24.489651] [LR Update] Update=20/140, LR=0.0002940343
+[12:02:34.440809] [Accumulation] Epoch=2, Step=12/13, Window=2
+[12:02:37.099796] [LR Update] Update=21/140, LR=0.0002930067
+[12:02:39.399125] [Accumulation] Epoch=2, Step=13/13, Window=1
+[12:02:39.401371] Epoch: [2]  [12/13]  eta: 0:00:05  lr: 0.000293  loss: 30.1898 (30.2783)  time: 5.4371  data: 2.9949  max mem: 7978
+[12:02:39.401426] Epoch: [2] Total time: 0:01:10 (5.4371 s / it)
+[12:02:39.401520] Averaged stats: lr: 0.000293  loss: 30.1898 (30.2783)
+[12:02:39.482519] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:02:42.410701] [LR Update] Update=22/140, LR=0.0002918997
+[12:02:44.417843] Epoch: [3]  [ 0/13]  eta: 0:01:04  lr: 0.000292  loss: 30.0829 (30.0829)  time: 4.9349  data: 2.9281  max mem: 7978
+[12:02:49.409495] [Accumulation] Epoch=3, Step=2/13, Window=2
+[12:02:52.029304] [LR Update] Update=23/140, LR=0.0002907137
+[12:02:59.179124] [Accumulation] Epoch=3, Step=4/13, Window=2
+[12:03:05.023919] [LR Update] Update=24/140, LR=0.0002894495
+[12:03:12.028264] [Accumulation] Epoch=3, Step=6/13, Window=2
+[12:03:14.787885] [LR Update] Update=25/140, LR=0.0002881078
+[12:03:21.902074] [Accumulation] Epoch=3, Step=8/13, Window=2
+[12:03:24.786268] [LR Update] Update=26/140, LR=0.0002866893
+[12:03:31.927468] [Accumulation] Epoch=3, Step=10/13, Window=2
+[12:03:34.644642] [LR Update] Update=27/140, LR=0.0002851948
+[12:03:44.172825] [Accumulation] Epoch=3, Step=12/13, Window=2
+[12:03:46.756976] [LR Update] Update=28/140, LR=0.0002836252
+[12:03:48.936760] [Accumulation] Epoch=3, Step=13/13, Window=1
+[12:03:48.939877] Epoch: [3]  [12/13]  eta: 0:00:05  lr: 0.000284  loss: 29.9077 (29.9280)  time: 5.3428  data: 2.9648  max mem: 7978
+[12:03:48.939979] Epoch: [3] Total time: 0:01:09 (5.3429 s / it)
+[12:03:48.940176] Averaged stats: lr: 0.000284  loss: 29.9077 (29.9280)
+[12:03:49.011504] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:03:51.617264] [LR Update] Update=29/140, LR=0.0002819813
+[12:03:53.876723] Epoch: [4]  [ 0/13]  eta: 0:01:03  lr: 0.000282  loss: 29.8667 (29.8667)  time: 4.8645  data: 2.6057  max mem: 7978
+[12:03:58.944235] [Accumulation] Epoch=4, Step=2/13, Window=2
+[12:04:01.530682] [LR Update] Update=30/140, LR=0.0002802641
+[12:04:08.583724] [Accumulation] Epoch=4, Step=4/13, Window=2
+[12:04:14.111967] [LR Update] Update=31/140, LR=0.0002784744
+[12:04:21.063157] [Accumulation] Epoch=4, Step=6/13, Window=2
+[12:04:23.782518] [LR Update] Update=32/140, LR=0.0002766134
+[12:04:30.453979] [Accumulation] Epoch=4, Step=8/13, Window=2
+[12:04:33.209934] [LR Update] Update=33/140, LR=0.0002746820
+[12:04:39.865748] [Accumulation] Epoch=4, Step=10/13, Window=2
+[12:04:42.993260] [LR Update] Update=34/140, LR=0.0002726813
+[12:04:52.767589] [Accumulation] Epoch=4, Step=12/13, Window=2
+[12:04:55.476665] [LR Update] Update=35/140, LR=0.0002706124
+[12:04:57.725140] [Accumulation] Epoch=4, Step=13/13, Window=1
+[12:04:57.727704] Epoch: [4]  [12/13]  eta: 0:00:05  lr: 0.000271  loss: 29.6930 (29.7283)  time: 5.2858  data: 2.9217  max mem: 7978
+[12:04:57.727752] Epoch: [4] Total time: 0:01:08 (5.2859 s / it)
+[12:04:57.729232] Averaged stats: lr: 0.000271  loss: 29.6930 (29.7283)
+[12:04:57.816318] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:05:00.482608] [LR Update] Update=36/140, LR=0.0002684765
+[12:05:02.610811] Epoch: [5]  [ 0/13]  eta: 0:01:02  lr: 0.000268  loss: 29.6830 (29.6830)  time: 4.7942  data: 2.6662  max mem: 7978
+[12:05:07.491838] [Accumulation] Epoch=5, Step=2/13, Window=2
+[12:05:10.205868] [LR Update] Update=37/140, LR=0.0002662748
+[12:05:16.716025] [Accumulation] Epoch=5, Step=4/13, Window=2
+[12:05:19.263989] [LR Update] Update=38/140, LR=0.0002640085
+[12:05:29.036120] [Accumulation] Epoch=5, Step=6/13, Window=2
+[12:05:31.605752] [LR Update] Update=39/140, LR=0.0002616789
+[12:05:38.189843] [Accumulation] Epoch=5, Step=8/13, Window=2
+[12:05:40.820443] [LR Update] Update=40/140, LR=0.0002592872
+[12:05:47.669938] [Accumulation] Epoch=5, Step=10/13, Window=2
+[12:05:50.362178] [LR Update] Update=41/140, LR=0.0002568349
+[12:06:00.613681] [Accumulation] Epoch=5, Step=12/13, Window=2
+[12:06:03.201933] [LR Update] Update=42/140, LR=0.0002543232
+[12:06:05.270760] [Accumulation] Epoch=5, Step=13/13, Window=1
+[12:06:05.284364] Epoch: [5]  [12/13]  eta: 0:00:05  lr: 0.000254  loss: 29.5740 (29.5879)  time: 5.1890  data: 2.8507  max mem: 7978
+[12:06:05.284482] Epoch: [5] Total time: 0:01:07 (5.1899 s / it)
+[12:06:05.284839] Averaged stats: lr: 0.000254  loss: 29.5740 (29.5879)
+[12:06:05.358102] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:06:07.949217] [LR Update] Update=43/140, LR=0.0002517536
+[12:06:10.067785] Epoch: [6]  [ 0/13]  eta: 0:01:01  lr: 0.000252  loss: 29.5776 (29.5776)  time: 4.7093  data: 2.5910  max mem: 7978
+[12:06:15.006072] [Accumulation] Epoch=6, Step=2/13, Window=2
+[12:06:17.714250] [LR Update] Update=44/140, LR=0.0002491275
+[12:06:24.492821] [Accumulation] Epoch=6, Step=4/13, Window=2
+[12:06:27.042576] [LR Update] Update=45/140, LR=0.0002464464
+[12:06:36.945809] [Accumulation] Epoch=6, Step=6/13, Window=2
+[12:06:39.636263] [LR Update] Update=46/140, LR=0.0002437117
+[12:06:46.478295] [Accumulation] Epoch=6, Step=8/13, Window=2
+[12:06:49.174596] [LR Update] Update=47/140, LR=0.0002409251
+[12:06:56.300027] [Accumulation] Epoch=6, Step=10/13, Window=2
+[12:06:59.173579] [LR Update] Update=48/140, LR=0.0002380880
+[12:07:06.112285] [Accumulation] Epoch=6, Step=12/13, Window=2
+[12:07:11.860595] [LR Update] Update=49/140, LR=0.0002352020
+[12:07:13.793342] [Accumulation] Epoch=6, Step=13/13, Window=1
+[12:07:13.795888] Epoch: [6]  [12/13]  eta: 0:00:05  lr: 0.000235  loss: 29.4376 (29.4552)  time: 5.2644  data: 2.8816  max mem: 7978
+[12:07:13.795940] Epoch: [6] Total time: 0:01:08 (5.2644 s / it)
+[12:07:13.796051] Averaged stats: lr: 0.000235  loss: 29.4376 (29.4552)
+[12:07:13.879037] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:07:16.708191] [LR Update] Update=50/140, LR=0.0002322687
+[12:07:18.781425] Epoch: [7]  [ 0/13]  eta: 0:01:03  lr: 0.000232  loss: 29.4000 (29.4000)  time: 4.9020  data: 2.8290  max mem: 7978
+[12:07:23.855971] [Accumulation] Epoch=7, Step=2/13, Window=2
+[12:07:26.447613] [LR Update] Update=51/140, LR=0.0002292899
+[12:07:33.569521] [Accumulation] Epoch=7, Step=4/13, Window=2
+[12:07:36.221473] [LR Update] Update=52/140, LR=0.0002262671
+[12:07:46.036115] [Accumulation] Epoch=7, Step=6/13, Window=2
+[12:07:48.664406] [LR Update] Update=53/140, LR=0.0002232020
+[12:07:55.811670] [Accumulation] Epoch=7, Step=8/13, Window=2
+[12:07:58.649539] [LR Update] Update=54/140, LR=0.0002200963
+[12:08:06.001317] [Accumulation] Epoch=7, Step=10/13, Window=2
+[12:08:08.657925] [LR Update] Update=55/140, LR=0.0002169519
+[12:08:15.515607] [Accumulation] Epoch=7, Step=12/13, Window=2
+[12:08:21.517885] [LR Update] Update=56/140, LR=0.0002137703
+[12:08:23.802496] [Accumulation] Epoch=7, Step=13/13, Window=1
+[12:08:23.805213] Epoch: [7]  [12/13]  eta: 0:00:05  lr: 0.000214  loss: 29.3226 (29.3255)  time: 5.3789  data: 2.9815  max mem: 7978
+[12:08:23.805262] Epoch: [7] Total time: 0:01:09 (5.3789 s / it)
+[12:08:23.805933] Averaged stats: lr: 0.000214  loss: 29.3226 (29.3255)
+[12:08:23.891943] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:08:26.667316] [LR Update] Update=57/140, LR=0.0002105535
+[12:08:28.705699] Epoch: [8]  [ 0/13]  eta: 0:01:02  lr: 0.000211  loss: 29.3422 (29.3422)  time: 4.8125  data: 2.7753  max mem: 7978
+[12:08:33.997578] [Accumulation] Epoch=8, Step=2/13, Window=2
+[12:08:36.630751] [LR Update] Update=58/140, LR=0.0002073031
+[12:08:43.428886] [Accumulation] Epoch=8, Step=4/13, Window=2
+[12:08:46.014240] [LR Update] Update=59/140, LR=0.0002040211
+[12:08:55.786731] [Accumulation] Epoch=8, Step=6/13, Window=2
+[12:08:58.488616] [LR Update] Update=60/140, LR=0.0002007091
+[12:09:05.079494] [Accumulation] Epoch=8, Step=8/13, Window=2
+[12:09:07.732827] [LR Update] Update=61/140, LR=0.0001973692
+[12:09:14.777460] [Accumulation] Epoch=8, Step=10/13, Window=2
+[12:09:17.200488] [LR Update] Update=62/140, LR=0.0001940031
+[12:09:24.204691] [Accumulation] Epoch=8, Step=12/13, Window=2
+[12:09:26.755593] [LR Update] Update=63/140, LR=0.0001906128
+[12:09:31.707856] [Accumulation] Epoch=8, Step=13/13, Window=1
+[12:09:31.710850] Epoch: [8]  [12/13]  eta: 0:00:05  lr: 0.000191  loss: 29.2142 (29.2345)  time: 5.2167  data: 2.6189  max mem: 7978
+[12:09:31.710905] Epoch: [8] Total time: 0:01:07 (5.2168 s / it)
+[12:09:31.711066] Averaged stats: lr: 0.000191  loss: 29.2142 (29.2345)
+[12:09:31.782661] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:09:34.321281] [LR Update] Update=64/140, LR=0.0001872001
+[12:09:36.381211] Epoch: [9]  [ 0/13]  eta: 0:00:59  lr: 0.000187  loss: 29.1699 (29.1699)  time: 4.5980  data: 2.5385  max mem: 7978
+[12:09:41.093103] [Accumulation] Epoch=9, Step=2/13, Window=2
+[12:09:43.749341] [LR Update] Update=65/140, LR=0.0001837669
+[12:09:50.663273] [Accumulation] Epoch=9, Step=4/13, Window=2
+[12:09:53.417547] [LR Update] Update=66/140, LR=0.0001803151
+[12:10:00.383413] [Accumulation] Epoch=9, Step=6/13, Window=2
+[12:10:06.208006] [LR Update] Update=67/140, LR=0.0001768467
+[12:10:13.518489] [Accumulation] Epoch=9, Step=8/13, Window=2
+[12:10:16.489188] [LR Update] Update=68/140, LR=0.0001733636
+[12:10:23.816441] [Accumulation] Epoch=9, Step=10/13, Window=2
+[12:10:26.564609] [LR Update] Update=69/140, LR=0.0001698678
+[12:10:33.794141] [Accumulation] Epoch=9, Step=12/13, Window=2
+[12:10:36.547110] [LR Update] Update=70/140, LR=0.0001663611
+[12:10:41.476647] [Accumulation] Epoch=9, Step=13/13, Window=1
+[12:10:41.479522] Epoch: [9]  [12/13]  eta: 0:00:05  lr: 0.000166  loss: 29.1250 (29.1149)  time: 5.3612  data: 2.9762  max mem: 7978
+[12:10:41.479587] Epoch: [9] Total time: 0:01:09 (5.3613 s / it)
+[12:10:41.479749] Averaged stats: lr: 0.000166  loss: 29.1250 (29.1149)
+[12:10:41.569972] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:10:44.785763] [LR Update] Update=71/140, LR=0.0001628456
+[12:10:46.796454] Epoch: [10]  [ 0/13]  eta: 0:01:07  lr: 0.000163  loss: 29.1157 (29.1157)  time: 5.2262  data: 3.2157  max mem: 7978
+[12:10:51.819152] [Accumulation] Epoch=10, Step=2/13, Window=2
+[12:10:54.657271] [LR Update] Update=72/140, LR=0.0001593232
+[12:11:01.762685] [Accumulation] Epoch=10, Step=4/13, Window=2
+[12:11:04.574888] [LR Update] Update=73/140, LR=0.0001557959
+[12:11:11.420720] [Accumulation] Epoch=10, Step=6/13, Window=2
+[12:11:17.329942] [LR Update] Update=74/140, LR=0.0001522656
+[12:11:24.571510] [Accumulation] Epoch=10, Step=8/13, Window=2
+[12:11:27.615103] [LR Update] Update=75/140, LR=0.0001487344
+[12:11:34.953130] [Accumulation] Epoch=10, Step=10/13, Window=2
+[12:11:37.545413] [LR Update] Update=76/140, LR=0.0001452041
+[12:11:44.590177] [Accumulation] Epoch=10, Step=12/13, Window=2
+[12:11:47.458467] [LR Update] Update=77/140, LR=0.0001416768
+[12:11:52.516782] [Accumulation] Epoch=10, Step=13/13, Window=1
+[12:11:52.519353] Epoch: [10]  [12/13]  eta: 0:00:05  lr: 0.000142  loss: 29.0577 (29.0473)  time: 5.4576  data: 3.0742  max mem: 7978
+[12:11:52.519655] Epoch: [10] Total time: 0:01:10 (5.4577 s / it)
+[12:11:52.519834] Averaged stats: lr: 0.000142  loss: 29.0577 (29.0473)
+[12:11:52.613936] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:11:55.391334] [LR Update] Update=78/140, LR=0.0001381544
+[12:11:57.376183] Epoch: [11]  [ 0/13]  eta: 0:01:01  lr: 0.000138  loss: 28.9663 (28.9663)  time: 4.7618  data: 2.7773  max mem: 7978
+[12:12:02.744522] [Accumulation] Epoch=11, Step=2/13, Window=2
+[12:12:05.460029] [LR Update] Update=79/140, LR=0.0001346389
+[12:12:12.436453] [Accumulation] Epoch=11, Step=4/13, Window=2
+[12:12:15.355345] [LR Update] Update=80/140, LR=0.0001311322
+[12:12:22.409673] [Accumulation] Epoch=11, Step=6/13, Window=2
+[12:12:28.445082] [LR Update] Update=81/140, LR=0.0001276364
+[12:12:35.337622] [Accumulation] Epoch=11, Step=8/13, Window=2
+[12:12:38.033422] [LR Update] Update=82/140, LR=0.0001241533
+[12:12:45.335040] [Accumulation] Epoch=11, Step=10/13, Window=2
+[12:12:48.145448] [LR Update] Update=83/140, LR=0.0001206849
+[12:12:55.056743] [Accumulation] Epoch=11, Step=12/13, Window=2
+[12:12:57.928601] [LR Update] Update=84/140, LR=0.0001172331
+[12:13:02.918922] [Accumulation] Epoch=11, Step=13/13, Window=1
+[12:13:02.921304] Epoch: [11]  [12/13]  eta: 0:00:05  lr: 0.000117  loss: 28.9691 (28.9706)  time: 5.4082  data: 3.0442  max mem: 7978
+[12:13:02.921360] Epoch: [11] Total time: 0:01:10 (5.4083 s / it)
+[12:13:02.922146] Averaged stats: lr: 0.000117  loss: 28.9691 (28.9706)
+[12:13:03.009358] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:13:05.903720] [LR Update] Update=85/140, LR=0.0001137999
+[12:13:07.898820] Epoch: [12]  [ 0/13]  eta: 0:01:03  lr: 0.000114  loss: 28.8792 (28.8792)  time: 4.8892  data: 2.8942  max mem: 7978
+[12:13:13.086972] [Accumulation] Epoch=12, Step=2/13, Window=2
+[12:13:15.853877] [LR Update] Update=86/140, LR=0.0001103872
+[12:13:22.610488] [Accumulation] Epoch=12, Step=4/13, Window=2
+[12:13:25.704143] [LR Update] Update=87/140, LR=0.0001069969
+[12:13:32.807767] [Accumulation] Epoch=12, Step=6/13, Window=2
+[12:13:38.657580] [LR Update] Update=88/140, LR=0.0001036308
+[12:13:45.672409] [Accumulation] Epoch=12, Step=8/13, Window=2
+[12:13:48.356776] [LR Update] Update=89/140, LR=0.0001002909
+[12:13:55.210242] [Accumulation] Epoch=12, Step=10/13, Window=2
+[12:13:58.083196] [LR Update] Update=90/140, LR=0.0000969789
+[12:14:05.338291] [Accumulation] Epoch=12, Step=12/13, Window=2
+[12:14:08.057923] [LR Update] Update=91/140, LR=0.0000936969
+[12:14:12.803084] [Accumulation] Epoch=12, Step=13/13, Window=1
+[12:14:12.814229] Epoch: [12]  [12/13]  eta: 0:00:05  lr: 0.000094  loss: 28.9004 (28.9028)  time: 5.3689  data: 3.0143  max mem: 7978
+[12:14:12.814347] Epoch: [12] Total time: 0:01:09 (5.3696 s / it)
+[12:14:12.814819] Averaged stats: lr: 0.000094  loss: 28.9004 (28.9028)
+[12:14:12.891871] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:14:15.751437] [LR Update] Update=92/140, LR=0.0000904465
+[12:14:17.946433] Epoch: [13]  [ 0/13]  eta: 0:01:05  lr: 0.000090  loss: 28.8290 (28.8290)  time: 5.0543  data: 2.8595  max mem: 7978
+[12:14:23.335309] [Accumulation] Epoch=13, Step=2/13, Window=2
+[12:14:26.376876] [LR Update] Update=93/140, LR=0.0000872297
+[12:14:33.046049] [Accumulation] Epoch=13, Step=4/13, Window=2
+[12:14:35.930238] [LR Update] Update=94/140, LR=0.0000840481
+[12:14:43.036435] [Accumulation] Epoch=13, Step=6/13, Window=2
+[12:14:48.477357] [LR Update] Update=95/140, LR=0.0000809037
+[12:14:55.695285] [Accumulation] Epoch=13, Step=8/13, Window=2
+[12:14:58.390747] [LR Update] Update=96/140, LR=0.0000777980
+[12:15:05.316963] [Accumulation] Epoch=13, Step=10/13, Window=2
+[12:15:08.130518] [LR Update] Update=97/140, LR=0.0000747329
+[12:15:15.155733] [Accumulation] Epoch=13, Step=12/13, Window=2
+[12:15:17.843112] [LR Update] Update=98/140, LR=0.0000717101
+[12:15:22.905549] [Accumulation] Epoch=13, Step=13/13, Window=1
+[12:15:22.908555] Epoch: [13]  [12/13]  eta: 0:00:05  lr: 0.000072  loss: 28.8623 (28.8549)  time: 5.3858  data: 2.9677  max mem: 7978
+[12:15:22.908631] Epoch: [13] Total time: 0:01:10 (5.3859 s / it)
+[12:15:22.909664] Averaged stats: lr: 0.000072  loss: 28.8623 (28.8549)
+[12:15:22.987962] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:15:25.966484] [LR Update] Update=99/140, LR=0.0000687313
+[12:15:27.999756] Epoch: [14]  [ 0/13]  eta: 0:01:05  lr: 0.000069  loss: 28.7812 (28.7812)  time: 5.0096  data: 2.9784  max mem: 7978
+[12:15:32.878054] [Accumulation] Epoch=14, Step=2/13, Window=2
+[12:15:35.645443] [LR Update] Update=100/140, LR=0.0000657980
+[12:15:42.822638] [Accumulation] Epoch=14, Step=4/13, Window=2
+[12:15:45.449530] [LR Update] Update=101/140, LR=0.0000629120
+[12:15:52.916710] [Accumulation] Epoch=14, Step=6/13, Window=2
+[12:15:58.535836] [LR Update] Update=102/140, LR=0.0000600749
+[12:16:05.923015] [Accumulation] Epoch=14, Step=8/13, Window=2
+[12:16:08.962103] [LR Update] Update=103/140, LR=0.0000572883
+[12:16:16.247924] [Accumulation] Epoch=14, Step=10/13, Window=2
+[12:16:19.256803] [LR Update] Update=104/140, LR=0.0000545536
+[12:16:26.498376] [Accumulation] Epoch=14, Step=12/13, Window=2
+[12:16:29.409376] [LR Update] Update=105/140, LR=0.0000518725
+[12:16:34.471799] [Accumulation] Epoch=14, Step=13/13, Window=1
+[12:16:34.477049] Epoch: [14]  [12/13]  eta: 0:00:05  lr: 0.000052  loss: 28.8293 (28.8206)  time: 5.4988  data: 3.0869  max mem: 7978
+[12:16:34.477602] Epoch: [14] Total time: 0:01:11 (5.4992 s / it)
+[12:16:34.477975] Averaged stats: lr: 0.000052  loss: 28.8293 (28.8206)
+[12:16:34.571143] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:16:37.612238] [LR Update] Update=106/140, LR=0.0000492464
+[12:16:39.914991] Epoch: [15]  [ 0/13]  eta: 0:01:09  lr: 0.000049  loss: 28.7522 (28.7522)  time: 5.3432  data: 3.0410  max mem: 7978
+[12:16:45.120436] [Accumulation] Epoch=15, Step=2/13, Window=2
+[12:16:47.665893] [LR Update] Update=107/140, LR=0.0000466768
+[12:16:54.626228] [Accumulation] Epoch=15, Step=4/13, Window=2
+[12:16:57.323435] [LR Update] Update=108/140, LR=0.0000441651
+[12:17:04.395170] [Accumulation] Epoch=15, Step=6/13, Window=2
+[12:17:10.302324] [LR Update] Update=109/140, LR=0.0000417128
+[12:17:17.625733] [Accumulation] Epoch=15, Step=8/13, Window=2
+[12:17:20.289485] [LR Update] Update=110/140, LR=0.0000393211
+[12:17:27.226967] [Accumulation] Epoch=15, Step=10/13, Window=2
+[12:17:30.142486] [LR Update] Update=111/140, LR=0.0000369915
+[12:17:37.203424] [Accumulation] Epoch=15, Step=12/13, Window=2
+[12:17:39.962695] [LR Update] Update=112/140, LR=0.0000347252
+[12:17:44.996773] [Accumulation] Epoch=15, Step=13/13, Window=1
+[12:17:45.003004] Epoch: [15]  [12/13]  eta: 0:00:05  lr: 0.000035  loss: 28.8059 (28.7941)  time: 5.4176  data: 2.9902  max mem: 7978
+[12:17:45.003163] Epoch: [15] Total time: 0:01:10 (5.4178 s / it)
+[12:17:45.003350] Averaged stats: lr: 0.000035  loss: 28.8059 (28.7941)
+[12:17:45.104155] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:17:48.024380] [LR Update] Update=113/140, LR=0.0000325235
+[12:17:50.149248] Epoch: [16]  [ 0/13]  eta: 0:01:05  lr: 0.000033  loss: 28.7034 (28.7034)  time: 5.0443  data: 2.9201  max mem: 7978
+[12:17:55.113409] [Accumulation] Epoch=16, Step=2/13, Window=2
+[12:17:58.048649] [LR Update] Update=114/140, LR=0.0000303876
+[12:18:05.333263] [Accumulation] Epoch=16, Step=4/13, Window=2
+[12:18:08.217761] [LR Update] Update=115/140, LR=0.0000283187
+[12:18:18.205633] [Accumulation] Epoch=16, Step=6/13, Window=2
+[12:18:21.108992] [LR Update] Update=116/140, LR=0.0000263180
+[12:18:28.409534] [Accumulation] Epoch=16, Step=8/13, Window=2
+[12:18:31.251410] [LR Update] Update=117/140, LR=0.0000243866
+[12:18:38.200529] [Accumulation] Epoch=16, Step=10/13, Window=2
+[12:18:41.133258] [LR Update] Update=118/140, LR=0.0000225256
+[12:18:48.127923] [Accumulation] Epoch=16, Step=12/13, Window=2
+[12:18:54.003866] [LR Update] Update=119/140, LR=0.0000207359
+[12:18:56.161274] [Accumulation] Epoch=16, Step=13/13, Window=1
+[12:18:56.184482] Epoch: [16]  [12/13]  eta: 0:00:05  lr: 0.000021  loss: 28.7962 (28.7696)  time: 5.4676  data: 3.0649  max mem: 7978
+[12:18:56.185219] Epoch: [16] Total time: 0:01:11 (5.4678 s / it)
+[12:18:56.186204] Averaged stats: lr: 0.000021  loss: 28.7962 (28.7696)
+[12:18:56.281267] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:18:59.157026] [LR Update] Update=120/140, LR=0.0000190187
+[12:19:01.359745] Epoch: [17]  [ 0/13]  eta: 0:01:06  lr: 0.000019  loss: 28.6876 (28.6876)  time: 5.0780  data: 2.8757  max mem: 7978
+[12:19:06.163475] [Accumulation] Epoch=17, Step=2/13, Window=2
+[12:19:08.749257] [LR Update] Update=121/140, LR=0.0000173748
+[12:19:15.605861] [Accumulation] Epoch=17, Step=4/13, Window=2
+[12:19:18.595968] [LR Update] Update=122/140, LR=0.0000158052
+[12:19:28.971424] [Accumulation] Epoch=17, Step=6/13, Window=2
+[12:19:31.868095] [LR Update] Update=123/140, LR=0.0000143107
+[12:19:39.008346] [Accumulation] Epoch=17, Step=8/13, Window=2
+[12:19:41.874775] [LR Update] Update=124/140, LR=0.0000128922
+[12:19:49.191450] [Accumulation] Epoch=17, Step=10/13, Window=2
+[12:19:52.024849] [LR Update] Update=125/140, LR=0.0000115505
+[12:19:59.231306] [Accumulation] Epoch=17, Step=12/13, Window=2
+[12:20:04.980163] [LR Update] Update=126/140, LR=0.0000102863
+[12:20:07.064564] [Accumulation] Epoch=17, Step=13/13, Window=1
+[12:20:07.069023] Epoch: [17]  [12/13]  eta: 0:00:05  lr: 0.000010  loss: 28.7820 (28.7563)  time: 5.4450  data: 3.0214  max mem: 7978
+[12:20:07.070171] Epoch: [17] Total time: 0:01:10 (5.4453 s / it)
+[12:20:07.071159] Averaged stats: lr: 0.000010  loss: 28.7820 (28.7563)
+[12:20:07.163025] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:20:10.328271] [LR Update] Update=127/140, LR=0.0000091003
+[12:20:12.466523] Epoch: [18]  [ 0/13]  eta: 0:01:08  lr: 0.000009  loss: 28.6713 (28.6713)  time: 5.3031  data: 3.1651  max mem: 7978
+[12:20:17.608108] [Accumulation] Epoch=18, Step=2/13, Window=2
+[12:20:20.482769] [LR Update] Update=128/140, LR=0.0000079933
+[12:20:27.913961] [Accumulation] Epoch=18, Step=4/13, Window=2
+[12:20:30.723398] [LR Update] Update=129/140, LR=0.0000069657
+[12:20:40.699039] [Accumulation] Epoch=18, Step=6/13, Window=2
+[12:20:43.410279] [LR Update] Update=130/140, LR=0.0000060182
+[12:20:50.660036] [Accumulation] Epoch=18, Step=8/13, Window=2
+[12:20:53.477284] [LR Update] Update=131/140, LR=0.0000051513
+[12:21:00.595498] [Accumulation] Epoch=18, Step=10/13, Window=2
+[12:21:03.400183] [LR Update] Update=132/140, LR=0.0000043656
+[12:21:10.048940] [Accumulation] Epoch=18, Step=12/13, Window=2
+[12:21:15.996127] [LR Update] Update=133/140, LR=0.0000036613
+[12:21:18.182463] [Accumulation] Epoch=18, Step=13/13, Window=1
+[12:21:18.184963] Epoch: [18]  [12/13]  eta: 0:00:05  lr: 0.000004  loss: 28.7740 (28.7489)  time: 5.4631  data: 3.0386  max mem: 7978
+[12:21:18.185381] Epoch: [18] Total time: 0:01:11 (5.4633 s / it)
+[12:21:18.185619] Averaged stats: lr: 0.000004  loss: 28.7740 (28.7489)
+[12:21:18.287585] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909
+[12:21:20.950316] [LR Update] Update=134/140, LR=0.0000030390
+[12:21:23.054543] Epoch: [19]  [ 0/13]  eta: 0:01:01  lr: 0.000003  loss: 28.6852 (28.6852)  time: 4.7662  data: 2.6626  max mem: 7978
+[12:21:27.710064] [Accumulation] Epoch=19, Step=2/13, Window=2
+[12:21:30.306305] [LR Update] Update=135/140, LR=0.0000024989
+[12:21:37.477951] [Accumulation] Epoch=19, Step=4/13, Window=2
+[12:21:40.425014] [LR Update] Update=136/140, LR=0.0000020415
+[12:21:50.454201] [Accumulation] Epoch=19, Step=6/13, Window=2
+[12:21:53.331241] [LR Update] Update=137/140, LR=0.0000016668
+[12:22:00.692952] [Accumulation] Epoch=19, Step=8/13, Window=2
+[12:22:03.532913] [LR Update] Update=138/140, LR=0.0000013752
+[12:22:10.618325] [Accumulation] Epoch=19, Step=10/13, Window=2
+[12:22:13.565938] [LR Update] Update=139/140, LR=0.0000011668
+[12:22:20.727452] [Accumulation] Epoch=19, Step=12/13, Window=2
+[12:22:26.536150] [LR Update] Update=140/140, LR=0.0000010417
+[12:22:28.766609] [Accumulation] Epoch=19, Step=13/13, Window=1
+[12:22:28.778956] Epoch: [19]  [12/13]  eta: 0:00:05  lr: 0.000001  loss: 28.7691 (28.7505)  time: 5.4216  data: 3.0243  max mem: 7978
+[12:22:28.779076] Epoch: [19] Total time: 0:01:10 (5.4224 s / it)
+[12:22:28.779969] Averaged stats: lr: 0.000001  loss: 28.7691 (28.7505)
+[12:22:28.866652] Training time 0:23:16
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v6.py --single_class --classname 3 --batch_size 16 --accum_iter 2 --epochs 20 --lr 0.0003 --min_lr 0.000001 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 0 --lr_schedule_mode update --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/v6_convergence/cookie --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/v6_convergence/cookie/20261202_115909 --savename _v6_convergence_cookie_20261202_115909.pkl"
+	User time (seconds): 6080.90
+	System time (seconds): 1484.05
+	Percent of CPU this job got: 538%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:25.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5038420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 61599
+	Minor (reclaiming a frame) page faults: 613386746
+	Voluntary context switches: 531259
+	Involuntary context switches: 307092
+	Swaps: 0
+	File system inputs: 944720657
+	File system outputs: 74368608
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

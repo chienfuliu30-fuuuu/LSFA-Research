@@ -1,0 +1,67 @@
+Trainable parameters: 24006400
+
+===== WARMUP =====
+Class labels: [0, 1]
+XYZ shape: (2, 3136, 1152)
+RGB shape: (2, 3137, 768)
+Expected active IFC samples: 0
+Loss: 15.518674850463867
+Finite gradient tensors: 26
+Peak allocated MiB: 6979.98291015625
+Peak reserved MiB: 7872.0
+RGB queue sizes: [3136, 3136, 0, 0, 0, 0, 0, 0, 0, 0]
+WARMUP SUCCESS
+
+===== IFC_SINGLE_ACTIVE =====
+Class labels: [0, 2]
+XYZ shape: (2, 3136, 1152)
+RGB shape: (2, 3137, 768)
+Expected active IFC samples: 1
+/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+Loss: 26.096763610839844
+Finite gradient tensors: 26
+Peak allocated MiB: 6980.55908203125
+Peak reserved MiB: 7872.0
+RGB queue sizes: [3136, 3136, 3136, 0, 0, 0, 0, 0, 0, 0]
+IFC_SINGLE_ACTIVE SUCCESS
+
+===== IFC_TWO_ACTIVE =====
+Class labels: [0, 1]
+XYZ shape: (2, 3136, 1152)
+RGB shape: (2, 3137, 768)
+Expected active IFC samples: 2
+Loss: 28.608415603637695
+Finite gradient tensors: 26
+Peak allocated MiB: 6980.76513671875
+Peak reserved MiB: 7874.0
+RGB queue sizes: [3136, 3136, 3136, 0, 0, 0, 0, 0, 0, 0]
+IFC_TWO_ACTIVE SUCCESS
+
+ALL R1 DENSE SMOKE TESTS PASSED
+	Command being timed: "python -u -X faulthandler stress_test_r1_dense.py --batch-size 2"
+	User time (seconds): 13.07
+	System time (seconds): 3.67
+	Percent of CPU this job got: 257%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1982764
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 346
+	Minor (reclaiming a frame) page faults: 1032481
+	Voluntary context switches: 3985
+	Involuntary context switches: 208
+	Swaps: 0
+	File system inputs: 2896265
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

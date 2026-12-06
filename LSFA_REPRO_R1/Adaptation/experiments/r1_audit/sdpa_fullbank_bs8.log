@@ -1,0 +1,80 @@
+[Attention] R1 SDPA
+[CLC] Original Dense
+[IFC] Original Dense
+[Queue] Original List
+RGB Adapter Block: <class 'models.models_r1_sdpa.Block'>
+XYZ Adapter Block: <class 'models.models_r1_sdpa.Block'>
+RGB Attention: <class 'models.models_r1_sdpa.Attention'>
+XYZ Attention: <class 'models.models_r1_sdpa.Attention'>
+SDPA ADAPTER VERIFICATION SUCCESS
+Trainable parameters: 24006400
+
+===== WARMUP =====
+Class labels: [0, 1, 2, 3, 4, 5, 6, 7]
+XYZ shape: (8, 3136, 1152)
+RGB shape: (8, 3137, 768)
+Valid patches: [1156, 602, 211, 1264, 301, 1212, 754, 470]
+Total valid patches: 5970
+Expected active IFC samples: 0
+Loss: 18.08449935913086
+Finite gradient tensors: 26
+Peak allocated MiB: 4257.0712890625
+Peak reserved MiB: 4880.0
+RGB queue sizes: [3136, 3136, 3136, 3136, 3136, 3136, 3136, 3136, 0, 0]
+WARMUP SUCCESS
+
+===== PREPARE FULL BANK =====
+Class: 0 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 1 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 2 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 3 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 4 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 5 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 6 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+Class: 7 RGB: 60000 XYZ: 60000 Global RGB: 100 Global XYZ: 100 RGB dtype: torch.float32 XYZ dtype: torch.float32
+
+===== FULL_BANK =====
+Class labels: [0, 1, 2, 3, 4, 5, 6, 7]
+XYZ shape: (8, 3136, 1152)
+RGB shape: (8, 3137, 768)
+Valid patches: [1135, 598, 204, 1257, 291, 1138, 738, 493]
+Total valid patches: 5854
+Expected active IFC samples: 8
+/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+Loss: 30.89225959777832
+Finite gradient tensors: 26
+Parameter update max delta: 0.00030008330941200256
+OPTIMIZER UPDATE SUCCESS
+Peak allocated MiB: 24007.05908203125
+Peak reserved MiB: 25422.0
+RGB queue sizes: [60000, 60000, 60000, 60000, 60000, 60000, 60000, 60000, 0, 0]
+FULL_BANK SUCCESS
+
+ALL R1 FULL-BANK TESTS PASSED
+	Command being timed: "python -u -X faulthandler stress_test_r1_sdpa.py --batch-size 8"
+	User time (seconds): 25.27
+	System time (seconds): 7.49
+	Percent of CPU this job got: 240%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2488008
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 149
+	Minor (reclaiming a frame) page faults: 3569097
+	Voluntary context switches: 4748
+	Involuntary context switches: 580
+	Swaps: 0
+	File system inputs: 1664977
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

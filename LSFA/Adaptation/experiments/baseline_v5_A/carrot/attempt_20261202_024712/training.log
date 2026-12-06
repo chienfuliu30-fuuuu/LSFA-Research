@@ -1,0 +1,96 @@
+Not using distributed mode
+[02:47:13.602606] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:47:13.602636] Namespace(batch_size=8,
+epochs=2,
+accum_iter=16,
+input_size=224,
+weight_decay=0.01,
+lr=0.0003,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/carrot/attempt_20261202_024712',
+log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+single_class=True,
+classname=2,
+savename='_baseline_v5_A_carrot_20261202_024712.pkl',
+ifc_warmup_iters=60,
+lr_schedule_mode='original',
+distributed=False)
+[02:47:13.619505] [Single Class] Category=carrot, Class ID=2, Training images=286
+[02:47:13.619534] <torch.utils.data.dataset.Subset object at 0x7cb1bc21a680>
+[02:47:13.619539] ./savemodel/_baseline_v5_A_carrot_20261202_024712.pkl
+[02:47:13.619553] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7cb1bc21a500>
+[02:47:13.620202] base lr: 6.00e-04
+[02:47:13.620242] actual lr: 3.00e-04
+[02:47:13.620246] accumulate grad iterations: 16
+[02:47:13.620248] effective batch size: 128
+[02:47:14.271968] [V5] IFC warm-up iterations: 60
+[02:47:14.272006] [V5] LR schedule mode: original
+[02:47:15.003443] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[02:47:15.003514] Start training for 2 epochs
+[02:47:15.003935] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712
+[02:47:16.637280] Epoch: [0]  [ 0/35]  eta: 0:00:57  lr: 0.000000  loss: 16.0157 (16.0157)  time: 1.6331  data: 0.9732  max mem: 3905
+[02:47:35.088160] [Accumulation] Epoch=0, Step=16/35, Window=16
+[02:47:44.432948] Epoch: [0]  [20/35]  eta: 0:00:21  lr: 0.000137  loss: 15.7560 (15.8111)  time: 1.3898  data: 1.1619  max mem: 4192
+[02:47:58.162269] [Accumulation] Epoch=0, Step=32/35, Window=16
+[02:48:01.916696] [Accumulation] Epoch=0, Step=35/35, Window=3
+[02:48:01.919477] Epoch: [0]  [34/35]  eta: 0:00:01  lr: 0.000274  loss: 15.7734 (15.7770)  time: 1.4056  data: 1.1782  max mem: 4192
+[02:48:01.919534] Epoch: [0] Total time: 0:00:46 (1.3404 s / it)
+[02:48:01.919692] Averaged stats: lr: 0.000274  loss: 15.7734 (15.7770)
+[02:48:01.976606] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712
+[02:48:03.365421] Epoch: [1]  [ 0/35]  eta: 0:00:48  lr: 0.000300  loss: 15.8452 (15.8452)  time: 1.3875  data: 1.1725  max mem: 4192
+[02:48:25.069017] [Accumulation] Epoch=1, Step=16/35, Window=16
+[02:48:31.112398] Epoch: [1]  [20/35]  eta: 0:00:20  lr: 0.000170  loss: 15.5610 (15.5990)  time: 1.3873  data: 1.0179  max mem: 4192
+[02:48:53.582979] [Accumulation] Epoch=1, Step=32/35, Window=16
+[02:48:59.848810] [Accumulation] Epoch=1, Step=35/35, Window=3
+[02:48:59.852091] Epoch: [1]  [34/35]  eta: 0:00:01  lr: 0.000005  loss: 26.4530 (19.1768)  time: 1.8022  data: 1.0385  max mem: 4338
+[02:48:59.852157] Epoch: [1] Total time: 0:00:57 (1.6536 s / it)
+[02:48:59.852419] Averaged stats: lr: 0.000005  loss: 26.4530 (19.1768)
+[02:48:59.926992] Training time 0:01:44
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 2 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/carrot/attempt_20261202_024712 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712 --savename _baseline_v5_A_carrot_20261202_024712.pkl"
+	User time (seconds): 630.33
+	System time (seconds): 163.76
+	Percent of CPU this job got: 727%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:49.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3419932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1339
+	Minor (reclaiming a frame) page faults: 75121161
+	Voluntary context switches: 53414
+	Involuntary context switches: 16416
+	Swaps: 0
+	File system inputs: 85357377
+	File system outputs: 7222504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

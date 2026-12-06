@@ -1,0 +1,98 @@
+Not using distributed mode
+[02:54:26.598615] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:54:26.598645] Namespace(batch_size=8,
+epochs=2,
+accum_iter=16,
+input_size=224,
+weight_decay=0.01,
+lr=0.0003,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/peach/attempt_20261202_025425',
+log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+single_class=True,
+classname=6,
+savename='_baseline_v5_A_peach_20261202_025425.pkl',
+ifc_warmup_iters=60,
+lr_schedule_mode='original',
+distributed=False)
+[02:54:26.604361] [Single Class] Category=peach, Class ID=6, Training images=361
+[02:54:26.604379] <torch.utils.data.dataset.Subset object at 0x747949a725c0>
+[02:54:26.604383] ./savemodel/_baseline_v5_A_peach_20261202_025425.pkl
+[02:54:26.604394] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x747949a72440>
+[02:54:26.604956] base lr: 6.00e-04
+[02:54:26.604970] actual lr: 3.00e-04
+[02:54:26.604974] accumulate grad iterations: 16
+[02:54:26.604976] effective batch size: 128
+[02:54:27.251722] [V5] IFC warm-up iterations: 60
+[02:54:27.251757] [V5] LR schedule mode: original
+[02:54:27.905686] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[02:54:27.905758] Start training for 2 epochs
+[02:54:27.906117] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425
+[02:54:29.686236] Epoch: [0]  [ 0/45]  eta: 0:01:20  lr: 0.000000  loss: 18.0976 (18.0976)  time: 1.7796  data: 1.0844  max mem: 4291
+[02:54:55.647920] [Accumulation] Epoch=0, Step=16/45, Window=16
+[02:55:02.937599] Epoch: [0]  [20/45]  eta: 0:00:41  lr: 0.000107  loss: 18.0384 (18.0511)  time: 1.6625  data: 1.4176  max mem: 4606
+[02:55:21.746176] [Accumulation] Epoch=0, Step=32/45, Window=16
+[02:55:34.646300] Epoch: [0]  [40/45]  eta: 0:00:08  lr: 0.000213  loss: 17.9968 (18.0165)  time: 1.5854  data: 1.3606  max mem: 4606
+[02:55:40.526554] [Accumulation] Epoch=0, Step=45/45, Window=13
+[02:55:40.530451] Epoch: [0]  [44/45]  eta: 0:00:01  lr: 0.000213  loss: 17.9968 (18.0179)  time: 1.5894  data: 1.3676  max mem: 4612
+[02:55:40.530575] Epoch: [0] Total time: 0:01:12 (1.6139 s / it)
+[02:55:40.530906] Averaged stats: lr: 0.000213  loss: 17.9968 (18.0179)
+[02:55:40.585533] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425
+[02:55:41.959267] Epoch: [1]  [ 0/45]  eta: 0:01:01  lr: 0.000300  loss: 17.9440 (17.9440)  time: 1.3731  data: 1.1612  max mem: 4612
+[02:56:08.357254] [Accumulation] Epoch=1, Step=16/45, Window=16
+[02:56:18.885874] Epoch: [1]  [20/45]  eta: 0:00:45  lr: 0.000216  loss: 17.9381 (21.8985)  time: 1.8463  data: 1.3597  max mem: 4798
+[02:56:45.928865] [Accumulation] Epoch=1, Step=32/45, Window=16
+[02:57:08.996619] Epoch: [1]  [40/45]  eta: 0:00:10  lr: 0.000058  loss: 28.8358 (25.3865)  time: 2.5055  data: 1.3877  max mem: 4798
+[02:57:17.681603] [Accumulation] Epoch=1, Step=45/45, Window=13
+[02:57:17.684144] Epoch: [1]  [44/45]  eta: 0:00:02  lr: 0.000058  loss: 28.8181 (25.6890)  time: 2.5099  data: 1.3945  max mem: 4804
+[02:57:17.684196] Epoch: [1] Total time: 0:01:37 (2.1577 s / it)
+[02:57:17.684790] Averaged stats: lr: 0.000058  loss: 28.8181 (25.6890)
+[02:57:17.760188] Training time 0:02:49
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 6 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/peach/attempt_20261202_025425 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425 --savename _baseline_v5_A_peach_20261202_025425.pkl"
+	User time (seconds): 924.82
+	System time (seconds): 239.94
+	Percent of CPU this job got: 672%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:53.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3381348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 471
+	Minor (reclaiming a frame) page faults: 99016179
+	Voluntary context switches: 80079
+	Involuntary context switches: 25392
+	Swaps: 0
+	File system inputs: 155584161
+	File system outputs: 8972120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

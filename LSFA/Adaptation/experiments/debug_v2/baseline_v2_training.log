@@ -1,0 +1,92 @@
+Not using distributed mode
+[18:06:43.376468] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[18:06:43.376543] Namespace(batch_size=2,
+epochs=2,
+accum_iter=1,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.002,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='./experiments/baseline_v2',
+log_dir='./logs/baseline_v2',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=0,
+savename='_baseline_v2.pkl',
+distributed=False)
+[18:06:43.385369] <data.mvtec3d.MVTec3DTrainFeaturesALL object at 0x7a6f9a992fb0>
+[18:06:43.385392] ./savemodel/_baseline_v2.pkl
+[18:06:43.385409] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7a6eccb33f40>
+[18:06:43.386663] base lr: 2.56e-01
+[18:06:43.386704] actual lr: 2.00e-03
+[18:06:43.386714] accumulate grad iterations: 1
+[18:06:43.386721] effective batch size: 2
+[18:06:44.628323] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.002
+    maximize: False
+    weight_decay: 0.01
+)
+[18:06:44.628400] Start training for 2 epochs
+[18:06:44.628773] log_dir: ./logs/baseline_v2
+[18:06:45.644174] Epoch: [0]  [   0/1328]  eta: 0:22:26  lr: 0.000000  loss: 13.1331 (13.1331)  time: 1.0137  data: 0.2854  max mem: 6982
+[18:06:54.151224] Epoch: [0]  [  20/1328]  eta: 0:09:52  lr: 0.000030  loss: 14.7796 (14.6331)  time: 0.4253  data: 0.3247  max mem: 7166
+[18:07:03.960436] Epoch: [0]  [  40/1328]  eta: 0:10:07  lr: 0.000060  loss: 14.0190 (14.4129)  time: 0.4904  data: 0.3342  max mem: 7166
+[18:07:12.873085] Epoch: [0]  [  60/1328]  eta: 0:09:47  lr: 0.000090  loss: 14.4493 (14.3718)  time: 0.4456  data: 0.3373  max mem: 7166
+/home/fuuuu/workspace/LSFA/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+[18:07:21.467526] Epoch: [0]  [  80/1328]  eta: 0:09:27  lr: 0.000120  loss: 14.0777 (14.7089)  time: 0.4297  data: 0.2859  max mem: 11001
+[18:07:30.958976] Epoch: [0]  [ 100/1328]  eta: 0:09:23  lr: 0.000151  loss: 15.0074 (15.9521)  time: 0.4746  data: 0.2905  max mem: 11228
+[18:07:43.552277] Epoch: [0]  [ 120/1328]  eta: 0:09:48  lr: 0.000181  loss: 26.1535 (17.4109)  time: 0.6296  data: 0.3415  max mem: 11475
+[18:07:56.613330] Epoch: [0]  [ 140/1328]  eta: 0:10:06  lr: 0.000211  loss: 25.6511 (18.6149)  time: 0.6530  data: 0.2838  max mem: 11800
+[18:08:10.363723] Epoch: [0]  [ 160/1328]  eta: 0:10:21  lr: 0.000241  loss: 25.1798 (19.4548)  time: 0.6875  data: 0.2840  max mem: 11800
+[18:08:23.867459] Epoch: [0]  [ 180/1328]  eta: 0:10:29  lr: 0.000271  loss: 25.4516 (20.1431)  time: 0.6752  data: 0.2873  max mem: 11881
+[18:08:39.219371] Epoch: [0]  [ 200/1328]  eta: 0:10:43  lr: 0.000301  loss: 25.7668 (20.6896)  time: 0.7675  data: 0.3032  max mem: 12075
+[18:08:55.229336] Epoch: [0]  [ 220/1328]  eta: 0:10:54  lr: 0.000331  loss: 25.8259 (21.1411)  time: 0.8005  data: 0.3285  max mem: 12395
+[18:09:10.456561] Epoch: [0]  [ 240/1328]  eta: 0:10:58  lr: 0.000361  loss: 25.5535 (21.5113)  time: 0.7613  data: 0.3074  max mem: 12415
+[18:09:26.469018] Epoch: [0]  [ 260/1328]  eta: 0:11:02  lr: 0.000392  loss: 25.2384 (21.8014)  time: 0.8006  data: 0.2944  max mem: 12415
+[18:09:41.168995] Epoch: [0]  [ 280/1328]  eta: 0:10:58  lr: 0.000422  loss: 25.4382 (22.0465)  time: 0.7350  data: 0.2840  max mem: 12415
+[18:09:57.881495] Epoch: [0]  [ 300/1328]  eta: 0:10:59  lr: 0.000452  loss: 25.5337 (22.2609)  time: 0.8356  data: 0.3064  max mem: 12653
+[18:10:13.618943] Epoch: [0]  [ 320/1328]  eta: 0:10:56  lr: 0.000482  loss: 24.7264 (22.4306)  time: 0.7868  data: 0.3111  max mem: 12653
+[18:10:30.425947] Epoch: [0]  [ 340/1328]  eta: 0:10:54  lr: 0.000512  loss: 25.3814 (22.5958)  time: 0.8403  data: 0.3381  max mem: 12653
+[18:10:46.902598] Epoch: [0]  [ 360/1328]  eta: 0:10:49  lr: 0.000542  loss: 25.5024 (22.7540)  time: 0.8237  data: 0.3103  max mem: 12653
+[18:11:04.570133] Epoch: [0]  [ 380/1328]  eta: 0:10:46  lr: 0.000572  loss: 25.6231 (22.8940)  time: 0.8833  data: 0.3121  max mem: 12748
+[18:11:20.968614] Epoch: [0]  [ 400/1328]  eta: 0:10:39  lr: 0.000602  loss: 24.7715 (23.0058)  time: 0.8199  data: 0.3013  max mem: 12748
+[18:11:38.651127] Epoch: [0]  [ 420/1328]  eta: 0:10:34  lr: 0.000633  loss: 25.1247 (23.1209)  time: 0.8841  data: 0.3467  max mem: 12748
+[18:11:54.932502] Epoch: [0]  [ 440/1328]  eta: 0:10:24  lr: 0.000663  loss: 25.5161 (23.2229)  time: 0.8141  data: 0.2995  max mem: 12748
+[18:12:13.497192] Epoch: [0]  [ 460/1328]  eta: 0:10:19  lr: 0.000693  loss: 24.9341 (23.3100)  time: 0.9282  data: 0.3198  max mem: 12748
+[18:12:29.781959] Epoch: [0]  [ 480/1328]  eta: 0:10:08  lr: 0.000723  loss: 24.8435 (23.3861)  time: 0.8141  data: 0.2980  max mem: 12748
+[18:12:47.862876] Epoch: [0]  [ 500/1328]  eta: 0:10:00  lr: 0.000753  loss: 25.7679 (23.4778)  time: 0.9040  data: 0.3114  max mem: 12748
+[18:13:06.190918] Epoch: [0]  [ 520/1328]  eta: 0:09:51  lr: 0.000783  loss: 25.6842 (23.5608)  time: 0.9163  data: 0.3550  max mem: 12748
+[18:13:23.523247] Epoch: [0]  [ 540/1328]  eta: 0:09:40  lr: 0.000813  loss: 25.3547 (23.6275)  time: 0.8666  data: 0.3130  max mem: 12748
+[18:13:41.445328] Epoch: [0]  [ 560/1328]  eta: 0:09:30  lr: 0.000843  loss: 25.2560 (23.6877)  time: 0.8961  data: 0.2974  max mem: 12748
+[18:13:59.017787] Epoch: [0]  [ 580/1328]  eta: 0:09:19  lr: 0.000873  loss: 25.2695 (23.7440)  time: 0.8786  data: 0.3080  max mem: 12748
+[18:14:17.277382] Epoch: [0]  [ 600/1328]  eta: 0:09:08  lr: 0.000904  loss: 25.6888 (23.8012)  time: 0.9130  data: 0.3031  max mem: 12748
+[18:14:34.755929] Epoch: [0]  [ 620/1328]  eta: 0:08:55  lr: 0.000934  loss: 25.5541 (23.8598)  time: 0.8738  data: 0.3052  max mem: 12748
+[18:14:52.984677] Epoch: [0]  [ 640/1328]  eta: 0:08:44  lr: 0.000964  loss: 25.5173 (23.9056)  time: 0.9114  data: 0.3043  max mem: 12748
+[18:15:11.213323] Epoch: [0]  [ 660/1328]  eta: 0:08:31  lr: 0.000994  loss: 25.5739 (23.9570)  time: 0.9114  data: 0.3147  max mem: 12748
+[18:15:30.067628] Epoch: [0]  [ 680/1328]  eta: 0:08:19  lr: 0.001024  loss: 25.5477 (24.0042)  time: 0.9427  data: 0.3617  max mem: 12748
+[18:15:48.232691] Epoch: [0]  [ 700/1328]  eta: 0:08:06  lr: 0.001054  loss: 25.7473 (24.0514)  time: 0.9082  data: 0.3161  max mem: 12748
+[18:16:06.788316] Epoch: [0]  [ 720/1328]  eta: 0:07:54  lr: 0.001084  loss: 26.0448 (24.0963)  time: 0.9277  data: 0.3118  max mem: 12748
+[18:16:26.192683] Epoch: [0]  [ 740/1328]  eta: 0:07:41  lr: 0.001114  loss: 25.8691 (24.1362)  time: 0.9702  data: 0.3545  max mem: 12748

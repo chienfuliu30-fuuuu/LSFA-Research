@@ -1,0 +1,2795 @@
+===== OFFICIAL COMMIT =====
+a8dd6d73e01819f2a703f77d867776d1b7c035b2
+
+===== OFFICIAL: README.md =====
+## Setup
+
+We implement this repo with the following environment:
+- Python 3.8
+- Pytorch 1.9.0
+- CUDA 11.3
+
+Install the other package via:
+
+``` bash
+pip install -r requirement.txt
+```
+
+## Data Download and Preprocess
+
+### Dataset
+
+The `MVTec-3D AD` dataset can be download from the [Official Website](https://www.mvtec.com/company/research/datasets/mvtec-3d-ad). After download, put the dataset in `dataset` folder.
+
+### Checkpoints
+
+The following table lists the pretrain model used in LSFA:
+
+| Backbone | Pretrain Method |
+|----------| --------------- |
+| Point Transformer | [Point-MAE](https://github.com/Pang-Yatian/Point-MAE/releases/download/main/pretrain.pth) |
+| Point Transformer | [Point-Bert](https://cloud.tsinghua.edu.cn/f/202b29805eea45d7be92/?dl=1) |
+| ViT-b/8 | [DINO](https://dl.fbaipublicfiles.com/dino/dino_vitbase8_pretrain/dino_vitbase8_pretrain.pth) |
+| ViT-b/8 | [Supervised ImageNet 1K](https://storage.googleapis.com/vit_models/augreg/B_8-i21k-300ep-lr_0.001-aug_medium1-wd_0.1-do_0.0-sd_0.0--imagenet2012-steps_20k-lr_0.01-res_224.npz) |
+| ViT-b/8 | [Supervised ImageNet 21K](https://storage.googleapis.com/vit_models/augreg/B_8-i21k-300ep-lr_0.001-aug_medium1-wd_0.1-do_0.0-sd_0.0.npz) |
+| ViT-s/8 | [DINO](https://dl.fbaipublicfiles.com/dino/dino_deitsmall8_pretrain/dino_deitsmall8_pretrain.pth) |
+
+Put the checkpoint files in `checkpoints` folder.
+
+The finetuned weight can be obtained with code in "https://drive.google.com/file/d/1__3FcraLPhmDt9Fj5wcFOvR44rVRdQHR/view?usp=sharing".
+
+## 1.Extract features for adaptation
+cd FeatureExtract
+bash pretrain_both.sh
+
+
+## 2.Train and Test
+The extracted point cloud features and RGB features should be placed at './dataset/mvtec3d_preprocessed'
+Then run the following instruction to adapt the features and save the adaptors:
+
+cd Adaptation
+
+python3 fusion_pretrain.py    --accum_iter 16 --lr 0.0003 --batch_size 8 --output_dir ./ssl_outputv2 --classname 0
+
+
+## 3.Run patchcore with adapted features
+Use weight from the former step for patchcore:
+
+cd PatchCore
+
+python3 main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --classname 0 --weightpath [saved_weight]
+
+
+## Thanks
+
+Our repo is built on [3D-ADS](https://github.com/eliahuhorwitz/3D-ADS), [MoCo-v3](https://github.com/facebookresearch/moco-v3) and [M3DM](https://github.com/nomewang/M3DM), thanks their extraordinary works!
+
+===== OFFICIAL: Adaptation/fusion_pretrain.py =====
+import argparse
+import datetime
+import json
+import numpy as np
+import os
+import time
+from pathlib import Path
+
+import torch
+#torch.autograd.set_detect_anomaly(True)
+import torch.backends.cudnn as cudnn
+from torch.utils.tensorboard import SummaryWriter
+import torchvision.transforms as transforms
+
+import timm
+
+import timm.optim.optim_factory as optim_factory
+
+import utils.misc as misc
+from utils.misc import NativeScalerWithGradNormCount as NativeScaler
+
+
+from engine_fusion_pretrain import train_one_epoch
+
+import data.mvtec3d
+
+import torch
+from models.feature_fusion import FeatureFusionBlock
+from NTXentLoss import NTXentLoss
+import numpy as np
+import random
+from torch import nn
+import torch.nn.functional as F
+from models.models import PointTransformer, Group, Block
+from collections import deque
+def euclidean_dist(x, y):
+    m, n = x.size(0), y.size(0)
+    xx = torch.pow(x, 2).sum(1, keepdim=True).expand(m, n)
+    yy = torch.pow(y, 2).sum(1, keepdim=True).expand(n, m).t()
+    dist = xx + yy
+    dist.addmm_(1, -2, x, y.t())
+    dist = dist.clamp(min=1e-12, max=50).sqrt() # for numerical stability
+    return dist
+def off_diagonal(x):
+    # return a flattened view of the off-diagonal elements of a square matrix
+    n, m = x.shape
+    assert n == m
+    return x.flatten()[:-1].view(n - 1, n + 1)[:, 1:].flatten()
+
+
+class LocalEmbedding(nn.Module):
+    def __init__(self, input_dim, hidden_dim, output_dim) -> None:
+        super().__init__()
+
+        self.head = nn.Sequential(
+            nn.Conv1d(input_dim, output_dim,
+                      kernel_size=1, stride=1, padding=0),
+            nn.ReLU(inplace=True),
+            nn.Conv1d(hidden_dim, output_dim,
+                      kernel_size=1, stride=1, padding=0),
+        )
+
+    def forward(self, x):
+        x = x.permute(0, 2, 1).float()
+        x = self.head(x)
+        return x.permute(0, 2, 1).float()
+
+class FeatureFusionBlock(nn.Module):
+    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+        super().__init__()
+
+        self.xyz_dim = xyz_dim
+        self.rgb_dim = rgb_dim
+        self.xyz_mlp = nn.Sequential(Block(1152, 12))
+        self.rgb_mlp = nn.Sequential(Block(768, 12))
+        self.rgb_head = nn.Linear(rgb_dim, 512)
+        self.xyz_head = nn.Linear(xyz_dim, 512)
+
+        self.pool_multiscale = torch.nn.AdaptiveAvgPool2d((28, 28))
+        self.pool_multiscale2 = torch.nn.AdaptiveAvgPool2d((36, 36))
+        self.T = 1
+
+        self.queue_rgb = [[], [], [], [], [], [], [], [], [], []]
+        self.queue_point = [[], [], [], [], [], [], [], [], [], []]
+
+        self.queue_rgb_global = [[], [], [], [], [], [], [], [], [], []]
+        self.queue_point_global = [[], [], [], [], [], [], [], [], [], []]
+
+        self.bn1 = nn.BatchNorm1d(768, affine=False)
+        self.bn2 = nn.BatchNorm1d(1152, affine=False)
+        self.start_iteration = 60
+        self.banksize = 60000
+
+        self.criterion = NTXentLoss(temperature = 0.1).cuda()
+
+
+    def feature_fusion(self, xyz_feature, rgb_feature):
+
+        xyz_feature = self.xyz_mlp(xyz_feature)
+        rgb_feature = self.rgb_mlp(rgb_feature)
+        return xyz_feature, rgb_feature
+
+    def contrastive_loss(self, q, k):
+        # normalize
+        q = nn.functional.normalize(q, dim=1)
+        k = nn.functional.normalize(k, dim=1)
+        # gather all targets
+        # Einstein sum is more intuitive
+        logits = torch.einsum('nc,mc->nm', [q, k]) / self.T
+        N = logits.shape[0]  # batch size per GPU
+        labels = (torch.arange(N, dtype=torch.long) + N * 0).cuda()
+        return nn.CrossEntropyLoss()(logits, labels) * (2 * self.T)
+
+    def forward(self, xyz_feature, region_xyz_patch1, region_xyz_patch2, rgb_feature, region_rgb_patch1, region_rgb_patch2, img_feats_rotate, imgs, idx, classlabels):
+        bs = xyz_feature.shape[0]
+        feature_rgb_rotate = img_feats_rotate
+        feature_rgb_rotate = self.rgb_mlp(feature_rgb_rotate)
+        q_rotate = self.rgb_head(feature_rgb_rotate.reshape(-1, feature_rgb_rotate.shape[2]))
+
+
+        feature_xyz, feature_rgb = self.feature_fusion(xyz_feature, rgb_feature)
+        feature_rgb_global = feature_rgb[:, 0, :]
+        feature_xyz_global = feature_xyz.mean(dim=1)
+        feature_rgb = feature_rgb[:, 1:, :]
+        q = self.rgb_head(feature_rgb.reshape(-1, feature_rgb.shape[2]))
+        k = self.xyz_head(feature_xyz.reshape(-1, feature_xyz.shape[2]))
+
+
+        xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+        rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+        patch_no_zeros_indices = torch.nonzero(torch.all(xyz_feature != 0, dim=1))
+
+        lossc = (self.contrastive_loss(q[patch_no_zeros_indices,:].squeeze(), k[patch_no_zeros_indices,:].squeeze()) + \
+            self.contrastive_loss(k[patch_no_zeros_indices,:].squeeze(), q[patch_no_zeros_indices,:].squeeze()))/2.0 * 1.0
+
+        index_select = torch.randperm(patch_no_zeros_indices.nelement())[:len(patch_no_zeros_indices)//6]
+        losscr = self.contrastive_loss(q[index_select,:].squeeze(), q_rotate[index_select,:].squeeze())*0.05
+
+        lossc+=losscr
+        idx_class = []
+        for i in range(10):
+            idx_per = np.where(np.array(classlabels==i))[0]
+            idx_class.append(idx_per)
+
+        xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+        self.start_iteration -= 1
+        global_feat1, global_feat2 = [], []
+        if self.start_iteration <=0:
+            lossm, count, lossm_r = 0, 0, 0
+            for i in range(feature_rgb.shape[0]):
+                if len(self.queue_rgb[classlabels[i]])>=self.banksize-100:
+                    queue_class_point = self.queue_point[classlabels[i]]
+                    matrix_class_point = torch.cat(queue_class_point, dim=0).reshape(-1, 1152).cuda()
+                    nonzero_index = torch.nonzero(torch.all(xyz_feature[i] != 0, dim=1))
+                    dist_per_point = euclidean_dist(feature_xyz[i][nonzero_index, :].squeeze(1), matrix_class_point)
+                    mindist_point = torch.min(dist_per_point, dim=1)
+                    maxdist_point = torch.max(dist_per_point, dim=1)
+                    queue_class = self.queue_rgb[classlabels[i]]
+                    matrix_class = torch.cat(queue_class, dim=0).reshape(-1, 768).cuda()
+                    dist_per = euclidean_dist(feature_rgb[i][:, :].squeeze(1), matrix_class)
+                    mindist = torch.min(dist_per, dim=1)
+                    maxdist = torch.max(dist_per, dim=1)
+                    global_cur_rgb, global_cur_point = feature_rgb[i][nonzero_index, :].squeeze(1).mean(dim=0), feature_xyz[i][nonzero_index, :].squeeze(1).mean(dim=0)
+                    queue_class_global = self.queue_rgb_global[classlabels[i]]
+                    matrix_class_global = torch.cat(queue_class_global, dim=0).reshape(-1, 768).cuda()
+                    dist_per_global = euclidean_dist(global_cur_rgb.unsqueeze(0), matrix_class_global)
+                    mindist_global = torch.min(dist_per_global, dim=1)
+
+                    queue_class_point_global= self.queue_point_global[classlabels[i]]
+                    matrix_class_point_global = torch.cat(queue_class_point_global, dim=0).reshape(-1, 1152).cuda()
+                    dist_per_point_global = euclidean_dist(global_cur_point.unsqueeze(0), matrix_class_point_global)
+                    mindist_point_global = torch.min(dist_per_point_global, dim=1)
+
+                    lossm+= (mindist[0].mean() + mindist_point[0].mean()) + (mindist_global[0].mean()+mindist_point_global[0].mean()) * 0.4
+                    count+=1.0
+
+
+                    global_feat1.append(global_cur_rgb)
+                    global_feat2.append(global_cur_point)
+            if count!=0:
+                lossm/=count
+                lossc += lossm*0.9
+
+        global_feat1, global_feat2 = torch.cat(global_feat1, dim=0), torch.cat(global_feat2, dim=0)
+        global_feat1, global_feat2 = self.rgb_head(global_feat1.reshape(-1, 768)), self.xyz_head(global_feat1.reshape(-1, 1152))
+        lg = self.contrastive_loss(global_feat1.squeeze(), global_feat2.squeeze()) * 0.1
+        lossc+=lg
+        xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+        for i in range(10):
+            if len(idx_class[i])!=0:
+                
+                for j in range(len(idx_class[i])):
+                    nonzero_index = torch.nonzero(torch.all(xyz_feature[idx_class[i]][j] != 0, dim=1))
+                    self.queue_point[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].detach().cpu())
+                    self.queue_rgb[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768).detach().cpu())
+
+                    self.queue_rgb_global[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768)[nonzero_index, :].mean(dim=0).detach().cpu())
+                    self.queue_point_global[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].mean(dim=0).detach().cpu())
+
+            if len(self.queue_rgb[i])>self.banksize:
+                del self.queue_rgb[i][:len(idx_class[i])-self.banksize-1]
+                del self.queue_point[i][:len(idx_class[i])-self.banksize-1]  
+                del self.queue_rgb_global[i][:len(idx_class[i])-100-1]
+                del self.queue_point_global[i][:len(idx_class[i])-100-1] 
+        return lossc
+
+
+from models.pointnet2_utils import interpolating_points
+class Model(torch.nn.Module):
+    def __init__(self, rgb_backbone_name='vit_base_patch8_224_dino', out_indices=None, checkpoint_path='',
+                 pool_last=False, xyz_backbone_name='Point_MAE', group_size=128, num_group=1024, classname = 'bagel'):
+        super().__init__()
+        kwargs = {'features_only': True if out_indices else False}
+        if out_indices:
+            kwargs.update({'out_indices': out_indices})
+        ## RGB backbone
+        self.rgb_backbone = timm.create_model(model_name=rgb_backbone_name, pretrained=True,
+                                              checkpoint_path=checkpoint_path,
+                                              **kwargs)
+        self.pool = torch.nn.AdaptiveAvgPool2d((56, 56))
+        self.rgb_backbone = self.rgb_backbone.cuda()
+    def forward_rgb_features(self, x):
+        x = self.rgb_backbone.patch_embed(x)
+        x = self.rgb_backbone._pos_embed(x)
+        x = self.rgb_backbone.norm_pre(x)
+        if self.rgb_backbone.grad_checkpointing and not torch.jit.is_scripting():
+            x = checkpoint_seq(self.blocks, x)
+        else:
+            x = self.rgb_backbone.blocks(x)
+        x = self.rgb_backbone.norm(x)
+
+        feat = x[:, 1:].permute(0, 2, 1).view(x.shape[0], -1, 28, 28)
+        feat = self.pool(feat)
+        return feat
+
+    def forward(self, rgb, xyz=None):
+        self.rgb_backbone.eval()
+        rgb_features = self.forward_rgb_features(rgb)
+        return rgb_features
+
+
+def get_args_parser():
+    parser = argparse.ArgumentParser('MAE pre-training', add_help=False)
+    parser.add_argument('--batch_size', default=64, type=int,
+                        help='Batch size per GPU (effective batch size is batch_size * accum_iter * # gpus')
+    parser.add_argument('--epochs', default=100, type=int)
+    parser.add_argument('--accum_iter', default=1, type=int,
+                        help='Accumulate gradient iterations (for increasing the effective batch size under memory constraints)')
+
+    # Model parameters
+
+    parser.add_argument('--input_size', default=224, type=int,
+                        help='images input size')
+
+
+    # Optimizer parameters
+    parser.add_argument('--weight_decay', type=float, default=1.5e-6,
+                        help='weight decay (default: 0.05)')
+
+    parser.add_argument('--lr', type=float, default=None, metavar='LR',
+                        help='learning rate (absolute lr)')
+    parser.add_argument('--blr', type=float, default=0.002, metavar='LR',
+                        help='base learning rate: absolute_lr = base_lr * total_batch_size / 256')
+    parser.add_argument('--min_lr', type=float, default=0., metavar='LR',
+                        help='lower lr bound for cyclic schedulers that hit 0')
+
+    parser.add_argument('--warmup_epochs', type=int, default=1, metavar='N',
+                        help='epochs to warmup LR')
+
+    # Dataset parameters
+    parser.add_argument('--data_path', default='', type=str,
+                        help='dataset path')
+
+    parser.add_argument('--output_dir', default='/youtu_fuxi_team1_ceph/v_imyuewang/AD/ssl_outputv2',
+                        help='path where to save, empty for no saving')
+    parser.add_argument('--log_dir', default='./output_dir',
+                        help='path where to tensorboard log')
+    parser.add_argument('--device', default='cuda',
+                        help='device to use for training / testing')
+    parser.add_argument('--seed', default=0, type=int)
+    parser.add_argument('--resume', default='',
+                        help='resume from checkpoint')
+
+    parser.add_argument('--start_epoch', default=0, type=int, metavar='N',
+                        help='start epoch')
+    parser.add_argument('--num_workers', default=10, type=int)
+    parser.add_argument('--pin_mem', action='store_true',
+                        help='Pin CPU memory in DataLoader for more efficient (sometimes) transfer to GPU.')
+    parser.add_argument('--no_pin_mem', action='store_false', dest='pin_mem')
+    parser.set_defaults(pin_mem=True)
+
+    # distributed training parameters
+    parser.add_argument('--world_size', default=1, type=int,
+                        help='number of distributed processes')
+    parser.add_argument('--local_rank', default=-1, type=int)
+    parser.add_argument('--dist_on_itp', action='store_true')
+    parser.add_argument('--dist_url', default='env://',
+                        help='url used to set up distributed training')
+    parser.add_argument('--classname', default='0',type=int,
+                        help='url used to set up distributed training')
+    parser.add_argument('--savename', default='0.pkl',type=str,
+                        help='url used to set up distributed training')
+    return parser
+
+
+from loss import CompactnessLoss, EWCLoss
+def get_all_feature(model, data_loader):
+    train_feature_space = []
+    with torch.no_grad():
+        for data_iter_step, (samples, _) in enumerate(data_loader):
+            imgs = samples[0].cuda()
+            _,_,feats = model(imgs)
+            train_feature_space.append(feats)
+        train_feature_space = torch.cat(train_feature_space, dim=0).contiguous().cpu().numpy()
+    return train_feature_space
+from torch.nn.parallel import DataParallel
+def main(args):
+    misc.init_distributed_mode(args)
+
+    print('job dir: {}'.format(os.path.dirname(os.path.realpath(__file__))))
+    print("{}".format(args).replace(', ', ',\n'))
+
+    device = torch.device(args.device)
+
+    # fix the seed for reproducibility
+    seed = args.seed + misc.get_rank()
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+
+    cudnn.benchmark = True
+
+
+    classall = [
+        "bagel",
+        "cable_gland",
+        "carrot",
+        "cookie",
+        "dowel",
+        "foam",
+        "peach",
+        "potato",
+        "rope",
+        "tire",
+    ]
+    class_name_id = args.classname
+
+
+    class_name = classall[class_name_id]
+    
+    dataset_train = data.mvtec3d.MVTec3DTrainFeaturesALL(class_name = class_name, img_size = 224)
+
+    print(dataset_train)
+    print('./savemodel/'+args.savename)
+
+    if True:  # args.distributed:
+        num_tasks = misc.get_world_size()
+        global_rank = misc.get_rank()
+        sampler_train = torch.utils.data.DistributedSampler(
+            dataset_train, num_replicas=num_tasks, rank=global_rank, shuffle=True
+        )
+        print("Sampler_train = %s" % str(sampler_train))
+    else:
+        sampler_train = torch.utils.data.RandomSampler(dataset_train)
+
+    if global_rank == 0 and args.log_dir is not None:
+        os.makedirs(args.log_dir, exist_ok=True)
+        log_writer = SummaryWriter(log_dir=args.log_dir)
+    else:
+        log_writer = None
+
+    data_loader_train = torch.utils.data.DataLoader(
+        dataset_train, sampler=sampler_train,
+        batch_size=args.batch_size,
+        drop_last=True,
+    )
+    
+
+    eff_batch_size = args.batch_size * args.accum_iter * misc.get_world_size()
+    
+    if args.lr is None:  # only base_lr is specified
+        args.lr = args.blr * eff_batch_size / 256
+
+    print("base lr: %.2e" % (args.lr * 256 / eff_batch_size))
+    print("actual lr: %.2e" % args.lr)
+
+    print("accumulate grad iterations: %d" % args.accum_iter)
+    print("effective batch size: %d" % eff_batch_size)
+
+
+    model = FeatureFusionBlock().cuda()
+    model.train()
+
+    model_backbone = Model().cuda()
+    model_backbone.eval()
+    # following timm: set wd as 0 for bias and norm layers
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95))
+    print(optimizer)
+    loss_scaler = NativeScaler()
+
+    print(f"Start training for {args.epochs} epochs")
+    start_time = time.time()
+    model.train()
+    for epoch in range(args.start_epoch, 2):
+        
+        train_stats = train_one_epoch(
+            model, data_loader_train,
+            optimizer, device, epoch, loss_scaler,
+            log_writer=log_writer,group_divider=None,model_backbone=model_backbone, 
+            args=args
+        )
+
+        log_stats = {**{f'train_{k}': v for k, v in train_stats.items()},
+                        'epoch': epoch,}
+        torch.save(model.state_dict(), './savemodelnew/epoch'+str(epoch)+args.savename)
+        #break
+    total_time = time.time() - start_time
+    total_time_str = str(datetime.timedelta(seconds=int(total_time)))
+    print('Training time {}'.format(total_time_str))
+    
+
+if __name__ == '__main__':
+    args = get_args_parser()
+    args = args.parse_args()
+    if args.output_dir:
+        Path(args.output_dir).mkdir(parents=True, exist_ok=True)
+    main(args)
+
+===== OFFICIAL: Adaptation/engine_fusion_pretrain.py =====
+import math
+import sys
+from typing import Iterable
+
+import torch
+
+import utils.misc as misc
+import utils.lr_sched as lr_sched
+import torch.nn.functional as F
+import torch.nn as nn
+import numpy as np
+
+import torch.nn.functional as F
+from torch.autograd import Variable
+from data import data_utils as d_utils
+import torchvision.transforms as transforms
+import random 
+from utils.mvtec3d_util import *
+def train_one_epoch(model: torch.nn.Module,
+                    data_loader: Iterable, optimizer: torch.optim.Optimizer,
+                    device: torch.device, epoch: int, loss_scaler,
+                    log_writer=None,group_divider=None,model_backbone=None, 
+                    args=None):
+    iteration_stop = 100
+    model.train(True)
+    metric_logger = misc.MetricLogger(delimiter="  ")
+    metric_logger.add_meter('lr', misc.SmoothedValue(window_size=1, fmt='{value:.6f}'))
+    header = 'Epoch: [{}]'.format(epoch)
+    print_freq = 20
+
+    accum_iter = args.accum_iter
+
+    optimizer.zero_grad()
+
+    if log_writer is not None:
+        print('log_dir: {}'.format(log_writer.log_dir))
+    for data_iter_step, (samples, _) in enumerate(metric_logger.log_every(data_loader, print_freq, header)):
+
+        # we use a per iteration (instead of per epoch) lr scheduler
+        if data_iter_step % accum_iter == 0:
+            lr_sched.adjust_learning_rate(optimizer, data_iter_step / len(data_loader) + epoch, args)
+
+        imgs = samples[0].cuda()
+        batch_size = imgs.shape[0]
+        img_feats = samples[-2].cuda()
+        point_feats = samples[-3].cuda()
+        #imgs_rotate = samples[2].cuda()
+        #point_feats_rotate90 = samples[5].cuda()
+        #point_feats_rotate180 = samples[6].cuda()
+        #point_feats_rotate270 = samples[7].cuda()
+        #img_rotate180, img_rotate270 = samples[3].cuda(), samples[4].cuda()
+
+        #point_fliph = samples[8].cuda()
+        #point_flipv = samples[9].cuda()
+        #img_fliph = samples[10].cuda()
+        #img_flipv = samples[11].cuda()
+        #img_patch_rotate = samples[-5].cuda()
+        #point_patch_rotate = samples[-6].cuda()
+        #random_noise_img = torch.rand(img_feats.shape).cuda()
+        #random_noise_point = torch.rand(point_feats.shape).cuda()
+        #noise_sample_img = img_feats.clone()*0.7 + random_noise_img*0.3
+        #noise_sample_point = point_feats.clone()*0.7 + random_noise_point*0.3
+        """
+        idx = random.randint(0,2)
+        idx = 0
+        imgrotateall = []
+        imgrotateall.append(imgs_rotate)
+        imgrotateall.append(img_rotate180)
+        imgrotateall.append(img_rotate270)
+        imgs_rotate = imgrotateall[idx]
+
+        #idx = random.randint(0,2)
+        imgrotateall = []
+        pointrotateall = []
+        pointrotateall.append(point_feats_rotate90)
+        pointrotateall.append(point_feats_rotate180)
+        pointrotateall.append(point_feats_rotate270)
+        point_feats_rotate = pointrotateall[idx]
+        """
+        classlabels = samples[-4]
+        region_xyz_patch1, region_xyz_patch2, region_rgb_patch1, region_rgb_patch2, img_rotate = samples[-1]
+        region_xyz_patch1, region_xyz_patch2, region_rgb_patch1, region_rgb_patch2 = region_xyz_patch1.cuda(), region_xyz_patch2.cuda(), region_rgb_patch1.cuda(), region_rgb_patch2.cuda()
+        with torch.no_grad():
+            img_rotate = img_rotate.cuda()
+            img_feats_rotate = model_backbone(img_rotate)
+            img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
+            #imgs_flip = torch.cat([img_fliph, img_flipv],dim=0)
+            #img_feats_flip = model_backbone(imgs_flip)
+            #img_feats_flip = img_feats_flip.reshape(img_feats_flip.shape[0], -1, img_feats_flip.shape[1])
+            #point_feats_flip = torch.cat([point_fliph, point_flipv], dim=0)
+            #imgs_rotate = torch.cat([imgs, imgs], dim=0)
+            #imgs_rotate = model_backbone(imgs_rotate)
+            img_feats = img_feats#imgs_rotate.reshape(imgs_rotate.shape[0], -1, imgs_rotate.shape[1])
+            point_feats = point_feats#torch.cat([point_feats, point_patch_rotate], dim=0)
+            #img_feats_rotate = img_feats_flip
+            #point_feats_rotate = point_feats_flip
+            #imgs_rotate = torch.cat([imgs_rotate, img_rotate180],dim=0)
+            #img_feats_rotate = model_backbone(imgs_rotate)
+            #img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
+            #point_feats_rotate = torch.cat([point_feats_rotate90, point_feats_rotate180], dim=0)
+
+
+            #img_feats_rotate = model_backbone(imgs_rotate)
+            #img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
+            #img_feats_rotate_180 = model_backbone(img_rotate180)
+            #img_feats_rotate_180 = img_feats_rotate_180.reshape(img_feats_rotate_180.shape[0], -1, img_feats_rotate_180.shape[1])
+
+            #img_feats_rotate_270 = model_backbone(img_rotate270)
+            #img_feats_rotate_270 = img_feats_rotate_270.reshape(img_feats_rotate_270.shape[0], -1, img_feats_rotate_270.shape[1])
+
+            #img_feats_rotate = torch.cat([img_feats_rotate, img_feats_rotate_180, img_feats_rotate_270], dim=0)
+            #point_feats_rotate = torch.cat([point_feats_rotate90, point_feats_rotate180, point_feats_rotate270], dim=0).cuda()
+            #point_feats_rotate = point_feats_rotate90
+
+        with torch.cuda.amp.autocast():
+            loss = model(point_feats, region_xyz_patch1, region_xyz_patch2, img_feats, region_rgb_patch1, region_rgb_patch2, img_feats_rotate, imgs, 0, classlabels)
+
+        loss_value = loss.item()
+
+        if not math.isfinite(loss_value):
+            print("Loss is {}, stopping training".format(loss_value))
+            sys.exit(1)
+
+        loss /= accum_iter
+        loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
+                    update_grad=(data_iter_step + 1) % accum_iter == 0)
+        optimizer.zero_grad()
+        metric_logger.update(loss=loss_value)
+        lr = optimizer.param_groups[0]["lr"]
+        metric_logger.update(lr=lr)
+        loss_value_reduce = misc.all_reduce_mean(loss_value)
+
+        iteration_stop-=1
+        #if iteration_stop==0 and epoch==1:
+        #    torch.save(model.state_dict(), './savemodelnew/epochiteration600_'+str(epoch)+args.savename)
+
+    print("Averaged stats:", metric_logger)
+    return {k: meter.global_avg for k, meter in metric_logger.meters.items()}
+===== OFFICIAL: Adaptation/utils/lr_sched.py =====
+import math
+
+def adjust_learning_rate(optimizer, epoch, args):
+    """Decay the learning rate with half-cycle cosine after warmup"""
+    if epoch < args.warmup_epochs:
+        lr = args.lr * epoch / args.warmup_epochs 
+    else:
+        lr = args.min_lr + (args.lr - args.min_lr) * 0.5 * \
+            (1. + math.cos(math.pi * (epoch - args.warmup_epochs) / (args.epochs - args.warmup_epochs)))
+    for param_group in optimizer.param_groups:
+        if "lr_scale" in param_group:
+            param_group["lr"] = lr * param_group["lr_scale"]
+        else:
+            param_group["lr"] = lr
+    return lr
+
+===== OFFICIAL: Adaptation/data/mvtec3d.py =====
+import os
+from PIL import Image
+from torchvision import transforms
+import glob
+from torch.utils.data import Dataset
+from utils.mvtec3d_util import *
+from torch.utils.data import DataLoader
+import numpy as np
+import random
+import torch
+DATASETS_PATH = './dataset/mvtec3d_preprocessed'
+RGB_SIZE = 224
+
+
+
+
+
+def mvtec3d_classes():
+    return [
+        "bagel",
+        "cable_gland",
+        "carrot",
+        "cookie",
+        "dowel",
+        "foam",
+        "peach",
+        "potato",
+        "rope",
+        "tire",
+    ]
+from randaugment import RandAugmentMC
+
+class MVTec3D(Dataset):
+
+    def __init__(self, split, class_name, img_size):
+        self.IMAGENET_MEAN = [0.485, 0.456, 0.406]
+        self.IMAGENET_STD = [0.229, 0.224, 0.225]
+        self.cls = class_name
+        self.size = img_size
+        self.img_path = os.path.join(DATASETS_PATH, self.cls, split)
+        self.rgb_transform = transforms.Compose(
+            [transforms.Resize((RGB_SIZE, RGB_SIZE), interpolation=transforms.InterpolationMode.BICUBIC),
+             transforms.ToTensor(),
+             transforms.Normalize(mean=self.IMAGENET_MEAN, std=self.IMAGENET_STD)])
+         
+        self.rgb_transform_v2 = transforms.Compose(
+            [transforms.Resize((RGB_SIZE, RGB_SIZE), interpolation=transforms.InterpolationMode.BICUBIC),
+             transforms.RandomHorizontalFlip(),
+             transforms.RandomHorizontalFlip(),
+             RandAugmentMC(n=1, m=3),
+             transforms.ToTensor(),
+             transforms.Normalize(mean=self.IMAGENET_MEAN, std=self.IMAGENET_STD)])
+
+class MVTec3DPreTrainTensor(Dataset):
+    def __init__(self, root_path):
+        super().__init__()
+        self.root_path = root_path
+        self.tensor_paths = os.listdir(self.root_path)
+
+
+    def __len__(self):
+        return len(self.tensor_paths)
+
+    def __getitem__(self, idx):
+        tensor_path = self.tensor_paths[idx]
+
+        tensor = torch.load(os.path.join(self.root_path, tensor_path))
+
+        label = 0
+
+        return tensor, label
+
+class MVTec3DTrain(MVTec3D):
+    def __init__(self, class_name, img_size):
+        super().__init__(split="train", class_name=class_name, img_size=img_size)
+        self.img_paths, self.labels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+
+    def load_dataset(self):
+        img_tot_paths = []
+        tot_labels = []
+        rgb_paths = glob.glob(os.path.join(self.img_path, 'good', 'rgb') + "/*.png")
+        tiff_paths = glob.glob(os.path.join(self.img_path, 'good', 'xyz') + "/*.tiff")
+        rgb_paths.sort()
+        tiff_paths.sort()
+        sample_paths = list(zip(rgb_paths, tiff_paths))
+        img_tot_paths.extend(sample_paths)
+        tot_labels.extend([0] * len(sample_paths))
+
+        return img_tot_paths, tot_labels
+
+    def __len__(self):
+        return len(self.img_paths)
+
+    def __getitem__(self, idx):
+        img_path, label = self.img_paths[idx], self.labels[idx]
+        rgb_path = img_path[0]
+        tiff_path = img_path[1]
+        img = Image.open(rgb_path).convert('RGB')
+
+        img = self.rgb_transform(img)
+        organized_pc = read_tiff_organized_pc(tiff_path)
+        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+        resized_organized_pc = resize_organized_pc(organized_pc)
+        return (img, resized_organized_pc, resized_depth_map_3channel), label
+
+
+
+
+from collections import deque
+import numpy as np
+import math
+class MVTec3DTrainALL(MVTec3D):
+    def __init__(self, class_name, img_size):
+        super().__init__(split="train", class_name=class_name, img_size=img_size)
+        self.img_paths, self.labels, self.classlabels, self.img_tot_paths_paste = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+        self.allclasses = [
+            "bagel",
+            "cable_gland",
+            "carrot",
+            "cookie",
+            "dowel",
+            "foam",
+            "peach",
+            "potato",
+            "rope",
+            "tire",
+        ]
+        self.patch_queue = deque(maxlen=15) 
+        #self.group_divider = Group(num_group=1024, group_size=128)
+    def load_dataset(self):
+        allclasses = [
+            #"bagel",
+            #"cable_gland",
+            #"carrot",
+            #"cookie",
+            #"dowel",
+            "foam",
+            #"peach",
+            #"potato",
+            #"rope",
+            #"tire",
+        ]
+        img_tot_paths = []
+        tot_labels = []
+        lens = 0
+        classlabels = []
+        count = 0
+        for cls in allclasses:
+            rgb_paths = glob.glob(os.path.join(DATASETS_PATH, cls, 'train', 'good', 'rgb') + "/*.png")
+            tiff_paths = glob.glob(os.path.join(DATASETS_PATH, cls, 'train', 'good', 'xyz') + "/*.tiff")
+            rgb_paths.sort()
+            tiff_paths.sort()
+            sample_paths = list(zip(rgb_paths, tiff_paths))
+            img_tot_paths.extend(sample_paths)
+            lens += len(sample_paths)
+            
+            classlabels.extend([count]*len(img_tot_paths))
+
+            count+=1
+        tot_labels.extend([0] * lens)
+
+        img_tot_paths_paste = []
+        for cls in ["peach", "foam"]:
+            rgb_paths_paste = glob.glob(os.path.join(DATASETS_PATH, cls, 'train', 'good', 'rgb') + "/*.png")
+            tiff_paths_paste = glob.glob(os.path.join(DATASETS_PATH, cls, 'train', 'good', 'xyz') + "/*.tiff")
+            rgb_paths_paste.sort()
+            tiff_paths_paste.sort()
+            sample_paths_paste = list(zip(rgb_paths_paste, tiff_paths_paste))
+            img_tot_paths_paste.extend(sample_paths_paste)
+
+
+        return img_tot_paths, tot_labels, classlabels, img_tot_paths_paste
+
+    def __len__(self):
+        return len(self.img_paths)
+
+    def __getitem__(self, idx):
+        img_path, label = self.img_paths[idx], self.labels[idx]
+        rgb_path = img_path[0]
+        tiff_path = img_path[1]
+        imgnew = Image.open(rgb_path).convert('RGB')
+
+        img = self.rgb_transform(imgnew)
+
+        #img2 = self.rgb_transform_v2(imgnew)
+        organized_pc = read_tiff_organized_pc(tiff_path)
+        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+        resized_organized_pc = resize_organized_pc(organized_pc)
+
+        
+        label_segment = torch.zeros(img.shape)[0, :, :]
+        prob_v = np.random.uniform()
+        noise_or_not = 0  
+        return (img, resized_organized_pc,  resized_depth_map_3channel, self.classlabels[idx], label_segment, noise_or_not), label
+
+class MVTec3DTest(MVTec3D):
+    def __init__(self, class_name, img_size):
+        super().__init__(split="test", class_name=class_name, img_size=img_size)
+        self.gt_transform = transforms.Compose([
+            transforms.Resize((RGB_SIZE, RGB_SIZE), interpolation=transforms.InterpolationMode.NEAREST),
+            transforms.ToTensor()])
+        self.img_paths, self.gt_paths, self.labels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+
+    def load_dataset(self):
+        img_tot_paths = []
+        gt_tot_paths = []
+        tot_labels = []
+        defect_types = os.listdir(self.img_path)
+
+        for defect_type in defect_types:
+            if defect_type == 'good':
+                rgb_paths = glob.glob(os.path.join(self.img_path, defect_type, 'rgb') + "/*.png")
+                tiff_paths = glob.glob(os.path.join(self.img_path, defect_type, 'xyz') + "/*.tiff")
+                rgb_paths.sort()
+                tiff_paths.sort()
+                sample_paths = list(zip(rgb_paths, tiff_paths))
+                img_tot_paths.extend(sample_paths)
+                gt_tot_paths.extend([0] * len(sample_paths))
+                tot_labels.extend([0] * len(sample_paths))
+            else:
+                rgb_paths = glob.glob(os.path.join(self.img_path, defect_type, 'rgb') + "/*.png")
+                tiff_paths = glob.glob(os.path.join(self.img_path, defect_type, 'xyz') + "/*.tiff")
+                gt_paths = glob.glob(os.path.join(self.img_path, defect_type, 'gt') + "/*.png")
+                rgb_paths.sort()
+                tiff_paths.sort()
+                gt_paths.sort()
+                sample_paths = list(zip(rgb_paths, tiff_paths))
+
+                img_tot_paths.extend(sample_paths)
+                gt_tot_paths.extend(gt_paths)
+                tot_labels.extend([1] * len(sample_paths))
+
+        assert len(img_tot_paths) == len(gt_tot_paths), "Something wrong with test and ground truth pair!"
+
+        return img_tot_paths, gt_tot_paths, tot_labels
+
+    def __len__(self):
+        return len(self.img_paths)
+
+    def __getitem__(self, idx):
+        img_path, gt, label = self.img_paths[idx], self.gt_paths[idx], self.labels[idx]
+        rgb_path = img_path[0]
+        tiff_path = img_path[1]
+        img_original = Image.open(rgb_path).convert('RGB')
+        img = self.rgb_transform(img_original)
+
+        organized_pc = read_tiff_organized_pc(tiff_path)
+        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+        resized_organized_pc = resize_organized_pc(organized_pc)
+
+        if gt == 0:
+            gt = torch.zeros(
+                [1, resized_depth_map_3channel.size()[-2], resized_depth_map_3channel.size()[-2]])
+        else:
+            gt = Image.open(gt).convert('L')
+            gt = self.gt_transform(gt)
+            gt = torch.where(gt > 0.5, 1., .0)
+
+        return (img, resized_organized_pc, resized_depth_map_3channel), gt[:1], label, rgb_path
+
+
+def get_data_loader(split, class_name, img_size):
+    if split in ['train']:
+        dataset = MVTec3DTrain(class_name=class_name, img_size=img_size)
+    elif split in ['test']:
+        dataset = MVTec3DTest(class_name=class_name, img_size=img_size)
+
+    data_loader = DataLoader(dataset=dataset, batch_size=1, shuffle=False, num_workers=1, drop_last=False,
+                             pin_memory=True)
+    return data_loader
+
+
+
+
+
+import torch.nn.functional as F
+import torch
+import torch.nn as nn
+class MVTec3DTrainFeaturesALL(MVTec3D):
+    def __init__(self, class_name, img_size):
+        super().__init__(split="train", class_name=class_name, img_size=img_size)
+        self.img_paths, self.labels, self.classlabels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+        self.average = torch.nn.AvgPool2d(3, stride=1)
+        self.resize = torch.nn.AdaptiveAvgPool2d((56, 56))
+        self.image_size = 224
+    def load_dataset(self):
+        allclasses = [
+            "bagel",
+            "cable_gland",
+            "carrot",
+            "cookie",
+            "dowel",
+            "foam",
+            "peach",
+            "potato",
+            "rope",
+            "tire",
+        ]
+        img_tot_paths = []
+        tot_labels = []
+        lens = 0
+        classlabels = []
+        count = 0
+        for cls in allclasses:
+            rgb_paths = glob.glob(os.path.join(DATASETS_PATH, cls, 'train', 'good', 'rgb') + "/*.png")
+            tiff_paths = glob.glob(os.path.join(DATASETS_PATH, cls, 'train', 'good', 'xyz') + "/*.tiff")
+            rgb_paths.sort()
+            tiff_paths.sort()
+            sample_paths = list(zip(rgb_paths, tiff_paths))
+            img_tot_paths.extend(sample_paths)
+            lens += len(sample_paths)
+            classlabels.extend([count]*len(sample_paths))
+            count+=1
+        tot_labels.extend([0] * lens)
+        return img_tot_paths, tot_labels, classlabels
+
+    def __len__(self):
+        return len(self.img_paths)
+    def xyz_feat_to_patch(self, xyz_feat, interpolated_pc, nonzero_indices):
+        xyz_patch = torch.cat(xyz_feat, 1)
+        xyz_patch = xyz_patch.squeeze(0)
+        xyz_patch_full = torch.zeros((1, interpolated_pc.shape[1], self.image_size * self.image_size),
+                                     dtype=xyz_patch.dtype)
+        xyz_patch_full[:, :, nonzero_indices] = interpolated_pc
+
+        xyz_patch_full_2d = xyz_patch_full.view(1, interpolated_pc.shape[1], self.image_size, self.image_size)
+        xyz_patch_full_resized = self.resize(self.average(xyz_patch_full_2d))
+        xyz_patch = xyz_patch_full_resized.reshape(xyz_patch_full_resized.shape[1], -1).T
+        return xyz_patch, xyz_patch_full_resized
+
+    def __getitem__(self, idx):
+        img_path, label = self.img_paths[idx], self.labels[idx]
+        rgb_path = img_path[0]
+        tiff_path = img_path[1]
+
+
+        path_img = rgb_path.replace('.png', 'rgb.pt')
+        path_point = tiff_path.replace('.tiff', 'point.pt')
+        path_point = path_point.replace('.', 'full.')
+        path_point = path_point.replace('.pt', '.pth')
+        point_savedict = torch.load(path_point,map_location ='cpu')
+        xyz_feat = point_savedict['xyz_feat']
+        center = point_savedict['center']
+        neighbor_idx = point_savedict['neighbor_idx']
+        nonzero_indices = point_savedict['nonzero_indices']
+        unorganized_pc_no_zeros = point_savedict['unorganized_pc_no_zeros']
+        center_idx = point_savedict['center_idx']
+        rgb_patch = point_savedict['rgb_patch']#[1:]
+        interpolated_pc = point_savedict['interpolated_pc']
+
+        xyz_patch, xyz_patch_full_resized = self.xyz_feat_to_patch(xyz_feat, interpolated_pc, nonzero_indices)
+
+        img = Image.open(rgb_path).convert('RGB')
+        img = self.rgb_transform(img)
+        classlabel = self.classlabels[idx]
+
+        img_rotate_patch = img.clone()
+        size_img = img_rotate_patch.shape[-1]
+        for i in range(size_img//4):
+            for j in range(size_img//4):
+                rotnum = random.randint(0,3)
+                for _ in range(rotnum):
+                    img_rotate_patch[:, 4*i:4*(i+1), 4*j:4*(j+1)] = torch.rot90(img_rotate_patch[:, 4*i:4*(i+1), 4*j:4*(j+1)], 1, [1, 2])
+
+        return (img, classlabel, xyz_patch, rgb_patch, (xyz_patch, xyz_patch, xyz_patch, xyz_patch, img_rotate_patch)), label
+
+
+
+
+class MVTec3DTrainFeatures(MVTec3D):
+    def __init__(self, class_name, img_size):
+        super().__init__(split="train", class_name=class_name, img_size=img_size)
+        self.img_paths, self.labels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+
+    def load_dataset(self):
+        img_tot_paths = []
+        tot_labels = []
+        rgb_paths = glob.glob(os.path.join(self.img_path, 'good', 'rgb') + "/*.png")
+        tiff_paths = glob.glob(os.path.join(self.img_path, 'good', 'xyz') + "/*.tiff")
+        rgb_paths.sort()
+        tiff_paths.sort()
+        sample_paths = list(zip(rgb_paths, tiff_paths))
+        img_tot_paths.extend(sample_paths)
+        tot_labels.extend([0] * len(sample_paths))
+
+        return img_tot_paths, tot_labels
+
+    def __len__(self):
+        return len(self.img_paths)
+
+    def __getitem__(self, idx):
+        img_path, label = self.img_paths[idx], self.labels[idx]
+        rgb_path = img_path[0]
+        tiff_path = img_path[1]
+        img_feat = torch.load(rgb_path.replace('.png', 'rgb.pt')).cpu()
+        point_feat = torch.load(tiff_path.replace('.tiff', 'point.pt')).cpu()
+        img_feat = img_feat.reshape(56*56, img_feat.shape[1])
+        img = Image.open(rgb_path).convert('RGB')
+        img = self.rgb_transform(img)
+        organized_pc = read_tiff_organized_pc(tiff_path)
+        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+        resized_organized_pc = resize_organized_pc(organized_pc)
+
+
+
+
+        return (img, resized_organized_pc, resized_depth_map_3channel,img_feat,point_feat), label
+
+
+class MVTec3DTestFeatures(MVTec3D):
+    def __init__(self, class_name, img_size):
+        super().__init__(split="test", class_name=class_name, img_size=img_size)
+        self.gt_transform = transforms.Compose([
+            transforms.Resize((RGB_SIZE, RGB_SIZE), interpolation=transforms.InterpolationMode.NEAREST),
+            transforms.ToTensor()])
+        self.img_paths, self.gt_paths, self.labels = self.load_dataset()  # self.labels => good : 0, anomaly : 1
+
+    def load_dataset(self):
+        img_tot_paths = []
+        gt_tot_paths = []
+        tot_labels = []
+        defect_types = os.listdir(self.img_path)
+
+        for defect_type in defect_types:
+            if defect_type == 'good':
+                rgb_paths = glob.glob(os.path.join(self.img_path, defect_type, 'rgb') + "/*.png")
+                tiff_paths = glob.glob(os.path.join(self.img_path, defect_type, 'xyz') + "/*.tiff")
+                rgb_paths.sort()
+                tiff_paths.sort()
+                sample_paths = list(zip(rgb_paths, tiff_paths))
+                img_tot_paths.extend(sample_paths)
+                gt_tot_paths.extend([0] * len(sample_paths))
+                tot_labels.extend([0] * len(sample_paths))
+            else:
+                rgb_paths = glob.glob(os.path.join(self.img_path, defect_type, 'rgb') + "/*.png")
+                tiff_paths = glob.glob(os.path.join(self.img_path, defect_type, 'xyz') + "/*.tiff")
+                gt_paths = glob.glob(os.path.join(self.img_path, defect_type, 'gt') + "/*.png")
+                rgb_paths.sort()
+                tiff_paths.sort()
+                gt_paths.sort()
+                sample_paths = list(zip(rgb_paths, tiff_paths))
+
+                img_tot_paths.extend(sample_paths)
+                gt_tot_paths.extend(gt_paths)
+                tot_labels.extend([1] * len(sample_paths))
+
+        assert len(img_tot_paths) == len(gt_tot_paths), "Something wrong with test and ground truth pair!"
+
+        return img_tot_paths, gt_tot_paths, tot_labels
+
+    def __len__(self):
+        return len(self.img_paths)
+
+    def __getitem__(self, idx):
+        img_path, gt, label = self.img_paths[idx], self.gt_paths[idx], self.labels[idx]
+        rgb_path = img_path[0]
+        tiff_path = img_path[1]
+
+        rgb_feats = img_path[0].replace('.png', 'rgb.pt')
+        point_feats = img_path[1].replace('.tiff', 'point.pt')
+        rgb_feats = torch.load(rgb_feats)
+        point_feats = torch.load(point_feats)
+        img_original = Image.open(rgb_path).convert('RGB')
+        img = self.rgb_transform(img_original)
+
+        organized_pc = read_tiff_organized_pc(tiff_path)
+        depth_map_3channel = np.repeat(organized_pc_to_depth_map(organized_pc)[:, :, np.newaxis], 3, axis=2)
+        resized_depth_map_3channel = resize_organized_pc(depth_map_3channel)
+        resized_organized_pc = resize_organized_pc(organized_pc)
+
+        if gt == 0:
+            gt = torch.zeros(
+                [1, resized_depth_map_3channel.size()[-2], resized_depth_map_3channel.size()[-2]])
+        else:
+            gt = Image.open(gt).convert('L')
+            gt = self.gt_transform(gt)
+            gt = torch.where(gt > 0.5, 1., .0)
+
+        return (img, resized_organized_pc, resized_depth_map_3channel, rgb_feats, point_feats), gt[:1], label, rgb_path
+
+===== OFFICIAL: Adaptation/utils/misc.py =====
+import builtins
+import datetime
+import os
+import time
+from collections import defaultdict, deque
+from pathlib import Path
+
+import torch
+import torch.distributed as dist
+from torch._six import inf
+
+
+class SmoothedValue(object):
+    """Track a series of values and provide access to smoothed values over a
+    window or the global series average.
+    """
+
+    def __init__(self, window_size=20, fmt=None):
+        if fmt is None:
+            fmt = "{median:.4f} ({global_avg:.4f})"
+        self.deque = deque(maxlen=window_size)
+        self.total = 0.0
+        self.count = 0
+        self.fmt = fmt
+
+    def update(self, value, n=1):
+        self.deque.append(value)
+        self.count += n
+        self.total += value * n
+
+    def synchronize_between_processes(self):
+        """
+        Warning: does not synchronize the deque!
+        """
+        if not is_dist_avail_and_initialized():
+            return
+        t = torch.tensor([self.count, self.total], dtype=torch.float64, device='cuda')
+        dist.barrier()
+        dist.all_reduce(t)
+        t = t.tolist()
+        self.count = int(t[0])
+        self.total = t[1]
+
+    @property
+    def median(self):
+        d = torch.tensor(list(self.deque))
+        return d.median().item()
+
+    @property
+    def avg(self):
+        d = torch.tensor(list(self.deque), dtype=torch.float32)
+        return d.mean().item()
+
+    @property
+    def global_avg(self):
+        return self.total / self.count
+
+    @property
+    def max(self):
+        return max(self.deque)
+
+    @property
+    def value(self):
+        return self.deque[-1]
+
+    def __str__(self):
+        return self.fmt.format(
+            median=self.median,
+            avg=self.avg,
+            global_avg=self.global_avg,
+            max=self.max,
+            value=self.value)
+
+
+class MetricLogger(object):
+    def __init__(self, delimiter="\t"):
+        self.meters = defaultdict(SmoothedValue)
+        self.delimiter = delimiter
+
+    def update(self, **kwargs):
+        for k, v in kwargs.items():
+            if v is None:
+                continue
+            if isinstance(v, torch.Tensor):
+                v = v.item()
+            assert isinstance(v, (float, int))
+            self.meters[k].update(v)
+
+    def __getattr__(self, attr):
+        if attr in self.meters:
+            return self.meters[attr]
+        if attr in self.__dict__:
+            return self.__dict__[attr]
+        raise AttributeError("'{}' object has no attribute '{}'".format(
+            type(self).__name__, attr))
+
+    def __str__(self):
+        loss_str = []
+        for name, meter in self.meters.items():
+            loss_str.append(
+                "{}: {}".format(name, str(meter))
+            )
+        return self.delimiter.join(loss_str)
+
+    def synchronize_between_processes(self):
+        for meter in self.meters.values():
+            meter.synchronize_between_processes()
+
+    def add_meter(self, name, meter):
+        self.meters[name] = meter
+
+    def log_every(self, iterable, print_freq, header=None):
+        i = 0
+        if not header:
+            header = ''
+        start_time = time.time()
+        end = time.time()
+        iter_time = SmoothedValue(fmt='{avg:.4f}')
+        data_time = SmoothedValue(fmt='{avg:.4f}')
+        space_fmt = ':' + str(len(str(len(iterable)))) + 'd'
+        log_msg = [
+            header,
+            '[{0' + space_fmt + '}/{1}]',
+            'eta: {eta}',
+            '{meters}',
+            'time: {time}',
+            'data: {data}'
+        ]
+        if torch.cuda.is_available():
+            log_msg.append('max mem: {memory:.0f}')
+        log_msg = self.delimiter.join(log_msg)
+        MB = 1024.0 * 1024.0
+        for obj in iterable:
+            data_time.update(time.time() - end)
+            yield obj
+            iter_time.update(time.time() - end)
+            if i % print_freq == 0 or i == len(iterable) - 1:
+                eta_seconds = iter_time.global_avg * (len(iterable) - i)
+                eta_string = str(datetime.timedelta(seconds=int(eta_seconds)))
+                if torch.cuda.is_available():
+                    print(log_msg.format(
+                        i, len(iterable), eta=eta_string,
+                        meters=str(self),
+                        time=str(iter_time), data=str(data_time),
+                        memory=torch.cuda.max_memory_allocated() / MB))
+                else:
+                    print(log_msg.format(
+                        i, len(iterable), eta=eta_string,
+                        meters=str(self),
+                        time=str(iter_time), data=str(data_time)))
+            i += 1
+            end = time.time()
+        total_time = time.time() - start_time
+        total_time_str = str(datetime.timedelta(seconds=int(total_time)))
+        print('{} Total time: {} ({:.4f} s / it)'.format(
+            header, total_time_str, total_time / len(iterable)))
+
+
+def setup_for_distributed(is_master):
+    """
+    This function disables printing when not in master process
+    """
+    builtin_print = builtins.print
+
+    def print(*args, **kwargs):
+        force = kwargs.pop('force', False)
+        force = force or (get_world_size() > 8)
+        if is_master or force:
+            now = datetime.datetime.now().time()
+            builtin_print('[{}] '.format(now), end='')  # print with time stamp
+            builtin_print(*args, **kwargs)
+
+    builtins.print = print
+
+
+def is_dist_avail_and_initialized():
+    if not dist.is_available():
+        return False
+    if not dist.is_initialized():
+        return False
+    return True
+
+
+def get_world_size():
+    if not is_dist_avail_and_initialized():
+        return 1
+    return dist.get_world_size()
+
+
+def get_rank():
+    if not is_dist_avail_and_initialized():
+        return 0
+    return dist.get_rank()
+
+
+def is_main_process():
+    return get_rank() == 0
+
+
+def save_on_master(*args, **kwargs):
+    if is_main_process():
+        torch.save(*args, **kwargs)
+
+
+def init_distributed_mode(args):
+    if args.dist_on_itp:
+        args.rank = int(os.environ['OMPI_COMM_WORLD_RANK'])
+        args.world_size = int(os.environ['OMPI_COMM_WORLD_SIZE'])
+        args.gpu = int(os.environ['OMPI_COMM_WORLD_LOCAL_RANK'])
+        args.dist_url = "tcp://%s:%s" % (os.environ['MASTER_ADDR'], os.environ['MASTER_PORT'])
+        os.environ['LOCAL_RANK'] = str(args.gpu)
+        os.environ['RANK'] = str(args.rank)
+        os.environ['WORLD_SIZE'] = str(args.world_size)
+        # ["RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT", "LOCAL_RANK"]
+    elif 'RANK' in os.environ and 'WORLD_SIZE' in os.environ:
+        args.rank = int(os.environ["RANK"])
+        args.world_size = int(os.environ['WORLD_SIZE'])
+        args.gpu = int(os.environ['LOCAL_RANK'])
+    elif 'SLURM_PROCID' in os.environ:
+        args.rank = int(os.environ['SLURM_PROCID'])
+        args.gpu = args.rank % torch.cuda.device_count()
+    else:
+        print('Not using distributed mode')
+        setup_for_distributed(is_master=True)  # hack
+        args.distributed = False
+        return
+
+    args.distributed = True
+
+    torch.cuda.set_device(args.gpu)
+    args.dist_backend = 'nccl'
+    print('| distributed init (rank {}): {}, gpu {}'.format(
+        args.rank, args.dist_url, args.gpu), flush=True)
+    torch.distributed.init_process_group(backend=args.dist_backend, init_method=args.dist_url,
+                                         world_size=args.world_size, rank=args.rank)
+    torch.distributed.barrier()
+    setup_for_distributed(args.rank == 0)
+
+
+class NativeScalerWithGradNormCount:
+    state_dict_key = "amp_scaler"
+
+    def __init__(self):
+        self._scaler = torch.cuda.amp.GradScaler()
+
+    def __call__(self, loss, optimizer, clip_grad=None, parameters=None, create_graph=False, update_grad=True):
+        self._scaler.scale(loss).backward(create_graph=create_graph)
+        if update_grad:
+            if clip_grad is not None:
+                assert parameters is not None
+                self._scaler.unscale_(optimizer)  # unscale the gradients of optimizer's assigned params in-place
+                norm = torch.nn.utils.clip_grad_norm_(parameters, clip_grad)
+            else:
+                self._scaler.unscale_(optimizer)
+                norm = get_grad_norm_(parameters)
+            self._scaler.step(optimizer)
+            self._scaler.update()
+        else:
+            norm = None
+        return norm
+
+    def state_dict(self):
+        return self._scaler.state_dict()
+
+    def load_state_dict(self, state_dict):
+        self._scaler.load_state_dict(state_dict)
+
+
+def get_grad_norm_(parameters, norm_type: float = 2.0) -> torch.Tensor:
+    if isinstance(parameters, torch.Tensor):
+        parameters = [parameters]
+    parameters = [p for p in parameters if p.grad is not None]
+    norm_type = float(norm_type)
+    if len(parameters) == 0:
+        return torch.tensor(0.)
+    device = parameters[0].grad.device
+    if norm_type == inf:
+        total_norm = max(p.grad.detach().abs().max().to(device) for p in parameters)
+    else:
+        total_norm = torch.norm(torch.stack([torch.norm(p.grad.detach(), norm_type).to(device) for p in parameters]), norm_type)
+    return total_norm
+
+
+def save_model(args, epoch, model, model_without_ddp, optimizer, loss_scaler):
+    output_dir = Path(args.output_dir)
+    epoch_name = str(epoch)
+    if loss_scaler is not None:
+        checkpoint_paths = [output_dir / ('checkpoint-%s.pth' % epoch_name)]
+        for checkpoint_path in checkpoint_paths:
+            to_save = {
+                'model': model_without_ddp.state_dict(),
+                'optimizer': optimizer.state_dict(),
+                'epoch': epoch,
+                'scaler': loss_scaler.state_dict(),
+                'args': args,
+            }
+
+            save_on_master(to_save, checkpoint_path)
+    else:
+        client_state = {'epoch': epoch}
+        model.save_checkpoint(save_dir=args.output_dir, tag="checkpoint-%s" % epoch_name, client_state=client_state)
+
+def save_model_gan(args, epoch, model, discriminator, model_without_ddp, discriminator_without_ddp,
+                    optimizer_g, optimizer_d, loss_scaler):
+    output_dir = Path(args.output_dir)
+    epoch_name = str(epoch)
+    if loss_scaler is not None:
+        checkpoint_paths = [output_dir / ('checkpoint-%s.pth' % epoch_name)]
+        for checkpoint_path in checkpoint_paths:
+            to_save = {
+                'model': model_without_ddp.state_dict(),
+                'discriminator_without_ddp': discriminator_without_ddp.state_dict(),
+                'optimizer_g': optimizer_g.state_dict(),
+                'optimizer_d': optimizer_d.state_dict(),
+                'epoch': epoch,
+                'scaler': loss_scaler.state_dict(),
+                'args': args,
+            }
+
+            save_on_master(to_save, checkpoint_path)
+    else:
+        client_state = {'epoch': epoch}
+        model.save_checkpoint(save_dir=args.output_dir, tag="checkpoint-%s" % epoch_name, client_state=client_state)
+        discriminator.save_checkpoint(save_dir=args.output_dir, tag="checkpoint_d-%s" % epoch_name, client_state=client_state)
+
+def load_model(args, model_without_ddp, optimizer, loss_scaler):
+    if args.resume:
+        if args.resume.startswith('https'):
+            checkpoint = torch.hub.load_state_dict_from_url(
+                args.resume, map_location='cpu', check_hash=True)
+        else:
+            checkpoint = torch.load(args.resume, map_location='cpu')
+        model_without_ddp.load_state_dict(checkpoint['model'])
+        print("Resume checkpoint %s" % args.resume)
+        if 'optimizer' in checkpoint and 'epoch' in checkpoint and not (hasattr(args, 'eval') and args.eval):
+            optimizer.load_state_dict(checkpoint['optimizer'])
+            args.start_epoch = checkpoint['epoch'] + 1
+            if 'scaler' in checkpoint:
+                loss_scaler.load_state_dict(checkpoint['scaler'])
+            print("With optim & sched!")
+
+def load_model_gan(args, model_without_ddp, discriminator_without_ddp,
+                    optimizer_g, optimizer_d, loss_scaler):
+    if args.resume:
+        if args.resume.startswith('https'):
+            checkpoint = torch.hub.load_state_dict_from_url(
+                args.resume, map_location='cpu', check_hash=True)
+        else:
+            checkpoint = torch.load(args.resume, map_location='cpu')
+        model_without_ddp.load_state_dict(checkpoint['model'])
+        discriminator_without_ddp.load_state_dict(checkpoint['discriminator'])
+        print("Resume checkpoint %s" % args.resume)
+        if 'optimizer_d' in checkpoint and 'epoch' in checkpoint and not (hasattr(args, 'eval') and args.eval):
+            optimizer_d.load_state_dict(checkpoint['optimizer_d'])
+        if 'optimizer_g' in checkpoint and 'epoch' in checkpoint and not (hasattr(args, 'eval') and args.eval):
+            optimizer_g.load_state_dict(checkpoint['optimizer_g'])
+            args.start_epoch = checkpoint['epoch'] + 1
+            if 'scaler' in checkpoint:
+                loss_scaler.load_state_dict(checkpoint['scaler'])
+            print("With optim & sched!")
+
+
+
+def all_reduce_mean(x):
+    world_size = get_world_size()
+    if world_size > 1:
+        x_reduce = torch.tensor(x).cuda()
+        dist.all_reduce(x_reduce)
+        x_reduce /= world_size
+        return x_reduce.item()
+    else:
+        return x
+===== OFFICIAL: PatchCore/models/feature_fusion.py =====
+import torch
+import torch.nn as nn
+
+from models.models import PointTransformer, Group, Block
+class Mlp(nn.Module):
+    def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
+        super().__init__()
+        out_features = out_features or in_features
+        hidden_features = hidden_features or in_features
+        self.fc1 = nn.Linear(in_features, hidden_features)
+        self.act = act_layer()
+        self.fc2 = nn.Linear(hidden_features, out_features)
+        self.drop = nn.Dropout(drop)
+
+    def forward(self, x):
+        x = self.fc1(x)
+        x = self.act(x)
+        x = self.drop(x)
+        x = self.fc2(x)
+        x = self.drop(x)
+        return x
+
+"""
+class FeatureFusionBlock(nn.Module):
+    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+        super().__init__()
+
+        self.xyz_dim = xyz_dim
+        self.rgb_dim = rgb_dim
+
+        self.xyz_norm = nn.LayerNorm(xyz_dim)
+        self.xyz_mlp = Mlp(in_features=xyz_dim, hidden_features=int(xyz_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+
+        self.rgb_norm = nn.LayerNorm(rgb_dim)
+        self.rgb_mlp = Mlp(in_features=rgb_dim, hidden_features=int(rgb_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+
+        self.rgb_head = nn.Linear(rgb_dim, 512)
+        self.xyz_head = nn.Linear(xyz_dim, 512)
+
+        self.T = 1
+
+    def feature_fusion(self, xyz_feature, rgb_feature):
+        xyz_feature = self.xyz_mlp(self.xyz_norm(xyz_feature))
+        rgb_feature = self.rgb_mlp(self.rgb_norm(rgb_feature))
+
+        feature = torch.cat([xyz_feature, rgb_feature], dim=2)
+
+        return xyz_feature, rgb_feature
+"""
+class FeatureFusionBlock(nn.Module):
+    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+        super().__init__()
+
+        self.xyz_dim = xyz_dim
+        self.rgb_dim = rgb_dim
+        self.xyz_mlp = nn.Sequential(Block(1152, 12))
+        self.rgb_mlp = nn.Sequential(Block(768, 12))
+
+        self.rgb_head = nn.Linear(rgb_dim, 512)
+        self.xyz_head = nn.Linear(xyz_dim, 512)
+        
+        self.T = 1
+
+    def feature_fusion(self, xyz_feature, rgb_feature):
+        xyz_feature = self.xyz_mlp(xyz_feature)
+        rgb_feature = self.rgb_mlp(rgb_feature)
+        feature = torch.cat([xyz_feature, rgb_feature], dim=2)
+
+        return xyz_feature, rgb_feature#
+    def contrastive_loss(self, q, k):
+        # normalize
+        q = nn.functional.normalize(q, dim=1)
+        k = nn.functional.normalize(k, dim=1)
+        # gather all targets
+        # Einstein sum is more intuitive
+        logits = torch.einsum('nc,mc->nm', [q, k]) / self.T
+        N = logits.shape[0]  # batch size per GPU
+        labels = (torch.arange(N, dtype=torch.long) + N * torch.distributed.get_rank()).cuda()
+        return nn.CrossEntropyLoss()(logits, labels) * (2 * self.T)
+
+    def reparameterize(self, mu, logvar):
+        """
+        Will a single z be enough ti compute the expectation
+        for the loss??
+        :param mu: (Tensor) Mean of the latent Gaussian
+        :param logvar: (Tensor) Standard deviation of the latent Gaussian
+        :return:
+        """
+        std = torch.exp(0.5 * logvar)
+        eps = torch.randn_like(std)
+        return eps * std + mu
+
+    def forward(self, xyz_feature, rgb_feature):
+        feature = self.feature_fusion(xyz_feature, rgb_feature)
+
+        feature_xyz = feature[:, :, :self.xyz_dim]
+        feature_rgb = feature[:, :, self.xyz_dim:]
+
+        q = self.rgb_head(feature_rgb.view(-1, feature_rgb.shape[2]))
+        k = self.xyz_head(feature_xyz.view(-1, feature_xyz.shape[2]))
+
+        xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+        rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+
+        patch_no_zeros_indices = torch.nonzero(torch.all(xyz_feature != 0, dim=1))
+
+        loss = self.contrastive_loss(q[patch_no_zeros_indices, :].squeeze(), k[patch_no_zeros_indices, :].squeeze())
+
+        return loss
+
+
+
+
+
+class newFeatureFusionBlock(nn.Module):
+    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+        super().__init__()
+
+        self.xyz_dim = xyz_dim
+        self.rgb_dim = rgb_dim
+
+        #self.xyz_norm = nn.LayerNorm(xyz_dim)
+        #self.xyz_mlp = Mlp(in_features=xyz_dim, hidden_features=int(xyz_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+        self.xyz_mlp = nn.Sequential(Block(1152, 12),Block(1152, 12))
+        #self.rgb_norm = nn.LayerNorm(rgb_dim)
+        #self.rgb_mlp = Mlp(in_features=rgb_dim, hidden_features=int(rgb_dim * mlp_ratio), act_layer=nn.GELU, drop=0.)
+        self.rgb_mlp = nn.Sequential(Block(768, 12), Block(768, 12))
+
+        self.rgb_head = nn.Linear(rgb_dim, 512)
+        self.xyz_head = nn.Linear(xyz_dim, 512)
+        
+        self.T = 1
+
+    def feature_fusion(self, xyz_feature, rgb_feature):
+
+        #xyz_feature  = self.xyz_mlp(self.xyz_norm(xyz_feature))
+        #rgb_feature  = self.rgb_mlp(self.rgb_norm(rgb_feature))
+        xyz_feature = self.xyz_mlp(xyz_feature)
+        rgb_feature = self.rgb_mlp(rgb_feature)
+        feature = torch.cat([xyz_feature, rgb_feature], dim=2)
+
+        return xyz_feature, rgb_feature#
+
+===== EXISTING SOURCE DIFFERENCES =====
+]633;E;for file in Adaptation/fusion_pretrain.py Adaptation/engine_fusion_pretrain.py Adaptation/utils/lr_sched.py Adaptation/data/mvtec3d.py Adaptation/models/models.py PatchCore/models/feature_fusion.py PatchCore/feature_extractors/features_double_lib.py;0588428e-6076-4cc9-9f27-891418a5946c]633;C===== Adaptation/fusion_pretrain.py =====
+--- ../LSFA_OFFICIAL/Adaptation/fusion_pretrain.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/fusion_pretrain.py	2026-12-02 02:20:16.178624274 +0800
+@@ -128,15 +128,47 @@
+ 
+         xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+         rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+-        patch_no_zeros_indices = torch.nonzero(torch.all(xyz_feature != 0, dim=1))
++        patch_no_zeros_indices = torch.nonzero(
++            torch.all(xyz_feature != 0, dim=1)
++        )
++
++        valid_idx = patch_no_zeros_indices.flatten()
++
++        if valid_idx.numel() == 0:
++            raise RuntimeError("No valid XYZ patches")
++
++        q_valid = q[valid_idx]
++        k_valid = k[valid_idx]
+ 
+-        lossc = (self.contrastive_loss(q[patch_no_zeros_indices,:].squeeze(), k[patch_no_zeros_indices,:].squeeze()) + \
+-            self.contrastive_loss(k[patch_no_zeros_indices,:].squeeze(), q[patch_no_zeros_indices,:].squeeze()))/2.0 * 1.0
++        lossc = (
++            self.contrastive_loss(q_valid, k_valid)
++            + self.contrastive_loss(k_valid, q_valid)
++        ) / 2.0
++
++        loss_local_log = lossc.detach().clone()
++        loss_rotate_log = lossc.new_zeros(())
++        loss_memory_log = lossc.new_zeros(())
++        loss_global_log = lossc.new_zeros(())
++        memory_count_log = 0
++
++        n_rotate = valid_idx.numel() // 6
++
++        if n_rotate > 0:
++            selected = torch.randperm(
++                valid_idx.numel(),
++                device=valid_idx.device
++            )[:n_rotate]
++
++            index_select = valid_idx[selected]
++
++            losscr = self.contrastive_loss(
++                q[index_select],
++                q_rotate[index_select]
++            ) * 0.05
+ 
+-        index_select = torch.randperm(patch_no_zeros_indices.nelement())[:len(patch_no_zeros_indices)//6]
+-        losscr = self.contrastive_loss(q[index_select,:].squeeze(), q_rotate[index_select,:].squeeze())*0.05
++            lossc += losscr
++            loss_rotate_log = losscr.detach()
+ 
+-        lossc+=losscr
+         idx_class = []
+         for i in range(10):
+             idx_per = np.where(np.array(classlabels==i))[0]
+@@ -180,11 +212,23 @@
+             if count!=0:
+                 lossm/=count
+                 lossc += lossm*0.9
++                loss_memory_log = (lossm * 0.9).detach()
++                memory_count_log = int(count)
++
++        if len(global_feat1) > 0:
++            global_feat1 = torch.stack(global_feat1, dim=0)
++            global_feat2 = torch.stack(global_feat2, dim=0)
++
++            global_feat1 = self.rgb_head(global_feat1)
++            global_feat2 = self.xyz_head(global_feat2)
++
++            lg = self.contrastive_loss(
++                global_feat1, global_feat2
++            ) * 0.1
++
++            lossc += lg
++            loss_global_log = lg.detach()
+ 
+-        global_feat1, global_feat2 = torch.cat(global_feat1, dim=0), torch.cat(global_feat2, dim=0)
+-        global_feat1, global_feat2 = self.rgb_head(global_feat1.reshape(-1, 768)), self.xyz_head(global_feat1.reshape(-1, 1152))
+-        lg = self.contrastive_loss(global_feat1.squeeze(), global_feat2.squeeze()) * 0.1
+-        lossc+=lg
+         xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+         for i in range(10):
+             if len(idx_class[i])!=0:
+@@ -197,11 +241,25 @@
+                     self.queue_rgb_global[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768)[nonzero_index, :].mean(dim=0).detach().cpu())
+                     self.queue_point_global[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].mean(dim=0).detach().cpu())
+ 
+-            if len(self.queue_rgb[i])>self.banksize:
+-                del self.queue_rgb[i][:len(idx_class[i])-self.banksize-1]
+-                del self.queue_point[i][:len(idx_class[i])-self.banksize-1]  
+-                del self.queue_rgb_global[i][:len(idx_class[i])-100-1]
+-                del self.queue_point_global[i][:len(idx_class[i])-100-1] 
++            for queue, capacity in (
++                (self.queue_rgb[i], self.banksize),
++                (self.queue_point[i], self.banksize),
++                (self.queue_rgb_global[i], 100),
++                (self.queue_point_global[i], 100),
++            ):
++                overflow = len(queue) - capacity
++
++                if overflow > 0:
++                    del queue[:overflow]
++
++        self.last_loss_components = {
++            "local_loss": loss_local_log,
++            "rotation_loss": loss_rotate_log,
++            "memory_loss": loss_memory_log,
++            "global_loss": loss_global_log,
++            "memory_active_samples": memory_count_log,
++        }
++
+         return lossc
+ 
+ 
+@@ -240,7 +298,7 @@
+ 
+ 
+ def get_args_parser():
+-    parser = argparse.ArgumentParser('MAE pre-training', add_help=False)
++    parser = argparse.ArgumentParser('MAE pre-training', add_help=True)
+     parser.add_argument('--batch_size', default=64, type=int,
+                         help='Batch size per GPU (effective batch size is batch_size * accum_iter * # gpus')
+     parser.add_argument('--epochs', default=100, type=int)
+@@ -296,6 +354,11 @@
+     parser.add_argument('--dist_on_itp', action='store_true')
+     parser.add_argument('--dist_url', default='env://',
+                         help='url used to set up distributed training')
++    parser.add_argument(
++        '--single_class',
++        action='store_true',
++        help='Train one independent category adapter'
++    )
+     parser.add_argument('--classname', default='0',type=int,
+                         help='url used to set up distributed training')
+     parser.add_argument('--savename', default='0.pkl',type=str,
+@@ -349,6 +412,31 @@
+     
+     dataset_train = data.mvtec3d.MVTec3DTrainFeaturesALL(class_name = class_name, img_size = 224)
+ 
++    if args.single_class:
++        indices = [
++            i for i, label in enumerate(dataset_train.classlabels)
++            if int(label) == class_name_id
++        ]
++
++        assert len(indices) > 0, "Empty class dataset"
++
++        dataset_train = torch.utils.data.Subset(
++            dataset_train,
++            indices
++        )
++
++        print(
++            f"[Single Class] Category={class_name}, "
++            f"Class ID={class_name_id}, "
++            f"Training images={len(dataset_train)}"
++        )
++    else:
++        print(
++            f"[All Classes] "
++            f"Training images={len(dataset_train)}"
++        )
++
++
+     print(dataset_train)
+     print('./savemodel/'+args.savename)
+ 
+@@ -400,7 +488,7 @@
+     print(f"Start training for {args.epochs} epochs")
+     start_time = time.time()
+     model.train()
+-    for epoch in range(args.start_epoch, 2):
++    for epoch in range(args.start_epoch, args.epochs):
+         
+         train_stats = train_one_epoch(
+             model, data_loader_train,
+===== Adaptation/engine_fusion_pretrain.py =====
+--- ../LSFA_OFFICIAL/Adaptation/engine_fusion_pretrain.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/engine_fusion_pretrain.py	2026-12-02 02:20:02.598877492 +0800
+@@ -83,7 +83,7 @@
+         with torch.no_grad():
+             img_rotate = img_rotate.cuda()
+             img_feats_rotate = model_backbone(img_rotate)
+-            img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
++            img_feats_rotate = img_feats_rotate.flatten(2).transpose(1, 2).contiguous()
+             #imgs_flip = torch.cat([img_fliph, img_flipv],dim=0)
+             #img_feats_flip = model_backbone(imgs_flip)
+             #img_feats_flip = img_feats_flip.reshape(img_feats_flip.shape[0], -1, img_feats_flip.shape[1])
+@@ -121,18 +121,90 @@
+             print("Loss is {}, stopping training".format(loss_value))
+             sys.exit(1)
+ 
+-        loss /= accum_iter
+-        loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
+-                    update_grad=(data_iter_step + 1) % accum_iter == 0)
+-        optimizer.zero_grad()
++        # Correct gradient accumulation.
++        window_start = (data_iter_step // accum_iter) * accum_iter
++
++        window_size = min(
++            accum_iter,
++            len(data_loader) - window_start
++        )
++
++        update_grad = (
++            (data_iter_step + 1) % accum_iter == 0
++            or (data_iter_step + 1) == len(data_loader)
++        )
++
++        loss = loss / window_size
++
++        loss_scaler(
++            loss.float(),
++            optimizer,
++            parameters=model.parameters(),
++            update_grad=update_grad
++        )
++
++        if update_grad:
++            optimizer.zero_grad()
++            print(
++                f"[Accumulation] Epoch={epoch}, "
++                f"Step={data_iter_step + 1}/{len(data_loader)}, "
++                f"Window={window_size}"
++            )
+         metric_logger.update(loss=loss_value)
+         lr = optimizer.param_groups[0]["lr"]
+         metric_logger.update(lr=lr)
+         loss_value_reduce = misc.all_reduce_mean(loss_value)
+ 
++        # TensorBoard: iteration-level logging
++        if log_writer is not None:
++            global_step = epoch * len(data_loader) + data_iter_step
++
++            for name, value in model.last_loss_components.items():
++                log_writer.add_scalar(
++                    "train/" + name,
++                    float(value),
++                    global_step
++                )
++
++            log_writer.add_scalar(
++                "system/gpu_allocated_mib",
++                torch.cuda.memory_allocated() / 1024**2,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "system/gpu_peak_mib",
++                torch.cuda.max_memory_allocated() / 1024**2,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "train/total_loss",
++                loss_value_reduce,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "train/learning_rate",
++                lr,
++                global_step
++            )
++
++
+         iteration_stop-=1
+         #if iteration_stop==0 and epoch==1:
+         #    torch.save(model.state_dict(), './savemodelnew/epochiteration600_'+str(epoch)+args.savename)
+ 
++
++    # TensorBoard: epoch-level logging
++    if log_writer is not None:
++        if "loss" in metric_logger.meters:
++            log_writer.add_scalar(
++                "epoch/average_loss",
++                metric_logger.meters["loss"].global_avg,
++                epoch
++            )
++        log_writer.flush()
++
+     print("Averaged stats:", metric_logger)
+     return {k: meter.global_avg for k, meter in metric_logger.meters.items()}
+\ No newline at end of file
+===== Adaptation/utils/lr_sched.py =====
+===== Adaptation/data/mvtec3d.py =====
+--- ../LSFA_OFFICIAL/Adaptation/data/mvtec3d.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/data/mvtec3d.py	2026-11-27 16:48:34.760414905 +0800
+@@ -8,7 +8,7 @@
+ import numpy as np
+ import random
+ import torch
+-DATASETS_PATH = './dataset/mvtec3d_preprocessed'
++DATASETS_PATH = '/home/fuuuu/workspace/datasets/mvtec3d_preprocessed'
+ RGB_SIZE = 224
+ 
+ 
+===== Adaptation/models/models.py =====
+===== PatchCore/models/feature_fusion.py =====
+===== PatchCore/feature_extractors/features_double_lib.py =====
+--- ../LSFA_OFFICIAL/PatchCore/feature_extractors/features_double_lib.py	2026-12-03 19:30:50.472707544 +0800
++++ PatchCore/feature_extractors/features_double_lib.py	2026-12-02 00:55:51.165905693 +0800
+@@ -3,6 +3,7 @@
+ """
+ 
+ import math
++import csv
+ import os
+ 
+ import numpy as np
+@@ -25,13 +26,6 @@
+     def __init__(self, args, image_size=224, f_coreset=0.1, coreset_eps=0.9):
+         super().__init__()
+         self.device = "cuda" if torch.cuda.is_available() else "cpu"
+-        self.deep_feature_extractor = Model(
+-            device=self.device,
+-            rgb_backbone_name=args.rgb_backbone_name,
+-            xyz_backbone_name=args.xyz_backbone_name,
+-            group_size=args.group_size,
+-            num_group=args.num_group
+-        )
+         allclass = [
+             "bagel",
+             "cable_gland",
+@@ -45,10 +39,28 @@
+             "tire",
+         ]
+         self.classname = allclass[args.classname]
++        self.deep_feature_extractor = Model(
++            device=self.device,
++            rgb_backbone_name=args.rgb_backbone_name,
++            xyz_backbone_name=args.xyz_backbone_name,
++            group_size=args.group_size,
++            num_group=args.num_group,
++            classname=self.classname
++        )
+         self.deep_feature_extractor.to(self.device)
+ 
++        self.score_diagnostics = getattr(
++            args, "score_diagnostics", None
++        )
++        self.diagnostic_rows = []
++        self.diagnostic_modal = {}
++
+         self.image_size = image_size
+         self.f_coreset = f_coreset
++
++        self.independent_coreset = getattr(
++            args, "independent_coreset", False
++        )
+         self.coreset_eps = coreset_eps
+ 
+         self.blur = KNNGaussianBlur(4)
+@@ -61,6 +73,10 @@
+         self.xyz_dim = 0
+         self.rgb_dim = 0
+ 
++        self.independent_norm = getattr(
++            args, "independent_norm", False
++        )
++
+         self.xyz_mean = 0
+         self.xyz_std = 0
+         self.rgb_mean = 0
+@@ -113,9 +129,18 @@
+             print("rgb90180 point90 all rotate 1fusion_block:", msg)
+         """
+ 
+-        weightpath = args.weightpath
+-        msg = self.fusion_block.load_state_dict(torch.load(weightpath), strict=False)
+-        print("fusion_block true:", msg)
++        self.disable_adapter = getattr(
++            args, "disable_adapter", False
++        )
++
++        if self.disable_adapter:
++            print("[No Adapter] Using raw backbone features")
++        else:
++            weightpath = args.weightpath
++            msg = self.fusion_block.load_state_dict(
++                torch.load(weightpath), strict=False
++            )
++            print("fusion_block true:", msg)
+         self.detect_fuser = linear_model.SGDOneClassSVM(random_state=42)
+         self.seg_fuser = linear_model.SGDOneClassSVM(random_state=42)
+ 
+@@ -193,6 +218,22 @@
+ 
+ 
+ 
++        if self.score_diagnostics:
++            xyz_info = self.diagnostic_modal["xyz"]
++            rgb_info = self.diagnostic_modal["rgb"]
++
++            self.diagnostic_rows.append({
++                "sample_index": len(self.diagnostic_rows),
++                "label": int(np.asarray(label).item()),
++                "xyz_max": xyz_info["max_distance"],
++                "rgb_max": rgb_info["max_distance"],
++                "xyz_weight": xyz_info["reweight"],
++                "rgb_weight": rgb_info["reweight"],
++                "xyz_score": xyz_info["score"],
++                "rgb_score": rgb_info["score"],
++                "fused_score": float(s.item())
++            })
++
+         self.image_preds.append(s.numpy())
+         self.image_labels.append(label)
+         self.pixel_preds.extend(s_map.flatten().numpy())
+@@ -234,6 +275,13 @@
+         w = 1 - (torch.exp(s_star / D) / (torch.sum(torch.exp(m_star_knn / D))))
+         # print(w)
+         s = w * s_star
++
++        if self.score_diagnostics:
++            self.diagnostic_modal[modal] = {
++                "max_distance": float(s_star.item()),
++                "reweight": float(w.item()),
++                "score": float(s.item())
++            }
+         print(modal, s)
+ 
+         # segmentation map
+@@ -245,6 +293,60 @@
+         return s, s_map
+ 
+     def calculate_metrics(self):
++
++        if self.score_diagnostics:
++            folder = self.score_diagnostics
++            os.makedirs(folder, exist_ok=True)
++
++            assert len(self.diagnostic_rows) > 0
++
++            path = os.path.join(
++                folder, "image_scores.csv"
++            )
++
++            with open(path, "w", newline="") as f:
++                writer = csv.DictWriter(
++                    f,
++                    fieldnames=list(
++                        self.diagnostic_rows[0].keys()
++                    )
++                )
++                writer.writeheader()
++                writer.writerows(self.diagnostic_rows)
++
++            coef_path = os.path.join(
++                folder, "fuser_coefficients.csv"
++            )
++
++            with open(coef_path, "w", newline="") as f:
++                writer = csv.writer(f)
++
++                writer.writerow([
++                    "fuser", "xyz_coef", "rgb_coef",
++                    "xyz_effective", "rgb_effective"
++                ])
++
++                for name in [
++                    "detect_fuser", "seg_fuser"
++                ]:
++                    model = getattr(self, name)
++                    coef = np.asarray(
++                        model.coef_
++                    ).reshape(-1)
++
++                    assert len(coef) == 2
++
++                    writer.writerow([
++                        name,
++                        coef[0],
++                        coef[1],
++                        coef[0],
++                        0.1 * coef[1]
++                    ])
++
++            print("[Diagnostics] Saved:", path)
++            print("[Diagnostics] Saved:", coef_path)
++
+         self.image_preds = np.stack(self.image_preds)
+         self.image_labels = np.stack(self.image_labels)
+         self.pixel_preds = np.array(self.pixel_preds)
+@@ -284,30 +386,86 @@
+                 os.mkdir(ad_dir)
+ 
+             plt.savefig(os.path.join(ad_dir, str(self.image_preds[i]) + '_' + rgb_path[i][0].split('/')[-1] + '.jpg'))
++            plt.close(fig)
+ 
+     def run_coreset(self):
+         self.patch_xyz_lib = torch.cat(self.patch_xyz_lib, 0).detach().cpu()
+         self.patch_rgb_lib = torch.cat(self.patch_rgb_lib, 0).detach().cpu()
+ 
+         self.xyz_mean = torch.mean(self.patch_xyz_lib).detach().cpu()
+-        self.xyz_std = torch.std(self.patch_rgb_lib).detach().cpu()
+-        self.rgb_mean = torch.mean(self.patch_xyz_lib).detach().cpu()
+         self.rgb_std = torch.std(self.patch_rgb_lib).detach().cpu()
+ 
++        if self.independent_norm:
++            self.xyz_std = torch.std(
++                self.patch_xyz_lib
++            ).detach().cpu()
++
++            self.rgb_mean = torch.mean(
++                self.patch_rgb_lib
++            ).detach().cpu()
++
++            print("[Normalization] Independent RGB / XYZ")
++        else:
++            self.xyz_std = self.rgb_std
++            self.rgb_mean = self.xyz_mean
++
++            print("[Normalization] Original LSFA")
++
++        for name in ["xyz_std", "rgb_std"]:
++            value = getattr(self, name)
++
++            if not torch.isfinite(value).item() or value.item() <= 0:
++                raise ValueError(f"Invalid normalization: {name}={value}")
++
++        print(
++            "[Normalization Statistics]",
++            "xyz_mean =", self.xyz_mean.item(),
++            "xyz_std =", self.xyz_std.item(),
++            "rgb_mean =", self.rgb_mean.item(),
++            "rgb_std =", self.rgb_std.item()
++        )
++
+         self.patch_xyz_lib = (self.patch_xyz_lib - self.xyz_mean) / self.xyz_std
+ 
+         self.patch_rgb_lib = (self.patch_rgb_lib - self.rgb_mean) / self.rgb_std
+ 
++        xyz_before = self.patch_xyz_lib.shape[0]
++        rgb_before = self.patch_rgb_lib.shape[0]
++
++        print(
++            "[Coreset Before]",
++            "XYZ =", xyz_before,
++            "RGB =", rgb_before
++        )
++
+         if self.f_coreset < 1:
+             self.coreset_idx = get_coreset_idx_randomp(self.patch_xyz_lib.detach().cpu(),
+                                                        n=int(self.f_coreset * self.patch_xyz_lib.shape[0]),
+                                                        eps=self.coreset_eps, )
+             self.patch_xyz_lib = self.patch_xyz_lib[self.coreset_idx]
++            if self.independent_coreset:
++                rgb_n = int(
++                    self.f_coreset * rgb_before
++                )
++                print("[Coreset] Independent RGB / XYZ")
++            else:
++                rgb_n = int(
++                    self.f_coreset *
++                    self.patch_xyz_lib.shape[0]
++                )
++                print("[Coreset] Original LSFA")
++
+             self.coreset_idx = get_coreset_idx_randomp(self.patch_rgb_lib,
+-                                                       n=int(self.f_coreset * self.patch_xyz_lib.shape[0]),
++                                                       n=rgb_n,
+                                                        eps=self.coreset_eps, )
+             self.patch_rgb_lib = self.patch_rgb_lib[self.coreset_idx]
+ 
++        print(
++            "[Coreset After]",
++            "XYZ =", self.patch_xyz_lib.shape[0],
++            "RGB =", self.patch_rgb_lib.shape[0]
++        )
++
+     def run_late_fusion(self):
+ 
+         self.s_lib = torch.cat(self.s_lib, 0)
+
+===== OFFICIAL VS ACTIVE V6 =====
+--- ../LSFA_OFFICIAL/Adaptation/fusion_pretrain.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/fusion_pretrain_v6.py	2026-12-02 10:47:01.676706782 +0800
+@@ -1,3 +1,9 @@
++from chunked_clc import chunked_contrastive_loss
++from disk_queue import DiskQueue
++from ifc_distance_v5 import nearest_distance
++from pathlib import Path
++import os
++
+ import argparse
+ import datetime
+ import json
+@@ -20,7 +26,7 @@
+ from utils.misc import NativeScalerWithGradNormCount as NativeScaler
+ 
+ 
+-from engine_fusion_pretrain import train_one_epoch
++from engine_fusion_pretrain_v5 import train_one_epoch
+ 
+ import data.mvtec3d
+ 
+@@ -32,6 +38,7 @@
+ from torch import nn
+ import torch.nn.functional as F
+ from models.models import PointTransformer, Group, Block
++from models.models_v5 import Block
+ from collections import deque
+ def euclidean_dist(x, y):
+     m, n = x.size(0), y.size(0)
+@@ -80,11 +87,34 @@
+         self.pool_multiscale2 = torch.nn.AdaptiveAvgPool2d((36, 36))
+         self.T = 1
+ 
+-        self.queue_rgb = [[], [], [], [], [], [], [], [], [], []]
+-        self.queue_point = [[], [], [], [], [], [], [], [], [], []]
++        queue_root = Path(
++            os.environ.get(
++                "LSFA_QUEUE_DIR",
++                "experiments/baseline_v5/queues"
++            )
++        )
++
++        queue_root.mkdir(parents=True, exist_ok=True)
+ 
+-        self.queue_rgb_global = [[], [], [], [], [], [], [], [], [], []]
+-        self.queue_point_global = [[], [], [], [], [], [], [], [], [], []]
++        self.queue_rgb = [
++            DiskQueue(queue_root / f"rgb_{i}.dat", 60000, 768)
++            for i in range(10)
++        ]
++
++        self.queue_point = [
++            DiskQueue(queue_root / f"xyz_{i}.dat", 60000, 1152)
++            for i in range(10)
++        ]
++
++        self.queue_rgb_global = [
++            DiskQueue(queue_root / f"rgb_global_{i}.dat", 100, 768)
++            for i in range(10)
++        ]
++
++        self.queue_point_global = [
++            DiskQueue(queue_root / f"xyz_global_{i}.dat", 100, 1152)
++            for i in range(10)
++        ]
+ 
+         self.bn1 = nn.BatchNorm1d(768, affine=False)
+         self.bn2 = nn.BatchNorm1d(1152, affine=False)
+@@ -100,16 +130,51 @@
+         rgb_feature = self.rgb_mlp(rgb_feature)
+         return xyz_feature, rgb_feature
+ 
+-    def contrastive_loss(self, q, k):
+-        # normalize
+-        q = nn.functional.normalize(q, dim=1)
+-        k = nn.functional.normalize(k, dim=1)
+-        # gather all targets
+-        # Einstein sum is more intuitive
+-        logits = torch.einsum('nc,mc->nm', [q, k]) / self.T
+-        N = logits.shape[0]  # batch size per GPU
+-        labels = (torch.arange(N, dtype=torch.long) + N * 0).cuda()
+-        return nn.CrossEntropyLoss()(logits, labels) * (2 * self.T)
++    def contrastive_loss(
++        self, q, k, bidirectional=False
++    ):
++
++        tile_size = 2048
++
++        # Small matrices: keep original dense calculation.
++        if q.shape[0] <= tile_size:
++
++            q = nn.functional.normalize(q, dim=1)
++            k = nn.functional.normalize(k, dim=1)
++
++            logits = torch.einsum(
++                'nc,mc->nm', [q, k]
++            ) / self.T
++
++            labels = torch.arange(
++                q.shape[0],
++                device=q.device,
++                dtype=torch.long
++            )
++
++            loss = nn.functional.cross_entropy(
++                logits, labels
++            )
++
++            if bidirectional:
++
++                loss = (
++                    loss
++                    + nn.functional.cross_entropy(
++                        logits.T, labels
++                    )
++                ) / 2.0
++
++            return loss * (2 * self.T)
++
++        # Large matrices: tiled CLC.
++        return chunked_contrastive_loss(
++            q,
++            k,
++            temperature=self.T,
++            tile_size=tile_size,
++            bidirectional=bidirectional
++        )
+ 
+     def forward(self, xyz_feature, region_xyz_patch1, region_xyz_patch2, rgb_feature, region_rgb_patch1, region_rgb_patch2, img_feats_rotate, imgs, idx, classlabels):
+         bs = xyz_feature.shape[0]
+@@ -128,15 +193,48 @@
+ 
+         xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+         rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+-        patch_no_zeros_indices = torch.nonzero(torch.all(xyz_feature != 0, dim=1))
++        patch_no_zeros_indices = torch.nonzero(
++            torch.all(xyz_feature != 0, dim=1)
++        )
++
++        valid_idx = patch_no_zeros_indices.flatten()
+ 
+-        lossc = (self.contrastive_loss(q[patch_no_zeros_indices,:].squeeze(), k[patch_no_zeros_indices,:].squeeze()) + \
+-            self.contrastive_loss(k[patch_no_zeros_indices,:].squeeze(), q[patch_no_zeros_indices,:].squeeze()))/2.0 * 1.0
++        if valid_idx.numel() == 0:
++            raise RuntimeError("No valid XYZ patches")
+ 
+-        index_select = torch.randperm(patch_no_zeros_indices.nelement())[:len(patch_no_zeros_indices)//6]
+-        losscr = self.contrastive_loss(q[index_select,:].squeeze(), q_rotate[index_select,:].squeeze())*0.05
++        q_valid = q[valid_idx]
++        k_valid = k[valid_idx]
++
++        lossc = self.contrastive_loss(
++            q_valid,
++            k_valid,
++            bidirectional=True
++        )
++
++        loss_local_log = lossc.detach().clone()
++        loss_rotate_log = lossc.new_zeros(())
++        loss_memory_log = lossc.new_zeros(())
++        loss_global_log = lossc.new_zeros(())
++        memory_count_log = 0
++
++        n_rotate = valid_idx.numel() // 6
++
++        if n_rotate > 0:
++            selected = torch.randperm(
++                valid_idx.numel(),
++                device=valid_idx.device
++            )[:n_rotate]
++
++            index_select = valid_idx[selected]
++
++            losscr = self.contrastive_loss(
++                q[index_select],
++                q_rotate[index_select]
++            ) * 0.05
++
++            lossc += losscr
++            loss_rotate_log = losscr.detach()
+ 
+-        lossc+=losscr
+         idx_class = []
+         for i in range(10):
+             idx_per = np.where(np.array(classlabels==i))[0]
+@@ -149,29 +247,62 @@
+             lossm, count, lossm_r = 0, 0, 0
+             for i in range(feature_rgb.shape[0]):
+                 if len(self.queue_rgb[classlabels[i]])>=self.banksize-100:
+-                    queue_class_point = self.queue_point[classlabels[i]]
+-                    matrix_class_point = torch.cat(queue_class_point, dim=0).reshape(-1, 1152).cuda()
+-                    nonzero_index = torch.nonzero(torch.all(xyz_feature[i] != 0, dim=1))
+-                    dist_per_point = euclidean_dist(feature_xyz[i][nonzero_index, :].squeeze(1), matrix_class_point)
+-                    mindist_point = torch.min(dist_per_point, dim=1)
+-                    maxdist_point = torch.max(dist_per_point, dim=1)
+-                    queue_class = self.queue_rgb[classlabels[i]]
+-                    matrix_class = torch.cat(queue_class, dim=0).reshape(-1, 768).cuda()
+-                    dist_per = euclidean_dist(feature_rgb[i][:, :].squeeze(1), matrix_class)
+-                    mindist = torch.min(dist_per, dim=1)
+-                    maxdist = torch.max(dist_per, dim=1)
+-                    global_cur_rgb, global_cur_point = feature_rgb[i][nonzero_index, :].squeeze(1).mean(dim=0), feature_xyz[i][nonzero_index, :].squeeze(1).mean(dim=0)
+-                    queue_class_global = self.queue_rgb_global[classlabels[i]]
+-                    matrix_class_global = torch.cat(queue_class_global, dim=0).reshape(-1, 768).cuda()
+-                    dist_per_global = euclidean_dist(global_cur_rgb.unsqueeze(0), matrix_class_global)
+-                    mindist_global = torch.min(dist_per_global, dim=1)
+-
+-                    queue_class_point_global= self.queue_point_global[classlabels[i]]
+-                    matrix_class_point_global = torch.cat(queue_class_point_global, dim=0).reshape(-1, 1152).cuda()
+-                    dist_per_point_global = euclidean_dist(global_cur_point.unsqueeze(0), matrix_class_point_global)
+-                    mindist_point_global = torch.min(dist_per_point_global, dim=1)
++                    cls = int(classlabels[i])
++
++                    nonzero_index = torch.nonzero(
++                        torch.all(xyz_feature[i] != 0, dim=1)
++                    ).flatten()
++
++                    if nonzero_index.numel() == 0:
++                        continue
++
++                    if (
++                        len(self.queue_point[cls]) == 0
++                        or len(self.queue_rgb_global[cls]) == 0
++                        or len(self.queue_point_global[cls]) == 0
++                    ):
++                        continue
++
++                    current_xyz = feature_xyz[i][nonzero_index]
++                    current_rgb = feature_rgb[i]
++
++                    mindist_point = nearest_distance(
++                        current_xyz,
++                        self.queue_point[cls],
++                        chunk_size=4096
++                    )
++
++                    mindist = nearest_distance(
++                        current_rgb,
++                        self.queue_rgb[cls],
++                        chunk_size=4096
++                    )
++
++                    global_cur_rgb = current_rgb[
++                        nonzero_index
++                    ].mean(dim=0)
++
++                    global_cur_point = current_xyz.mean(dim=0)
++
++                    mindist_global = nearest_distance(
++                        global_cur_rgb.unsqueeze(0),
++                        self.queue_rgb_global[cls]
++                    )
++
++                    mindist_point_global = nearest_distance(
++                        global_cur_point.unsqueeze(0),
++                        self.queue_point_global[cls]
++                    )
++
++                    lossm += (
++                        mindist.mean()
++                        + mindist_point.mean()
++                        + 0.4 * (
++                            mindist_global.mean()
++                            + mindist_point_global.mean()
++                        )
++                    )
+ 
+-                    lossm+= (mindist[0].mean() + mindist_point[0].mean()) + (mindist_global[0].mean()+mindist_point_global[0].mean()) * 0.4
+                     count+=1.0
+ 
+ 
+@@ -180,11 +311,23 @@
+             if count!=0:
+                 lossm/=count
+                 lossc += lossm*0.9
++                loss_memory_log = (lossm * 0.9).detach()
++                memory_count_log = int(count)
++
++        if len(global_feat1) > 0:
++            global_feat1 = torch.stack(global_feat1, dim=0)
++            global_feat2 = torch.stack(global_feat2, dim=0)
++
++            global_feat1 = self.rgb_head(global_feat1)
++            global_feat2 = self.xyz_head(global_feat2)
++
++            lg = self.contrastive_loss(
++                global_feat1, global_feat2
++            ) * 0.1
++
++            lossc += lg
++            loss_global_log = lg.detach()
+ 
+-        global_feat1, global_feat2 = torch.cat(global_feat1, dim=0), torch.cat(global_feat2, dim=0)
+-        global_feat1, global_feat2 = self.rgb_head(global_feat1.reshape(-1, 768)), self.xyz_head(global_feat1.reshape(-1, 1152))
+-        lg = self.contrastive_loss(global_feat1.squeeze(), global_feat2.squeeze()) * 0.1
+-        lossc+=lg
+         xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+         for i in range(10):
+             if len(idx_class[i])!=0:
+@@ -197,11 +340,14 @@
+                     self.queue_rgb_global[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768)[nonzero_index, :].mean(dim=0).detach().cpu())
+                     self.queue_point_global[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].mean(dim=0).detach().cpu())
+ 
+-            if len(self.queue_rgb[i])>self.banksize:
+-                del self.queue_rgb[i][:len(idx_class[i])-self.banksize-1]
+-                del self.queue_point[i][:len(idx_class[i])-self.banksize-1]  
+-                del self.queue_rgb_global[i][:len(idx_class[i])-100-1]
+-                del self.queue_point_global[i][:len(idx_class[i])-100-1] 
++        self.last_loss_components = {
++            "local_loss": loss_local_log,
++            "rotation_loss": loss_rotate_log,
++            "memory_loss": loss_memory_log,
++            "global_loss": loss_global_log,
++            "memory_active_samples": memory_count_log,
++        }
++
+         return lossc
+ 
+ 
+@@ -240,7 +386,7 @@
+ 
+ 
+ def get_args_parser():
+-    parser = argparse.ArgumentParser('MAE pre-training', add_help=False)
++    parser = argparse.ArgumentParser('MAE pre-training', add_help=True)
+     parser.add_argument('--batch_size', default=64, type=int,
+                         help='Batch size per GPU (effective batch size is batch_size * accum_iter * # gpus')
+     parser.add_argument('--epochs', default=100, type=int)
+@@ -296,10 +442,29 @@
+     parser.add_argument('--dist_on_itp', action='store_true')
+     parser.add_argument('--dist_url', default='env://',
+                         help='url used to set up distributed training')
++    parser.add_argument(
++        '--single_class',
++        action='store_true',
++        help='Train one independent category adapter'
++    )
+     parser.add_argument('--classname', default='0',type=int,
+                         help='url used to set up distributed training')
+     parser.add_argument('--savename', default='0.pkl',type=str,
+                         help='url used to set up distributed training')
++    parser.add_argument(
++        "--ifc_warmup_iters",
++        type=int,
++        default=60,
++        help="Minimum microbatch iteration for IFC activation"
++    )
++
++    parser.add_argument(
++        "--lr_schedule_mode",
++        choices=["original", "update"],
++        default="original",
++        help="Learning rate scheduling strategy"
++    )
++
+     return parser
+ 
+ 
+@@ -327,6 +492,9 @@
+     torch.manual_seed(seed)
+     np.random.seed(seed)
+ 
++    import random
++    random.seed(seed)
++
+     cudnn.benchmark = True
+ 
+ 
+@@ -349,6 +517,31 @@
+     
+     dataset_train = data.mvtec3d.MVTec3DTrainFeaturesALL(class_name = class_name, img_size = 224)
+ 
++    if args.single_class:
++        indices = [
++            i for i, label in enumerate(dataset_train.classlabels)
++            if int(label) == class_name_id
++        ]
++
++        assert len(indices) > 0, "Empty class dataset"
++
++        dataset_train = torch.utils.data.Subset(
++            dataset_train,
++            indices
++        )
++
++        print(
++            f"[Single Class] Category={class_name}, "
++            f"Class ID={class_name_id}, "
++            f"Training images={len(dataset_train)}"
++        )
++    else:
++        print(
++            f"[All Classes] "
++            f"Training images={len(dataset_train)}"
++        )
++
++
+     print(dataset_train)
+     print('./savemodel/'+args.savename)
+ 
+@@ -388,6 +581,16 @@
+ 
+ 
+     model = FeatureFusionBlock().cuda()
++    model.start_iteration = args.ifc_warmup_iters
++
++    print(
++        "[V5] IFC warm-up iterations:",
++        model.start_iteration
++    )
++    print(
++        "[V5] LR schedule mode:",
++        args.lr_schedule_mode
++    )
+     model.train()
+ 
+     model_backbone = Model().cuda()
+@@ -400,7 +603,7 @@
+     print(f"Start training for {args.epochs} epochs")
+     start_time = time.time()
+     model.train()
+-    for epoch in range(args.start_epoch, 2):
++    for epoch in range(args.start_epoch, args.epochs):
+         
+         train_stats = train_one_epoch(
+             model, data_loader_train,
+
+===== OFFICIAL VS OPTIMIZED ENGINE =====
+--- ../LSFA_OFFICIAL/Adaptation/engine_fusion_pretrain.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/engine_fusion_pretrain_v5.py	2026-12-02 02:37:07.020262608 +0800
+@@ -38,7 +38,28 @@
+ 
+         # we use a per iteration (instead of per epoch) lr scheduler
+         if data_iter_step % accum_iter == 0:
+-            lr_sched.adjust_learning_rate(optimizer, data_iter_step / len(data_loader) + epoch, args)
++
++            if args.lr_schedule_mode == "update":
++
++                from utils.lr_sched_v5 import (
++                    adjust_learning_rate_update
++                )
++
++                adjust_learning_rate_update(
++                    optimizer,
++                    epoch,
++                    data_iter_step,
++                    len(data_loader),
++                    args
++                )
++
++            else:
++
++                lr_sched.adjust_learning_rate(
++                    optimizer,
++                    data_iter_step / len(data_loader) + epoch,
++                    args
++                )
+ 
+         imgs = samples[0].cuda()
+         batch_size = imgs.shape[0]
+@@ -83,7 +104,7 @@
+         with torch.no_grad():
+             img_rotate = img_rotate.cuda()
+             img_feats_rotate = model_backbone(img_rotate)
+-            img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
++            img_feats_rotate = img_feats_rotate.flatten(2).transpose(1, 2).contiguous()
+             #imgs_flip = torch.cat([img_fliph, img_flipv],dim=0)
+             #img_feats_flip = model_backbone(imgs_flip)
+             #img_feats_flip = img_feats_flip.reshape(img_feats_flip.shape[0], -1, img_feats_flip.shape[1])
+@@ -121,18 +142,90 @@
+             print("Loss is {}, stopping training".format(loss_value))
+             sys.exit(1)
+ 
+-        loss /= accum_iter
+-        loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
+-                    update_grad=(data_iter_step + 1) % accum_iter == 0)
+-        optimizer.zero_grad()
++        # Correct gradient accumulation.
++        window_start = (data_iter_step // accum_iter) * accum_iter
++
++        window_size = min(
++            accum_iter,
++            len(data_loader) - window_start
++        )
++
++        update_grad = (
++            (data_iter_step + 1) % accum_iter == 0
++            or (data_iter_step + 1) == len(data_loader)
++        )
++
++        loss = loss / window_size
++
++        loss_scaler(
++            loss.float(),
++            optimizer,
++            parameters=model.parameters(),
++            update_grad=update_grad
++        )
++
++        if update_grad:
++            optimizer.zero_grad()
++            print(
++                f"[Accumulation] Epoch={epoch}, "
++                f"Step={data_iter_step + 1}/{len(data_loader)}, "
++                f"Window={window_size}"
++            )
+         metric_logger.update(loss=loss_value)
+         lr = optimizer.param_groups[0]["lr"]
+         metric_logger.update(lr=lr)
+         loss_value_reduce = misc.all_reduce_mean(loss_value)
+ 
++        # TensorBoard: iteration-level logging
++        if log_writer is not None:
++            global_step = epoch * len(data_loader) + data_iter_step
++
++            for name, value in model.last_loss_components.items():
++                log_writer.add_scalar(
++                    "train/" + name,
++                    float(value),
++                    global_step
++                )
++
++            log_writer.add_scalar(
++                "system/gpu_allocated_mib",
++                torch.cuda.memory_allocated() / 1024**2,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "system/gpu_peak_mib",
++                torch.cuda.max_memory_allocated() / 1024**2,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "train/total_loss",
++                loss_value_reduce,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "train/learning_rate",
++                lr,
++                global_step
++            )
++
++
+         iteration_stop-=1
+         #if iteration_stop==0 and epoch==1:
+         #    torch.save(model.state_dict(), './savemodelnew/epochiteration600_'+str(epoch)+args.savename)
+ 
++
++    # TensorBoard: epoch-level logging
++    if log_writer is not None:
++        if "loss" in metric_logger.meters:
++            log_writer.add_scalar(
++                "epoch/average_loss",
++                metric_logger.meters["loss"].global_avg,
++                epoch
++            )
++        log_writer.flush()
++
+     print("Averaged stats:", metric_logger)
+     return {k: meter.global_avg for k, meter in metric_logger.meters.items()}
+\ No newline at end of file

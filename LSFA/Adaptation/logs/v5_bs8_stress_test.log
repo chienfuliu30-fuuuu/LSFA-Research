@@ -1,0 +1,55 @@
+===== Fill Memory Bank =====
+Queue: 60000 768 Filled: 60000
+Queue: 60000 1152 Filled: 60000
+Queue: 100 768 Filled: 100
+Queue: 100 1152 Filled: 100
+
+===== Microbatch 1 =====
+Loss: 36.837886810302734
+local_loss 20.261577606201172
+rotation_loss 0.8340677618980408
+memory_loss 15.326325416564941
+global_loss 0.4159179627895355
+memory_active_samples 8.0
+Peak allocated MiB: 28811.8984375
+Peak reserved MiB: 38662.0
+
+===== Microbatch 2 =====
+Loss: 21.51167106628418
+local_loss 20.261577606201172
+rotation_loss 0.834173321723938
+memory_loss 2.5199997253366746e-06
+global_loss 0.4159179627895355
+memory_active_samples 8.0
+Peak allocated MiB: 28906.8779296875
+Peak reserved MiB: 38664.0
+
+===== FINAL RESULTS =====
+Batch size: 8
+Gradient tensors: 26
+Peak allocated MiB: 28906.8779296875
+Peak reserved MiB: 38664.0
+V5 BS8 Stress Test: SUCCESS
+	Command being timed: "python -u -X faulthandler stress_test_v5.py"
+	User time (seconds): 19.19
+	System time (seconds): 1.98
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1635276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 320
+	Minor (reclaiming a frame) page faults: 362216
+	Voluntary context switches: 4910
+	Involuntary context switches: 116
+	Swaps: 0
+	File system inputs: 909801
+	File system outputs: 901800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

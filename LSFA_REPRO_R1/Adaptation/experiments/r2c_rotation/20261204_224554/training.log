@@ -1,0 +1,149 @@
+===== R2-C FINAL CONFIGURATION =====
+Attention: SDPA
+CLC: Original Dense
+IFC: Dense + Activation Checkpointing
+Queue: Original List
+Actual epochs: 2
+Scheduler epochs: 100
+Not using distributed mode
+[22:45:56.455234] job dir: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation
+[22:45:56.455266] Namespace(batch_size=8,
+epochs=100,
+accum_iter=16,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.0003,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='experiments/r2c_rotation/20261204_224554',
+log_dir='experiments/r2c_rotation/20261204_224554/tensorboard',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=10,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=0,
+savename='_r2c_rotation_20261204_224554.pkl',
+distributed=False)
+[22:45:56.461390] <data.mvtec3d.MVTec3DTrainFeaturesALL object at 0x70b2ed395b10>
+[22:45:56.461408] ./savemodel/_r2c_rotation_20261204_224554.pkl
+[22:45:56.461423] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x70b2aef25b40>
+[22:45:56.462143] base lr: 6.00e-04
+[22:45:56.462159] actual lr: 3.00e-04
+[22:45:56.462162] accumulate grad iterations: 16
+[22:45:56.462165] effective batch size: 128
+[22:45:58.318094] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0003
+    maximize: False
+    weight_decay: 0.01
+)
+[22:45:58.318166] Start training for 100 epochs
+[22:45:58.318274] ===== R1 EPOCH 1/2 =====
+[22:45:58.318546] log_dir: experiments/r2c_rotation/20261204_224554/tensorboard
+[22:46:00.348692] Epoch: [0]  [  0/332]  eta: 0:11:13  lr: 0.000000  loss: 17.1369 (17.1369)  time: 2.0297  data: 1.0950  max mem: 3956
+[22:46:35.054381] Epoch: [0]  [ 20/332]  eta: 0:09:05  lr: 0.000014  loss: 17.6511 (17.6758)  time: 1.7353  data: 1.2767  max mem: 4665
+[22:47:09.132917] Epoch: [0]  [ 40/332]  eta: 0:08:24  lr: 0.000029  loss: 17.6369 (17.6681)  time: 1.7039  data: 1.2412  max mem: 4665
+/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+[22:47:47.286654] Epoch: [0]  [ 60/332]  eta: 0:08:05  lr: 0.000043  loss: 18.0130 (18.1027)  time: 1.9076  data: 1.2421  max mem: 10750
+[22:49:02.725010] Epoch: [0]  [ 80/332]  eta: 0:09:33  lr: 0.000072  loss: 28.5449 (20.6964)  time: 3.7718  data: 1.2264  max mem: 11002
+[22:50:22.763611] Epoch: [0]  [100/332]  eta: 0:10:07  lr: 0.000087  loss: 28.8252 (22.3313)  time: 4.0019  data: 1.2908  max mem: 11598
+[22:51:43.296831] Epoch: [0]  [120/332]  eta: 0:10:04  lr: 0.000101  loss: 28.5937 (23.3883)  time: 4.0266  data: 1.2754  max mem: 11598
+[22:53:08.279753] Epoch: [0]  [140/332]  eta: 0:09:45  lr: 0.000116  loss: 28.6153 (24.1392)  time: 4.2491  data: 1.2847  max mem: 11598
+[22:54:31.027408] Epoch: [0]  [160/332]  eta: 0:09:07  lr: 0.000145  loss: 28.7747 (24.6985)  time: 4.1373  data: 1.1415  max mem: 11618
+[22:55:57.834474] Epoch: [0]  [180/332]  eta: 0:08:23  lr: 0.000159  loss: 28.5837 (25.1281)  time: 4.3403  data: 1.1615  max mem: 11839
+[22:57:21.990872] Epoch: [0]  [200/332]  eta: 0:07:28  lr: 0.000173  loss: 28.2953 (25.4434)  time: 4.2078  data: 1.1356  max mem: 11839
+[22:58:50.985640] Epoch: [0]  [220/332]  eta: 0:06:31  lr: 0.000188  loss: 28.5154 (25.7211)  time: 4.4497  data: 1.1726  max mem: 11839
+[23:00:17.375789] Epoch: [0]  [240/332]  eta: 0:05:27  lr: 0.000217  loss: 28.2392 (25.9300)  time: 4.3194  data: 1.1700  max mem: 11839
+[23:01:47.491587] Epoch: [0]  [260/332]  eta: 0:04:21  lr: 0.000231  loss: 28.3464 (26.1197)  time: 4.5057  data: 1.3125  max mem: 11839
+[23:03:15.691198] Epoch: [0]  [280/332]  eta: 0:03:11  lr: 0.000246  loss: 28.1820 (26.2753)  time: 4.4099  data: 1.4032  max mem: 11839
+[23:04:46.444456] Epoch: [0]  [300/332]  eta: 0:01:59  lr: 0.000260  loss: 28.0580 (26.3909)  time: 4.5376  data: 1.3017  max mem: 11839
+[23:06:17.061970] Epoch: [0]  [320/332]  eta: 0:00:45  lr: 0.000289  loss: 27.8014 (26.4847)  time: 4.5308  data: 1.3313  max mem: 11864
+[23:07:05.679982] Epoch: [0]  [331/332]  eta: 0:00:03  lr: 0.000289  loss: 27.6033 (26.5220)  time: 4.5036  data: 1.3006  max mem: 11864
+[23:07:05.680071] Epoch: [0] Total time: 0:21:07 (3.8174 s / it)
+[23:07:05.680081] Averaged stats: lr: 0.000289  loss: 27.6033 (26.5220)
+[23:07:05.693783] ===== R1 EPOCH SUMMARY =====
+[23:07:05.693820] Epoch: 1
+[23:07:05.693826] Training stats: {'lr': 0.0001428364058644215, 'loss': 26.522041113979846}
+[23:07:05.693850] Optimizer step calls: 21
+[23:07:05.694041] AMP scale: 65536.0
+[23:07:05.694742] Peak allocated GiB: 11.586087226867676
+[23:07:05.694829] Peak reserved GiB: 12.66796875
+[23:07:05.695546] Peak CPU RSS GiB: 10.89599609375
+[23:07:05.695572] RGB Queue: [60000, 60000, 60000, 60000, 59999, 60000, 60000, 60000, 60000, 60000]
+[23:07:05.695580] XYZ Queue: [60000, 60000, 60000, 60000, 59999, 60000, 60000, 60000, 60000, 60000]
+[23:07:05.761123] ===== R1 EPOCH 2/2 =====
+[23:07:05.761429] log_dir: experiments/r2c_rotation/20261204_224554/tensorboard
+[23:07:09.759608] Epoch: [1]  [  0/332]  eta: 0:22:07  lr: 0.000300  loss: 27.2378 (27.2378)  time: 3.9971  data: 1.1165  max mem: 11197
+[23:08:40.626796] Epoch: [1]  [ 20/332]  eta: 0:23:29  lr: 0.000300  loss: 27.7569 (27.7419)  time: 4.5430  data: 1.3071  max mem: 11854
+[23:10:08.680810] Epoch: [1]  [ 40/332]  eta: 0:21:42  lr: 0.000300  loss: 27.6354 (27.6898)  time: 4.4026  data: 1.2806  max mem: 11854
+[23:11:40.110427] Epoch: [1]  [ 60/332]  eta: 0:20:23  lr: 0.000300  loss: 27.7641 (27.7054)  time: 4.5709  data: 1.3167  max mem: 11854
+[23:13:11.091858] Epoch: [1]  [ 80/332]  eta: 0:18:56  lr: 0.000300  loss: 27.3542 (27.6332)  time: 4.5486  data: 1.1842  max mem: 11854
+[23:14:40.199343] Epoch: [1]  [100/332]  eta: 0:17:23  lr: 0.000300  loss: 27.5320 (27.6339)  time: 4.4553  data: 1.1878  max mem: 11854
+[23:16:11.211580] Epoch: [1]  [120/332]  eta: 0:15:55  lr: 0.000300  loss: 27.3101 (27.6014)  time: 4.5505  data: 1.3091  max mem: 11854
+[23:17:41.827006] Epoch: [1]  [140/332]  eta: 0:14:26  lr: 0.000300  loss: 27.2890 (27.5715)  time: 4.5307  data: 1.2995  max mem: 11854
+[23:19:10.793039] Epoch: [1]  [160/332]  eta: 0:12:54  lr: 0.000300  loss: 27.4322 (27.5394)  time: 4.4482  data: 1.2942  max mem: 11854
+[23:20:41.709472] Epoch: [1]  [180/332]  eta: 0:11:25  lr: 0.000300  loss: 27.2147 (27.5124)  time: 4.5457  data: 1.3117  max mem: 11860
+[23:22:10.040937] Epoch: [1]  [200/332]  eta: 0:09:53  lr: 0.000300  loss: 26.9317 (27.4593)  time: 4.4165  data: 1.1800  max mem: 11860
+[23:23:40.400477] Epoch: [1]  [220/332]  eta: 0:08:24  lr: 0.000300  loss: 27.2825 (27.4364)  time: 4.5179  data: 1.1974  max mem: 11860
+[23:25:10.393767] Epoch: [1]  [240/332]  eta: 0:06:54  lr: 0.000300  loss: 26.9449 (27.3985)  time: 4.4996  data: 1.1770  max mem: 11860
+[23:26:39.346237] Epoch: [1]  [260/332]  eta: 0:05:23  lr: 0.000300  loss: 27.1455 (27.3835)  time: 4.4475  data: 1.2087  max mem: 11860
+[23:28:10.054160] Epoch: [1]  [280/332]  eta: 0:03:53  lr: 0.000300  loss: 27.1072 (27.3701)  time: 4.5353  data: 1.3065  max mem: 11860
+[23:29:38.562435] Epoch: [1]  [300/332]  eta: 0:02:23  lr: 0.000300  loss: 27.0388 (27.3442)  time: 4.4253  data: 1.2959  max mem: 11860
+[23:31:09.651323] Epoch: [1]  [320/332]  eta: 0:00:53  lr: 0.000300  loss: 26.7807 (27.3178)  time: 4.5543  data: 1.3074  max mem: 11864
+[23:32:00.195493] Epoch: [1]  [331/332]  eta: 0:00:04  lr: 0.000300  loss: 26.6241 (27.2958)  time: 4.5294  data: 1.2950  max mem: 11864
+[23:32:00.195565] Epoch: [1] Total time: 0:24:54 (4.5013 s / it)
+[23:32:00.195572] Averaged stats: lr: 0.000300  loss: 26.6241 (27.2958)
+[23:32:00.209430] ===== R1 EPOCH SUMMARY =====
+[23:32:00.209470] Epoch: 2
+[23:32:00.209476] Training stats: {'lr': 0.0002999765849426955, 'loss': 27.29582698661161}
+[23:32:00.209488] Optimizer step calls: 21
+[23:32:00.209612] AMP scale: 65536.0
+[23:32:00.210640] Peak allocated GiB: 11.586087226867676
+[23:32:00.210731] Peak reserved GiB: 12.66796875
+[23:32:00.211359] Peak CPU RSS GiB: 10.89599609375
+[23:32:00.211874] RGB Queue: [60000, 60000, 60000, 60000, 59999, 60000, 60000, 60000, 60000, 60000]
+[23:32:00.212035] XYZ Queue: [60000, 60000, 60000, 60000, 59999, 60000, 60000, 60000, 60000, 60000]
+[23:32:00.288752] Training time 0:46:01
+[23:32:00.445709] R2-C FINAL TRAINING SUCCESS
+	Command being timed: "python -u -X faulthandler train_r2c_rotation.py --batch_size 8 --accum_iter 16 --lr 0.0003 --epochs 100 --warmup_epochs 1 --min_lr 0 --classname 0 --seed 0 --output_dir experiments/r2c_rotation/20261204_224554 --log_dir experiments/r2c_rotation/20261204_224554/tensorboard --savename _r2c_rotation_20261204_224554.pkl"
+	User time (seconds): 7379.69
+	System time (seconds): 2239.77
+	Percent of CPU this job got: 347%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 46:07.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11425280
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1463
+	Minor (reclaiming a frame) page faults: 1238258362
+	Voluntary context switches: 514011
+	Involuntary context switches: 132411
+	Swaps: 0
+	File system inputs: 1071480705
+	File system outputs: 375248
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,576 @@
+]633;E;for file in Adaptation/fusion_pretrain.py Adaptation/engine_fusion_pretrain.py Adaptation/utils/lr_sched.py Adaptation/data/mvtec3d.py Adaptation/models/models.py PatchCore/models/feature_fusion.py PatchCore/feature_extractors/features_double_lib.py;0588428e-6076-4cc9-9f27-891418a5946c]633;C===== Adaptation/fusion_pretrain.py =====
+--- ../LSFA_OFFICIAL/Adaptation/fusion_pretrain.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/fusion_pretrain.py	2026-12-02 02:20:16.178624274 +0800
+@@ -128,15 +128,47 @@
+ 
+         xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+         rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+-        patch_no_zeros_indices = torch.nonzero(torch.all(xyz_feature != 0, dim=1))
++        patch_no_zeros_indices = torch.nonzero(
++            torch.all(xyz_feature != 0, dim=1)
++        )
++
++        valid_idx = patch_no_zeros_indices.flatten()
++
++        if valid_idx.numel() == 0:
++            raise RuntimeError("No valid XYZ patches")
++
++        q_valid = q[valid_idx]
++        k_valid = k[valid_idx]
+ 
+-        lossc = (self.contrastive_loss(q[patch_no_zeros_indices,:].squeeze(), k[patch_no_zeros_indices,:].squeeze()) + \
+-            self.contrastive_loss(k[patch_no_zeros_indices,:].squeeze(), q[patch_no_zeros_indices,:].squeeze()))/2.0 * 1.0
++        lossc = (
++            self.contrastive_loss(q_valid, k_valid)
++            + self.contrastive_loss(k_valid, q_valid)
++        ) / 2.0
++
++        loss_local_log = lossc.detach().clone()
++        loss_rotate_log = lossc.new_zeros(())
++        loss_memory_log = lossc.new_zeros(())
++        loss_global_log = lossc.new_zeros(())
++        memory_count_log = 0
++
++        n_rotate = valid_idx.numel() // 6
++
++        if n_rotate > 0:
++            selected = torch.randperm(
++                valid_idx.numel(),
++                device=valid_idx.device
++            )[:n_rotate]
++
++            index_select = valid_idx[selected]
++
++            losscr = self.contrastive_loss(
++                q[index_select],
++                q_rotate[index_select]
++            ) * 0.05
+ 
+-        index_select = torch.randperm(patch_no_zeros_indices.nelement())[:len(patch_no_zeros_indices)//6]
+-        losscr = self.contrastive_loss(q[index_select,:].squeeze(), q_rotate[index_select,:].squeeze())*0.05
++            lossc += losscr
++            loss_rotate_log = losscr.detach()
+ 
+-        lossc+=losscr
+         idx_class = []
+         for i in range(10):
+             idx_per = np.where(np.array(classlabels==i))[0]
+@@ -180,11 +212,23 @@
+             if count!=0:
+                 lossm/=count
+                 lossc += lossm*0.9
++                loss_memory_log = (lossm * 0.9).detach()
++                memory_count_log = int(count)
++
++        if len(global_feat1) > 0:
++            global_feat1 = torch.stack(global_feat1, dim=0)
++            global_feat2 = torch.stack(global_feat2, dim=0)
++
++            global_feat1 = self.rgb_head(global_feat1)
++            global_feat2 = self.xyz_head(global_feat2)
++
++            lg = self.contrastive_loss(
++                global_feat1, global_feat2
++            ) * 0.1
++
++            lossc += lg
++            loss_global_log = lg.detach()
+ 
+-        global_feat1, global_feat2 = torch.cat(global_feat1, dim=0), torch.cat(global_feat2, dim=0)
+-        global_feat1, global_feat2 = self.rgb_head(global_feat1.reshape(-1, 768)), self.xyz_head(global_feat1.reshape(-1, 1152))
+-        lg = self.contrastive_loss(global_feat1.squeeze(), global_feat2.squeeze()) * 0.1
+-        lossc+=lg
+         xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+         for i in range(10):
+             if len(idx_class[i])!=0:
+@@ -197,11 +241,25 @@
+                     self.queue_rgb_global[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768)[nonzero_index, :].mean(dim=0).detach().cpu())
+                     self.queue_point_global[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].mean(dim=0).detach().cpu())
+ 
+-            if len(self.queue_rgb[i])>self.banksize:
+-                del self.queue_rgb[i][:len(idx_class[i])-self.banksize-1]
+-                del self.queue_point[i][:len(idx_class[i])-self.banksize-1]  
+-                del self.queue_rgb_global[i][:len(idx_class[i])-100-1]
+-                del self.queue_point_global[i][:len(idx_class[i])-100-1] 
++            for queue, capacity in (
++                (self.queue_rgb[i], self.banksize),
++                (self.queue_point[i], self.banksize),
++                (self.queue_rgb_global[i], 100),
++                (self.queue_point_global[i], 100),
++            ):
++                overflow = len(queue) - capacity
++
++                if overflow > 0:
++                    del queue[:overflow]
++
++        self.last_loss_components = {
++            "local_loss": loss_local_log,
++            "rotation_loss": loss_rotate_log,
++            "memory_loss": loss_memory_log,
++            "global_loss": loss_global_log,
++            "memory_active_samples": memory_count_log,
++        }
++
+         return lossc
+ 
+ 
+@@ -240,7 +298,7 @@
+ 
+ 
+ def get_args_parser():
+-    parser = argparse.ArgumentParser('MAE pre-training', add_help=False)
++    parser = argparse.ArgumentParser('MAE pre-training', add_help=True)
+     parser.add_argument('--batch_size', default=64, type=int,
+                         help='Batch size per GPU (effective batch size is batch_size * accum_iter * # gpus')
+     parser.add_argument('--epochs', default=100, type=int)
+@@ -296,6 +354,11 @@
+     parser.add_argument('--dist_on_itp', action='store_true')
+     parser.add_argument('--dist_url', default='env://',
+                         help='url used to set up distributed training')
++    parser.add_argument(
++        '--single_class',
++        action='store_true',
++        help='Train one independent category adapter'
++    )
+     parser.add_argument('--classname', default='0',type=int,
+                         help='url used to set up distributed training')
+     parser.add_argument('--savename', default='0.pkl',type=str,
+@@ -349,6 +412,31 @@
+     
+     dataset_train = data.mvtec3d.MVTec3DTrainFeaturesALL(class_name = class_name, img_size = 224)
+ 
++    if args.single_class:
++        indices = [
++            i for i, label in enumerate(dataset_train.classlabels)
++            if int(label) == class_name_id
++        ]
++
++        assert len(indices) > 0, "Empty class dataset"
++
++        dataset_train = torch.utils.data.Subset(
++            dataset_train,
++            indices
++        )
++
++        print(
++            f"[Single Class] Category={class_name}, "
++            f"Class ID={class_name_id}, "
++            f"Training images={len(dataset_train)}"
++        )
++    else:
++        print(
++            f"[All Classes] "
++            f"Training images={len(dataset_train)}"
++        )
++
++
+     print(dataset_train)
+     print('./savemodel/'+args.savename)
+ 
+@@ -400,7 +488,7 @@
+     print(f"Start training for {args.epochs} epochs")
+     start_time = time.time()
+     model.train()
+-    for epoch in range(args.start_epoch, 2):
++    for epoch in range(args.start_epoch, args.epochs):
+         
+         train_stats = train_one_epoch(
+             model, data_loader_train,
+===== Adaptation/engine_fusion_pretrain.py =====
+--- ../LSFA_OFFICIAL/Adaptation/engine_fusion_pretrain.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/engine_fusion_pretrain.py	2026-12-02 02:20:02.598877492 +0800
+@@ -83,7 +83,7 @@
+         with torch.no_grad():
+             img_rotate = img_rotate.cuda()
+             img_feats_rotate = model_backbone(img_rotate)
+-            img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
++            img_feats_rotate = img_feats_rotate.flatten(2).transpose(1, 2).contiguous()
+             #imgs_flip = torch.cat([img_fliph, img_flipv],dim=0)
+             #img_feats_flip = model_backbone(imgs_flip)
+             #img_feats_flip = img_feats_flip.reshape(img_feats_flip.shape[0], -1, img_feats_flip.shape[1])
+@@ -121,18 +121,90 @@
+             print("Loss is {}, stopping training".format(loss_value))
+             sys.exit(1)
+ 
+-        loss /= accum_iter
+-        loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
+-                    update_grad=(data_iter_step + 1) % accum_iter == 0)
+-        optimizer.zero_grad()
++        # Correct gradient accumulation.
++        window_start = (data_iter_step // accum_iter) * accum_iter
++
++        window_size = min(
++            accum_iter,
++            len(data_loader) - window_start
++        )
++
++        update_grad = (
++            (data_iter_step + 1) % accum_iter == 0
++            or (data_iter_step + 1) == len(data_loader)
++        )
++
++        loss = loss / window_size
++
++        loss_scaler(
++            loss.float(),
++            optimizer,
++            parameters=model.parameters(),
++            update_grad=update_grad
++        )
++
++        if update_grad:
++            optimizer.zero_grad()
++            print(
++                f"[Accumulation] Epoch={epoch}, "
++                f"Step={data_iter_step + 1}/{len(data_loader)}, "
++                f"Window={window_size}"
++            )
+         metric_logger.update(loss=loss_value)
+         lr = optimizer.param_groups[0]["lr"]
+         metric_logger.update(lr=lr)
+         loss_value_reduce = misc.all_reduce_mean(loss_value)
+ 
++        # TensorBoard: iteration-level logging
++        if log_writer is not None:
++            global_step = epoch * len(data_loader) + data_iter_step
++
++            for name, value in model.last_loss_components.items():
++                log_writer.add_scalar(
++                    "train/" + name,
++                    float(value),
++                    global_step
++                )
++
++            log_writer.add_scalar(
++                "system/gpu_allocated_mib",
++                torch.cuda.memory_allocated() / 1024**2,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "system/gpu_peak_mib",
++                torch.cuda.max_memory_allocated() / 1024**2,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "train/total_loss",
++                loss_value_reduce,
++                global_step
++            )
++
++            log_writer.add_scalar(
++                "train/learning_rate",
++                lr,
++                global_step
++            )
++
++
+         iteration_stop-=1
+         #if iteration_stop==0 and epoch==1:
+         #    torch.save(model.state_dict(), './savemodelnew/epochiteration600_'+str(epoch)+args.savename)
+ 
++
++    # TensorBoard: epoch-level logging
++    if log_writer is not None:
++        if "loss" in metric_logger.meters:
++            log_writer.add_scalar(
++                "epoch/average_loss",
++                metric_logger.meters["loss"].global_avg,
++                epoch
++            )
++        log_writer.flush()
++
+     print("Averaged stats:", metric_logger)
+     return {k: meter.global_avg for k, meter in metric_logger.meters.items()}
+\ No newline at end of file
+===== Adaptation/utils/lr_sched.py =====
+===== Adaptation/data/mvtec3d.py =====
+--- ../LSFA_OFFICIAL/Adaptation/data/mvtec3d.py	2026-12-03 19:30:50.408426865 +0800
++++ Adaptation/data/mvtec3d.py	2026-11-27 16:48:34.760414905 +0800
+@@ -8,7 +8,7 @@
+ import numpy as np
+ import random
+ import torch
+-DATASETS_PATH = './dataset/mvtec3d_preprocessed'
++DATASETS_PATH = '/home/fuuuu/workspace/datasets/mvtec3d_preprocessed'
+ RGB_SIZE = 224
+ 
+ 
+===== Adaptation/models/models.py =====
+===== PatchCore/models/feature_fusion.py =====
+===== PatchCore/feature_extractors/features_double_lib.py =====
+--- ../LSFA_OFFICIAL/PatchCore/feature_extractors/features_double_lib.py	2026-12-03 19:30:50.472707544 +0800
++++ PatchCore/feature_extractors/features_double_lib.py	2026-12-02 00:55:51.165905693 +0800
+@@ -3,6 +3,7 @@
+ """
+ 
+ import math
++import csv
+ import os
+ 
+ import numpy as np
+@@ -25,13 +26,6 @@
+     def __init__(self, args, image_size=224, f_coreset=0.1, coreset_eps=0.9):
+         super().__init__()
+         self.device = "cuda" if torch.cuda.is_available() else "cpu"
+-        self.deep_feature_extractor = Model(
+-            device=self.device,
+-            rgb_backbone_name=args.rgb_backbone_name,
+-            xyz_backbone_name=args.xyz_backbone_name,
+-            group_size=args.group_size,
+-            num_group=args.num_group
+-        )
+         allclass = [
+             "bagel",
+             "cable_gland",
+@@ -45,10 +39,28 @@
+             "tire",
+         ]
+         self.classname = allclass[args.classname]
++        self.deep_feature_extractor = Model(
++            device=self.device,
++            rgb_backbone_name=args.rgb_backbone_name,
++            xyz_backbone_name=args.xyz_backbone_name,
++            group_size=args.group_size,
++            num_group=args.num_group,
++            classname=self.classname
++        )
+         self.deep_feature_extractor.to(self.device)
+ 
++        self.score_diagnostics = getattr(
++            args, "score_diagnostics", None
++        )
++        self.diagnostic_rows = []
++        self.diagnostic_modal = {}
++
+         self.image_size = image_size
+         self.f_coreset = f_coreset
++
++        self.independent_coreset = getattr(
++            args, "independent_coreset", False
++        )
+         self.coreset_eps = coreset_eps
+ 
+         self.blur = KNNGaussianBlur(4)
+@@ -61,6 +73,10 @@
+         self.xyz_dim = 0
+         self.rgb_dim = 0
+ 
++        self.independent_norm = getattr(
++            args, "independent_norm", False
++        )
++
+         self.xyz_mean = 0
+         self.xyz_std = 0
+         self.rgb_mean = 0
+@@ -113,9 +129,18 @@
+             print("rgb90180 point90 all rotate 1fusion_block:", msg)
+         """
+ 
+-        weightpath = args.weightpath
+-        msg = self.fusion_block.load_state_dict(torch.load(weightpath), strict=False)
+-        print("fusion_block true:", msg)
++        self.disable_adapter = getattr(
++            args, "disable_adapter", False
++        )
++
++        if self.disable_adapter:
++            print("[No Adapter] Using raw backbone features")
++        else:
++            weightpath = args.weightpath
++            msg = self.fusion_block.load_state_dict(
++                torch.load(weightpath), strict=False
++            )
++            print("fusion_block true:", msg)
+         self.detect_fuser = linear_model.SGDOneClassSVM(random_state=42)
+         self.seg_fuser = linear_model.SGDOneClassSVM(random_state=42)
+ 
+@@ -193,6 +218,22 @@
+ 
+ 
+ 
++        if self.score_diagnostics:
++            xyz_info = self.diagnostic_modal["xyz"]
++            rgb_info = self.diagnostic_modal["rgb"]
++
++            self.diagnostic_rows.append({
++                "sample_index": len(self.diagnostic_rows),
++                "label": int(np.asarray(label).item()),
++                "xyz_max": xyz_info["max_distance"],
++                "rgb_max": rgb_info["max_distance"],
++                "xyz_weight": xyz_info["reweight"],
++                "rgb_weight": rgb_info["reweight"],
++                "xyz_score": xyz_info["score"],
++                "rgb_score": rgb_info["score"],
++                "fused_score": float(s.item())
++            })
++
+         self.image_preds.append(s.numpy())
+         self.image_labels.append(label)
+         self.pixel_preds.extend(s_map.flatten().numpy())
+@@ -234,6 +275,13 @@
+         w = 1 - (torch.exp(s_star / D) / (torch.sum(torch.exp(m_star_knn / D))))
+         # print(w)
+         s = w * s_star
++
++        if self.score_diagnostics:
++            self.diagnostic_modal[modal] = {
++                "max_distance": float(s_star.item()),
++                "reweight": float(w.item()),
++                "score": float(s.item())
++            }
+         print(modal, s)
+ 
+         # segmentation map
+@@ -245,6 +293,60 @@
+         return s, s_map
+ 
+     def calculate_metrics(self):
++
++        if self.score_diagnostics:
++            folder = self.score_diagnostics
++            os.makedirs(folder, exist_ok=True)
++
++            assert len(self.diagnostic_rows) > 0
++
++            path = os.path.join(
++                folder, "image_scores.csv"
++            )
++
++            with open(path, "w", newline="") as f:
++                writer = csv.DictWriter(
++                    f,
++                    fieldnames=list(
++                        self.diagnostic_rows[0].keys()
++                    )
++                )
++                writer.writeheader()
++                writer.writerows(self.diagnostic_rows)
++
++            coef_path = os.path.join(
++                folder, "fuser_coefficients.csv"
++            )
++
++            with open(coef_path, "w", newline="") as f:
++                writer = csv.writer(f)
++
++                writer.writerow([
++                    "fuser", "xyz_coef", "rgb_coef",
++                    "xyz_effective", "rgb_effective"
++                ])
++
++                for name in [
++                    "detect_fuser", "seg_fuser"
++                ]:
++                    model = getattr(self, name)
++                    coef = np.asarray(
++                        model.coef_
++                    ).reshape(-1)
++
++                    assert len(coef) == 2
++
++                    writer.writerow([
++                        name,
++                        coef[0],
++                        coef[1],
++                        coef[0],
++                        0.1 * coef[1]
++                    ])
++
++            print("[Diagnostics] Saved:", path)
++            print("[Diagnostics] Saved:", coef_path)
++
+         self.image_preds = np.stack(self.image_preds)
+         self.image_labels = np.stack(self.image_labels)
+         self.pixel_preds = np.array(self.pixel_preds)
+@@ -284,30 +386,86 @@
+                 os.mkdir(ad_dir)
+ 
+             plt.savefig(os.path.join(ad_dir, str(self.image_preds[i]) + '_' + rgb_path[i][0].split('/')[-1] + '.jpg'))
++            plt.close(fig)
+ 
+     def run_coreset(self):
+         self.patch_xyz_lib = torch.cat(self.patch_xyz_lib, 0).detach().cpu()
+         self.patch_rgb_lib = torch.cat(self.patch_rgb_lib, 0).detach().cpu()
+ 
+         self.xyz_mean = torch.mean(self.patch_xyz_lib).detach().cpu()
+-        self.xyz_std = torch.std(self.patch_rgb_lib).detach().cpu()
+-        self.rgb_mean = torch.mean(self.patch_xyz_lib).detach().cpu()
+         self.rgb_std = torch.std(self.patch_rgb_lib).detach().cpu()
+ 
++        if self.independent_norm:
++            self.xyz_std = torch.std(
++                self.patch_xyz_lib
++            ).detach().cpu()
++
++            self.rgb_mean = torch.mean(
++                self.patch_rgb_lib
++            ).detach().cpu()
++
++            print("[Normalization] Independent RGB / XYZ")
++        else:
++            self.xyz_std = self.rgb_std
++            self.rgb_mean = self.xyz_mean
++
++            print("[Normalization] Original LSFA")
++
++        for name in ["xyz_std", "rgb_std"]:
++            value = getattr(self, name)
++
++            if not torch.isfinite(value).item() or value.item() <= 0:
++                raise ValueError(f"Invalid normalization: {name}={value}")
++
++        print(
++            "[Normalization Statistics]",
++            "xyz_mean =", self.xyz_mean.item(),
++            "xyz_std =", self.xyz_std.item(),
++            "rgb_mean =", self.rgb_mean.item(),
++            "rgb_std =", self.rgb_std.item()
++        )
++
+         self.patch_xyz_lib = (self.patch_xyz_lib - self.xyz_mean) / self.xyz_std
+ 
+         self.patch_rgb_lib = (self.patch_rgb_lib - self.rgb_mean) / self.rgb_std
+ 
++        xyz_before = self.patch_xyz_lib.shape[0]
++        rgb_before = self.patch_rgb_lib.shape[0]
++
++        print(
++            "[Coreset Before]",
++            "XYZ =", xyz_before,
++            "RGB =", rgb_before
++        )
++
+         if self.f_coreset < 1:
+             self.coreset_idx = get_coreset_idx_randomp(self.patch_xyz_lib.detach().cpu(),
+                                                        n=int(self.f_coreset * self.patch_xyz_lib.shape[0]),
+                                                        eps=self.coreset_eps, )
+             self.patch_xyz_lib = self.patch_xyz_lib[self.coreset_idx]
++            if self.independent_coreset:
++                rgb_n = int(
++                    self.f_coreset * rgb_before
++                )
++                print("[Coreset] Independent RGB / XYZ")
++            else:
++                rgb_n = int(
++                    self.f_coreset *
++                    self.patch_xyz_lib.shape[0]
++                )
++                print("[Coreset] Original LSFA")
++
+             self.coreset_idx = get_coreset_idx_randomp(self.patch_rgb_lib,
+-                                                       n=int(self.f_coreset * self.patch_xyz_lib.shape[0]),
++                                                       n=rgb_n,
+                                                        eps=self.coreset_eps, )
+             self.patch_rgb_lib = self.patch_rgb_lib[self.coreset_idx]
+ 
++        print(
++            "[Coreset After]",
++            "XYZ =", self.patch_xyz_lib.shape[0],
++            "RGB =", self.patch_rgb_lib.shape[0]
++        )
++
+     def run_late_fusion(self):
+ 
+         self.s_lib = torch.cat(self.s_lib, 0)

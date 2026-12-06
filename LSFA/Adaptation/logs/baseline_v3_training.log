@@ -1,0 +1,153 @@
+Not using distributed mode
+[01:45:54.915630] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[01:45:54.915663] Namespace(batch_size=4,
+epochs=2,
+accum_iter=1,
+input_size=224,
+weight_decay=1.5e-06,
+lr=0.0001,
+blr=0.002,
+min_lr=0.0,
+warmup_epochs=1,
+data_path='',
+output_dir='./experiments/baseline_v3',
+log_dir='./logs/baseline_v3',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+num_workers=0,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+classname=0,
+savename='_baseline_v3.pkl',
+distributed=False)
+[01:45:54.942865] <data.mvtec3d.MVTec3DTrainFeaturesALL object at 0x7bbcc219ae60>
+[01:45:54.942896] ./savemodel/_baseline_v3.pkl
+[01:45:54.942913] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7bbbeec27fd0>
+[01:45:54.943833] base lr: 6.40e-03
+[01:45:54.943848] actual lr: 1.00e-04
+[01:45:54.943852] accumulate grad iterations: 1
+[01:45:54.943855] effective batch size: 4
+[01:45:56.183981] AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.95)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0001
+    maximize: False
+    weight_decay: 0.01
+)
+[01:45:56.184047] Start training for 2 epochs
+[01:45:56.184381] log_dir: ./logs/baseline_v3
+[01:45:57.702144] Epoch: [0]  [  0/664]  eta: 0:16:47  lr: 0.000000  loss: 15.1452 (15.1452)  time: 1.5173  data: 0.5430  max mem: 13462
+[01:46:15.573890] Epoch: [0]  [ 20/664]  eta: 0:09:54  lr: 0.000003  loss: 16.2016 (16.0092)  time: 0.8935  data: 0.7055  max mem: 13650
+[01:46:31.084072] Epoch: [0]  [ 40/664]  eta: 0:08:51  lr: 0.000006  loss: 16.4706 (16.1577)  time: 0.7755  data: 0.5923  max mem: 13650
+/home/fuuuu/workspace/LSFA/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
+Consider using one of the following signatures instead:
+	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
+  dist.addmm_(1, -2, x, y.t())
+[01:46:50.782313] Epoch: [0]  [ 60/664]  eta: 0:09:00  lr: 0.000009  loss: 16.1341 (16.5563)  time: 0.9849  data: 0.7317  max mem: 19400
+[01:47:18.731005] Epoch: [0]  [ 80/664]  eta: 0:09:55  lr: 0.000012  loss: 27.1453 (19.1899)  time: 1.3973  data: 0.5482  max mem: 20476
+[01:47:45.153165] Epoch: [0]  [100/664]  eta: 0:10:08  lr: 0.000015  loss: 27.3529 (20.8018)  time: 1.3209  data: 0.5722  max mem: 20881
+[01:48:18.709998] Epoch: [0]  [120/664]  eta: 0:10:40  lr: 0.000018  loss: 27.2302 (21.8527)  time: 1.6778  data: 0.7625  max mem: 21145
+[01:48:51.362878] Epoch: [0]  [140/664]  eta: 0:10:50  lr: 0.000021  loss: 26.7580 (22.5413)  time: 1.6326  data: 0.7067  max mem: 21575
+[01:49:29.641886] Epoch: [0]  [160/664]  eta: 0:11:08  lr: 0.000024  loss: 26.7191 (23.0470)  time: 1.9139  data: 0.5948  max mem: 21575
+[01:50:12.022599] Epoch: [0]  [180/664]  eta: 0:11:24  lr: 0.000027  loss: 26.7081 (23.4467)  time: 2.1189  data: 0.6134  max mem: 21825
+[01:50:56.407390] Epoch: [0]  [200/664]  eta: 0:11:33  lr: 0.000030  loss: 26.5680 (23.7432)  time: 2.2192  data: 0.6494  max mem: 22191
+[01:51:39.930116] Epoch: [0]  [220/664]  eta: 0:11:30  lr: 0.000033  loss: 26.4697 (23.9802)  time: 2.1761  data: 0.6115  max mem: 22191
+[01:52:33.933960] Epoch: [0]  [240/664]  eta: 0:11:39  lr: 0.000036  loss: 26.0394 (24.1534)  time: 2.7001  data: 0.6597  max mem: 22191
+[01:53:27.621959] Epoch: [0]  [260/664]  eta: 0:11:38  lr: 0.000039  loss: 26.3414 (24.3148)  time: 2.6844  data: 0.7556  max mem: 22191
+[01:54:19.875666] Epoch: [0]  [280/664]  eta: 0:11:28  lr: 0.000042  loss: 25.9089 (24.4298)  time: 2.6126  data: 0.6060  max mem: 22191
+[01:55:06.718066] Epoch: [0]  [300/664]  eta: 0:11:05  lr: 0.000045  loss: 25.7809 (24.5222)  time: 2.3421  data: 0.7392  max mem: 22242
+[01:55:52.328893] Epoch: [0]  [320/664]  eta: 0:10:38  lr: 0.000048  loss: 26.0777 (24.6084)  time: 2.2805  data: 0.7414  max mem: 22242
+[01:56:43.282838] Epoch: [0]  [340/664]  eta: 0:10:14  lr: 0.000051  loss: 25.8698 (24.6786)  time: 2.5477  data: 0.7402  max mem: 22242
+[01:57:30.096434] Epoch: [0]  [360/664]  eta: 0:09:44  lr: 0.000054  loss: 25.8843 (24.7450)  time: 2.3406  data: 0.6030  max mem: 22242
+[01:58:17.335565] Epoch: [0]  [380/664]  eta: 0:09:12  lr: 0.000057  loss: 25.5749 (24.7900)  time: 2.3618  data: 0.6084  max mem: 22242
+[01:59:08.367484] Epoch: [0]  [400/664]  eta: 0:08:41  lr: 0.000060  loss: 25.5199 (24.8244)  time: 2.5516  data: 0.6104  max mem: 22242
+[01:59:56.138817] Epoch: [0]  [420/664]  eta: 0:08:06  lr: 0.000063  loss: 25.6060 (24.8611)  time: 2.3886  data: 0.6178  max mem: 22242
+[02:00:49.889806] Epoch: [0]  [440/664]  eta: 0:07:33  lr: 0.000066  loss: 25.8596 (24.9020)  time: 2.6875  data: 0.7722  max mem: 22242
+[02:01:37.821839] Epoch: [0]  [460/664]  eta: 0:06:56  lr: 0.000069  loss: 25.6750 (24.9291)  time: 2.3966  data: 0.6263  max mem: 22242
+[02:02:30.288109] Epoch: [0]  [480/664]  eta: 0:06:20  lr: 0.000072  loss: 25.4095 (24.9484)  time: 2.6232  data: 0.6022  max mem: 22242
+[02:03:16.182044] Epoch: [0]  [500/664]  eta: 0:05:40  lr: 0.000075  loss: 25.8273 (24.9749)  time: 2.2946  data: 0.6080  max mem: 22242
+[02:04:05.487281] Epoch: [0]  [520/664]  eta: 0:05:01  lr: 0.000078  loss: 25.4403 (24.9976)  time: 2.4652  data: 0.6200  max mem: 22327
+[02:04:55.841991] Epoch: [0]  [540/664]  eta: 0:04:21  lr: 0.000081  loss: 25.5054 (25.0147)  time: 2.5177  data: 0.7539  max mem: 22327
+[02:05:42.417913] Epoch: [0]  [560/664]  eta: 0:03:39  lr: 0.000084  loss: 25.6879 (25.0384)  time: 2.3287  data: 0.6032  max mem: 22327
+[02:06:28.750954] Epoch: [0]  [580/664]  eta: 0:02:58  lr: 0.000087  loss: 25.3342 (25.0506)  time: 2.3166  data: 0.5847  max mem: 22327
+[02:07:20.308377] Epoch: [0]  [600/664]  eta: 0:02:16  lr: 0.000090  loss: 25.4662 (25.0608)  time: 2.5779  data: 0.7363  max mem: 22327
+[02:08:12.894690] Epoch: [0]  [620/664]  eta: 0:01:34  lr: 0.000093  loss: 25.2874 (25.0733)  time: 2.6293  data: 0.6500  max mem: 22614
+[02:09:08.542334] Epoch: [0]  [640/664]  eta: 0:00:52  lr: 0.000096  loss: 25.1215 (25.0766)  time: 2.7823  data: 0.6088  max mem: 22614
+[02:10:01.158305] Epoch: [0]  [660/664]  eta: 0:00:08  lr: 0.000099  loss: 25.1058 (25.0790)  time: 2.6307  data: 0.6202  max mem: 22614
+[02:10:11.694336] Epoch: [0]  [663/664]  eta: 0:00:02  lr: 0.000100  loss: 25.0397 (25.0770)  time: 2.7919  data: 0.6157  max mem: 22614
+[02:10:11.694414] Epoch: [0] Total time: 0:24:15 (2.1920 s / it)
+[02:10:11.695125] Averaged stats: lr: 0.000100  loss: 25.0397 (25.0770)
+[02:10:11.783044] log_dir: ./logs/baseline_v3
+[02:10:14.186107] Epoch: [1]  [  0/664]  eta: 0:26:35  lr: 0.000100  loss: 24.4293 (24.4293)  time: 2.4028  data: 0.5830  max mem: 22614
+[02:11:07.926296] Epoch: [1]  [ 20/664]  eta: 0:28:41  lr: 0.000100  loss: 25.1238 (25.1249)  time: 2.6869  data: 0.6340  max mem: 22614
+[02:12:02.933710] Epoch: [1]  [ 40/664]  eta: 0:28:11  lr: 0.000099  loss: 25.4610 (25.2511)  time: 2.7503  data: 0.6521  max mem: 22614
+[02:12:57.984131] Epoch: [1]  [ 60/664]  eta: 0:27:25  lr: 0.000098  loss: 25.0784 (25.2493)  time: 2.7525  data: 0.6465  max mem: 22614
+[02:13:55.058136] Epoch: [1]  [ 80/664]  eta: 0:26:49  lr: 0.000096  loss: 24.8508 (25.1887)  time: 2.8537  data: 0.6327  max mem: 22614
+[02:14:51.750264] Epoch: [1]  [100/664]  eta: 0:26:03  lr: 0.000095  loss: 25.4425 (25.2270)  time: 2.8346  data: 0.6657  max mem: 22614
+[02:15:46.861218] Epoch: [1]  [120/664]  eta: 0:25:06  lr: 0.000092  loss: 25.3810 (25.2393)  time: 2.7555  data: 0.6690  max mem: 22614
+[02:16:42.355573] Epoch: [1]  [140/664]  eta: 0:24:11  lr: 0.000089  loss: 24.9802 (25.2068)  time: 2.7747  data: 0.8013  max mem: 22614
+[02:17:36.761209] Epoch: [1]  [160/664]  eta: 0:23:12  lr: 0.000086  loss: 24.9928 (25.1871)  time: 2.7202  data: 0.6380  max mem: 22614
+[02:18:34.543616] Epoch: [1]  [180/664]  eta: 0:22:24  lr: 0.000083  loss: 25.2388 (25.1962)  time: 2.8891  data: 0.7979  max mem: 22614
+[02:19:29.306318] Epoch: [1]  [200/664]  eta: 0:21:26  lr: 0.000079  loss: 25.2543 (25.1936)  time: 2.7380  data: 0.6501  max mem: 22614
+[02:20:26.613868] Epoch: [1]  [220/664]  eta: 0:20:35  lr: 0.000075  loss: 25.1809 (25.1975)  time: 2.8653  data: 0.6558  max mem: 22614
+[02:21:24.212917] Epoch: [1]  [240/664]  eta: 0:19:43  lr: 0.000071  loss: 24.9948 (25.1786)  time: 2.8799  data: 0.6356  max mem: 22614
+[02:22:18.167997] Epoch: [1]  [260/664]  eta: 0:18:44  lr: 0.000067  loss: 25.4019 (25.1862)  time: 2.6977  data: 0.6637  max mem: 22614
+[02:23:15.447989] Epoch: [1]  [280/664]  eta: 0:17:50  lr: 0.000062  loss: 24.9220 (25.1683)  time: 2.8640  data: 0.7704  max mem: 22614
+[02:24:08.634194] Epoch: [1]  [300/664]  eta: 0:16:51  lr: 0.000058  loss: 24.7991 (25.1504)  time: 2.6592  data: 0.7811  max mem: 22614
+[02:25:04.663500] Epoch: [1]  [320/664]  eta: 0:15:56  lr: 0.000053  loss: 25.1871 (25.1420)  time: 2.8014  data: 0.7973  max mem: 22614
+[02:26:02.522239] Epoch: [1]  [340/664]  eta: 0:15:03  lr: 0.000048  loss: 24.9620 (25.1300)  time: 2.8928  data: 0.6443  max mem: 22614
+[02:26:57.750636] Epoch: [1]  [360/664]  eta: 0:14:07  lr: 0.000043  loss: 25.0540 (25.1240)  time: 2.7613  data: 0.6506  max mem: 22614
+[02:27:56.556282] Epoch: [1]  [380/664]  eta: 0:13:13  lr: 0.000039  loss: 24.7153 (25.1037)  time: 2.9402  data: 0.7964  max mem: 22614
+[02:28:50.673726] Epoch: [1]  [400/664]  eta: 0:12:16  lr: 0.000034  loss: 24.6683 (25.0808)  time: 2.7058  data: 0.6204  max mem: 22614
+[02:29:47.447633] Epoch: [1]  [420/664]  eta: 0:11:21  lr: 0.000030  loss: 24.8285 (25.0669)  time: 2.8387  data: 0.8063  max mem: 22614
+[02:30:47.299854] Epoch: [1]  [440/664]  eta: 0:10:27  lr: 0.000026  loss: 25.0724 (25.0626)  time: 2.9926  data: 0.6467  max mem: 22614
+[02:31:41.050288] Epoch: [1]  [460/664]  eta: 0:09:30  lr: 0.000022  loss: 24.7946 (25.0481)  time: 2.6875  data: 0.6474  max mem: 22614
+[02:32:42.001437] Epoch: [1]  [480/664]  eta: 0:08:36  lr: 0.000018  loss: 24.6714 (25.0305)  time: 3.0474  data: 0.7832  max mem: 22614
+[02:33:34.173669] Epoch: [1]  [500/664]  eta: 0:07:39  lr: 0.000014  loss: 25.1176 (25.0225)  time: 2.6086  data: 0.7970  max mem: 22614
+[02:34:32.557923] Epoch: [1]  [520/664]  eta: 0:06:43  lr: 0.000011  loss: 24.8282 (25.0143)  time: 2.9192  data: 0.6422  max mem: 22614
+[02:35:25.833554] Epoch: [1]  [540/664]  eta: 0:05:47  lr: 0.000008  loss: 24.7662 (25.0035)  time: 2.6637  data: 0.7884  max mem: 22614
+[02:36:21.530211] Epoch: [1]  [560/664]  eta: 0:04:50  lr: 0.000006  loss: 24.8660 (25.0005)  time: 2.7848  data: 0.8087  max mem: 22614
+[02:37:19.379219] Epoch: [1]  [580/664]  eta: 0:03:55  lr: 0.000004  loss: 24.6252 (24.9889)  time: 2.8924  data: 0.6513  max mem: 22614
+[02:38:17.169494] Epoch: [1]  [600/664]  eta: 0:02:59  lr: 0.000002  loss: 24.7518 (24.9761)  time: 2.8895  data: 0.6252  max mem: 22614
+[02:39:25.551558] Epoch: [1]  [620/664]  eta: 0:02:04  lr: 0.000001  loss: 24.6018 (24.9677)  time: 3.4191  data: 0.6632  max mem: 22614
+[02:40:28.085054] Epoch: [1]  [640/664]  eta: 0:01:08  lr: 0.000000  loss: 24.4106 (24.9515)  time: 3.1266  data: 0.6437  max mem: 22614
+[02:41:27.715729] Epoch: [1]  [660/664]  eta: 0:00:11  lr: 0.000000  loss: 24.4796 (24.9366)  time: 2.9814  data: 0.7835  max mem: 22614
+[02:41:35.108642] Epoch: [1]  [663/664]  eta: 0:00:02  lr: 0.000000  loss: 24.2956 (24.9318)  time: 2.9105  data: 0.7753  max mem: 22614
+[02:41:35.108737] Epoch: [1] Total time: 0:31:23 (2.8363 s / it)
+[02:41:35.108908] Averaged stats: lr: 0.000000  loss: 24.2956 (24.9318)
+[02:41:35.208374] Training time 0:55:39
+	Command being timed: "python -u -X faulthandler fusion_pretrain.py --batch_size 4 --accum_iter 1 --epochs 2 --lr 0.0001 --warmup_epochs 1 --num_workers 0 --classname 0 --seed 0 --output_dir ./experiments/baseline_v3 --log_dir ./logs/baseline_v3 --savename _baseline_v3.pkl"
+	User time (seconds): 8344.25
+	System time (seconds): 2331.80
+	Percent of CPU this job got: 319%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 55:45.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9752332
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1709
+	Minor (reclaiming a frame) page faults: 1280994696
+	Voluntary context switches: 555861
+	Involuntary context switches: 176080
+	Swaps: 0
+	File system inputs: 1062695161
+	File system outputs: 377328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

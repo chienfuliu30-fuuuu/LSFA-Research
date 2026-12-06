@@ -1,0 +1,727 @@
+]633;E;echo "===== FeatureFusionBlock =====";0588428e-6076-4cc9-9f27-891418a5946c]633;C===== FeatureFusionBlock =====
+from collections import deque
+def euclidean_dist(x, y):
+    m, n = x.size(0), y.size(0)
+    xx = torch.pow(x, 2).sum(1, keepdim=True).expand(m, n)
+    yy = torch.pow(y, 2).sum(1, keepdim=True).expand(n, m).t()
+    dist = xx + yy
+    dist.addmm_(1, -2, x, y.t())
+    dist = dist.clamp(min=1e-12, max=50).sqrt() # for numerical stability
+    return dist
+def off_diagonal(x):
+    # return a flattened view of the off-diagonal elements of a square matrix
+    n, m = x.shape
+    assert n == m
+    return x.flatten()[:-1].view(n - 1, n + 1)[:, 1:].flatten()
+
+
+class LocalEmbedding(nn.Module):
+    def __init__(self, input_dim, hidden_dim, output_dim) -> None:
+        super().__init__()
+
+        self.head = nn.Sequential(
+            nn.Conv1d(input_dim, output_dim,
+                      kernel_size=1, stride=1, padding=0),
+            nn.ReLU(inplace=True),
+            nn.Conv1d(hidden_dim, output_dim,
+                      kernel_size=1, stride=1, padding=0),
+        )
+
+    def forward(self, x):
+        x = x.permute(0, 2, 1).float()
+        x = self.head(x)
+        return x.permute(0, 2, 1).float()
+
+class FeatureFusionBlock(nn.Module):
+    def __init__(self, xyz_dim=1152, rgb_dim=768, mlp_ratio=4.):
+        super().__init__()
+
+        self.xyz_dim = xyz_dim
+        self.rgb_dim = rgb_dim
+        self.xyz_mlp = nn.Sequential(Block(1152, 12))
+        self.rgb_mlp = nn.Sequential(Block(768, 12))
+        self.rgb_head = nn.Linear(rgb_dim, 512)
+        self.xyz_head = nn.Linear(xyz_dim, 512)
+
+        self.pool_multiscale = torch.nn.AdaptiveAvgPool2d((28, 28))
+        self.pool_multiscale2 = torch.nn.AdaptiveAvgPool2d((36, 36))
+        self.T = 1
+
+        self.queue_rgb = [[], [], [], [], [], [], [], [], [], []]
+        self.queue_point = [[], [], [], [], [], [], [], [], [], []]
+
+        self.queue_rgb_global = [[], [], [], [], [], [], [], [], [], []]
+        self.queue_point_global = [[], [], [], [], [], [], [], [], [], []]
+
+        self.bn1 = nn.BatchNorm1d(768, affine=False)
+        self.bn2 = nn.BatchNorm1d(1152, affine=False)
+        self.start_iteration = 60
+        self.banksize = 60000
+
+        self.criterion = NTXentLoss(temperature = 0.1).cuda()
+
+
+    def feature_fusion(self, xyz_feature, rgb_feature):
+
+        xyz_feature = self.xyz_mlp(xyz_feature)
+        rgb_feature = self.rgb_mlp(rgb_feature)
+        return xyz_feature, rgb_feature
+
+    def contrastive_loss(self, q, k):
+        # normalize
+        q = nn.functional.normalize(q, dim=1)
+        k = nn.functional.normalize(k, dim=1)
+        # gather all targets
+        # Einstein sum is more intuitive
+        logits = torch.einsum('nc,mc->nm', [q, k]) / self.T
+        N = logits.shape[0]  # batch size per GPU
+        labels = (torch.arange(N, dtype=torch.long) + N * 0).cuda()
+        return nn.CrossEntropyLoss()(logits, labels) * (2 * self.T)
+
+    def forward(self, xyz_feature, region_xyz_patch1, region_xyz_patch2, rgb_feature, region_rgb_patch1, region_rgb_patch2, img_feats_rotate, imgs, idx, classlabels):
+        bs = xyz_feature.shape[0]
+        feature_rgb_rotate = img_feats_rotate
+        feature_rgb_rotate = self.rgb_mlp(feature_rgb_rotate)
+        q_rotate = self.rgb_head(feature_rgb_rotate.reshape(-1, feature_rgb_rotate.shape[2]))
+
+
+        feature_xyz, feature_rgb = self.feature_fusion(xyz_feature, rgb_feature)
+        feature_rgb_global = feature_rgb[:, 0, :]
+        feature_xyz_global = feature_xyz.mean(dim=1)
+        feature_rgb = feature_rgb[:, 1:, :]
+        q = self.rgb_head(feature_rgb.reshape(-1, feature_rgb.shape[2]))
+        k = self.xyz_head(feature_xyz.reshape(-1, feature_xyz.shape[2]))
+
+
+        xyz_feature = xyz_feature.view(-1, xyz_feature.shape[2])
+        rgb_feature = rgb_feature.view(-1, rgb_feature.shape[2])
+        patch_no_zeros_indices = torch.nonzero(
+            torch.all(xyz_feature != 0, dim=1)
+        )
+
+        valid_idx = patch_no_zeros_indices.flatten()
+
+        if valid_idx.numel() == 0:
+            raise RuntimeError("No valid XYZ patches")
+
+        q_valid = q[valid_idx]
+        k_valid = k[valid_idx]
+
+        lossc = (
+            self.contrastive_loss(q_valid, k_valid)
+            + self.contrastive_loss(k_valid, q_valid)
+        ) / 2.0
+
+        loss_local_log = lossc.detach().clone()
+        loss_rotate_log = lossc.new_zeros(())
+        loss_memory_log = lossc.new_zeros(())
+        loss_global_log = lossc.new_zeros(())
+        memory_count_log = 0
+
+        n_rotate = valid_idx.numel() // 6
+
+        if n_rotate > 0:
+            selected = torch.randperm(
+                valid_idx.numel(),
+                device=valid_idx.device
+            )[:n_rotate]
+
+            index_select = valid_idx[selected]
+
+            losscr = self.contrastive_loss(
+                q[index_select],
+                q_rotate[index_select]
+            ) * 0.05
+
+            lossc += losscr
+            loss_rotate_log = losscr.detach()
+
+        idx_class = []
+        for i in range(10):
+            idx_per = np.where(np.array(classlabels==i))[0]
+            idx_class.append(idx_per)
+
+        xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+        self.start_iteration -= 1
+        global_feat1, global_feat2 = [], []
+        if self.start_iteration <=0:
+            lossm, count, lossm_r = 0, 0, 0
+            for i in range(feature_rgb.shape[0]):
+                if len(self.queue_rgb[classlabels[i]])>=self.banksize-100:
+                    queue_class_point = self.queue_point[classlabels[i]]
+                    matrix_class_point = torch.cat(queue_class_point, dim=0).reshape(-1, 1152).cuda()
+                    nonzero_index = torch.nonzero(torch.all(xyz_feature[i] != 0, dim=1))
+                    dist_per_point = euclidean_dist(feature_xyz[i][nonzero_index, :].squeeze(1), matrix_class_point)
+                    mindist_point = torch.min(dist_per_point, dim=1)
+                    maxdist_point = torch.max(dist_per_point, dim=1)
+                    queue_class = self.queue_rgb[classlabels[i]]
+                    matrix_class = torch.cat(queue_class, dim=0).reshape(-1, 768).cuda()
+                    dist_per = euclidean_dist(feature_rgb[i][:, :].squeeze(1), matrix_class)
+                    mindist = torch.min(dist_per, dim=1)
+                    maxdist = torch.max(dist_per, dim=1)
+                    global_cur_rgb, global_cur_point = feature_rgb[i][nonzero_index, :].squeeze(1).mean(dim=0), feature_xyz[i][nonzero_index, :].squeeze(1).mean(dim=0)
+                    queue_class_global = self.queue_rgb_global[classlabels[i]]
+                    matrix_class_global = torch.cat(queue_class_global, dim=0).reshape(-1, 768).cuda()
+                    dist_per_global = euclidean_dist(global_cur_rgb.unsqueeze(0), matrix_class_global)
+                    mindist_global = torch.min(dist_per_global, dim=1)
+
+                    queue_class_point_global= self.queue_point_global[classlabels[i]]
+                    matrix_class_point_global = torch.cat(queue_class_point_global, dim=0).reshape(-1, 1152).cuda()
+                    dist_per_point_global = euclidean_dist(global_cur_point.unsqueeze(0), matrix_class_point_global)
+                    mindist_point_global = torch.min(dist_per_point_global, dim=1)
+
+                    lossm+= (mindist[0].mean() + mindist_point[0].mean()) + (mindist_global[0].mean()+mindist_point_global[0].mean()) * 0.4
+                    count+=1.0
+
+
+                    global_feat1.append(global_cur_rgb)
+                    global_feat2.append(global_cur_point)
+            if count!=0:
+                lossm/=count
+                lossc += lossm*0.9
+                loss_memory_log = (lossm * 0.9).detach()
+                memory_count_log = int(count)
+
+        if len(global_feat1) > 0:
+            global_feat1 = torch.stack(global_feat1, dim=0)
+            global_feat2 = torch.stack(global_feat2, dim=0)
+
+            global_feat1 = self.rgb_head(global_feat1)
+            global_feat2 = self.xyz_head(global_feat2)
+
+            lg = self.contrastive_loss(
+                global_feat1, global_feat2
+            ) * 0.1
+
+            lossc += lg
+            loss_global_log = lg.detach()
+
+        xyz_feature = xyz_feature.reshape(bs, -1, 1152)
+        for i in range(10):
+            if len(idx_class[i])!=0:
+                
+                for j in range(len(idx_class[i])):
+                    nonzero_index = torch.nonzero(torch.all(xyz_feature[idx_class[i]][j] != 0, dim=1))
+                    self.queue_point[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].detach().cpu())
+                    self.queue_rgb[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768).detach().cpu())
+
+                    self.queue_rgb_global[i].extend(feature_rgb[idx_class[i][j]].reshape(-1, 768)[nonzero_index, :].mean(dim=0).detach().cpu())
+                    self.queue_point_global[i].extend(feature_xyz[idx_class[i][j]].reshape(-1, 1152)[nonzero_index, :].mean(dim=0).detach().cpu())
+
+            for queue, capacity in (
+                (self.queue_rgb[i], self.banksize),
+                (self.queue_point[i], self.banksize),
+                (self.queue_rgb_global[i], 100),
+                (self.queue_point_global[i], 100),
+            ):
+                overflow = len(queue) - capacity
+
+                if overflow > 0:
+                    del queue[:overflow]
+
+        self.last_loss_components = {
+            "local_loss": loss_local_log,
+            "rotation_loss": loss_rotate_log,
+            "memory_loss": loss_memory_log,
+            "global_loss": loss_global_log,
+            "memory_active_samples": memory_count_log,
+        }
+
+        return lossc
+
+
+===== Active Training Engine =====
+import math
+import sys
+from typing import Iterable
+
+import torch
+
+import utils.misc as misc
+import utils.lr_sched as lr_sched
+import torch.nn.functional as F
+import torch.nn as nn
+import numpy as np
+
+import torch.nn.functional as F
+from torch.autograd import Variable
+from data import data_utils as d_utils
+import torchvision.transforms as transforms
+import random 
+from utils.mvtec3d_util import *
+def train_one_epoch(model: torch.nn.Module,
+                    data_loader: Iterable, optimizer: torch.optim.Optimizer,
+                    device: torch.device, epoch: int, loss_scaler,
+                    log_writer=None,group_divider=None,model_backbone=None, 
+                    args=None):
+    iteration_stop = 100
+    model.train(True)
+    metric_logger = misc.MetricLogger(delimiter="  ")
+    metric_logger.add_meter('lr', misc.SmoothedValue(window_size=1, fmt='{value:.6f}'))
+    header = 'Epoch: [{}]'.format(epoch)
+    print_freq = 20
+
+    accum_iter = args.accum_iter
+
+    optimizer.zero_grad()
+
+    if log_writer is not None:
+        print('log_dir: {}'.format(log_writer.log_dir))
+    for data_iter_step, (samples, _) in enumerate(metric_logger.log_every(data_loader, print_freq, header)):
+
+        # we use a per iteration (instead of per epoch) lr scheduler
+        if data_iter_step % accum_iter == 0:
+            lr_sched.adjust_learning_rate(optimizer, data_iter_step / len(data_loader) + epoch, args)
+
+        imgs = samples[0].cuda()
+        batch_size = imgs.shape[0]
+        img_feats = samples[-2].cuda()
+        point_feats = samples[-3].cuda()
+        #imgs_rotate = samples[2].cuda()
+        #point_feats_rotate90 = samples[5].cuda()
+        #point_feats_rotate180 = samples[6].cuda()
+        #point_feats_rotate270 = samples[7].cuda()
+        #img_rotate180, img_rotate270 = samples[3].cuda(), samples[4].cuda()
+
+        #point_fliph = samples[8].cuda()
+        #point_flipv = samples[9].cuda()
+        #img_fliph = samples[10].cuda()
+        #img_flipv = samples[11].cuda()
+        #img_patch_rotate = samples[-5].cuda()
+        #point_patch_rotate = samples[-6].cuda()
+        #random_noise_img = torch.rand(img_feats.shape).cuda()
+        #random_noise_point = torch.rand(point_feats.shape).cuda()
+        #noise_sample_img = img_feats.clone()*0.7 + random_noise_img*0.3
+        #noise_sample_point = point_feats.clone()*0.7 + random_noise_point*0.3
+        """
+        idx = random.randint(0,2)
+        idx = 0
+        imgrotateall = []
+        imgrotateall.append(imgs_rotate)
+        imgrotateall.append(img_rotate180)
+        imgrotateall.append(img_rotate270)
+        imgs_rotate = imgrotateall[idx]
+
+        #idx = random.randint(0,2)
+        imgrotateall = []
+        pointrotateall = []
+        pointrotateall.append(point_feats_rotate90)
+        pointrotateall.append(point_feats_rotate180)
+        pointrotateall.append(point_feats_rotate270)
+        point_feats_rotate = pointrotateall[idx]
+        """
+        classlabels = samples[-4]
+        region_xyz_patch1, region_xyz_patch2, region_rgb_patch1, region_rgb_patch2, img_rotate = samples[-1]
+        region_xyz_patch1, region_xyz_patch2, region_rgb_patch1, region_rgb_patch2 = region_xyz_patch1.cuda(), region_xyz_patch2.cuda(), region_rgb_patch1.cuda(), region_rgb_patch2.cuda()
+        with torch.no_grad():
+            img_rotate = img_rotate.cuda()
+            img_feats_rotate = model_backbone(img_rotate)
+            img_feats_rotate = img_feats_rotate.flatten(2).transpose(1, 2).contiguous()
+            #imgs_flip = torch.cat([img_fliph, img_flipv],dim=0)
+            #img_feats_flip = model_backbone(imgs_flip)
+            #img_feats_flip = img_feats_flip.reshape(img_feats_flip.shape[0], -1, img_feats_flip.shape[1])
+            #point_feats_flip = torch.cat([point_fliph, point_flipv], dim=0)
+            #imgs_rotate = torch.cat([imgs, imgs], dim=0)
+            #imgs_rotate = model_backbone(imgs_rotate)
+            img_feats = img_feats#imgs_rotate.reshape(imgs_rotate.shape[0], -1, imgs_rotate.shape[1])
+            point_feats = point_feats#torch.cat([point_feats, point_patch_rotate], dim=0)
+            #img_feats_rotate = img_feats_flip
+            #point_feats_rotate = point_feats_flip
+            #imgs_rotate = torch.cat([imgs_rotate, img_rotate180],dim=0)
+            #img_feats_rotate = model_backbone(imgs_rotate)
+            #img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
+            #point_feats_rotate = torch.cat([point_feats_rotate90, point_feats_rotate180], dim=0)
+
+
+            #img_feats_rotate = model_backbone(imgs_rotate)
+            #img_feats_rotate = img_feats_rotate.reshape(img_feats_rotate.shape[0], -1, img_feats_rotate.shape[1])
+            #img_feats_rotate_180 = model_backbone(img_rotate180)
+            #img_feats_rotate_180 = img_feats_rotate_180.reshape(img_feats_rotate_180.shape[0], -1, img_feats_rotate_180.shape[1])
+
+            #img_feats_rotate_270 = model_backbone(img_rotate270)
+            #img_feats_rotate_270 = img_feats_rotate_270.reshape(img_feats_rotate_270.shape[0], -1, img_feats_rotate_270.shape[1])
+
+            #img_feats_rotate = torch.cat([img_feats_rotate, img_feats_rotate_180, img_feats_rotate_270], dim=0)
+            #point_feats_rotate = torch.cat([point_feats_rotate90, point_feats_rotate180, point_feats_rotate270], dim=0).cuda()
+            #point_feats_rotate = point_feats_rotate90
+
+        with torch.cuda.amp.autocast():
+            loss = model(point_feats, region_xyz_patch1, region_xyz_patch2, img_feats, region_rgb_patch1, region_rgb_patch2, img_feats_rotate, imgs, 0, classlabels)
+
+        loss_value = loss.item()
+
+        if not math.isfinite(loss_value):
+            print("Loss is {}, stopping training".format(loss_value))
+            sys.exit(1)
+
+        # Correct gradient accumulation.
+        window_start = (data_iter_step // accum_iter) * accum_iter
+
+        window_size = min(
+            accum_iter,
+            len(data_loader) - window_start
+        )
+
+        update_grad = (
+            (data_iter_step + 1) % accum_iter == 0
+            or (data_iter_step + 1) == len(data_loader)
+        )
+
+        loss = loss / window_size
+
+        loss_scaler(
+            loss.float(),
+            optimizer,
+            parameters=model.parameters(),
+            update_grad=update_grad
+        )
+
+        if update_grad:
+            optimizer.zero_grad()
+            print(
+                f"[Accumulation] Epoch={epoch}, "
+                f"Step={data_iter_step + 1}/{len(data_loader)}, "
+                f"Window={window_size}"
+            )
+        metric_logger.update(loss=loss_value)
+        lr = optimizer.param_groups[0]["lr"]
+        metric_logger.update(lr=lr)
+        loss_value_reduce = misc.all_reduce_mean(loss_value)
+
+        # TensorBoard: iteration-level logging
+        if log_writer is not None:
+            global_step = epoch * len(data_loader) + data_iter_step
+
+            for name, value in model.last_loss_components.items():
+                log_writer.add_scalar(
+                    "train/" + name,
+                    float(value),
+                    global_step
+                )
+
+            log_writer.add_scalar(
+                "system/gpu_allocated_mib",
+                torch.cuda.memory_allocated() / 1024**2,
+                global_step
+            )
+
+            log_writer.add_scalar(
+                "system/gpu_peak_mib",
+                torch.cuda.max_memory_allocated() / 1024**2,
+                global_step
+            )
+
+            log_writer.add_scalar(
+                "train/total_loss",
+                loss_value_reduce,
+                global_step
+            )
+
+            log_writer.add_scalar(
+                "train/learning_rate",
+                lr,
+                global_step
+            )
+
+
+        iteration_stop-=1
+        #if iteration_stop==0 and epoch==1:
+        #    torch.save(model.state_dict(), './savemodelnew/epochiteration600_'+str(epoch)+args.savename)
+
+
+    # TensorBoard: epoch-level logging
+    if log_writer is not None:
+        if "loss" in metric_logger.meters:
+            log_writer.add_scalar(
+                "epoch/average_loss",
+                metric_logger.meters["loss"].global_avg,
+                epoch
+            )
+        log_writer.flush()
+
+    print("Averaged stats:", metric_logger)
+    return {k: meter.global_avg for k, meter in metric_logger.meters.items()}===== AMP Loss Scaler =====
+./utils/misc.py:240:class NativeScalerWithGradNormCount:
+./utils/misc.py-241-    state_dict_key = "amp_scaler"
+./utils/misc.py-242-
+./utils/misc.py-243-    def __init__(self):
+./utils/misc.py-244-        self._scaler = torch.cuda.amp.GradScaler()
+./utils/misc.py-245-
+./utils/misc.py-246-    def __call__(self, loss, optimizer, clip_grad=None, parameters=None, create_graph=False, update_grad=True):
+./utils/misc.py-247-        self._scaler.scale(loss).backward(create_graph=create_graph)
+./utils/misc.py-248-        if update_grad:
+./utils/misc.py-249-            if clip_grad is not None:
+./utils/misc.py-250-                assert parameters is not None
+./utils/misc.py-251-                self._scaler.unscale_(optimizer)  # unscale the gradients of optimizer's assigned params in-place
+./utils/misc.py-252-                norm = torch.nn.utils.clip_grad_norm_(parameters, clip_grad)
+./utils/misc.py-253-            else:
+./utils/misc.py-254-                self._scaler.unscale_(optimizer)
+./utils/misc.py-255-                norm = get_grad_norm_(parameters)
+./utils/misc.py-256-            self._scaler.step(optimizer)
+./utils/misc.py-257-            self._scaler.update()
+./utils/misc.py-258-        else:
+./utils/misc.py-259-            norm = None
+./utils/misc.py-260-        return norm
+./utils/misc.py-261-
+./utils/misc.py-262-    def state_dict(self):
+./utils/misc.py-263-        return self._scaler.state_dict()
+./utils/misc.py-264-
+./utils/misc.py-265-    def load_state_dict(self, state_dict):
+./utils/misc.py-266-        self._scaler.load_state_dict(state_dict)
+./utils/misc.py-267-
+./utils/misc.py-268-
+./utils/misc.py-269-def get_grad_norm_(parameters, norm_type: float = 2.0) -> torch.Tensor:
+./utils/misc.py-270-    if isinstance(parameters, torch.Tensor):
+./utils/misc.py-271-        parameters = [parameters]
+./utils/misc.py-272-    parameters = [p for p in parameters if p.grad is not None]
+./utils/misc.py-273-    norm_type = float(norm_type)
+./utils/misc.py-274-    if len(parameters) == 0:
+./utils/misc.py-275-        return torch.tensor(0.)
+./utils/misc.py-276-    device = parameters[0].grad.device
+./utils/misc.py-277-    if norm_type == inf:
+./utils/misc.py-278-        total_norm = max(p.grad.detach().abs().max().to(device) for p in parameters)
+./utils/misc.py-279-    else:
+./utils/misc.py-280-        total_norm = torch.norm(torch.stack([torch.norm(p.grad.detach(), norm_type).to(device) for p in parameters]), norm_type)
+./utils/misc.py-281-    return total_norm
+./utils/misc.py-282-
+./utils/misc.py-283-
+./utils/misc.py-284-def save_model(args, epoch, model, model_without_ddp, optimizer, loss_scaler):
+./utils/misc.py-285-    output_dir = Path(args.output_dir)
+./utils/misc.py-286-    epoch_name = str(epoch)
+./utils/misc.py-287-    if loss_scaler is not None:
+./utils/misc.py-288-        checkpoint_paths = [output_dir / ('checkpoint-%s.pth' % epoch_name)]
+./utils/misc.py-289-        for checkpoint_path in checkpoint_paths:
+./utils/misc.py-290-            to_save = {
+./utils/misc.py-291-                'model': model_without_ddp.state_dict(),
+./utils/misc.py-292-                'optimizer': optimizer.state_dict(),
+./utils/misc.py-293-                'epoch': epoch,
+./utils/misc.py-294-                'scaler': loss_scaler.state_dict(),
+./utils/misc.py-295-                'args': args,
+./utils/misc.py-296-            }
+./utils/misc.py-297-
+./utils/misc.py-298-            save_on_master(to_save, checkpoint_path)
+./utils/misc.py-299-    else:
+./utils/misc.py-300-        client_state = {'epoch': epoch}
+./utils/misc.py-301-        model.save_checkpoint(save_dir=args.output_dir, tag="checkpoint-%s" % epoch_name, client_state=client_state)
+./utils/misc.py-302-
+./utils/misc.py-303-def save_model_gan(args, epoch, model, discriminator, model_without_ddp, discriminator_without_ddp,
+./utils/misc.py-304-                    optimizer_g, optimizer_d, loss_scaler):
+./utils/misc.py-305-    output_dir = Path(args.output_dir)
+===== Attention =====
+154:class Attention(nn.Module):
+155-    def __init__(self, dim, num_heads=8, qkv_bias=False, qk_scale=None, attn_drop=0., proj_drop=0.):
+156-        super().__init__()
+157-        self.num_heads = num_heads
+158-        head_dim = dim // num_heads
+159-        # NOTE scale factor was wrong in my original version, can set manually to be compat with prev weights
+160-        self.scale = qk_scale or head_dim ** -0.5
+161-
+162-        self.qkv = nn.Linear(dim, dim * 3, bias=qkv_bias)
+163-        self.attn_drop = nn.Dropout(attn_drop)
+164-        self.proj = nn.Linear(dim, dim)
+165-        self.proj_drop = nn.Dropout(proj_drop)
+166-
+167-    def forward(self, x):
+168-        B, N, C = x.shape
+169-        qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads).permute(2, 0, 3, 1, 4)
+170-        q, k, v = qkv[0], qkv[1], qkv[2]  # make torchscript happy (cannot use tensor as tuple)
+171-
+172-        attn = (q * self.scale) @ k.transpose(-2, -1)
+173-        attn = attn.softmax(dim=-1)
+174-        attn = self.attn_drop(attn)
+175-
+176-        x = (attn @ v).transpose(1, 2).reshape(B, N, C)
+177-        x = self.proj(x)
+178-        x = self.proj_drop(x)
+179-        return x
+180-
+181-
+182-class Block(nn.Module):
+183-    def __init__(self, dim, num_heads, mlp_ratio=4., qkv_bias=False, qk_scale=None, drop=0., attn_drop=0.,
+184-                 drop_path=0., act_layer=nn.GELU, norm_layer=nn.LayerNorm):
+185-        super().__init__()
+186-        self.norm1 = norm_layer(dim)
+187-        self.drop_path = DropPath(drop_path) if drop_path > 0. else nn.Identity()
+188-        self.norm2 = norm_layer(dim)
+189-        mlp_hidden_dim = int(dim * mlp_ratio)
+190-        self.mlp = Mlp(in_features=dim, hidden_features=mlp_hidden_dim, act_layer=act_layer, drop=drop)
+191-
+192-        self.attn = Attention(
+193-            dim, num_heads=num_heads, qkv_bias=qkv_bias, qk_scale=qk_scale, attn_drop=attn_drop, proj_drop=drop)
+194-
+195-    def forward(self, x):
+196-        x = x + self.drop_path(self.attn(self.norm1(x)))
+197-        x = x + self.drop_path(self.mlp(self.norm2(x)))
+198-        return x
+199-
+200-
+201-class TransformerEncoder(nn.Module):
+202-    """ Transformer Encoder without hierarchical structure
+203-    """
+204-
+205-    def __init__(self, embed_dim=768, depth=4, num_heads=12, mlp_ratio=4., qkv_bias=False, qk_scale=None,
+206-                 drop_rate=0., attn_drop_rate=0., drop_path_rate=0.):
+207-        super().__init__()
+208-
+209-        self.blocks = nn.ModuleList([
+210-            Block(
+211-                dim=embed_dim, num_heads=num_heads, mlp_ratio=mlp_ratio, qkv_bias=qkv_bias, qk_scale=qk_scale,
+212-                drop=drop_rate, attn_drop=attn_drop_rate,
+213-                drop_path=drop_path_rate[i] if isinstance(drop_path_rate, list) else drop_path_rate
+214-            )
+215-            for i in range(depth)])
+216-
+217-    def forward(self, x, pos, flag=False):
+218-        feature_list = []
+219-        fetch_idx = [3, 7, 11]
+220-        for i, block in enumerate(self.blocks):
+221-            x = block(x + pos)
+222-            if i in fetch_idx:
+223-                feature_list.append(x)
+224-        if flag:
+225-            return x
+226-        return feature_list
+227-
+228-
+229-class PointTransformer(nn.Module):
+230-    def __init__(self, group_size=128, num_group=1024, encoder_dims=384):
+231-        super().__init__()
+232-
+233-        self.trans_dim = 384
+234-        self.depth = 12
+===== Training Loop =====
+def main(args):
+    misc.init_distributed_mode(args)
+
+    print('job dir: {}'.format(os.path.dirname(os.path.realpath(__file__))))
+    print("{}".format(args).replace(', ', ',\n'))
+
+    device = torch.device(args.device)
+
+    # fix the seed for reproducibility
+    seed = args.seed + misc.get_rank()
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+
+    cudnn.benchmark = True
+
+
+    classall = [
+        "bagel",
+        "cable_gland",
+        "carrot",
+        "cookie",
+        "dowel",
+        "foam",
+        "peach",
+        "potato",
+        "rope",
+        "tire",
+    ]
+    class_name_id = args.classname
+
+
+    class_name = classall[class_name_id]
+    
+    dataset_train = data.mvtec3d.MVTec3DTrainFeaturesALL(class_name = class_name, img_size = 224)
+
+    if args.single_class:
+        indices = [
+            i for i, label in enumerate(dataset_train.classlabels)
+            if int(label) == class_name_id
+        ]
+
+        assert len(indices) > 0, "Empty class dataset"
+
+        dataset_train = torch.utils.data.Subset(
+            dataset_train,
+            indices
+        )
+
+        print(
+            f"[Single Class] Category={class_name}, "
+            f"Class ID={class_name_id}, "
+            f"Training images={len(dataset_train)}"
+        )
+    else:
+        print(
+            f"[All Classes] "
+            f"Training images={len(dataset_train)}"
+        )
+
+
+    print(dataset_train)
+    print('./savemodel/'+args.savename)
+
+    if True:  # args.distributed:
+        num_tasks = misc.get_world_size()
+        global_rank = misc.get_rank()
+        sampler_train = torch.utils.data.DistributedSampler(
+            dataset_train, num_replicas=num_tasks, rank=global_rank, shuffle=True
+        )
+        print("Sampler_train = %s" % str(sampler_train))
+    else:
+        sampler_train = torch.utils.data.RandomSampler(dataset_train)
+
+    if global_rank == 0 and args.log_dir is not None:
+        os.makedirs(args.log_dir, exist_ok=True)
+        log_writer = SummaryWriter(log_dir=args.log_dir)
+    else:
+        log_writer = None
+
+    data_loader_train = torch.utils.data.DataLoader(
+        dataset_train, sampler=sampler_train,
+        batch_size=args.batch_size,
+        drop_last=True,
+    )
+    
+
+    eff_batch_size = args.batch_size * args.accum_iter * misc.get_world_size()
+    
+    if args.lr is None:  # only base_lr is specified
+        args.lr = args.blr * eff_batch_size / 256
+
+    print("base lr: %.2e" % (args.lr * 256 / eff_batch_size))
+    print("actual lr: %.2e" % args.lr)
+
+    print("accumulate grad iterations: %d" % args.accum_iter)
+    print("effective batch size: %d" % eff_batch_size)
+
+
+    model = FeatureFusionBlock().cuda()
+    model.train()
+
+    model_backbone = Model().cuda()
+    model_backbone.eval()
+    # following timm: set wd as 0 for bias and norm layers
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95))
+    print(optimizer)
+    loss_scaler = NativeScaler()
+
+    print(f"Start training for {args.epochs} epochs")
+    start_time = time.time()
+    model.train()
+    for epoch in range(args.start_epoch, args.epochs):
+        
+        train_stats = train_one_epoch(
+            model, data_loader_train,
+            optimizer, device, epoch, loss_scaler,
+            log_writer=log_writer,group_divider=None,model_backbone=model_backbone, 
+            args=args
+        )
+
+        log_stats = {**{f'train_{k}': v for k, v in train_stats.items()},
+                        'epoch': epoch,}
+        torch.save(model.state_dict(), './savemodelnew/epoch'+str(epoch)+args.savename)
+        #break
+    total_time = time.time() - start_time
+    total_time_str = str(datetime.timedelta(seconds=int(total_time)))
+    print('Training time {}'.format(total_time_str))
+    
+
+if __name__ == '__main__':
+    args = get_args_parser()
+    args = args.parse_args()
+    if args.output_dir:
+        Path(args.output_dir).mkdir(parents=True, exist_ok=True)
+    main(args)
