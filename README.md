@@ -182,3 +182,24 @@ Research snapshot: December 6, 2026.
 Completed through H1 full evaluation and H2 pilot evaluation.
 
 H3-Low has not yet been executed.
+
+## SWAP Benchmark
+
+Fixed H1 configuration:
+Batch size 8, accumulation 16, learning rate 1e-4,
+2 actual epochs, and RTX 4090.
+
+| Metric | With SWAP | Without SWAP |
+|---|---:|---:|
+| Training time (s) | 2601.16 | 2601.01 |
+| Peak CPU RSS (GiB) | 10.9297 | 10.9145 |
+| Peak GPU allocated (GiB) | 11.5861 | 11.5861 |
+| Swap traffic (MiB) | 444.43 | 0 |
+| Training status | Success | Success |
+
+The optimized adapter training successfully completed
+without Linux swap space. The observed wall-clock time
+difference was approximately 0.0058%.
+
+This is a single-run comparison, and system cache
+conditions were not completely identical.
