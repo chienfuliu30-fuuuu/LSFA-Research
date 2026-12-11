@@ -43,6 +43,14 @@ implementation analysis, and performance improvement of LSFA (ECCV 2024).
 
 ## 4. Research Progress
 
+### Post-Rehearsal Research
+
+- [Research progress through Step 3](LSFA_PostRehearsal/PROGRESS.md)
+- [Step 2 qualitative analysis](LSFA_PostRehearsal/01_qualitative/REPORT.md)
+- [Step 3 CUDA Chunked CLC benchmark](LSFA_PostRehearsal/02_clc_benchmark/REPORT.md)
+- [Experiment manifest](LSFA_PostRehearsal/experiment_manifest.csv)
+
+
 ### V Series: Exploratory Optimization
 
 | Version | Major Modification |
