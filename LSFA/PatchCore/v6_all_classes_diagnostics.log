@@ -1,7 +1,7 @@
 
 ======================================
 Category: bagel
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/bagel/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/bagel/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -3148,8 +3148,8 @@ xyz tensor(0.3442)
 rgb tensor(13.4770)
 rgb tensor(14.5262)
 Extracting test features for class bagel: 100%|██████████| 110/110 [02:20<00:00,  1.15s/it]Extracting test features for class bagel: 100%|██████████| 110/110 [02:20<00:00,  1.27s/it]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19/fuser_coefficients.csv
 Class: bagel, DINO+Point_MAE Image ROCAUC: 0.999, DINO+Point_MAE Pixel ROCAUC: 0.995, DINO+Point_MAE AU-PRO: 0.975
 
 Finished running on class bagel
@@ -3183,7 +3183,7 @@ Finished running on class bagel
 | Method         |   Bagel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.975 |  0.975 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 19 --max_sample 400 --caption v6_diagnostics_bagel --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/bagel/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 19 --max_sample 400 --caption v6_diagnostics_bagel --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/bagel/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/bagel/epoch19"
 	User time (seconds): 7727.25
 	System time (seconds): 305.89
 	Percent of CPU this job got: 777%
@@ -3210,7 +3210,7 @@ SUCCESS: bagel
 
 ======================================
 Category: cable_gland
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cable_gland/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cable_gland/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -6118,8 +6118,8 @@ xyz tensor(0.3174)
 rgb tensor(17.0684)
 rgb tensor(13.8969)
 Extracting test features for class cable_gland: 100%|██████████| 108/108 [01:40<00:00,  1.71s/it]Extracting test features for class cable_gland: 100%|██████████| 108/108 [01:40<00:00,  1.07it/s]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19/fuser_coefficients.csv
 Class: cable_gland, DINO+Point_MAE Image ROCAUC: 0.957, DINO+Point_MAE Pixel ROCAUC: 0.993, DINO+Point_MAE AU-PRO: 0.972
 
 Finished running on class cable_gland
@@ -6153,7 +6153,7 @@ Finished running on class cable_gland
 | Method         |   Cable_Gland |   Mean |
 |:---------------|--------------:|-------:|
 | DINO+Point_MAE |         0.972 |  0.972 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 1 --epoch 19 --max_sample 400 --caption v6_diagnostics_cable_gland --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cable_gland/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 1 --epoch 19 --max_sample 400 --caption v6_diagnostics_cable_gland --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cable_gland/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/cable_gland/epoch19"
 	User time (seconds): 6525.74
 	System time (seconds): 262.70
 	Percent of CPU this job got: 915%
@@ -6180,7 +6180,7 @@ SUCCESS: cable_gland
 
 ======================================
 Category: carrot
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/carrot/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/carrot/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -9985,8 +9985,8 @@ xyz tensor(0.0160)
 rgb tensor(2.4098)
 rgb tensor(2.5920)
 Extracting test features for class carrot: 100%|██████████| 159/159 [02:18<00:00,  1.16it/s]Extracting test features for class carrot: 100%|██████████| 159/159 [02:18<00:00,  1.14it/s]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19/fuser_coefficients.csv
 Class: carrot, DINO+Point_MAE Image ROCAUC: 0.890, DINO+Point_MAE Pixel ROCAUC: 0.994, DINO+Point_MAE AU-PRO: 0.974
 
 Finished running on class carrot
@@ -10020,7 +10020,7 @@ Finished running on class carrot
 | Method         |   Carrot |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 19 --max_sample 400 --caption v6_diagnostics_carrot --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/carrot/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 19 --max_sample 400 --caption v6_diagnostics_carrot --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/carrot/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/carrot/epoch19"
 	User time (seconds): 10148.08
 	System time (seconds): 365.51
 	Percent of CPU this job got: 1048%
@@ -10047,7 +10047,7 @@ SUCCESS: carrot
 
 ======================================
 Category: cookie
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cookie/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cookie/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -12904,8 +12904,8 @@ xyz tensor(0.2282)
 rgb tensor(7.8995)
 rgb tensor(11.5079)
 Extracting test features for class cookie: 100%|██████████| 131/131 [02:38<00:00,  1.10s/it]Extracting test features for class cookie: 100%|██████████| 131/131 [02:38<00:00,  1.21s/it]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19/fuser_coefficients.csv
 Class: cookie, DINO+Point_MAE Image ROCAUC: 0.988, DINO+Point_MAE Pixel ROCAUC: 0.981, DINO+Point_MAE AU-PRO: 0.935
 
 Finished running on class cookie
@@ -12939,7 +12939,7 @@ Finished running on class cookie
 | Method         |   Cookie |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.935 |  0.935 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 19 --max_sample 400 --caption v6_diagnostics_cookie --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cookie/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 19 --max_sample 400 --caption v6_diagnostics_cookie --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/cookie/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/cookie/epoch19"
 	User time (seconds): 6441.98
 	System time (seconds): 273.79
 	Percent of CPU this job got: 758%
@@ -12966,7 +12966,7 @@ SUCCESS: cookie
 
 ======================================
 Category: dowel
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/dowel/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/dowel/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -16677,8 +16677,8 @@ xyz tensor(0.0561)
 rgb tensor(12.4879)
 rgb tensor(11.8310)
 Extracting test features for class dowel: 100%|██████████| 130/130 [01:55<00:00,  1.21it/s]Extracting test features for class dowel: 100%|██████████| 130/130 [01:55<00:00,  1.12it/s]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19/fuser_coefficients.csv
 Class: dowel, DINO+Point_MAE Image ROCAUC: 0.945, DINO+Point_MAE Pixel ROCAUC: 0.972, DINO+Point_MAE AU-PRO: 0.913
 
 Finished running on class dowel
@@ -16712,7 +16712,7 @@ Finished running on class dowel
 | Method         |   Dowel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.913 |  0.913 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 4 --epoch 19 --max_sample 400 --caption v6_diagnostics_dowel --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/dowel/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 4 --epoch 19 --max_sample 400 --caption v6_diagnostics_dowel --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/dowel/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/dowel/epoch19"
 	User time (seconds): 9846.63
 	System time (seconds): 343.65
 	Percent of CPU this job got: 1025%
@@ -16739,7 +16739,7 @@ SUCCESS: dowel
 
 ======================================
 Category: foam
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/foam/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/foam/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -19758,8 +19758,8 @@ xyz tensor(0.3546)
 rgb tensor(15.0736)
 rgb tensor(17.4549)
 Extracting test features for class foam: 100%|██████████| 100/100 [01:58<00:00,  1.08s/it]Extracting test features for class foam: 100%|██████████| 100/100 [01:58<00:00,  1.19s/it]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/fuser_coefficients.csv
 Class: foam, DINO+Point_MAE Image ROCAUC: 0.936, DINO+Point_MAE Pixel ROCAUC: 0.979, DINO+Point_MAE AU-PRO: 0.913
 
 Finished running on class foam
@@ -19793,7 +19793,7 @@ Finished running on class foam
 | Method         |   Foam |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.913 |  0.913 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 19 --max_sample 400 --caption v6_diagnostics_foam --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/foam/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 19 --max_sample 400 --caption v6_diagnostics_foam --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/foam/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19"
 	User time (seconds): 7196.72
 	System time (seconds): 277.56
 	Percent of CPU this job got: 790%
@@ -19820,7 +19820,7 @@ SUCCESS: foam
 
 ======================================
 Category: peach
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/peach/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/peach/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -24342,8 +24342,8 @@ xyz tensor(0.2238)
 rgb tensor(12.8880)
 rgb tensor(12.3197)
 Extracting test features for class peach: 100%|██████████| 132/132 [02:59<00:00,  1.18s/it]Extracting test features for class peach: 100%|██████████| 132/132 [03:00<00:00,  1.36s/it]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/fuser_coefficients.csv
 Class: peach, DINO+Point_MAE Image ROCAUC: 0.955, DINO+Point_MAE Pixel ROCAUC: 0.996, DINO+Point_MAE AU-PRO: 0.976
 
 Finished running on class peach
@@ -24377,7 +24377,7 @@ Finished running on class peach
 | Method         |   Peach |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.976 |  0.976 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 19 --max_sample 400 --caption v6_diagnostics_peach --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/peach/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 19 --max_sample 400 --caption v6_diagnostics_peach --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/peach/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19"
 	User time (seconds): 15426.15
 	System time (seconds): 490.54
 	Percent of CPU this job got: 903%
@@ -24405,7 +24405,7 @@ SKIP: potato
 
 ======================================
 Category: rope
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/rope/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/rope/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -28110,8 +28110,8 @@ xyz tensor(0.1073)
 rgb tensor(9.8736)
 rgb tensor(8.2412)
 Extracting test features for class rope: 100%|██████████| 101/101 [01:29<00:00,  1.20it/s]Extracting test features for class rope: 100%|██████████| 101/101 [01:29<00:00,  1.12it/s]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19/fuser_coefficients.csv
 Class: rope, DINO+Point_MAE Image ROCAUC: 0.937, DINO+Point_MAE Pixel ROCAUC: 0.995, DINO+Point_MAE AU-PRO: 0.969
 
 Finished running on class rope
@@ -28145,7 +28145,7 @@ Finished running on class rope
 | Method         |   Rope |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.969 |  0.969 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 8 --epoch 19 --max_sample 400 --caption v6_diagnostics_rope --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/rope/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 8 --epoch 19 --max_sample 400 --caption v6_diagnostics_rope --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/rope/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/rope/epoch19"
 	User time (seconds): 10218.41
 	System time (seconds): 346.35
 	Percent of CPU this job got: 1033%
@@ -28172,7 +28172,7 @@ SUCCESS: rope
 
 ======================================
 Category: tire
-Checkpoint: /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/tire/final_checkpoint.pkl
+Checkpoint: LSFA/PatchCore/../Adaptation/experiments/v6_convergence/tire/final_checkpoint.pkl
 ======================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
@@ -30953,8 +30953,8 @@ xyz tensor(0.1508)
 rgb tensor(12.2868)
 rgb tensor(12.9212)
 Extracting test features for class tire: 100%|██████████| 112/112 [01:39<00:00,  1.22it/s]Extracting test features for class tire: 100%|██████████| 112/112 [01:39<00:00,  1.12it/s]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19/fuser_coefficients.csv
 Class: tire, DINO+Point_MAE Image ROCAUC: 0.841, DINO+Point_MAE Pixel ROCAUC: 0.996, DINO+Point_MAE AU-PRO: 0.973
 
 Finished running on class tire
@@ -30988,7 +30988,7 @@ Finished running on class tire
 | Method         |   Tire |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 19 --max_sample 400 --caption v6_diagnostics_tire --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/tire/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 19 --max_sample 400 --caption v6_diagnostics_tire --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/tire/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/tire/epoch19"
 	User time (seconds): 5945.89
 	System time (seconds): 328.27
 	Percent of CPU this job got: 889%

@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 import numpy as np
 import random
 import torch
-DATASETS_PATH = '/home/fuuuu/workspace/datasets/mvtec3d_preprocessed'
+DATASETS_PATH = os.path.join(os.path.dirname(__file__), '../../../datasets/mvtec3d_preprocessed')
 RGB_SIZE = 224
 
 

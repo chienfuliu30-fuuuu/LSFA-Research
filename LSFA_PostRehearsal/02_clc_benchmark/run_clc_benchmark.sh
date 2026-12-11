@@ -2,4 +2,4 @@
 set -euo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
-exec /home/fuuuu/miniconda3/envs/LSFA_4090/bin/python "$script_dir/benchmark_clc.py" "$@"
+exec conda run --no-capture-output -n LSFA_4090 python "$script_dir/benchmark_clc.py" "$@"

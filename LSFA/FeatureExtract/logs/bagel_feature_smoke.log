@@ -4,14 +4,14 @@ unexpected_keys
 point: <All keys matched successfully>
 Traceback (most recent call last):
   File "<stdin>", line 26, in <module>
-  File "/home/fuuuu/workspace/LSFA/FeatureExtract/m3dm_runner.py", line 36, in __init__
+  File "LSFA/FeatureExtract/m3dm_runner.py", line 36, in __init__
     "DINO+Point_MAE": DoubleRGBPointFeatures(args),
-  File "/home/fuuuu/workspace/LSFA/FeatureExtract/feature_extractors/features_double_lib.py", line 85, in __init__
+  File "LSFA/FeatureExtract/feature_extractors/features_double_lib.py", line 85, in __init__
     msg = self.fusion_block.load_state_dict(torch.load('/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeat/savemodel/wangblocksALLepoch_nofoamcable0_finetuneblock.pkl'), strict=False)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 986, in load
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 986, in load
     with _open_file_like(f, 'rb') as opened_file:
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 435, in _open_file_like
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 435, in _open_file_like
     return _open_file(name_or_buffer, mode)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 416, in __init__
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 416, in __init__
     super().__init__(open(name, mode))
 FileNotFoundError: [Errno 2] No such file or directory: '/youtu_fuxi_team1_ceph/yuanpengtu/noise_3D/M3DM_pretrainfeat/savemodel/wangblocksALLepoch_nofoamcable0_finetuneblock.pkl'

@@ -1,6 +1,6 @@
 [IFC] Activation Checkpointing Enabled
 Not using distributed mode
-[20:43:09.832653] job dir: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation
+[20:43:09.832653] job dir: LSFA_REPRO_R1/Adaptation
 [20:43:09.832699] Namespace(batch_size=8,
 epochs=100,
 accum_iter=16,
@@ -67,7 +67,7 @@ Parameter Group 0
 [20:44:22.042057] [Stress] Step=48/128, Allocated=1331.86 MiB, PeakAllocated=4663.89 MiB, PeakReserved=5062.00 MiB, CPU_RSS=6.691 GiB, AMPScale=65536.0, OptimizerSteps=3, IFCActiveBatches=0, IFCActiveSamples=0
 [20:44:22.042092] RGB Queue: [59999, 60000, 60000, 60000, 60000, 59998, 59999, 60000, 60000, 60000]
 [20:44:22.042102] XYZ Queue: [41757, 22009, 8510, 28896, 14303, 40951, 35341, 16267, 13040, 22922]
-/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py:41: UserWarning: This overload of addmm_ is deprecated:
+LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py:41: UserWarning: This overload of addmm_ is deprecated:
 	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
 Consider using one of the following signatures instead:
 	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)

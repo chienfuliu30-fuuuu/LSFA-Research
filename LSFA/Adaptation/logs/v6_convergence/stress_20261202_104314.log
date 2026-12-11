@@ -6,23 +6,23 @@ Queue: 100 1152 Filled: 100
 
 ===== Microbatch 1 =====
 Traceback (most recent call last):
-  File "/home/fuuuu/workspace/LSFA/Adaptation/stress_test_v6_convergence.py", line 80, in <module>
+  File "LSFA/Adaptation/stress_test_v6_convergence.py", line 80, in <module>
     loss = model(
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
     return self._call_impl(*args, **kwargs)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
     return forward_call(*args, **kwargs)
-  File "/home/fuuuu/workspace/LSFA/Adaptation/fusion_pretrain_v5.py", line 174, in forward
+  File "LSFA/Adaptation/fusion_pretrain_v5.py", line 174, in forward
     + self.contrastive_loss(k_valid, q_valid)
-  File "/home/fuuuu/workspace/LSFA/Adaptation/fusion_pretrain_v5.py", line 141, in contrastive_loss
+  File "LSFA/Adaptation/fusion_pretrain_v5.py", line 141, in contrastive_loss
     return nn.CrossEntropyLoss()(logits, labels) * (2 * self.T)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
     return self._call_impl(*args, **kwargs)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
     return forward_call(*args, **kwargs)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/loss.py", line 1179, in forward
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/modules/loss.py", line 1179, in forward
     return F.cross_entropy(input, target, weight=self.weight,
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/functional.py", line 3053, in cross_entropy
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/nn/functional.py", line 3053, in cross_entropy
     return torch._C._nn.cross_entropy_loss(input, target, weight, _Reduction.get_enum(reduction), ignore_index, label_smoothing)
 torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.38 GiB. GPU 0 has a total capacty of 23.99 GiB of which 0 bytes is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 29.51 GiB is allocated by PyTorch, and 4.72 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
 Command exited with non-zero status 1

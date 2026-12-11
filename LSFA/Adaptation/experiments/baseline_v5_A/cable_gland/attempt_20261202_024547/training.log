@@ -1,5 +1,5 @@
 Not using distributed mode
-[02:45:48.799868] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:45:48.799868] job dir: LSFA/Adaptation
 [02:45:48.799897] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -10,8 +10,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547',
 device='cuda',
 seed=0,
 resume='',
@@ -52,7 +52,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:45:50.255927] Start training for 2 epochs
-[02:45:50.256274] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
+[02:45:50.256274] log_dir: LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
 [02:45:55.046157] Epoch: [0]  [ 0/27]  eta: 0:02:09  lr: 0.000000  loss: 17.6500 (17.6500)  time: 4.7894  data: 1.1221  max mem: 4138
 [02:46:15.051324] [Accumulation] Epoch=0, Step=16/27, Window=16
 [02:46:21.787466] Epoch: [0]  [20/27]  eta: 0:00:10  lr: 0.000178  loss: 17.6427 (17.6570)  time: 1.3369  data: 1.1027  max mem: 4447
@@ -60,7 +60,7 @@ Parameter Group 0
 [02:46:32.532676] Epoch: [0]  [26/27]  eta: 0:00:01  lr: 0.000178  loss: 17.6559 (17.6610)  time: 1.4777  data: 1.0997  max mem: 4447
 [02:46:32.532735] Epoch: [0] Total time: 0:00:42 (1.5658 s / it)
 [02:46:32.534580] Averaged stats: lr: 0.000178  loss: 17.6559 (17.6610)
-[02:46:32.608200] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
+[02:46:32.608200] log_dir: LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
 [02:46:33.883165] Epoch: [1]  [ 0/27]  eta: 0:00:34  lr: 0.000300  loss: 17.5869 (17.5869)  time: 1.2745  data: 1.0757  max mem: 4447
 [02:46:53.545273] [Accumulation] Epoch=1, Step=16/27, Window=16
 [02:46:59.806761] Epoch: [1]  [20/27]  eta: 0:00:09  lr: 0.000107  loss: 17.5769 (17.5738)  time: 1.2962  data: 1.0779  max mem: 4447
@@ -69,7 +69,7 @@ Parameter Group 0
 [02:47:10.228574] Epoch: [1] Total time: 0:00:37 (1.3933 s / it)
 [02:47:10.229049] Averaged stats: lr: 0.000107  loss: 17.5584 (17.5623)
 [02:47:10.282885] Training time 0:01:20
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 1 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547 --savename _baseline_v5_A_cable_gland_20261202_024547.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 1 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547 --log_dir LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547 --savename _baseline_v5_A_cable_gland_20261202_024547.pkl"
 	User time (seconds): 510.90
 	System time (seconds): 130.29
 	Percent of CPU this job got: 766%

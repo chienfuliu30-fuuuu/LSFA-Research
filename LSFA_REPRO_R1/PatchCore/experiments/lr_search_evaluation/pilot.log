@@ -4,14 +4,14 @@ experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl: OK
 ====================================
 Experiment: H1
 Category: bagel
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvbagel.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -3183,7 +3183,7 @@ Finished running on class bagel
 | Method         |   Bagel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/bagel/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/bagel/acc.txt"
 	User time (seconds): 8048.50
 	System time (seconds): 332.66
 	Percent of CPU this job got: 666%
@@ -3210,14 +3210,14 @@ Class: bagel, DINO+Point_MAE Image ROCAUC: 0.995, DINO+Point_MAE Pixel ROCAUC: 0
 ====================================
 Experiment: H1
 Category: carrot
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcarrot.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -7047,7 +7047,7 @@ Finished running on class carrot
 | Method         |   Carrot |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/carrot/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/carrot/acc.txt"
 	User time (seconds): 10624.08
 	System time (seconds): 509.67
 	Percent of CPU this job got: 986%
@@ -7074,14 +7074,14 @@ Class: carrot, DINO+Point_MAE Image ROCAUC: 0.893, DINO+Point_MAE Pixel ROCAUC: 
 ====================================
 Experiment: H1
 Category: potato
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvpotato.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -10885,7 +10885,7 @@ Finished running on class potato
 | Method         |   Potato |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/potato/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/potato/acc.txt"
 	User time (seconds): 10577.32
 	System time (seconds): 370.44
 	Percent of CPU this job got: 898%
@@ -10912,14 +10912,14 @@ Class: potato, DINO+Point_MAE Image ROCAUC: 0.898, DINO+Point_MAE Pixel ROCAUC: 
 ====================================
 Experiment: H1
 Category: tire
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvtire.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -13725,7 +13725,7 @@ Finished running on class tire
 | Method         |   Tire |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.972 |  0.972 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/tire/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/tire/acc.txt"
 	User time (seconds): 6182.02
 	System time (seconds): 266.31
 	Percent of CPU this job got: 777%
@@ -13756,14 +13756,14 @@ experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl: OK
 ====================================
 Experiment: H2
 Category: bagel
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvbagel.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -16935,7 +16935,7 @@ Finished running on class bagel
 | Method         |   Bagel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/bagel/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/bagel/acc.txt"
 	User time (seconds): 7901.75
 	System time (seconds): 303.54
 	Percent of CPU this job got: 661%
@@ -16962,14 +16962,14 @@ Class: bagel, DINO+Point_MAE Image ROCAUC: 0.993, DINO+Point_MAE Pixel ROCAUC: 0
 ====================================
 Experiment: H2
 Category: carrot
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcarrot.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -20799,7 +20799,7 @@ Finished running on class carrot
 | Method         |   Carrot |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/carrot/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/carrot/acc.txt"
 	User time (seconds): 10275.02
 	System time (seconds): 504.38
 	Percent of CPU this job got: 982%
@@ -20826,14 +20826,14 @@ Class: carrot, DINO+Point_MAE Image ROCAUC: 0.909, DINO+Point_MAE Pixel ROCAUC: 
 ====================================
 Experiment: H2
 Category: potato
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvpotato.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -24637,7 +24637,7 @@ Finished running on class potato
 | Method         |   Potato |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.972 |  0.972 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/potato/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/potato/acc.txt"
 	User time (seconds): 10374.58
 	System time (seconds): 343.28
 	Percent of CPU this job got: 901%
@@ -24664,14 +24664,14 @@ Class: potato, DINO+Point_MAE Image ROCAUC: 0.852, DINO+Point_MAE Pixel ROCAUC: 
 ====================================
 Experiment: H2
 Category: tire
-Checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 ====================================
 unexpected_keys
 ['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvtire.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -27477,7 +27477,7 @@ Finished running on class tire
 | Method         |   Tire |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |   0.97 |   0.97 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/tire/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption lr_H2 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H2/20261205_182013/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H2/20261205_182013/tire/acc.txt"
 	User time (seconds): 6022.20
 	System time (seconds): 258.04
 	Percent of CPU this job got: 774%

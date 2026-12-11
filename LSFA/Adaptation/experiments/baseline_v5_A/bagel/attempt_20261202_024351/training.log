@@ -1,5 +1,5 @@
 Not using distributed mode
-[02:43:53.984210] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:43:53.984210] job dir: LSFA/Adaptation
 [02:43:53.984239] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -10,8 +10,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351',
 device='cuda',
 seed=0,
 resume='',
@@ -52,7 +52,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:43:55.464068] Start training for 2 epochs
-[02:43:55.464391] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
+[02:43:55.464391] log_dir: LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
 [02:43:57.850930] Epoch: [0]  [ 0/30]  eta: 0:01:11  lr: 0.000000  loss: 19.1148 (19.1148)  time: 2.3862  data: 1.4723  max mem: 5083
 [02:44:23.964651] [Accumulation] Epoch=0, Step=16/30, Window=16
 [02:44:32.805553] Epoch: [0]  [20/30]  eta: 0:00:17  lr: 0.000160  loss: 19.1257 (19.1292)  time: 1.7477  data: 1.4914  max mem: 5385
@@ -60,7 +60,7 @@ Parameter Group 0
 [02:44:49.931801] Epoch: [0]  [29/30]  eta: 0:00:01  lr: 0.000160  loss: 19.1238 (19.1293)  time: 1.7915  data: 1.5297  max mem: 5418
 [02:44:49.931858] Epoch: [0] Total time: 0:00:54 (1.8156 s / it)
 [02:44:49.932027] Averaged stats: lr: 0.000160  loss: 19.1238 (19.1293)
-[02:44:49.997335] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
+[02:44:49.997335] log_dir: LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
 [02:44:51.681498] Epoch: [1]  [ 0/30]  eta: 0:00:50  lr: 0.000300  loss: 19.0282 (19.0282)  time: 1.6835  data: 1.4410  max mem: 5418
 [02:45:21.941088] [Accumulation] Epoch=1, Step=16/30, Window=16
 [02:45:29.776976] Epoch: [1]  [20/30]  eta: 0:00:18  lr: 0.000134  loss: 19.0211 (19.0053)  time: 1.9047  data: 1.6359  max mem: 5464
@@ -69,7 +69,7 @@ Parameter Group 0
 [02:45:44.523019] Epoch: [1] Total time: 0:00:54 (1.8175 s / it)
 [02:45:44.523545] Averaged stats: lr: 0.000134  loss: 18.8835 (19.3062)
 [02:45:44.593579] Training time 0:01:49
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 0 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351 --savename _baseline_v5_A_bagel_20261202_024351.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 0 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351 --log_dir LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351 --savename _baseline_v5_A_bagel_20261202_024351.pkl"
 	User time (seconds): 664.92
 	System time (seconds): 158.15
 	Percent of CPU this job got: 722%

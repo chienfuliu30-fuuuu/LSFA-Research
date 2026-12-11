@@ -125,8 +125,8 @@ def verify_predictions():
         if not (cal_dir / "SUCCESS").exists() or not (R1 / cls / "SUCCESS").exists():
             raise ValueError(f"Incomplete historical evaluation: {cls}")
         hashes.extend([
-            dict(model="V6", category=cls, sha256=v6_hash, evaluation_record=str(cal_dir / "run.log")),
-            dict(model="R1", category=cls, sha256=r1_hash, evaluation_record=str(r1_sidecar)),
+            dict(model="V6", category=cls, sha256=v6_hash, evaluation_record=(cal_dir / "run.log").relative_to(WORK).as_posix()),
+            dict(model="R1", category=cls, sha256=r1_hash, evaluation_record=r1_sidecar.relative_to(WORK).as_posix()),
         ])
         test = index(read_csv(cal_dir / "test_scores.csv"), lambda row: score_key(cls, row))
         valid = index(read_csv(cal_dir / "validation_scores.csv"), lambda row: score_key(cls, row))
@@ -150,10 +150,10 @@ def verify_predictions():
             fused = float(row["fused_score"])
             hits = [p for p in candidate_paths if math.isclose(
                 jpg_score(key, p, v6_root), fused, rel_tol=1e-6, abs_tol=1e-7)]
-            if hits != [Path(v6["path"])]:
+            if hits != [(WORK / v6["path"])]:
                 raise ValueError(f"Expected one matching V6 JPG for {key}: {hits}")
             v6_score = jpg_score(key, hits[0], v6_root)
-            r1_path = Path(r1["path"])
+            r1_path = WORK / r1["path"]
             r1_score = jpg_score(key, r1_path, r1_root)
             if v6_score != float(v6["score"]) or r1_score != float(r1["score"]):
                 raise ValueError(f"Manifest/JPG score mismatch: {key}")
@@ -161,10 +161,10 @@ def verify_predictions():
             if label and not gt.is_file():
                 raise ValueError(f"Missing GT mask: {gt}")
             base = dict(category=category, defect_type=defect, sample_id=row["sample_id"], label=label)
-            matches.append(dict(**base, path=str(hits[0]), filename_score=v6_score, fused_score=fused,
+            matches.append(dict(**base, path=hits[0].relative_to(WORK).as_posix(), filename_score=v6_score, fused_score=fused,
                                 absolute_error=abs(v6_score - fused), checkpoint_sha256=v6_hash))
-            sample = dict(**base, rgb_path=str(images[key]), gt_path=str(gt) if label else "",
-                          v6_path=str(hits[0]), r1_path=str(r1_path), r1_score=r1_score,
+            sample = dict(**base, rgb_path=images[key].relative_to(WORK).as_posix(), gt_path=gt.relative_to(WORK).as_posix() if label else "",
+                          v6_path=hits[0].relative_to(WORK).as_posix(), r1_path=r1_path.relative_to(WORK).as_posix(), r1_score=r1_score,
                           xyz_score=float(row["xyz_score"]), rgb_score=float(row["rgb_score"]))
             for name in METHODS:
                 score = float(test_scores[name][i])
@@ -278,12 +278,12 @@ def case_figures(cases, sample_lookup):
         cls, sample_id = key
         fig, axes = plt.subplots(2, 2, figsize=(12, 8), constrained_layout=True,
                                  gridspec_kw={"height_ratios": [1, 1.1]})
-        with Image.open(row["rgb_path"]) as img:
+        with Image.open(WORK / row["rgb_path"]) as img:
             axes[0, 0].imshow(np.array(img.convert("RGB")))
             shape = (img.height, img.width)
         mask = np.zeros(shape, dtype=np.uint8)
         if row["gt_path"]:
-            with Image.open(row["gt_path"]) as gt:
+            with Image.open(WORK / row["gt_path"]) as gt:
                 mask = np.array(gt.convert("L")) > 0
             if mask.shape != shape or not mask.any():
                 raise ValueError(f"Unexpected ground truth mask: {row['gt_path']}")
@@ -291,7 +291,7 @@ def case_figures(cases, sample_lookup):
         axes[0, 1].imshow(mask, cmap="gray", vmin=0, vmax=1)
         axes[0, 1].set_title("Ground truth mask")
         for ax, field, title in zip(axes[1], ("v6_path", "r1_path"), ("V6", "R1")):
-            with Image.open(row[field]) as img:
+            with Image.open(WORK / row[field]) as img:
                 ax.imshow(np.array(img.convert("RGB")))
             ax.set_title(f"{title} original JPG and its own color scale")
         for ax in axes.flat:
@@ -338,7 +338,7 @@ def main():
     selected = select_cases(samples)
     for row in selected:
         filename = f"{row['category']}_{row['sample_id'].replace('/', '_')}.png"
-        row["figure"] = str(FIGURES / "step2_cases" / filename)
+        row["figure"] = (FIGURES / "step2_cases" / filename).relative_to(WORK).as_posix()
     write_csv(OUT / "selected_cases.csv", selected)
     write_csv(OUT / "good_cases.csv", [s for s in selected if s["group"] in ("good", "improved")])
     write_csv(OUT / "failure_cases.csv", [s for s in selected if s["group"] in ("failure", "degraded")])

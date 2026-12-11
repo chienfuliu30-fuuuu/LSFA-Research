@@ -7,12 +7,12 @@ point: <All keys matched successfully>
 Raw feature extraction: skip Adapter loading
 Extracting test features for class bagel:   0%|          | 0/110 [00:00<?, ?it/s]Extracting test features for class bagel:   0%|          | 0/110 [00:00<?, ?it/s]
 Traceback (most recent call last):
-  File "/home/fuuuu/workspace/LSFA/FeatureExtract/extract_test_features_local.py", line 80, in <module>
+  File "LSFA/FeatureExtract/extract_test_features_local.py", line 80, in <module>
     runner.evaluate(class_name)
-  File "/home/fuuuu/workspace/LSFA/FeatureExtract/m3dm_runner.py", line 87, in evaluate
+  File "LSFA/FeatureExtract/m3dm_runner.py", line 87, in evaluate
     method.predict(sample, mask, label)
-  File "/home/fuuuu/workspace/LSFA/FeatureExtract/feature_extractors/dino_pointmae_features_double_lib.py", line 190, in predict
+  File "LSFA/FeatureExtract/feature_extractors/dino_pointmae_features_double_lib.py", line 190, in predict
     self.forward(sample, mask, label, training=False)
-  File "/home/fuuuu/workspace/LSFA/FeatureExtract/feature_extractors/dino_pointmae_features_double_lib.py", line 87, in forward
+  File "LSFA/FeatureExtract/feature_extractors/dino_pointmae_features_double_lib.py", line 87, in forward
     region_rgb1, region_rgb2, region_xyz1, region_xyz2 = sample[-3]
 ValueError: not enough values to unpack (expected 4, got 1)

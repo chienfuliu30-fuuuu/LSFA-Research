@@ -3,7 +3,7 @@ from collections import Counter
 from datetime import datetime
 import csv
 
-workspace = Path.home() / "workspace"
+workspace = Path(__file__).resolve().parents[2]
 
 output = (
     workspace
@@ -62,7 +62,7 @@ for repo in repos:
             "modified_time": datetime.fromtimestamp(
                 p.stat().st_mtime
             ).isoformat(timespec="seconds"),
-            "path": str(p),
+            "path": p.relative_to(workspace).as_posix(),
         })
 
 fields = [

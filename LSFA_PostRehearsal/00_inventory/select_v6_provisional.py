@@ -2,7 +2,7 @@ from pathlib import Path
 from sklearn.metrics import roc_auc_score
 import pandas as pd
 
-ROOT = Path.home() / "workspace"
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "LSFA_PostRehearsal/00_inventory"
 
 df = pd.read_csv(
@@ -53,7 +53,7 @@ for cls, cluster in selected_clusters.items():
     ).any(), cls
 
     assert subset["path"].map(
-        lambda p: Path(p).is_file()
+        lambda p: (ROOT / p).is_file()
     ).all(), cls
 
     auc = roc_auc_score(

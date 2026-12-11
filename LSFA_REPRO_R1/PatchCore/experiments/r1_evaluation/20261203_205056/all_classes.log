@@ -1,4 +1,4 @@
-/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl: OK
+LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl: OK
 
 ====================================
 Category: bagel
@@ -16,7 +16,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcable_gland.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -2949,7 +2949,7 @@ Finished running on class cable_gland
 | Method         |   Cable_Gland |   Mean |
 |:---------------|--------------:|-------:|
 | DINO+Point_MAE |         0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 1 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/cable_gland/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 1 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/cable_gland/acc.txt"
 	User time (seconds): 6481.89
 	System time (seconds): 275.31
 	Percent of CPU this job got: 926%
@@ -2984,7 +2984,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcarrot.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -6814,7 +6814,7 @@ Finished running on class carrot
 | Method         |   Carrot |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/carrot/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/carrot/acc.txt"
 	User time (seconds): 10114.77
 	System time (seconds): 383.92
 	Percent of CPU this job got: 1053%
@@ -6849,7 +6849,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcookie.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -9731,7 +9731,7 @@ Finished running on class cookie
 | Method         |   Cookie |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.937 |  0.937 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/cookie/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/cookie/acc.txt"
 	User time (seconds): 6559.21
 	System time (seconds): 336.34
 	Percent of CPU this job got: 769%
@@ -9766,7 +9766,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvdowel.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -13502,7 +13502,7 @@ Finished running on class dowel
 | Method         |   Dowel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.919 |  0.919 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 4 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/dowel/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 4 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/dowel/acc.txt"
 	User time (seconds): 9752.20
 	System time (seconds): 346.86
 	Percent of CPU this job got: 1022%
@@ -13537,7 +13537,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvfoam.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -16581,7 +16581,7 @@ Finished running on class foam
 | Method         |   Foam |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.949 |  0.949 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/foam/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/foam/acc.txt"
 	User time (seconds): 7223.06
 	System time (seconds): 290.36
 	Percent of CPU this job got: 793%
@@ -16616,7 +16616,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvpeach.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -21163,7 +21163,7 @@ Finished running on class peach
 | Method         |   Peach |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.979 |  0.979 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/peach/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/peach/acc.txt"
 	User time (seconds): 14940.53
 	System time (seconds): 479.15
 	Percent of CPU this job got: 910%
@@ -21198,7 +21198,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvpotato.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -25002,7 +25002,7 @@ Finished running on class potato
 | Method         |   Potato |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/potato/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/potato/acc.txt"
 	User time (seconds): 10255.41
 	System time (seconds): 436.35
 	Percent of CPU this job got: 995%
@@ -25037,7 +25037,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvrope.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -28767,7 +28767,7 @@ Finished running on class rope
 | Method         |   Rope |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.968 |  0.968 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 8 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/rope/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 8 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/rope/acc.txt"
 	User time (seconds): 9999.09
 	System time (seconds): 323.26
 	Percent of CPU this job got: 1033%
@@ -28802,7 +28802,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvtire.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -31608,7 +31608,7 @@ Finished running on class tire
 | Method         |   Tire |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.971 |  0.971 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption r1_final --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/tire/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption r1_final --weightpath LSFA_REPRO_R1/Adaptation/experiments/r1_final/20261203_205056/final_checkpoint.pkl --accfile LSFA_REPRO_R1/PatchCore/experiments/r1_evaluation/20261203_205056/tire/acc.txt"
 	User time (seconds): 5941.70
 	System time (seconds): 255.54
 	Percent of CPU this job got: 900%

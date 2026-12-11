@@ -3775,8 +3775,8 @@ xyz tensor(0.0394)
 rgb tensor(3.3447)
 rgb tensor(4.3198)
 Extracting test features for class potato: 100%|██████████| 114/114 [01:51<00:00,  1.15it/s]Extracting test features for class potato: 100%|██████████| 114/114 [01:51<00:00,  1.02it/s]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19/fuser_coefficients.csv
 Class: potato, DINO+Point_MAE Image ROCAUC: 0.818, DINO+Point_MAE Pixel ROCAUC: 0.994, DINO+Point_MAE AU-PRO: 0.967
 
 Finished running on class potato
@@ -3810,7 +3810,7 @@ Finished running on class potato
 | Method         |   Potato |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.967 |  0.967 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 19 --max_sample 400 --caption v6_potato_diagnostics_19 --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/savemodelnew/epoch19_v6_convergence_potato_20261202_134843.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 19 --max_sample 400 --caption v6_potato_diagnostics_19 --weightpath LSFA/PatchCore/../Adaptation/savemodelnew/epoch19_v6_convergence_potato_20261202_134843.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/potato/epoch19"
 	User time (seconds): 10387.45
 	System time (seconds): 352.31
 	Percent of CPU this job got: 1000%

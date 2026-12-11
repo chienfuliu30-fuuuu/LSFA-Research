@@ -9,7 +9,7 @@ from torchvision import transforms
 
 from utils.mvtec3d_util import *
 
-DATASETS_PATH = '/home/fuuuu/workspace/datasets/mvtec3d_preprocessed'
+DATASETS_PATH = os.path.join(os.path.dirname(__file__), '../../../datasets/mvtec3d_preprocessed')
 RGB_SIZE = 224
 
 

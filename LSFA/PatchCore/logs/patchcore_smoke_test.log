@@ -9,29 +9,29 @@ XYZ bank: torch.Size([3136, 1152])
 RGB bank: torch.Size([3136, 768])
 Traceback (most recent call last):
   File "<stdin>", line 58, in <module>
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
     data = self._next_data()
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1345, in _next_data
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1345, in _next_data
     return self._process_data(data)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1371, in _process_data
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1371, in _process_data
     data.reraise()
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/_utils.py", line 694, in reraise
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/_utils.py", line 694, in reraise
     raise exception
 FileNotFoundError: Caught FileNotFoundError in DataLoader worker process 0.
 Original Traceback (most recent call last):
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 308, in _worker_loop
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/_utils/worker.py", line 308, in _worker_loop
     data = fetcher.fetch(index)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 51, in fetch
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 51, in fetch
     data = [self.dataset[idx] for idx in possibly_batched_index]
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 51, in <listcomp>
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 51, in <listcomp>
     data = [self.dataset[idx] for idx in possibly_batched_index]
-  File "/home/fuuuu/workspace/LSFA/PatchCore/data/mvtec3d.py", line 193, in __getitem__
+  File "LSFA/PatchCore/data/mvtec3d.py", line 193, in __getitem__
     point_savedict = torch.load(path_point,map_location ='cpu')
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 986, in load
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 986, in load
     with _open_file_like(f, 'rb') as opened_file:
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 435, in _open_file_like
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 435, in _open_file_like
     return _open_file(name_or_buffer, mode)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 416, in __init__
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/serialization.py", line 416, in __init__
     super().__init__(open(name, mode))
-FileNotFoundError: [Errno 2] No such file or directory: '/home/fuuuu/workspace/datasets/mvtec3d_preprocessed/bagel/test/crack/xyz/000pointfull.pth'
+FileNotFoundError: [Errno 2] No such file or directory: 'datasets/mvtec3d_preprocessed/bagel/test/crack/xyz/000pointfull.pth'
 

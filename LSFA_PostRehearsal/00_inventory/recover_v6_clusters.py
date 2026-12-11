@@ -5,7 +5,7 @@ from sklearn.metrics import roc_auc_score
 import csv
 import math
 
-ROOT = Path.home() / "workspace"
+ROOT = Path(__file__).resolve().parents[2]
 
 PRED_ROOT = ROOT / "LSFA/PatchCore/pred_maps"
 OUT = ROOT / "LSFA_PostRehearsal/00_inventory"
@@ -60,7 +60,7 @@ for cls, (expected, target_auc) in TARGETS.items():
             "label": int(p.parent.name != "good"),
             "score": score,
             "mtime": p.stat().st_mtime,
-            "path": str(p),
+            "path": p.relative_to(ROOT).as_posix(),
         })
 
     records.sort(key=lambda r: r["mtime"])

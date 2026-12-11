@@ -3015,8 +3015,8 @@ xyz tensor(0.3546)
 rgb tensor(15.0736)
 rgb tensor(17.4549)
 Extracting test features for class foam: 100%|██████████| 100/100 [01:58<00:00,  1.08s/it]Extracting test features for class foam: 100%|██████████| 100/100 [01:58<00:00,  1.19s/it]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/fuser_coefficients.csv
 Class: foam, DINO+Point_MAE Image ROCAUC: 0.936, DINO+Point_MAE Pixel ROCAUC: 0.979, DINO+Point_MAE AU-PRO: 0.913
 
 Finished running on class foam
@@ -3050,7 +3050,7 @@ Finished running on class foam
 | Method         |   Foam |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.913 |  0.913 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 19 --max_sample 400 --caption v6_diagnostics_foam --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/foam/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 19 --max_sample 400 --caption v6_diagnostics_foam --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/foam/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/foam/epoch19"
 	User time (seconds): 7196.72
 	System time (seconds): 277.56
 	Percent of CPU this job got: 790%

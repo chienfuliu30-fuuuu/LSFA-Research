@@ -1,5 +1,5 @@
 Not using distributed mode
-[02:59:31.283380] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:59:31.283380] job dir: LSFA/Adaptation
 [02:59:31.283409] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -10,8 +10,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926',
 device='cuda',
 seed=0,
 resume='',
@@ -52,7 +52,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:59:32.643782] Start training for 2 epochs
-[02:59:32.644145] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
+[02:59:32.644145] log_dir: LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
 [02:59:34.419920] Epoch: [0]  [ 0/37]  eta: 0:01:05  lr: 0.000000  loss: 16.1130 (16.1130)  time: 1.7753  data: 1.0883  max mem: 3910
 [02:59:55.089366] [Accumulation] Epoch=0, Step=16/37, Window=16
 [03:00:04.907679] Epoch: [0]  [20/37]  eta: 0:00:26  lr: 0.000130  loss: 16.1013 (16.1070)  time: 1.5244  data: 1.1465  max mem: 4194
@@ -61,7 +61,7 @@ Parameter Group 0
 [03:00:26.369345] Epoch: [0]  [36/37]  eta: 0:00:01  lr: 0.000259  loss: 16.0985 (16.0861)  time: 1.4954  data: 1.1269  max mem: 4194
 [03:00:26.369394] Epoch: [0] Total time: 0:00:53 (1.4520 s / it)
 [03:00:26.369734] Averaged stats: lr: 0.000259  loss: 16.0985 (16.0861)
-[03:00:26.438920] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
+[03:00:26.438920] log_dir: LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
 [03:00:27.720170] Epoch: [1]  [ 0/37]  eta: 0:00:47  lr: 0.000300  loss: 15.8002 (15.8002)  time: 1.2806  data: 1.0712  max mem: 4194
 [03:00:50.307793] [Accumulation] Epoch=1, Step=16/37, Window=16
 [03:00:56.915016] Epoch: [1]  [20/37]  eta: 0:00:24  lr: 0.000182  loss: 15.7921 (15.7287)  time: 1.4597  data: 1.2395  max mem: 4194
@@ -71,7 +71,7 @@ Parameter Group 0
 [03:01:31.557086] Epoch: [1] Total time: 0:01:05 (1.7599 s / it)
 [03:01:31.557254] Averaged stats: lr: 0.000013  loss: 25.3904 (19.7841)
 [03:01:31.634044] Training time 0:01:58
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 8 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926 --savename _baseline_v5_A_rope_20261202_025926.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 8 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926 --log_dir LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926 --savename _baseline_v5_A_rope_20261202_025926.pkl"
 	User time (seconds): 703.66
 	System time (seconds): 193.90
 	Percent of CPU this job got: 712%

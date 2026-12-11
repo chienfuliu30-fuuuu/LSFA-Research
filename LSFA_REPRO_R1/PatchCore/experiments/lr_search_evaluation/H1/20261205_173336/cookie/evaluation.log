@@ -3,7 +3,7 @@ unexpected_keys
 [Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
 Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcookie.pkl
 point: <All keys matched successfully>
-Adapter checkpoint: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
+Adapter checkpoint: LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl
 Loaded Adapter tensors: 26
 Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
 R1 ADAPTER CHECKPOINT VERIFIED
@@ -2885,7 +2885,7 @@ Finished running on class cookie
 | Method         |   Cookie |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.941 |  0.941 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/cookie/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 1 --max_sample 400 --caption lr_H1 --weightpath LSFA_REPRO_R1/Adaptation/experiments/lr_search/H1/20261205_173336/final_checkpoint.pkl --accfile experiments/lr_search_evaluation/H1/20261205_173336/cookie/acc.txt"
 	User time (seconds): 6593.21
 	System time (seconds): 292.81
 	Percent of CPU this job got: 627%

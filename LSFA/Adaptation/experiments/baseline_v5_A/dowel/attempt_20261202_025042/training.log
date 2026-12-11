@@ -1,5 +1,5 @@
 Not using distributed mode
-[02:50:43.997157] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:50:43.997157] job dir: LSFA/Adaptation
 [02:50:43.997188] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -10,8 +10,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042',
 device='cuda',
 seed=0,
 resume='',
@@ -52,7 +52,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:50:45.417291] Start training for 2 epochs
-[02:50:45.417733] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
+[02:50:45.417733] log_dir: LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
 [02:50:47.063716] Epoch: [0]  [ 0/36]  eta: 0:00:59  lr: 0.000000  loss: 16.1983 (16.1983)  time: 1.6435  data: 0.9472  max mem: 3914
 [02:51:05.958066] [Accumulation] Epoch=0, Step=16/36, Window=16
 [02:51:15.519628] Epoch: [0]  [20/36]  eta: 0:00:22  lr: 0.000133  loss: 16.2360 (16.2387)  time: 1.4227  data: 1.1897  max mem: 4205
@@ -61,7 +61,7 @@ Parameter Group 0
 [02:51:34.509005] Epoch: [0]  [35/36]  eta: 0:00:01  lr: 0.000267  loss: 16.2360 (16.2350)  time: 1.4274  data: 1.2030  max mem: 4209
 [02:51:34.509054] Epoch: [0] Total time: 0:00:49 (1.3636 s / it)
 [02:51:34.509202] Averaged stats: lr: 0.000267  loss: 16.2360 (16.2350)
-[02:51:34.564209] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
+[02:51:34.564209] log_dir: LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
 [02:51:35.834127] Epoch: [1]  [ 0/36]  eta: 0:00:45  lr: 0.000300  loss: 16.0634 (16.0634)  time: 1.2695  data: 1.0663  max mem: 4209
 [02:51:57.536915] [Accumulation] Epoch=1, Step=16/36, Window=16
 [02:52:03.660909] Epoch: [1]  [20/36]  eta: 0:00:22  lr: 0.000176  loss: 16.0940 (16.0652)  time: 1.3913  data: 1.0190  max mem: 4209
@@ -71,7 +71,7 @@ Parameter Group 0
 [02:52:34.357161] Epoch: [1] Total time: 0:00:59 (1.6609 s / it)
 [02:52:34.358594] Averaged stats: lr: 0.000009  loss: 26.2110 (19.9200)
 [02:52:34.424647] Training time 0:01:49
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 4 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042 --savename _baseline_v5_A_dowel_20261202_025042.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 4 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042 --log_dir LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042 --savename _baseline_v5_A_dowel_20261202_025042.pkl"
 	User time (seconds): 665.91
 	System time (seconds): 179.12
 	Percent of CPU this job got: 750%

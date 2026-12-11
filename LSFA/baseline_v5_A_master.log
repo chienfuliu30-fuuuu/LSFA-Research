@@ -6,7 +6,7 @@ Class ID: 0
 Progress: 1/10
 ========================================
 Not using distributed mode
-[02:43:53.984210] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:43:53.984210] job dir: LSFA/Adaptation
 [02:43:53.984239] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -17,8 +17,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351',
 device='cuda',
 seed=0,
 resume='',
@@ -59,7 +59,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:43:55.464068] Start training for 2 epochs
-[02:43:55.464391] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
+[02:43:55.464391] log_dir: LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
 [02:43:57.850930] Epoch: [0]  [ 0/30]  eta: 0:01:11  lr: 0.000000  loss: 19.1148 (19.1148)  time: 2.3862  data: 1.4723  max mem: 5083
 [02:44:23.964651] [Accumulation] Epoch=0, Step=16/30, Window=16
 [02:44:32.805553] Epoch: [0]  [20/30]  eta: 0:00:17  lr: 0.000160  loss: 19.1257 (19.1292)  time: 1.7477  data: 1.4914  max mem: 5385
@@ -67,7 +67,7 @@ Parameter Group 0
 [02:44:49.931801] Epoch: [0]  [29/30]  eta: 0:00:01  lr: 0.000160  loss: 19.1238 (19.1293)  time: 1.7915  data: 1.5297  max mem: 5418
 [02:44:49.931858] Epoch: [0] Total time: 0:00:54 (1.8156 s / it)
 [02:44:49.932027] Averaged stats: lr: 0.000160  loss: 19.1238 (19.1293)
-[02:44:49.997335] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
+[02:44:49.997335] log_dir: LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351
 [02:44:51.681498] Epoch: [1]  [ 0/30]  eta: 0:00:50  lr: 0.000300  loss: 19.0282 (19.0282)  time: 1.6835  data: 1.4410  max mem: 5418
 [02:45:21.941088] [Accumulation] Epoch=1, Step=16/30, Window=16
 [02:45:29.776976] Epoch: [1]  [20/30]  eta: 0:00:18  lr: 0.000134  loss: 19.0211 (19.0053)  time: 1.9047  data: 1.6359  max mem: 5464
@@ -76,7 +76,7 @@ Parameter Group 0
 [02:45:44.523019] Epoch: [1] Total time: 0:00:54 (1.8175 s / it)
 [02:45:44.523545] Averaged stats: lr: 0.000134  loss: 18.8835 (19.3062)
 [02:45:44.593579] Training time 0:01:49
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 0 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351 --savename _baseline_v5_A_bagel_20261202_024351.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 0 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/bagel/attempt_20261202_024351 --log_dir LSFA/Adaptation/logs/baseline_v5_A/bagel/attempt_20261202_024351 --savename _baseline_v5_A_bagel_20261202_024351.pkl"
 	User time (seconds): 664.92
 	System time (seconds): 158.15
 	Percent of CPU this job got: 722%
@@ -99,7 +99,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_bagel_20261202_024351.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_bagel_20261202_024351.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: bagel
@@ -110,7 +110,7 @@ Class ID: 1
 Progress: 2/10
 ========================================
 Not using distributed mode
-[02:45:48.799868] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:45:48.799868] job dir: LSFA/Adaptation
 [02:45:48.799897] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -121,8 +121,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547',
 device='cuda',
 seed=0,
 resume='',
@@ -163,7 +163,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:45:50.255927] Start training for 2 epochs
-[02:45:50.256274] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
+[02:45:50.256274] log_dir: LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
 [02:45:55.046157] Epoch: [0]  [ 0/27]  eta: 0:02:09  lr: 0.000000  loss: 17.6500 (17.6500)  time: 4.7894  data: 1.1221  max mem: 4138
 [02:46:15.051324] [Accumulation] Epoch=0, Step=16/27, Window=16
 [02:46:21.787466] Epoch: [0]  [20/27]  eta: 0:00:10  lr: 0.000178  loss: 17.6427 (17.6570)  time: 1.3369  data: 1.1027  max mem: 4447
@@ -171,7 +171,7 @@ Parameter Group 0
 [02:46:32.532676] Epoch: [0]  [26/27]  eta: 0:00:01  lr: 0.000178  loss: 17.6559 (17.6610)  time: 1.4777  data: 1.0997  max mem: 4447
 [02:46:32.532735] Epoch: [0] Total time: 0:00:42 (1.5658 s / it)
 [02:46:32.534580] Averaged stats: lr: 0.000178  loss: 17.6559 (17.6610)
-[02:46:32.608200] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
+[02:46:32.608200] log_dir: LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547
 [02:46:33.883165] Epoch: [1]  [ 0/27]  eta: 0:00:34  lr: 0.000300  loss: 17.5869 (17.5869)  time: 1.2745  data: 1.0757  max mem: 4447
 [02:46:53.545273] [Accumulation] Epoch=1, Step=16/27, Window=16
 [02:46:59.806761] Epoch: [1]  [20/27]  eta: 0:00:09  lr: 0.000107  loss: 17.5769 (17.5738)  time: 1.2962  data: 1.0779  max mem: 4447
@@ -180,7 +180,7 @@ Parameter Group 0
 [02:47:10.228574] Epoch: [1] Total time: 0:00:37 (1.3933 s / it)
 [02:47:10.229049] Averaged stats: lr: 0.000107  loss: 17.5584 (17.5623)
 [02:47:10.282885] Training time 0:01:20
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 1 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547 --savename _baseline_v5_A_cable_gland_20261202_024547.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 1 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/attempt_20261202_024547 --log_dir LSFA/Adaptation/logs/baseline_v5_A/cable_gland/attempt_20261202_024547 --savename _baseline_v5_A_cable_gland_20261202_024547.pkl"
 	User time (seconds): 510.90
 	System time (seconds): 130.29
 	Percent of CPU this job got: 766%
@@ -203,7 +203,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_cable_gland_20261202_024547.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_cable_gland_20261202_024547.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: cable_gland
@@ -214,7 +214,7 @@ Class ID: 2
 Progress: 3/10
 ========================================
 Not using distributed mode
-[02:47:13.602606] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:47:13.602606] job dir: LSFA/Adaptation
 [02:47:13.602636] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -225,8 +225,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/carrot/attempt_20261202_024712',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/carrot/attempt_20261202_024712',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712',
 device='cuda',
 seed=0,
 resume='',
@@ -267,7 +267,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:47:15.003514] Start training for 2 epochs
-[02:47:15.003935] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712
+[02:47:15.003935] log_dir: LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712
 [02:47:16.637280] Epoch: [0]  [ 0/35]  eta: 0:00:57  lr: 0.000000  loss: 16.0157 (16.0157)  time: 1.6331  data: 0.9732  max mem: 3905
 [02:47:35.088160] [Accumulation] Epoch=0, Step=16/35, Window=16
 [02:47:44.432948] Epoch: [0]  [20/35]  eta: 0:00:21  lr: 0.000137  loss: 15.7560 (15.8111)  time: 1.3898  data: 1.1619  max mem: 4192
@@ -276,7 +276,7 @@ Parameter Group 0
 [02:48:01.919477] Epoch: [0]  [34/35]  eta: 0:00:01  lr: 0.000274  loss: 15.7734 (15.7770)  time: 1.4056  data: 1.1782  max mem: 4192
 [02:48:01.919534] Epoch: [0] Total time: 0:00:46 (1.3404 s / it)
 [02:48:01.919692] Averaged stats: lr: 0.000274  loss: 15.7734 (15.7770)
-[02:48:01.976606] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712
+[02:48:01.976606] log_dir: LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712
 [02:48:03.365421] Epoch: [1]  [ 0/35]  eta: 0:00:48  lr: 0.000300  loss: 15.8452 (15.8452)  time: 1.3875  data: 1.1725  max mem: 4192
 [02:48:25.069017] [Accumulation] Epoch=1, Step=16/35, Window=16
 [02:48:31.112398] Epoch: [1]  [20/35]  eta: 0:00:20  lr: 0.000170  loss: 15.5610 (15.5990)  time: 1.3873  data: 1.0179  max mem: 4192
@@ -286,7 +286,7 @@ Parameter Group 0
 [02:48:59.852157] Epoch: [1] Total time: 0:00:57 (1.6536 s / it)
 [02:48:59.852419] Averaged stats: lr: 0.000005  loss: 26.4530 (19.1768)
 [02:48:59.926992] Training time 0:01:44
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 2 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/carrot/attempt_20261202_024712 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712 --savename _baseline_v5_A_carrot_20261202_024712.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 2 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/carrot/attempt_20261202_024712 --log_dir LSFA/Adaptation/logs/baseline_v5_A/carrot/attempt_20261202_024712 --savename _baseline_v5_A_carrot_20261202_024712.pkl"
 	User time (seconds): 630.33
 	System time (seconds): 163.76
 	Percent of CPU this job got: 727%
@@ -309,7 +309,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_carrot_20261202_024712.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_carrot_20261202_024712.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: carrot
@@ -320,7 +320,7 @@ Class ID: 3
 Progress: 4/10
 ========================================
 Not using distributed mode
-[02:49:04.911939] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:49:04.911939] job dir: LSFA/Adaptation
 [02:49:04.911968] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -331,8 +331,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cookie/attempt_20261202_024903',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/cookie/attempt_20261202_024903',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903',
 device='cuda',
 seed=0,
 resume='',
@@ -373,7 +373,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:49:06.307184] Start training for 2 epochs
-[02:49:06.307533] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903
+[02:49:06.307533] log_dir: LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903
 [02:49:08.449427] Epoch: [0]  [ 0/26]  eta: 0:00:55  lr: 0.000000  loss: 19.1479 (19.1479)  time: 2.1416  data: 1.4018  max mem: 5130
 [02:49:35.832530] [Accumulation] Epoch=0, Step=16/26, Window=16
 [02:49:44.015304] Epoch: [0]  [20/26]  eta: 0:00:10  lr: 0.000185  loss: 19.1656 (19.1643)  time: 1.7783  data: 1.5151  max mem: 5454
@@ -381,7 +381,7 @@ Parameter Group 0
 [02:49:52.178157] Epoch: [0]  [25/26]  eta: 0:00:01  lr: 0.000185  loss: 19.1656 (19.1681)  time: 1.7821  data: 1.5322  max mem: 5491
 [02:49:52.178216] Epoch: [0] Total time: 0:00:45 (1.7643 s / it)
 [02:49:52.178736] Averaged stats: lr: 0.000185  loss: 19.1656 (19.1681)
-[02:49:52.233469] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903
+[02:49:52.233469] log_dir: LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903
 [02:49:53.900664] Epoch: [1]  [ 0/26]  eta: 0:00:43  lr: 0.000300  loss: 19.0641 (19.0641)  time: 1.6669  data: 1.4429  max mem: 5491
 [02:50:21.171910] [Accumulation] Epoch=1, Step=16/26, Window=16
 [02:50:29.133566] Epoch: [1]  [20/26]  eta: 0:00:10  lr: 0.000097  loss: 19.0810 (19.0432)  time: 1.7616  data: 1.5312  max mem: 5491
@@ -390,7 +390,7 @@ Parameter Group 0
 [02:50:40.630646] Epoch: [1] Total time: 0:00:48 (1.8614 s / it)
 [02:50:40.630896] Averaged stats: lr: 0.000097  loss: 18.9724 (19.0247)
 [02:50:40.693211] Training time 0:01:34
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 3 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cookie/attempt_20261202_024903 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903 --savename _baseline_v5_A_cookie_20261202_024903.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 3 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/cookie/attempt_20261202_024903 --log_dir LSFA/Adaptation/logs/baseline_v5_A/cookie/attempt_20261202_024903 --savename _baseline_v5_A_cookie_20261202_024903.pkl"
 	User time (seconds): 538.92
 	System time (seconds): 144.35
 	Percent of CPU this job got: 697%
@@ -413,7 +413,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_cookie_20261202_024903.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_cookie_20261202_024903.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: cookie
@@ -424,7 +424,7 @@ Class ID: 4
 Progress: 5/10
 ========================================
 Not using distributed mode
-[02:50:43.997157] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:50:43.997157] job dir: LSFA/Adaptation
 [02:50:43.997188] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -435,8 +435,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042',
 device='cuda',
 seed=0,
 resume='',
@@ -477,7 +477,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:50:45.417291] Start training for 2 epochs
-[02:50:45.417733] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
+[02:50:45.417733] log_dir: LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
 [02:50:47.063716] Epoch: [0]  [ 0/36]  eta: 0:00:59  lr: 0.000000  loss: 16.1983 (16.1983)  time: 1.6435  data: 0.9472  max mem: 3914
 [02:51:05.958066] [Accumulation] Epoch=0, Step=16/36, Window=16
 [02:51:15.519628] Epoch: [0]  [20/36]  eta: 0:00:22  lr: 0.000133  loss: 16.2360 (16.2387)  time: 1.4227  data: 1.1897  max mem: 4205
@@ -486,7 +486,7 @@ Parameter Group 0
 [02:51:34.509005] Epoch: [0]  [35/36]  eta: 0:00:01  lr: 0.000267  loss: 16.2360 (16.2350)  time: 1.4274  data: 1.2030  max mem: 4209
 [02:51:34.509054] Epoch: [0] Total time: 0:00:49 (1.3636 s / it)
 [02:51:34.509202] Averaged stats: lr: 0.000267  loss: 16.2360 (16.2350)
-[02:51:34.564209] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
+[02:51:34.564209] log_dir: LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042
 [02:51:35.834127] Epoch: [1]  [ 0/36]  eta: 0:00:45  lr: 0.000300  loss: 16.0634 (16.0634)  time: 1.2695  data: 1.0663  max mem: 4209
 [02:51:57.536915] [Accumulation] Epoch=1, Step=16/36, Window=16
 [02:52:03.660909] Epoch: [1]  [20/36]  eta: 0:00:22  lr: 0.000176  loss: 16.0940 (16.0652)  time: 1.3913  data: 1.0190  max mem: 4209
@@ -496,7 +496,7 @@ Parameter Group 0
 [02:52:34.357161] Epoch: [1] Total time: 0:00:59 (1.6609 s / it)
 [02:52:34.358594] Averaged stats: lr: 0.000009  loss: 26.2110 (19.9200)
 [02:52:34.424647] Training time 0:01:49
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 4 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042 --savename _baseline_v5_A_dowel_20261202_025042.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 4 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/dowel/attempt_20261202_025042 --log_dir LSFA/Adaptation/logs/baseline_v5_A/dowel/attempt_20261202_025042 --savename _baseline_v5_A_dowel_20261202_025042.pkl"
 	User time (seconds): 665.91
 	System time (seconds): 179.12
 	Percent of CPU this job got: 750%
@@ -519,7 +519,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_dowel_20261202_025042.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_dowel_20261202_025042.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: dowel
@@ -530,7 +530,7 @@ Class ID: 5
 Progress: 6/10
 ========================================
 Not using distributed mode
-[02:52:37.577125] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:52:37.577125] job dir: LSFA/Adaptation
 [02:52:37.577153] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -541,8 +541,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/foam/attempt_20261202_025236',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/foam/attempt_20261202_025236',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236',
 device='cuda',
 seed=0,
 resume='',
@@ -583,7 +583,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:52:38.891614] Start training for 2 epochs
-[02:52:38.891947] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236
+[02:52:38.891947] log_dir: LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236
 [02:52:40.816249] Epoch: [0]  [ 0/29]  eta: 0:00:55  lr: 0.000000  loss: 19.1035 (19.1035)  time: 1.9238  data: 1.2266  max mem: 5071
 [02:53:09.116541] [Accumulation] Epoch=0, Step=16/29, Window=16
 [02:53:17.065355] Epoch: [0]  [20/29]  eta: 0:00:16  lr: 0.000166  loss: 19.0755 (19.0790)  time: 1.8124  data: 1.5551  max mem: 5339
@@ -591,7 +591,7 @@ Parameter Group 0
 [02:53:29.736983] Epoch: [0]  [28/29]  eta: 0:00:01  lr: 0.000166  loss: 19.0763 (19.0790)  time: 1.7987  data: 1.5493  max mem: 5350
 [02:53:29.737046] Epoch: [0] Total time: 0:00:50 (1.7533 s / it)
 [02:53:29.737609] Averaged stats: lr: 0.000166  loss: 19.0763 (19.0790)
-[02:53:29.791081] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236
+[02:53:29.791081] log_dir: LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236
 [02:53:31.272196] Epoch: [1]  [ 0/29]  eta: 0:00:42  lr: 0.000300  loss: 19.0227 (19.0227)  time: 1.4803  data: 1.2791  max mem: 5350
 [02:53:59.127190] [Accumulation] Epoch=1, Step=16/29, Window=16
 [02:54:06.940271] Epoch: [1]  [20/29]  eta: 0:00:15  lr: 0.000126  loss: 18.9852 (18.9635)  time: 1.7834  data: 1.5470  max mem: 5360
@@ -600,7 +600,7 @@ Parameter Group 0
 [02:54:23.359750] Epoch: [1] Total time: 0:00:53 (1.8472 s / it)
 [02:54:23.360504] Averaged stats: lr: 0.000126  loss: 18.8673 (18.9338)
 [02:54:23.415582] Training time 0:01:44
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 5 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/foam/attempt_20261202_025236 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236 --savename _baseline_v5_A_foam_20261202_025236.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 5 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/foam/attempt_20261202_025236 --log_dir LSFA/Adaptation/logs/baseline_v5_A/foam/attempt_20261202_025236 --savename _baseline_v5_A_foam_20261202_025236.pkl"
 	User time (seconds): 608.73
 	System time (seconds): 160.03
 	Percent of CPU this job got: 712%
@@ -623,7 +623,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_foam_20261202_025236.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_foam_20261202_025236.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: foam
@@ -634,7 +634,7 @@ Class ID: 6
 Progress: 7/10
 ========================================
 Not using distributed mode
-[02:54:26.598615] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:54:26.598615] job dir: LSFA/Adaptation
 [02:54:26.598645] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -645,8 +645,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/peach/attempt_20261202_025425',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/peach/attempt_20261202_025425',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425',
 device='cuda',
 seed=0,
 resume='',
@@ -687,7 +687,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:54:27.905758] Start training for 2 epochs
-[02:54:27.906117] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425
+[02:54:27.906117] log_dir: LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425
 [02:54:29.686236] Epoch: [0]  [ 0/45]  eta: 0:01:20  lr: 0.000000  loss: 18.0976 (18.0976)  time: 1.7796  data: 1.0844  max mem: 4291
 [02:54:55.647920] [Accumulation] Epoch=0, Step=16/45, Window=16
 [02:55:02.937599] Epoch: [0]  [20/45]  eta: 0:00:41  lr: 0.000107  loss: 18.0384 (18.0511)  time: 1.6625  data: 1.4176  max mem: 4606
@@ -697,7 +697,7 @@ Parameter Group 0
 [02:55:40.530451] Epoch: [0]  [44/45]  eta: 0:00:01  lr: 0.000213  loss: 17.9968 (18.0179)  time: 1.5894  data: 1.3676  max mem: 4612
 [02:55:40.530575] Epoch: [0] Total time: 0:01:12 (1.6139 s / it)
 [02:55:40.530906] Averaged stats: lr: 0.000213  loss: 17.9968 (18.0179)
-[02:55:40.585533] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425
+[02:55:40.585533] log_dir: LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425
 [02:55:41.959267] Epoch: [1]  [ 0/45]  eta: 0:01:01  lr: 0.000300  loss: 17.9440 (17.9440)  time: 1.3731  data: 1.1612  max mem: 4612
 [02:56:08.357254] [Accumulation] Epoch=1, Step=16/45, Window=16
 [02:56:18.885874] Epoch: [1]  [20/45]  eta: 0:00:45  lr: 0.000216  loss: 17.9381 (21.8985)  time: 1.8463  data: 1.3597  max mem: 4798
@@ -708,7 +708,7 @@ Parameter Group 0
 [02:57:17.684196] Epoch: [1] Total time: 0:01:37 (2.1577 s / it)
 [02:57:17.684790] Averaged stats: lr: 0.000058  loss: 28.8181 (25.6890)
 [02:57:17.760188] Training time 0:02:49
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 6 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/peach/attempt_20261202_025425 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425 --savename _baseline_v5_A_peach_20261202_025425.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 6 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/peach/attempt_20261202_025425 --log_dir LSFA/Adaptation/logs/baseline_v5_A/peach/attempt_20261202_025425 --savename _baseline_v5_A_peach_20261202_025425.pkl"
 	User time (seconds): 924.82
 	System time (seconds): 239.94
 	Percent of CPU this job got: 672%
@@ -731,7 +731,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_peach_20261202_025425.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_peach_20261202_025425.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: peach
@@ -742,7 +742,7 @@ Class ID: 7
 Progress: 8/10
 ========================================
 Not using distributed mode
-[02:57:20.909853] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:57:20.909853] job dir: LSFA/Adaptation
 [02:57:20.909883] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -753,8 +753,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/potato/attempt_20261202_025719',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/potato/attempt_20261202_025719',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719',
 device='cuda',
 seed=0,
 resume='',
@@ -795,7 +795,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:57:22.262805] Start training for 2 epochs
-[02:57:22.263118] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719
+[02:57:22.263118] log_dir: LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719
 [02:57:23.985806] Epoch: [0]  [ 0/37]  eta: 0:01:03  lr: 0.000000  loss: 16.5293 (16.5293)  time: 1.7220  data: 1.0165  max mem: 3945
 [02:57:48.171387] [Accumulation] Epoch=0, Step=16/37, Window=16
 [02:57:55.197766] Epoch: [0]  [20/37]  eta: 0:00:26  lr: 0.000130  loss: 16.5262 (16.5323)  time: 1.5606  data: 1.3241  max mem: 4230
@@ -804,7 +804,7 @@ Parameter Group 0
 [02:58:20.126319] Epoch: [0]  [36/37]  eta: 0:00:01  lr: 0.000259  loss: 16.5262 (16.5424)  time: 1.5250  data: 1.1346  max mem: 4269
 [02:58:20.126376] Epoch: [0] Total time: 0:00:57 (1.5639 s / it)
 [02:58:20.128542] Averaged stats: lr: 0.000259  loss: 16.5262 (16.5424)
-[02:58:20.194480] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719
+[02:58:20.194480] log_dir: LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719
 [02:58:21.670942] Epoch: [1]  [ 0/37]  eta: 0:00:54  lr: 0.000300  loss: 16.3267 (16.3267)  time: 1.4756  data: 1.2779  max mem: 4269
 [02:58:41.916106] [Accumulation] Epoch=1, Step=16/37, Window=16
 [02:58:48.549604] Epoch: [1]  [20/37]  eta: 0:00:22  lr: 0.000182  loss: 16.2543 (16.2639)  time: 1.3434  data: 1.1249  max mem: 4271
@@ -814,7 +814,7 @@ Parameter Group 0
 [02:59:24.075166] Epoch: [1] Total time: 0:01:03 (1.7265 s / it)
 [02:59:24.075445] Averaged stats: lr: 0.000013  loss: 27.3837 (20.9128)
 [02:59:24.164557] Training time 0:02:01
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 7 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/potato/attempt_20261202_025719 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719 --savename _baseline_v5_A_potato_20261202_025719.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 7 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/potato/attempt_20261202_025719 --log_dir LSFA/Adaptation/logs/baseline_v5_A/potato/attempt_20261202_025719 --savename _baseline_v5_A_potato_20261202_025719.pkl"
 	User time (seconds): 715.57
 	System time (seconds): 195.14
 	Percent of CPU this job got: 725%
@@ -837,7 +837,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_potato_20261202_025719.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_potato_20261202_025719.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: potato
@@ -848,7 +848,7 @@ Class ID: 8
 Progress: 9/10
 ========================================
 Not using distributed mode
-[02:59:31.283380] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[02:59:31.283380] job dir: LSFA/Adaptation
 [02:59:31.283409] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -859,8 +859,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926',
 device='cuda',
 seed=0,
 resume='',
@@ -901,7 +901,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [02:59:32.643782] Start training for 2 epochs
-[02:59:32.644145] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
+[02:59:32.644145] log_dir: LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
 [02:59:34.419920] Epoch: [0]  [ 0/37]  eta: 0:01:05  lr: 0.000000  loss: 16.1130 (16.1130)  time: 1.7753  data: 1.0883  max mem: 3910
 [02:59:55.089366] [Accumulation] Epoch=0, Step=16/37, Window=16
 [03:00:04.907679] Epoch: [0]  [20/37]  eta: 0:00:26  lr: 0.000130  loss: 16.1013 (16.1070)  time: 1.5244  data: 1.1465  max mem: 4194
@@ -910,7 +910,7 @@ Parameter Group 0
 [03:00:26.369345] Epoch: [0]  [36/37]  eta: 0:00:01  lr: 0.000259  loss: 16.0985 (16.0861)  time: 1.4954  data: 1.1269  max mem: 4194
 [03:00:26.369394] Epoch: [0] Total time: 0:00:53 (1.4520 s / it)
 [03:00:26.369734] Averaged stats: lr: 0.000259  loss: 16.0985 (16.0861)
-[03:00:26.438920] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
+[03:00:26.438920] log_dir: LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926
 [03:00:27.720170] Epoch: [1]  [ 0/37]  eta: 0:00:47  lr: 0.000300  loss: 15.8002 (15.8002)  time: 1.2806  data: 1.0712  max mem: 4194
 [03:00:50.307793] [Accumulation] Epoch=1, Step=16/37, Window=16
 [03:00:56.915016] Epoch: [1]  [20/37]  eta: 0:00:24  lr: 0.000182  loss: 15.7921 (15.7287)  time: 1.4597  data: 1.2395  max mem: 4194
@@ -920,7 +920,7 @@ Parameter Group 0
 [03:01:31.557086] Epoch: [1] Total time: 0:01:05 (1.7599 s / it)
 [03:01:31.557254] Averaged stats: lr: 0.000013  loss: 25.3904 (19.7841)
 [03:01:31.634044] Training time 0:01:58
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 8 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926 --savename _baseline_v5_A_rope_20261202_025926.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 8 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/rope/attempt_20261202_025926 --log_dir LSFA/Adaptation/logs/baseline_v5_A/rope/attempt_20261202_025926 --savename _baseline_v5_A_rope_20261202_025926.pkl"
 	User time (seconds): 703.66
 	System time (seconds): 193.90
 	Percent of CPU this job got: 712%
@@ -943,7 +943,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_rope_20261202_025926.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_rope_20261202_025926.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: rope
@@ -954,7 +954,7 @@ Class ID: 9
 Progress: 10/10
 ========================================
 Not using distributed mode
-[03:01:35.056077] job dir: /home/fuuuu/workspace/LSFA/Adaptation
+[03:01:35.056077] job dir: LSFA/Adaptation
 [03:01:35.056106] Namespace(batch_size=8,
 epochs=2,
 accum_iter=16,
@@ -965,8 +965,8 @@ blr=0.002,
 min_lr=0.0,
 warmup_epochs=1,
 data_path='',
-output_dir='/home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/tire/attempt_20261202_030133',
-log_dir='/home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133',
+output_dir='LSFA/Adaptation/experiments/baseline_v5_A/tire/attempt_20261202_030133',
+log_dir='LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133',
 device='cuda',
 seed=0,
 resume='',
@@ -1007,7 +1007,7 @@ Parameter Group 0
     weight_decay: 0.01
 )
 [03:01:36.412895] Start training for 2 epochs
-[03:01:36.413298] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133
+[03:01:36.413298] log_dir: LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133
 [03:01:38.363480] Epoch: [0]  [ 0/26]  eta: 0:00:50  lr: 0.000000  loss: 17.6385 (17.6385)  time: 1.9499  data: 1.2061  max mem: 4135
 [03:02:02.728391] [Accumulation] Epoch=0, Step=16/26, Window=16
 [03:02:09.997549] Epoch: [0]  [20/26]  eta: 0:00:09  lr: 0.000185  loss: 17.6249 (17.6260)  time: 1.5817  data: 1.3432  max mem: 4421
@@ -1015,7 +1015,7 @@ Parameter Group 0
 [03:02:17.324680] Epoch: [0]  [25/26]  eta: 0:00:01  lr: 0.000185  loss: 17.6270 (17.6267)  time: 1.6028  data: 1.3613  max mem: 4421
 [03:02:17.324736] Epoch: [0] Total time: 0:00:40 (1.5735 s / it)
 [03:02:17.325275] Averaged stats: lr: 0.000185  loss: 17.6270 (17.6267)
-[03:02:17.405687] log_dir: /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133
+[03:02:17.405687] log_dir: LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133
 [03:02:18.854119] Epoch: [1]  [ 0/26]  eta: 0:00:37  lr: 0.000300  loss: 17.5413 (17.5413)  time: 1.4479  data: 1.2339  max mem: 4421
 [03:02:42.887824] [Accumulation] Epoch=1, Step=16/26, Window=16
 [03:02:50.069728] Epoch: [1]  [20/26]  eta: 0:00:09  lr: 0.000097  loss: 17.5248 (17.4888)  time: 1.5607  data: 1.3321  max mem: 4421
@@ -1024,7 +1024,7 @@ Parameter Group 0
 [03:02:56.875037] Epoch: [1] Total time: 0:00:39 (1.5181 s / it)
 [03:02:56.876569] Averaged stats: lr: 0.000097  loss: 17.3814 (17.4661)
 [03:02:56.942652] Training time 0:01:20
-	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 9 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/tire/attempt_20261202_030133 --log_dir /home/fuuuu/workspace/LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133 --savename _baseline_v5_A_tire_20261202_030133.pkl"
+	Command being timed: "python -u -X faulthandler fusion_pretrain_v5.py --single_class --classname 9 --batch_size 8 --accum_iter 16 --epochs 2 --lr 0.0003 --min_lr 0.0 --warmup_epochs 1 --weight_decay 0.01 --ifc_warmup_iters 60 --lr_schedule_mode original --num_workers 0 --seed 0 --output_dir LSFA/Adaptation/experiments/baseline_v5_A/tire/attempt_20261202_030133 --log_dir LSFA/Adaptation/logs/baseline_v5_A/tire/attempt_20261202_030133 --savename _baseline_v5_A_tire_20261202_030133.pkl"
 	User time (seconds): 519.78
 	System time (seconds): 135.53
 	Percent of CPU this job got: 779%
@@ -1047,7 +1047,7 @@ Parameter Group 0
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
-Checkpoint: /home/fuuuu/workspace/LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_tire_20261202_030133.pkl
+Checkpoint: LSFA/Adaptation/savemodelnew/epoch1_baseline_v5_A_tire_20261202_030133.pkl
 Tensor count: 32
 Checkpoint verification: SUCCESS
 Training completed: tire
@@ -4238,7 +4238,7 @@ Finished running on class bagel
 | Method         |   Bagel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.976 |  0.976 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 1 --max_sample 400 --caption baseline_v5_A_bagel --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/bagel/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/bagel/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 0 --epoch 1 --max_sample 400 --caption baseline_v5_A_bagel --weightpath LSFA/Adaptation/experiments/baseline_v5_A/bagel/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/bagel/acc.txt"
 	User time (seconds): 7789.33
 	System time (seconds): 313.08
 	Percent of CPU this job got: 780%
@@ -7207,7 +7207,7 @@ Finished running on class cable_gland
 | Method         |   Cable_Gland |   Mean |
 |:---------------|--------------:|-------:|
 | DINO+Point_MAE |         0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 1 --epoch 1 --max_sample 400 --caption baseline_v5_A_cable_gland --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/cable_gland/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 1 --epoch 1 --max_sample 400 --caption baseline_v5_A_cable_gland --weightpath LSFA/Adaptation/experiments/baseline_v5_A/cable_gland/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/cable_gland/acc.txt"
 	User time (seconds): 6464.24
 	System time (seconds): 264.00
 	Percent of CPU this job got: 911%
@@ -11073,7 +11073,7 @@ Finished running on class carrot
 | Method         |   Carrot |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption baseline_v5_A_carrot --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/carrot/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/carrot/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 2 --epoch 1 --max_sample 400 --caption baseline_v5_A_carrot --weightpath LSFA/Adaptation/experiments/baseline_v5_A/carrot/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/carrot/acc.txt"
 	User time (seconds): 10109.63
 	System time (seconds): 371.53
 	Percent of CPU this job got: 1051%
@@ -13991,7 +13991,7 @@ Finished running on class cookie
 | Method         |   Cookie |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.947 |  0.947 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 1 --max_sample 400 --caption baseline_v5_A_cookie --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/cookie/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/cookie/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 3 --epoch 1 --max_sample 400 --caption baseline_v5_A_cookie --weightpath LSFA/Adaptation/experiments/baseline_v5_A/cookie/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/cookie/acc.txt"
 	User time (seconds): 6558.13
 	System time (seconds): 285.23
 	Percent of CPU this job got: 760%
@@ -17763,7 +17763,7 @@ Finished running on class dowel
 | Method         |   Dowel |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.913 |  0.913 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 4 --epoch 1 --max_sample 400 --caption baseline_v5_A_dowel --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/dowel/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/dowel/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 4 --epoch 1 --max_sample 400 --caption baseline_v5_A_dowel --weightpath LSFA/Adaptation/experiments/baseline_v5_A/dowel/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/dowel/acc.txt"
 	User time (seconds): 9725.49
 	System time (seconds): 331.38
 	Percent of CPU this job got: 1024%
@@ -20843,7 +20843,7 @@ Finished running on class foam
 | Method         |   Foam |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.946 |  0.946 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 1 --max_sample 400 --caption baseline_v5_A_foam --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/foam/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/foam/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 5 --epoch 1 --max_sample 400 --caption baseline_v5_A_foam --weightpath LSFA/Adaptation/experiments/baseline_v5_A/foam/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/foam/acc.txt"
 	User time (seconds): 7146.35
 	System time (seconds): 278.43
 	Percent of CPU this job got: 783%
@@ -25426,7 +25426,7 @@ Finished running on class peach
 | Method         |   Peach |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.979 |  0.979 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 1 --max_sample 400 --caption baseline_v5_A_peach --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/peach/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/peach/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 1 --max_sample 400 --caption baseline_v5_A_peach --weightpath LSFA/Adaptation/experiments/baseline_v5_A/peach/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/peach/acc.txt"
 	User time (seconds): 14890.51
 	System time (seconds): 467.75
 	Percent of CPU this job got: 911%
@@ -29266,7 +29266,7 @@ Finished running on class potato
 | Method         |   Potato |   Mean |
 |:---------------|---------:|-------:|
 | DINO+Point_MAE |    0.974 |  0.974 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption baseline_v5_A_potato --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/potato/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/potato/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 7 --epoch 1 --max_sample 400 --caption baseline_v5_A_potato --weightpath LSFA/Adaptation/experiments/baseline_v5_A/potato/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/potato/acc.txt"
 	User time (seconds): 10242.68
 	System time (seconds): 347.50
 	Percent of CPU this job got: 997%
@@ -33032,7 +33032,7 @@ Finished running on class rope
 | Method         |   Rope |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.967 |  0.967 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 8 --epoch 1 --max_sample 400 --caption baseline_v5_A_rope --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/rope/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/rope/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 8 --epoch 1 --max_sample 400 --caption baseline_v5_A_rope --weightpath LSFA/Adaptation/experiments/baseline_v5_A/rope/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/rope/acc.txt"
 	User time (seconds): 9954.10
 	System time (seconds): 328.41
 	Percent of CPU this job got: 1046%
@@ -35874,7 +35874,7 @@ Finished running on class tire
 | Method         |   Tire |   Mean |
 |:---------------|-------:|-------:|
 | DINO+Point_MAE |  0.973 |  0.973 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption baseline_v5_A_tire --weightpath /home/fuuuu/workspace/LSFA/Adaptation/experiments/baseline_v5_A/tire/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/baseline_v5_A_evaluation/tire/acc.txt"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 9 --epoch 1 --max_sample 400 --caption baseline_v5_A_tire --weightpath LSFA/Adaptation/experiments/baseline_v5_A/tire/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/baseline_v5_A_evaluation/tire/acc.txt"
 	User time (seconds): 5894.56
 	System time (seconds): 260.35
 	Percent of CPU this job got: 897%

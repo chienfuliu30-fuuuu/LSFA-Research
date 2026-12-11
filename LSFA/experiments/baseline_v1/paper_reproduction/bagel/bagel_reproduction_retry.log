@@ -3139,7 +3139,7 @@ rgb tensor(16.9189)
 rgb tensor(16.9969)
 Extracting test features for class bagel: 100%|██████████| 110/110 [02:19<00:00,  2.02s/it]Extracting test features for class bagel: 100%|██████████| 110/110 [02:19<00:00,  1.27s/it]
 Class: bagel, DINO+Point_MAE Image ROCAUC: 0.997, DINO+Point_MAE Pixel ROCAUC: 0.995, DINO+Point_MAE AU-PRO: 0.972
-/home/fuuuu/workspace/LSFA/PatchCore/feature_extractors/features_double_lib.py:269: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
+LSFA/PatchCore/feature_extractors/features_double_lib.py:269: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
   fig = plt.figure()
 
 Finished running on class bagel
@@ -3153,9 +3153,9 @@ Finished running on class bagel
 ################################################################################
 
 Traceback (most recent call last):
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/pandas/compat/_optional.py", line 142, in import_optional_dependency
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/pandas/compat/_optional.py", line 142, in import_optional_dependency
     module = importlib.import_module(name)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/importlib/__init__.py", line 126, in import_module
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/importlib/__init__.py", line 126, in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
@@ -3165,13 +3165,13 @@ ModuleNotFoundError: No module named 'tabulate'
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/fuuuu/workspace/LSFA/PatchCore/main.py", line 107, in <module>
+  File "LSFA/PatchCore/main.py", line 107, in <module>
     run_3d_ads(args)
-  File "/home/fuuuu/workspace/LSFA/PatchCore/main.py", line 47, in run_3d_ads
+  File "LSFA/PatchCore/main.py", line 47, in run_3d_ads
     print(image_rocaucs_df.to_markdown(index=False))
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/pandas/core/frame.py", line 2756, in to_markdown
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/pandas/core/frame.py", line 2756, in to_markdown
     tabulate = import_optional_dependency("tabulate")
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/pandas/compat/_optional.py", line 145, in import_optional_dependency
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/pandas/compat/_optional.py", line 145, in import_optional_dependency
     raise ImportError(msg)
 ImportError: Missing optional dependency 'tabulate'.  Use pip or conda to install tabulate.
 Command exited with non-zero status 1

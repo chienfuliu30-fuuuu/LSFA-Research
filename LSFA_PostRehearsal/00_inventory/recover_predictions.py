@@ -6,7 +6,7 @@ import csv
 import math
 import re
 
-ROOT = Path.home() / "workspace"
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "LSFA_PostRehearsal/00_inventory"
 
 CLASSES = [
@@ -91,7 +91,7 @@ for version, config in CONFIGS.items():
                 "label": int(key[0] != "good"),
                 "score": score,
                 "mtime": p.stat().st_mtime,
-                "path": str(p),
+                "path": p.relative_to(ROOT).as_posix(),
             })
 
         expected = len(all_images)

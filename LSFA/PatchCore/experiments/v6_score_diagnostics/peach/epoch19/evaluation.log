@@ -4518,8 +4518,8 @@ xyz tensor(0.2238)
 rgb tensor(12.8880)
 rgb tensor(12.3197)
 Extracting test features for class peach: 100%|██████████| 132/132 [02:59<00:00,  1.18s/it]Extracting test features for class peach: 100%|██████████| 132/132 [03:00<00:00,  1.36s/it]
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/image_scores.csv
-[Diagnostics] Saved: /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/fuser_coefficients.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/image_scores.csv
+[Diagnostics] Saved: LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/fuser_coefficients.csv
 Class: peach, DINO+Point_MAE Image ROCAUC: 0.955, DINO+Point_MAE Pixel ROCAUC: 0.996, DINO+Point_MAE AU-PRO: 0.976
 
 Finished running on class peach
@@ -4553,7 +4553,7 @@ Finished running on class peach
 | Method         |   Peach |   Mean |
 |:---------------|--------:|-------:|
 | DINO+Point_MAE |   0.976 |  0.976 |
-	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 19 --max_sample 400 --caption v6_diagnostics_peach --weightpath /home/fuuuu/workspace/LSFA/PatchCore/../Adaptation/experiments/v6_convergence/peach/final_checkpoint.pkl --accfile /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/acc.txt --score_diagnostics /home/fuuuu/workspace/LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19"
+	Command being timed: "python -u -X faulthandler main.py --method_name DINO+Point_MAE --memory_bank multiple --rgb_backbone_name vit_base_patch8_224_dino --xyz_backbone_name Point_MAE --group_size 128 --num_group 1024 --classname 6 --epoch 19 --max_sample 400 --caption v6_diagnostics_peach --weightpath LSFA/PatchCore/../Adaptation/experiments/v6_convergence/peach/final_checkpoint.pkl --accfile LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19/acc.txt --score_diagnostics LSFA/PatchCore/experiments/v6_score_diagnostics/peach/epoch19"
 	User time (seconds): 15426.15
 	System time (seconds): 490.54
 	Percent of CPU this job got: 903%

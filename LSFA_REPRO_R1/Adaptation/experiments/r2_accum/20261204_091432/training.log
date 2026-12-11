@@ -6,7 +6,7 @@ Queue: Original List
 Actual epochs: 2
 Scheduler epochs: 100
 Not using distributed mode
-[09:14:34.826410] job dir: /home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation
+[09:14:34.826410] job dir: LSFA_REPRO_R1/Adaptation
 [09:14:34.826446] Namespace(batch_size=8,
 epochs=100,
 accum_iter=16,
@@ -58,7 +58,7 @@ Parameter Group 0
 [09:14:38.630907] Epoch: [0]  [  0/332]  eta: 0:10:21  lr: 0.000000  loss: 17.1397 (17.1397)  time: 1.8707  data: 1.0783  max mem: 3956
 [09:15:08.787787] Epoch: [0]  [ 20/332]  eta: 0:07:55  lr: 0.000014  loss: 17.6536 (17.6776)  time: 1.5078  data: 1.1715  max mem: 4665
 [09:15:38.549937] Epoch: [0]  [ 40/332]  eta: 0:07:20  lr: 0.000029  loss: 17.6418 (17.6700)  time: 1.4880  data: 1.2793  max mem: 4665
-/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py:41: UserWarning: This overload of addmm_ is deprecated:
+LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py:41: UserWarning: This overload of addmm_ is deprecated:
 	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
 Consider using one of the following signatures instead:
 	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
@@ -66,19 +66,19 @@ Consider using one of the following signatures instead:
 [09:16:10.790383] Epoch: [0]  [ 60/332]  eta: 0:06:59  lr: 0.000043  loss: 18.0144 (18.1047)  time: 1.6119  data: 1.2704  max mem: 10750
 [09:17:12.257480] Epoch: [0]  [ 80/332]  eta: 0:08:03  lr: 0.000072  loss: 28.5461 (20.6984)  time: 3.0733  data: 1.2726  max mem: 11002
 Traceback (most recent call last):
-  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/train_r2_accum.py", line 164, in <module>
+  File "LSFA_REPRO_R1/Adaptation/train_r2_accum.py", line 164, in <module>
     r1.main(args)
-  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py", line 444, in main
+  File "LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py", line 444, in main
     train_stats = train_one_epoch(
-  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/train_r2_accum.py", line 57, in monitored_train
+  File "LSFA_REPRO_R1/Adaptation/train_r2_accum.py", line 57, in monitored_train
     stats = original_train(
-  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/engine_fusion_pretrain_r2.py", line 125, in train_one_epoch
+  File "LSFA_REPRO_R1/Adaptation/engine_fusion_pretrain_r2.py", line 125, in train_one_epoch
     loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
-  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/utils/misc.py", line 247, in __call__
+  File "LSFA_REPRO_R1/Adaptation/utils/misc.py", line 247, in __call__
     self._scaler.scale(loss).backward(create_graph=create_graph)
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/_tensor.py", line 492, in backward
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/_tensor.py", line 492, in backward
     torch.autograd.backward(
-  File "/home/fuuuu/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/autograd/__init__.py", line 251, in backward
+  File "miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/autograd/__init__.py", line 251, in backward
     Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
 RuntimeError: CUDA error: CUBLAS_STATUS_EXECUTION_FAILED when calling `cublasGemmStridedBatchedExFix( handle, opa, opb, m, n, k, (void*)(&falpha), a, CUDA_R_16F, lda, stridea, b, CUDA_R_16F, ldb, strideb, (void*)(&fbeta), c, CUDA_R_16F, ldc, stridec, num_batches, CUDA_R_32F, CUBLAS_GEMM_DEFAULT_TENSOR_OP)`
 Command exited with non-zero status 1

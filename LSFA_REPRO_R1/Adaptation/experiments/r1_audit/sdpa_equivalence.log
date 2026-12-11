@@ -47,7 +47,7 @@ rgb_head.bias: 0.122048%
 xyz_head.weight: 0.052048%
 xyz_head.bias: 0.027634%
 DIAGNOSTIC PASS: False
-/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
+LSFA_REPRO_R1/Adaptation/fusion_pretrain.py:41: UserWarning: This overload of addmm_ is deprecated:
 	addmm_(Number beta, Number alpha, Tensor mat1, Tensor mat2)
 Consider using one of the following signatures instead:
 	addmm_(Tensor mat1, Tensor mat2, *, Number beta, Number alpha) (Triggered internally at ../torch/csrc/utils/python_arg_parser.cpp:1519.)
@@ -102,7 +102,7 @@ xyz_head.weight: 0.052731%
 xyz_head.bias: 0.028792%
 DIAGNOSTIC PASS: True
 Traceback (most recent call last):
-  File "/home/fuuuu/workspace/LSFA_REPRO_R1/Adaptation/verify_r1_sdpa_equivalence.py", line 363, in <module>
+  File "LSFA_REPRO_R1/Adaptation/verify_r1_sdpa_equivalence.py", line 363, in <module>
     assert warmup_pass and fullbank_pass
 AssertionError
 Command exited with non-zero status 1
