@@ -1,0 +1,39 @@
+{
+  "common": {
+    "accum_iter": 16,
+    "activation_margin": 100,
+    "batch_size": 2,
+    "clc_tile": 2048,
+    "global_capacity": 100,
+    "ifc_chunk": 4096,
+    "ifc_warmup": 60,
+    "local_capacity": 60000,
+    "lr": 0.0003,
+    "min_lr": 0.0,
+    "scheduler_epochs": 100,
+    "seed": 0,
+    "training_epochs": 2,
+    "warmup_epochs": 1
+  },
+  "source_sha256": {
+    "LSFA/Adaptation/chunked_clc.py": "59f71bcbffe0651b4e2888191024225cc63c5706ed76501ac45085d97958e89e",
+    "LSFA/Adaptation/disk_queue.py": "baf7be124ccda5d97151e3b7f6609cd2f748f8927f80c5657a7d4a7c9a62fca5",
+    "LSFA/Adaptation/ifc_distance_v5.py": "be2b2ef8619e0ad34fee6fe5cd75e169771b3f2e5c4fb771e8a3b4573f649d83",
+    "LSFA_PostRehearsal/03_memory_ablation/configurations.json": "2ff97dbcff9b5141798ebd362d2447076933d8786ff09887d49168dcff8d1b45",
+    "LSFA_PostRehearsal/03_memory_ablation/controlled_model.py": "96b3f79a539a389bae4d1b14d4af07875213a1f18336e354a51b0586071915ac",
+    "LSFA_PostRehearsal/03_memory_ablation/run_ablation.py": "c0b4a88b4f41c201001da4cd0856e7ac2df4c6974bf1ec00d367d71ed5ff1e67",
+    "LSFA_REPRO_R1/Adaptation/data/mvtec3d.py": "bbed3e4ab338834c3bdb1993dba4b08ae6c6619fd81c11a3956b2a023de56eca",
+    "LSFA_REPRO_R1/Adaptation/engine_fusion_pretrain_r2c.py": "c1f48fec4ea9d8acd56b3e96a4dd685af40b5541e0b916c0eee5ec180e271057",
+    "LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py": "8f276675f35b77c3ae01235688c947fb64b7143e93d9802f8cffbd88d8b4f779",
+    "LSFA_REPRO_R1/Adaptation/models/models.py": "a894800d46410817a0f022b7a09e49be6c861a2c7376453f7d6fcd39c89d576c",
+    "LSFA_REPRO_R1/Adaptation/models/models_r1_sdpa.py": "60c07a14ae44882a7e92086ba520c9d3c4e8400b175ea4487adb8cd97ba9e63e",
+    "LSFA_REPRO_R1/Adaptation/utils/lr_sched.py": "ef0b89200268d08a30ccf03a1307ed6e2661770bb3ce0fd9e8f8943fa0bf880d"
+  },
+  "switches": {
+    "attention": "sdpa",
+    "clc": "chunked",
+    "ifc": "chunked",
+    "queue": "list"
+  },
+  "variant": "MEM4"
+}

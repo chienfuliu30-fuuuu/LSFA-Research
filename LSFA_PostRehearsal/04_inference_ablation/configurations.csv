@@ -1,0 +1,10 @@
+variant,parent,level,change,execution
+INF0,,image,Original fixed V6 SVM fusion,Verified from V6 CSV
+INF0,,pixel,Original fixed V6 segmentation SVM,Verified historical log metrics
+INF1,INF0,image+pixel,Independent RGB/XYZ Normalization only,Requires rebuilding bank and inference
+INF2,INF0,image+pixel,Independent RGB Coreset Count only,Requires rebuilding bank and inference
+INF3,INF0,image,Fixed learned SVM coefficients with RGB score multiplier 0.1 to 1,CPU replay
+INF4,INF3,image,Replace fitted SVM weights with equal weights on the unscaled modality scores,CPU replay
+INF5,INF4,image,Z-score per modality using normal validation with equal weights,CPU replay
+INF6,INF4,image,Median/MAD per modality using normal validation with equal weights,CPU replay
+INF7,INF0-paired,pixel,Per-modality normal validation pixel Z-score with frozen effective segmentation weights,Requires raw maps and paired inference

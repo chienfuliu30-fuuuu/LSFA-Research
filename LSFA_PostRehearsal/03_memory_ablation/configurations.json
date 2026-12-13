@@ -1,0 +1,26 @@
+{
+  "common": {
+    "seed": 0,
+    "batch_size": 2,
+    "accum_iter": 16,
+    "lr": 0.0003,
+    "min_lr": 0.0,
+    "warmup_epochs": 1,
+    "scheduler_epochs": 100,
+    "training_epochs": 2,
+    "ifc_warmup": 60,
+    "local_capacity": 60000,
+    "global_capacity": 100,
+    "activation_margin": 100,
+    "clc_tile": 2048,
+    "ifc_chunk": 4096
+  },
+  "variants": {
+    "MEM0": {"attention": "vanilla", "clc": "dense", "ifc": "dense", "queue": "list"},
+    "MEM1": {"attention": "sdpa", "clc": "dense", "ifc": "dense", "queue": "list"},
+    "MEM2": {"attention": "sdpa", "clc": "dense", "ifc": "checkpoint", "queue": "list"},
+    "MEM3": {"attention": "sdpa", "clc": "chunked", "ifc": "checkpoint", "queue": "list"},
+    "MEM4": {"attention": "sdpa", "clc": "chunked", "ifc": "chunked", "queue": "list"},
+    "MEM5": {"attention": "sdpa", "clc": "chunked", "ifc": "chunked", "queue": "disk"}
+  }
+}
