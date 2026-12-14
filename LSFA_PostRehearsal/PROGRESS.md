@@ -1,6 +1,6 @@
 # LSFA Post-Rehearsal 實驗進度
 
-更新日期：2026-12-13（Asia/Taipei）
+更新日期：2026-12-15（Asia/Taipei）
 
 ## 目前狀態
 
@@ -72,17 +72,19 @@ R1 預期 SHA256 為 `42a193d18fcd64e76380c0e2ceb7eaaed80e9a93b404f15a171bd545fe
 
 ### Step 4 — Memory Component Ablation
 
-**Step 4 Source Audit、Configuration、Smoke 和 BS2 短測已完成**。MEM0–MEM5 五組相鄰設定各改一個 Component，MEM4／MEM5 的 FIFO bytes 一致。六組均完成 3 次量測，IFC 全程啟用，無 OOM。MEM0／MEM5 的 Peak Allocated 為 1,618.47／715.54 MiB，中位數為 63.84／60.88 ms per iteration。合成短測使用較小的 Bank。MEM0–MEM5 的完整 Training 已完成，六組 Configuration 與 Checkpoint SHA256 均通過。I/P-AUROC、AUPRO 待執行。獨立 Training 指令與比較表見 [Step 4 Report](03_memory_ablation/REPORT.md)。研究停在 Step 4。 六組可由 `bash 03_memory_ablation/train_all_mem.sh` 一次啟動，依序獨立執行。啟動器已用模擬 Trainer 驗證，完整結果見 [Training Summary](03_memory_ablation/training_summary.csv)。
+**Step 4 Source Audit、Configuration、Smoke 和 BS2 短測已完成**。MEM0–MEM5 五組相鄰設定各改一個 Component，MEM4／MEM5 的 FIFO bytes 一致。六組均完成 3 次量測，IFC 全程啟用，無 OOM。MEM0／MEM5 的 Peak Allocated 為 1,618.47／715.54 MiB，中位數為 63.84／60.88 ms per iteration。合成短測使用較小的 Bank。MEM0–MEM5 的完整 Training 已完成，六組 Configuration 與 Checkpoint SHA256 均通過。MEM0–MEM5 的十類 Detection Evaluation 已完成，見 [Evaluation Summary](03_memory_ablation/evaluation/summary.csv)。獨立 Training 指令與比較表見 [Step 4 Report](03_memory_ablation/REPORT.md)。研究停在 Step 4。 六組可由 `bash 03_memory_ablation/train_all_mem.sh` 一次啟動，依序獨立執行。啟動器已用模擬 Trainer 驗證，完整結果見 [Training Summary](03_memory_ablation/training_summary.csv)。
 
 在 `03_memory_ablation/` 以稽核後的 R2-C 建立 Controlled Baseline。依序測 MEM0（Vanilla Attention + Dense CLC + Dense IFC + List Queue）、MEM1（+SDPA）、MEM2（+IFC Activation Checkpointing）、MEM3（Chunked CLC）、MEM4（用 Chunked IFC 取代 IFC Checkpointing）、MEM5（用 DiskQueue 取代 List Queue）。固定 Dataset、Initialization、Seed、BS、Accumulation、LR、Epochs、Loss Weights、IFC Activation、Memory Bank Capacity、FIFO、Data Order 和 Inference，核對 Queue Content 與 Sampling。先用共同 BS2 或 BS4，確認後做 BS8 Pilot。記錄 Peak GPU Allocated/Reserved、Peak CPU RSS、Disk I/O、Wall-clock Time、Seconds/Iteration、Throughput、I/P-AUROC、AUPRO 與相對前版的絕對及百分比變化。完整 Training 先交付 Script 與 Pilot 結果供使用者確認。
 
 ### Step 5 — Inference Pipeline Ablation
 
-**Step 5 Resume Validation 與兩個 INF7 Pilot 完成**。重驗既有五組 Score Definitions、Source CSV、十類 Checkpoint Lineage 和 294／1,197 Sample Coverage。Bagel AUPRO 97.50% → 98.03%，Potato 96.71% → 98.33%。兩組共 279 份 Raw Maps 通過 ID、Checkpoint 和 Map 完整性核對。INF1、INF2 和其餘八類 INF7 待執行。見 [統一彙整表](04_inference_ablation/inference_ablation_summary.csv)。
+**Step 5 Resume Validation 與兩個 INF7 Pilot 完成**。重驗既有五組 Score Definitions、Source CSV、十類 Checkpoint Lineage 和 294／1,197 Sample Coverage。Bagel AUPRO 97.50% → 98.03%，Potato 96.71% → 98.33%。兩組共 279 份 Raw Maps 通過 ID、Checkpoint 和 Map 完整性核對。INF1、INF2、INF7 的十類 Evaluation 均已完成。見 [統一彙整表](04_inference_ablation/inference_ablation_summary.csv)。
 
-**Step 5 固定 V6 的離線 Image-level 分析已完成**。Macro I-AUROC 為 INF0 92.66%、INF3 87.09%、INF4 90.45%、INF5 95.93%、INF6 95.63%。INF0 歷史 Pixel-level 為 P-AUROC 98.95%、AUPRO 95.67%；Pixel Calibration CPU Smoke 及兩個 INF7 Pilot 通過。INF1／INF2 必須逐組重建相同 V6 Weights 的 PatchCore Bank；腳本已備妥，INF1／INF2 尚未啟動。Metrics、Figures、Logs 和 Source Audit 見 [Step 5 Report](04_inference_ablation/REPORT.md)。研究停在 Step 5。
+**Step 5 固定 V6 的離線 Image-level 分析已完成**。Macro I-AUROC 為 INF0 92.66%、INF3 87.09%、INF4 90.45%、INF5 95.93%、INF6 95.63%。INF0 歷史 Pixel-level 為 P-AUROC 98.95%、AUPRO 95.67%；Pixel Calibration CPU Smoke 及兩個 INF7 Pilot 通過。INF1／INF2 必須逐組重建相同 V6 Weights 的 PatchCore Bank；兩組皆已完成重建及評估。Metrics、Figures、Logs 和 Source Audit 見 [Step 5 Report](04_inference_ablation/REPORT.md)。研究停在 Step 5。
 
 在 `04_inference_ablation/` 固定 Adapter Weights，稽核 Normalization、Coreset Count 和 SVM Fusion。以 INF0 Original Inference 為對照起點，逐項測 INF1 Independent RGB/XYZ Normalization、INF2 Independent Coreset Size、INF3 RGB Score Scaling、INF4 Equal-weight Fusion、INF5 Z-score、INF6 Median/MAD、INF7 Pixel-level Calibration。明記各組 Parent Baseline，需要時重建 PatchCore Memory Bank。分開輸出 Image/Pixel-level Metrics、Heatmaps 和 Failure Analysis。
+
+Step 4 Detection Evaluation 與 Step 5 剩餘組別的 WSL 指令見 [Step 4–5 待執行指令](RUN_PENDING_STEP4_5.md)。
 
 ### Step 6 — V6-Joint
 

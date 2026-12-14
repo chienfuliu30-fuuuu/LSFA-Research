@@ -50,11 +50,27 @@ bash 03_memory_ablation/train_all_mem.sh
 
 共同設定為 2,656 筆 Joint Training Dataset、相同 Seed／Sampler、BS2、Accumulation 16、AdamW、LR 3e-4、2 Actual Epochs／100 Scheduler Epochs、IFC warm-up 60、Local／Global Bank Capacity 60,000／100。輸出包括 Configuration、Checkpoint 與 SHA256、Performance CSV、SUCCESS Marker。真實 Dataset 的六組 Training 均已完成，Configuration、Source 和 Checkpoint SHA256 均已驗證。
 
-I-AUROC、P-AUROC、AUPRO 為 **Not Evaluated**。Training 完成後，各組評估應共用 R2-C 的 DINO／Point-MAE、PatchCore Multiple Bank、Coreset、SVM Fusion 和十類 Test Split，Evaluation Output 各自獨立。
+六組的 Detection Evaluation 已完成，各組共用 R2-C 的 DINO／Point-MAE、PatchCore Multiple Bank、Coreset、SVM Fusion 和十類 Test Split，Evaluation Output 各自獨立。
 
 
 ## 完整 Training 結果
 
 [Training Summary CSV](training_summary.csv) 彙整每組兩個 Epoch。時間取各組 Training CSV 的 Epoch 秒數加總，GPU 與 CPU 記憶體採兩個 Epoch 的最大值。六組各完成 2,656 次 iteration，其中 2,565 次啟用 IFC。
 
-MEM0 到 MEM5 的 Peak GPU Allocated 由 11.67 降至 1.78 GiB（約降 84.7%）。相鄰版本中，MEM3 到 MEM4 的 Chunked IFC 帶來最大峰值降幅（5.67 → 1.78 GiB）。MEM4 到 MEM5 的 GPU 峰值相同，CPU RSS 從 8.40 降到 6.81 GiB，兩個 Epoch 的程序寫入量增加約 63.41 GiB。Detection Metrics 待用六個 Checkpoint 進行同條件 Evaluation。
+MEM0 到 MEM5 的 Peak GPU Allocated 由 11.67 降至 1.78 GiB（約降 84.7%）。相鄰版本中，MEM3 到 MEM4 的 Chunked IFC 帶來最大峰值降幅（5.67 → 1.78 GiB）。MEM4 到 MEM5 的 GPU 峰值相同，CPU RSS 從 8.40 降到 6.81 GiB，兩個 Epoch 的程序寫入量增加約 63.41 GiB。Detection Metrics 見下表。
+
+
+## MEM0–MEM5 Detection Evaluation
+
+各組十類皆完成。已核對 60 筆完成標記、Metrics SHA256、Adapter Checkpoint 與 Macro 平均。數值沿用 Evaluation Log 的顯示精度。
+
+| 版本 | I-AUROC | P-AUROC | AUPRO |
+| --- | ---: | ---: | ---: |
+| MEM0 | 93.21% | 99.03% | 95.89% |
+| MEM1 | 92.70% | 99.05% | 95.98% |
+| MEM2 | 92.79% | 99.05% | 96.07% |
+| MEM3 | 92.89% | 99.08% | 95.95% |
+| MEM4 | 93.34% | 99.12% | 96.13% |
+| MEM5 | 93.37% | 99.05% | 95.93% |
+
+[逐類結果](evaluation/per_class.csv) · [Macro Summary](evaluation/summary.csv)

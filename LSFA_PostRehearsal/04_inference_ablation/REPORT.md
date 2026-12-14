@@ -26,13 +26,13 @@ INF5 比 INF0 高 3.27 pp，INF6 高 2.97 pp。Cable Gland 的 INF5／INF6 分�
 
 INF0 的歷史原始融合 Map 為 **P-AUROC 98.95%、AUPRO 95.67%**（十類 Metrics Log 顯示精度）。既有 JPG 為個別色階的渲染，Step 2 的兩組 Raw Maps 只有 Test Samples，而且未保存 Normal Validation Pixels。INF7 需要獨立取得 Normal Validation Raw RGB／XYZ Maps，建立逐類的 Pixel Z-score。腳本保留 Segmentation SVM 的有效模態係數，用同一批 Test Raw Maps 比較原融合與 Pixel Z-score 融合。輸出獨立 P-AUROC、AUPRO（FPR ≤ 0.3）和配對 Heatmap，並以已存 Image Scores 作重新建 Bank 的一致性檢查。
 
-CPU Smoke Test 已驗證正常像素統計、轉換、Pixel ROC-AUC 與 AUPRO 計算。INF7 已完成 Bagel 和 Potato Pilot，其餘八類為 TBD。Image-level 所有改善皆使用 Image-level 分數衡量。
+CPU Smoke Test 已驗證正常像素統計、轉換、Pixel ROC-AUC 與 AUPRO 計算。INF7 已完成 Bagel 和 Potato Pilot，其餘八類亦已完成。Image-level 所有改善皆使用 Image-level 分數衡量。
 
 [INF0 Pixel Metrics](pixel_historical_baseline.csv) · [Baseline Figure](pixel_historical_baseline.png) · [Smoke Log](pixel_smoke.log)
 
-## 尚需 V6 Inference 的組別
+## V6 Inference 執行紀錄
 
-INF1、INF2 與其餘八類 INF7 尚未執行真實 Inference。每個命令會重新建立指定類別的一組 Memory Bank、輸出該組 Metrics、Heatmap 與獨立 Log。從 LSFA_PostRehearsal 的 WSL Terminal 先做一個類別：
+INF1、INF2 與 INF7 的十類 Inference 均已完成。每個命令會重新建立指定類別的一組 Memory Bank、輸出該組 Metrics、Heatmap 與獨立 Log。從 LSFA_PostRehearsal 的 WSL Terminal 先做一個類別：
 
 ```bash
 bash 04_inference_ablation/run_inference_ablation.sh INF1 potato
@@ -49,15 +49,15 @@ bash 04_inference_ablation/run_inference_ablation.sh INF7 potato
 | 組別 | Parent | Macro I-AUROC | Δ vs Parent | Δ vs INF0 |
 | --- | --- | ---: | ---: | ---: |
 | INF0 | — | 92.66% | — | — |
-| INF1 | INF0 | TBD | TBD | TBD |
-| INF2 | INF0 | TBD | TBD | TBD |
+| INF1 | INF0 | 92.82% | +0.16 pp | +0.16 pp |
+| INF2 | INF0 | 94.73% | +2.08 pp | +2.08 pp |
 | INF3 | INF0 | 87.09% | −5.57 pp | −5.57 pp |
 | INF4 | INF3 | 90.45% | +3.36 pp | −2.21 pp |
 | INF5 | INF4 | 95.93% | +5.48 pp | +3.27 pp |
 | INF6 | INF4 | 95.63% | +5.18 pp | +2.97 pp |
 | INF7 | INF0-paired | — | — | — |
 
-INF7 是 Pixel-only 比較，十類 Macro P-AUROC／AUPRO 尚為 TBD。Runner 會在同一次 INF7 推論產出 paired INF0，逐 ID 比對 Normal Validation 和 Test Image Scores，保留原有離線 Image-level 成果。每類分別以 Normal Validation Pixels 的 Mean ± 3σ 為固定色階，每張 Test 都保存原 RGB、GT、RGB/XYZ/Fused/Calibrated Maps 的 NPZ，以及 Sample ID 和 Checkpoint SHA256。案例由異常樣本的 per-image Pixel AUC 差排序，取最大正值及最小負值作 Good／Failure Before/After Figures。沒有該方向的例子時，案例表保留實際結果。
+INF7 是 Pixel-only 比較，十類 Macro P-AUROC／AUPRO 見結尾。Runner 會在同一次 INF7 推論產出 paired INF0，逐 ID 比對 Normal Validation 和 Test Image Scores，保留原有離線 Image-level 成果。每類分別以 Normal Validation Pixels 的 Mean ± 3σ 為固定色階，每張 Test 都保存原 RGB、GT、RGB/XYZ/Fused/Calibrated Maps 的 NPZ，以及 Sample ID 和 Checkpoint SHA256。案例由異常樣本的 per-image Pixel AUC 差排序，取最大正值及最小負值作 Good／Failure Before/After Figures。沒有該方向的例子時，案例表保留實際結果。
 
 INF1 使用原 Coreset 和 Fusion Policy，只切換 Normalization。INF2 的 Parent 同為 INF0，保持原 Normalization 和 Fusion Policy，僅將 RGB Coreset Count 的分母改為原始 RGB Bank Rows。變更後均按原流程重建 Bank 並重新 fit Late Fusion。每類輸出實際 XYZ/RGB Rows、Peak GPU Allocated、Peak CPU RSS、Bank Fit 和 Evaluation 秒數。Evaluation 時間包含分數、圖檔及指標產出，INF7 另含 Raw Map 匯出。
 
@@ -96,6 +96,17 @@ conda run --no-capture-output -n LSFA_4090 python 04_inference_ablation/summariz
 | Bagel | 99.52% → 99.69% | 97.50% → 98.03% | 22 / 110 |
 | Potato | 99.39% → 99.91% | 96.71% → 98.33% | 33 / 114 |
 
-兩組均通過 Configuration、輸出 SHA256、Checkpoint、Sample ID 和原始 Image Scores 的核對。279 份 Raw NPZ 的 ID、SHA256 與 Map Shape 一致。兩個 Pilot 的配對增幅屬各類結果，十類 Macro 保留 TBD。
+兩組均通過 Configuration、輸出 SHA256、Checkpoint、Sample ID 和原始 Image Scores 的核對。279 份 Raw NPZ 的 ID、SHA256 與 Map Shape 一致。兩個 Pilot 的配對增幅屬各類結果，十類 Macro 見下表。
 
-公開資料包含 Pilot Metrics、案例索引、參數和效率表。含 Dataset RGB／GT 的案例圖與 Raw NPZ 保留於本機。
+
+## 十類完整 Evaluation
+
+| 組別 | Macro I-AUROC | Macro P-AUROC | Macro AUPRO |
+| --- | ---: | ---: | ---: |
+| INF1 | 92.82% | 99.12% | 96.58% |
+| INF2 | 94.73% | 99.33% | 97.02% |
+| INF7 | — | 99.24% | 96.85% |
+
+INF7 相對同次 Inference 的 paired INF0，P-AUROC 提升 0.29 pp、AUPRO 提升 1.17 pp。Image-level 分數沿用原結果。已驗證全部 30 組類別執行的 Configuration、Adapter Hash 與輸出完整性。
+
+公開資料包含 Metrics、案例索引、參數和效率表。含 Dataset RGB／GT 的案例圖與 Raw NPZ 保留在本機。
