@@ -1,0 +1,101 @@
+{
+  "step5_integrity": "PASS; 30 configurations, markers, checkpoint and output hashes verified without writes",
+  "cpu": {
+    "class_counts": {
+      "0": 244,
+      "1": 223,
+      "2": 286,
+      "3": 210,
+      "4": 288,
+      "5": 236,
+      "6": 361,
+      "7": 300,
+      "8": 298,
+      "9": 210
+    },
+    "class_rgb_xyz_metadata_alignment": true,
+    "dataset_count": 2656,
+    "disk_fifo_and_restore": true,
+    "lr_boundary_rates": [
+      3.6144578313253008e-06,
+      0.0003,
+      0.0003,
+      1.1070786549584451e-06
+    ],
+    "pilot_expected_iterations": 332,
+    "pilot_expected_updates": 166,
+    "status": "PASS"
+  },
+  "gpu_functional": {
+    "accumulation_windows": [
+      2,
+      1
+    ],
+    "checkpoint_save_load": true,
+    "microbatches": 3,
+    "optimizer_scaler_resume": true,
+    "optimizer_updates": 2,
+    "scope": "synthetic small tensors; actual V6 epoch engine",
+    "status": "PASS",
+    "update_learning_rates": [
+      0.00015,
+      0.0003
+    ]
+  },
+  "stress": [
+    {
+      "actual_valid_feature_count": 18813,
+      "adapter_parameter_count": 24006400,
+      "backward_seconds": 0.1613254340190906,
+      "batch_size": 8,
+      "class_isolation": true,
+      "clc_backward": true,
+      "cross_class_negative_fraction": 0.5000265914945939,
+      "forward_seconds": 1.0908032829756849,
+      "ifc_active_ratio": 1.0,
+      "ifc_backward": true,
+      "ifc_inclusive_loss": 15.018199920654297,
+      "ifc_warmup": 0,
+      "initialization_seconds": 1.8219787550042383,
+      "local_loss": 19.686336517333984,
+      "peak_cpu_rss_bytes": 2171027456,
+      "peak_gpu_allocated_bytes": 3688207360,
+      "peak_gpu_reserved_bytes": 4427087872,
+      "read_bytes": 16867392,
+      "samples_per_second": 6.236644668876145,
+      "seconds_per_iteration": 1.2827410289901309,
+      "status": "PASS",
+      "tokens_per_sample": 3136,
+      "write_bytes": 940118016
+    },
+    {
+      "actual_valid_feature_count": 37625,
+      "adapter_parameter_count": 24006400,
+      "backward_seconds": 0.3331401530012954,
+      "batch_size": 16,
+      "class_isolation": true,
+      "clc_backward": true,
+      "cross_class_negative_fraction": 0.5000133066968635,
+      "forward_seconds": 1.9773811089980882,
+      "ifc_active_ratio": 1.0,
+      "ifc_backward": true,
+      "ifc_inclusive_loss": 15.032712936401367,
+      "ifc_warmup": 0,
+      "initialization_seconds": 1.661944752006093,
+      "local_loss": 21.07233238220215,
+      "peak_cpu_rss_bytes": 2176913408,
+      "peak_gpu_allocated_bytes": 7048586752,
+      "peak_gpu_reserved_bytes": 8432648192,
+      "read_bytes": 9179200,
+      "samples_per_second": 6.796634087087677,
+      "seconds_per_iteration": 2.3541064290038776,
+      "status": "PASS",
+      "tokens_per_sample": 3136,
+      "write_bytes": 923275264
+    }
+  ],
+  "real_dataset_pilot": "TBD",
+  "full_training": "TBD",
+  "detection": "TBD",
+  "stress_profile": "Synthetic full token shape; two matched classes fully populated; other class banks initialized and empty."
+}

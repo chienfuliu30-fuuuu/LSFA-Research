@@ -80,7 +80,7 @@ R1 預期 SHA256 為 `42a193d18fcd64e76380c0e2ceb7eaaed80e9a93b404f15a171bd545fe
 
 **Step 5 Resume Validation 與兩個 INF7 Pilot 完成**。重驗既有五組 Score Definitions、Source CSV、十類 Checkpoint Lineage 和 294／1,197 Sample Coverage。Bagel AUPRO 97.50% → 98.03%，Potato 96.71% → 98.33%。兩組共 279 份 Raw Maps 通過 ID、Checkpoint 和 Map 完整性核對。INF1、INF2、INF7 的十類 Evaluation 均已完成。見 [統一彙整表](04_inference_ablation/inference_ablation_summary.csv)。
 
-**Step 5 固定 V6 的離線 Image-level 分析已完成**。Macro I-AUROC 為 INF0 92.66%、INF3 87.09%、INF4 90.45%、INF5 95.93%、INF6 95.63%。INF0 歷史 Pixel-level 為 P-AUROC 98.95%、AUPRO 95.67%；Pixel Calibration CPU Smoke 及兩個 INF7 Pilot 通過。INF1／INF2 必須逐組重建相同 V6 Weights 的 PatchCore Bank；兩組皆已完成重建及評估。Metrics、Figures、Logs 和 Source Audit 見 [Step 5 Report](04_inference_ablation/REPORT.md)。研究停在 Step 5。
+**Step 5 固定 V6 的離線 Image-level 分析已完成**。Macro I-AUROC 為 INF0 92.66%、INF3 87.09%、INF4 90.45%、INF5 95.93%、INF6 95.63%。INF0 歷史 Pixel-level 為 P-AUROC 98.95%、AUPRO 95.67%；Pixel Calibration CPU Smoke 及兩個 INF7 Pilot 通過。INF1／INF2 必須逐組重建相同 V6 Weights 的 PatchCore Bank；兩組皆已完成重建及評估。Metrics、Figures、Logs 和 Source Audit 見 [Step 5 Report](04_inference_ablation/REPORT.md)。Step 5 已完成。
 
 在 `04_inference_ablation/` 固定 Adapter Weights，稽核 Normalization、Coreset Count 和 SVM Fusion。以 INF0 Original Inference 為對照起點，逐項測 INF1 Independent RGB/XYZ Normalization、INF2 Independent Coreset Size、INF3 RGB Score Scaling、INF4 Equal-weight Fusion、INF5 Z-score、INF6 Median/MAD、INF7 Pixel-level Calibration。明記各組 Parent Baseline，需要時重建 PatchCore Memory Bank。分開輸出 Image/Pixel-level Metrics、Heatmaps 和 Failure Analysis。
 
@@ -88,9 +88,17 @@ Step 4 Detection Evaluation 與 Step 5 剩餘組別的 WSL 指令見 [Step 4–5
 
 ### Step 6 — V6-Joint
 
+**20 Epoch Full Training 已驗證完成**。3,320 Iterations、1,660 次 Optimizer Updates、53,120 image-visits，Epoch Time 合計 16,575.653 秒，Peak GPU Allocated／Reserved 7.6384／8.4883 GiB。Full Detection Evaluation 待執行。[完整 Training 摘要](05_v6_joint/full_training/verified_summary.json)
+
+**Step 6.1–6.4 完成**。V6-Joint 共享一個 24,006,400 參數 Adapter，十類 IFC 分開。CPU/GPU 功能驗證通過，合成 BS8／BS16 的滿 Bank Stress Test 均為 IFC 100% active，Peak Allocated 3.43／6.56 GiB。已建立 2 Epoch Pilot、十類 Evaluation Script 和正式比較 protocol。2 Epoch Pilot 與十類 Evaluation 已驗證。332 Iterations、166 Updates、5,312 visits，峰值 Allocated 7.6045 GiB。Original I/P/AUPRO 為 92.840205／98.909927／95.859821%，F2 I-AUROC 95.697924%。20 Epoch Full Training 已完成，Detection 待評估。見 [Step 6 Report](05_v6_joint/REPORT.md)。
+
 在 `05_v6_joint/` 比較 10 個 Class-specific Adapters 與 1 個 Shared Adapter。V6-Joint 採 BS16、Accumulation 2、LR 3e-4、Min LR 1e-6、SDPA、Chunked CLC/IFC、DiskQueue。先 Smoke Test 再跑 2 Epoch Pilot，核對 Class-specific Banks/Queues、CLC Negative Pairs、Data Exposure、Optimizer Updates 和 LR Schedule。正式比較前定義公平 Training Budget，再評估 20 Epochs。紀錄 Detection、Peak Memory、Training Time、Throughput、Adapter Parameters 和 Weights Storage。Unseen-class Generalization 需另設 Leave-one-class-out。
 
 ### Step 7 — Loss Function Ablation
+
+[Step 7 實驗計畫](06_loss_ablation/EXPERIMENT_PLAN.md) 保留 2 Epoch LOSS5 作為共同訓練預算的基準。
+
+**Step 7 Implementation 與 CPU／CUDA Validation 完成**。LOSS5 沿用 Step 6 已驗證 Checkpoint 和十類 Evaluation。其餘組別的完整實驗尚未啟動。已備妥 Resume Training／Evaluation，LOSS6 的空 Bank 跳過空 Optimizer Window。實測 Valid Feature 平均／最大 10,411.61／15,155，Class-restricted CLC 留作後續獨立 Ablation。見 [Step 7 Report](06_loss_ablation/EXPERIMENT_PLAN.md)。
 
 在 `06_loss_ablation/` 維持共同 Architecture 和 Training Settings，先做 Pilot。測 LOSS0 No Adapter、LOSS1 Local CLC、LOSS2 加 Global CLC、LOSS3 加 Local IFC、LOSS4 加 Global IFC、LOSS5 加 Rotation Loss、LOSS6 IFC-only。核對 Source Code 的 Weights、Distance 和 Reduction。既有概念式為 Local CLC + 0.1 Global CLC + 0.9(Local IFC + 0.4 Global IFC) + 0.05 Rotation Loss。除 Detection Metrics，也記錄 Positive/Negative Pair Cosine、Nearest Neighbor Distance、Feature Variance、Loss Curves、IFC Active Ratio。
 

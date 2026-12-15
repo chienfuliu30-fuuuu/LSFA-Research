@@ -60,3 +60,120 @@ STEP4-FULL-EVAL-MEM5,STEP4-FULL-EVAL-MEM4,Verified ten-class evaluation,,,,aa0a4
 STEP5-FULL-EVAL-INF1,INF0,Verified ten-class evaluation,,,,587e50061f1c4fc435466ea1aaa9248bf2d0f3aeceb40e672279433997aa2d2b,,bagel=304e3c311aa6b1a6d0f5080b0c97d9f08a84a1e71c0bbb559b9adb07800d4453;cable_gland=c7eadb66b5f5aec065b9a2383965a7992e350940a6a2647a6bac1a1649db57e3;carrot=3218efb035008a6fcbc936ad8795821373a359f67df7343558e3ee93f8b26033;cookie=795fd05ddc0a7631c0737d1cc28ae529b403833118537d50f85fc443235deba3;dowel=8d06ac61f66f3656341f044475103349228264c46d07e2b7dc7f6ff0b9c5fbce;foam=2d962575fdcbe22bcde9de3ececaf955759a0071f0a6f27a14b521c1ecf358f7;peach=343e3282e3e700400cff864ad2091bb30d326b04ff87d7dd48a901938d1bda70;potato=4f881d0fe6369cdf50bb493d2f0693589d77ea86b1a1c674c253e25fc04b0fd5;rope=7ac5723b56f2a96004bcc704a5b1851d19483bc0b557bdc683e57452fdb1c1a0;tire=fce1bf0eeb964288ce73efd85b43fc58099498976d7811a4396fc77ebb0b3ff5,,,SUCCESS,"{""macro_aupro_pct"": ""96.57593933321374"", ""macro_i_auroc_pct"": ""92.82138922073412"", ""macro_p_auroc_pct"": ""99.11734670262295""}",04_inference_ablation/inference/INF1
 STEP5-FULL-EVAL-INF2,INF0,Verified ten-class evaluation,,,,4e4b25f93df74ecc7efa6d82dbf331c7e9d89c29aca0ea41ef26fa2bbe784f1c,,bagel=304e3c311aa6b1a6d0f5080b0c97d9f08a84a1e71c0bbb559b9adb07800d4453;cable_gland=c7eadb66b5f5aec065b9a2383965a7992e350940a6a2647a6bac1a1649db57e3;carrot=3218efb035008a6fcbc936ad8795821373a359f67df7343558e3ee93f8b26033;cookie=795fd05ddc0a7631c0737d1cc28ae529b403833118537d50f85fc443235deba3;dowel=8d06ac61f66f3656341f044475103349228264c46d07e2b7dc7f6ff0b9c5fbce;foam=2d962575fdcbe22bcde9de3ececaf955759a0071f0a6f27a14b521c1ecf358f7;peach=343e3282e3e700400cff864ad2091bb30d326b04ff87d7dd48a901938d1bda70;potato=4f881d0fe6369cdf50bb493d2f0693589d77ea86b1a1c674c253e25fc04b0fd5;rope=7ac5723b56f2a96004bcc704a5b1851d19483bc0b557bdc683e57452fdb1c1a0;tire=fce1bf0eeb964288ce73efd85b43fc58099498976d7811a4396fc77ebb0b3ff5,,,SUCCESS,"{""macro_aupro_pct"": ""97.02420893160668"", ""macro_i_auroc_pct"": ""94.73467031968195"", ""macro_p_auroc_pct"": ""99.33162262579383""}",04_inference_ablation/inference/INF2
 STEP5-FULL-EVAL-INF7,INF0-paired,Verified ten-class evaluation,,,,b2f106fdd802cbf3351dc5b6add12ea2870e55ae730c4f12a1a98e8d8be3cd58,,bagel=304e3c311aa6b1a6d0f5080b0c97d9f08a84a1e71c0bbb559b9adb07800d4453;cable_gland=c7eadb66b5f5aec065b9a2383965a7992e350940a6a2647a6bac1a1649db57e3;carrot=3218efb035008a6fcbc936ad8795821373a359f67df7343558e3ee93f8b26033;cookie=795fd05ddc0a7631c0737d1cc28ae529b403833118537d50f85fc443235deba3;dowel=8d06ac61f66f3656341f044475103349228264c46d07e2b7dc7f6ff0b9c5fbce;foam=2d962575fdcbe22bcde9de3ececaf955759a0071f0a6f27a14b521c1ecf358f7;peach=343e3282e3e700400cff864ad2091bb30d326b04ff87d7dd48a901938d1bda70;potato=4f881d0fe6369cdf50bb493d2f0693589d77ea86b1a1c674c253e25fc04b0fd5;rope=7ac5723b56f2a96004bcc704a5b1851d19483bc0b557bdc683e57452fdb1c1a0;tire=fce1bf0eeb964288ce73efd85b43fc58099498976d7811a4396fc77ebb0b3ff5,,,SUCCESS,"{""macro_aupro_pct"": ""96.84896490600946"", ""macro_i_auroc_pct"": ""TBD"", ""macro_p_auroc_pct"": ""99.24385917119753""}",04_inference_ablation/inference/INF7
+V6-JOINT-CPU,STEP5-FULL-EVAL-INF7,V6 shared Adapter validation,bash 05_v6_joint/launch.sh joint.py cpu --output 05_v6_joint/cpu_validation.json,LSFA HEAD a8dd6d73e01819f2a703f77d867776d1b7c035b2; existing working-tree edits,"{
+  ""adapters"": 1,
+  ""dataset"": ""MVTec 3D-AD"",
+  ""strategy"": ""joint"",
+  ""batch_size"": 16,
+  ""accum_iter"": 2,
+  ""lr"": 0.0003,
+  ""min_lr"": 0.000001,
+  ""warmup_epochs"": 1,
+  ""lr_schedule_mode"": ""update"",
+  ""pilot_epochs"": 2,
+  ""full_epochs"": 20,
+  ""sdpa"": true,
+  ""clc_tile"": 2048,
+  ""ifc_chunk"": 4096,
+  ""ifc_warmup"": 0,
+  ""local_capacity"": 60000,
+  ""global_capacity"": 100,
+  ""amp"": true,
+  ""seed"": 0
+}
+",ce4e5823d8e1dff368a001f77d78af32cd7129219a645bb7c34493e91dc3de92,0,,,,SUCCESS,"{""artifact_sha256"": ""e8b13affb235ca20e44662432d502fd77346b3da2520a3a9ab94b10a496d8518""}",05_v6_joint/cpu_validation.json
+V6-JOINT-FUNCTIONAL,V6-JOINT-CPU,V6 shared Adapter validation,bash 05_v6_joint/launch.sh joint.py functional --output 05_v6_joint/functional_validation.json,LSFA HEAD a8dd6d73e01819f2a703f77d867776d1b7c035b2; existing working-tree edits,"{
+  ""adapters"": 1,
+  ""dataset"": ""MVTec 3D-AD"",
+  ""strategy"": ""joint"",
+  ""batch_size"": 16,
+  ""accum_iter"": 2,
+  ""lr"": 0.0003,
+  ""min_lr"": 0.000001,
+  ""warmup_epochs"": 1,
+  ""lr_schedule_mode"": ""update"",
+  ""pilot_epochs"": 2,
+  ""full_epochs"": 20,
+  ""sdpa"": true,
+  ""clc_tile"": 2048,
+  ""ifc_chunk"": 4096,
+  ""ifc_warmup"": 0,
+  ""local_capacity"": 60000,
+  ""global_capacity"": 100,
+  ""amp"": true,
+  ""seed"": 0
+}
+",ce4e5823d8e1dff368a001f77d78af32cd7129219a645bb7c34493e91dc3de92,0,,,,SUCCESS,"{""artifact_sha256"": ""29b6e604569f5a1a8ca6692d7879a910fbe1412896397d24cdf42a23517bf49f""}",05_v6_joint/functional_validation.json
+V6-JOINT-BS8,V6-JOINT-FUNCTIONAL,V6 shared Adapter validation,bash 05_v6_joint/launch.sh joint.py stress --batch-size 8 --output 05_v6_joint/stress/verified/bs8.json,LSFA HEAD a8dd6d73e01819f2a703f77d867776d1b7c035b2; existing working-tree edits,"{
+  ""adapters"": 1,
+  ""dataset"": ""MVTec 3D-AD"",
+  ""strategy"": ""joint"",
+  ""batch_size"": 16,
+  ""accum_iter"": 2,
+  ""lr"": 0.0003,
+  ""min_lr"": 0.000001,
+  ""warmup_epochs"": 1,
+  ""lr_schedule_mode"": ""update"",
+  ""pilot_epochs"": 2,
+  ""full_epochs"": 20,
+  ""sdpa"": true,
+  ""clc_tile"": 2048,
+  ""ifc_chunk"": 4096,
+  ""ifc_warmup"": 0,
+  ""local_capacity"": 60000,
+  ""global_capacity"": 100,
+  ""amp"": true,
+  ""seed"": 0
+}
+",ce4e5823d8e1dff368a001f77d78af32cd7129219a645bb7c34493e91dc3de92,0,,,,SUCCESS,"{""artifact_sha256"": ""22932fc9bc91ec84e02aea418edab073c20617747e68124f6d9e83bbedf33890""}",05_v6_joint/stress/verified/bs8.json
+V6-JOINT-BS16,V6-JOINT-FUNCTIONAL,V6 shared Adapter validation,bash 05_v6_joint/launch.sh joint.py stress --batch-size 16 --output 05_v6_joint/stress/verified/bs16.json,LSFA HEAD a8dd6d73e01819f2a703f77d867776d1b7c035b2; existing working-tree edits,"{
+  ""adapters"": 1,
+  ""dataset"": ""MVTec 3D-AD"",
+  ""strategy"": ""joint"",
+  ""batch_size"": 16,
+  ""accum_iter"": 2,
+  ""lr"": 0.0003,
+  ""min_lr"": 0.000001,
+  ""warmup_epochs"": 1,
+  ""lr_schedule_mode"": ""update"",
+  ""pilot_epochs"": 2,
+  ""full_epochs"": 20,
+  ""sdpa"": true,
+  ""clc_tile"": 2048,
+  ""ifc_chunk"": 4096,
+  ""ifc_warmup"": 0,
+  ""local_capacity"": 60000,
+  ""global_capacity"": 100,
+  ""amp"": true,
+  ""seed"": 0
+}
+",ce4e5823d8e1dff368a001f77d78af32cd7129219a645bb7c34493e91dc3de92,0,,,,SUCCESS,"{""artifact_sha256"": ""433fe8a679c0dd9f64e2da9d86cbb510a2083a71f0eb8ae8bad30f63d6a83eb4""}",05_v6_joint/stress/verified/bs16.json
+V6-JOINT-PILOT,V6-JOINT-BS16,V6 shared Adapter validation,bash 05_v6_joint/train_pilot.sh,LSFA HEAD a8dd6d73e01819f2a703f77d867776d1b7c035b2; existing working-tree edits,"{
+  ""adapters"": 1,
+  ""dataset"": ""MVTec 3D-AD"",
+  ""strategy"": ""joint"",
+  ""batch_size"": 16,
+  ""accum_iter"": 2,
+  ""lr"": 0.0003,
+  ""min_lr"": 0.000001,
+  ""warmup_epochs"": 1,
+  ""lr_schedule_mode"": ""update"",
+  ""pilot_epochs"": 2,
+  ""full_epochs"": 20,
+  ""sdpa"": true,
+  ""clc_tile"": 2048,
+  ""ifc_chunk"": 4096,
+  ""ifc_warmup"": 0,
+  ""local_capacity"": 60000,
+  ""global_capacity"": 100,
+  ""amp"": true,
+  ""seed"": 0
+}
+",ce4e5823d8e1dff368a001f77d78af32cd7129219a645bb7c34493e91dc3de92,0,,,,TBD,{},05_v6_joint/pilot
+V6-JOINT-PILOT-VERIFIED,V6-JOINT-PILOT,V6-Joint loss protocol,python 06_loss_ablation/audit_step6.py,,,e62422d3a35596cc365b66dcb8f80a6ed2cb56ada118da78d31f55a04257d3c0,0,f3b7d8a4a4c9a9645e9e77641ccd92665d4ea69687b5560a93a86f171b288a4a,,,SUCCESS,,05_v6_joint/pilot
+V6-JOINT-EVAL-VERIFIED,V6-JOINT-PILOT-VERIFIED,V6-Joint loss protocol,python 06_loss_ablation/audit_step6.py,,,e62422d3a35596cc365b66dcb8f80a6ed2cb56ada118da78d31f55a04257d3c0,0,f3b7d8a4a4c9a9645e9e77641ccd92665d4ea69687b5560a93a86f171b288a4a,,,SUCCESS,"{""original_i_auroc_pct"": ""92.84020534597136"", ""original_p_auroc_pct"": ""98.90992712699527"", ""original_aupro_pct"": ""95.85982108179796"", ""f2_i_auroc_pct"": ""95.69792405845784"", ""f2_delta_pp"": ""2.8577187124864865""}",05_v6_joint/evaluation
+STEP7-LOSS5-REUSE,V6-JOINT-EVAL-VERIFIED,V6-Joint loss protocol,python 06_loss_ablation/summarize_loss.py,,,0eb03c125ee7cd6f2414443187223219dbda1d0276ce06cdf99fb158442bba3c,0,f3b7d8a4a4c9a9645e9e77641ccd92665d4ea69687b5560a93a86f171b288a4a,,,SUCCESS,"{""original_i_auroc_pct"": ""92.84020534597136"", ""original_p_auroc_pct"": ""98.90992712699527"", ""original_aupro_pct"": ""95.85982108179796"", ""f2_i_auroc_pct"": ""95.69792405845784"", ""f2_delta_pp"": ""2.8577187124864865""}",06_loss_ablation/loss_summary.csv
+STEP7-VALIDATION,STEP7-LOSS5-REUSE,V6-Joint loss protocol,bash 05_v6_joint/launch.sh ../06_loss_ablation/validate_loss.py gpu,,,0eb03c125ee7cd6f2414443187223219dbda1d0276ce06cdf99fb158442bba3c,0,,,,SUCCESS,,06_loss_ablation/validation_summary.json
+STEP7-TRAIN,STEP7-VALIDATION,V6-Joint loss protocol,bash 06_loss_ablation/train_all_loss.sh,,,0eb03c125ee7cd6f2414443187223219dbda1d0276ce06cdf99fb158442bba3c,0,,,,TBD,,06_loss_ablation/training
+STEP7-EVAL,STEP7-TRAIN,V6-Joint loss protocol,bash 06_loss_ablation/evaluate_all_loss.sh,,,0eb03c125ee7cd6f2414443187223219dbda1d0276ce06cdf99fb158442bba3c,0,,,,TBD,,06_loss_ablation/evaluation
+V6-JOINT-FULL20,V6-JOINT-PILOT-VERIFIED,20 epoch full training and matching LR horizon,bash 05_v6_joint/train_full.sh,,"{""entry_sha256"": ""8c40b76d9f073f48dc4798c7df10948ac360cd09a879d28703b3e37e211cfd94"", ""epochs"": 20, ""planned_updates"": 1660, ""seed"": 0, ""training_profile"": ""full-20""}",7c5c8e3cdb470bc51d9f2cb076e5b3d73048f48bd3e82026059e160c5436e4ab,0,20933efe9d4a7d1174995cbdcada20e0d6a887580f834a044c319aa248eb1620,,,SUCCESS,"{""actual_epochs"": 20, ""checkpoint_sha256"": ""20933efe9d4a7d1174995cbdcada20e0d6a887580f834a044c319aa248eb1620"", ""configuration_sha256"": ""7c5c8e3cdb470bc51d9f2cb076e5b3d73048f48bd3e82026059e160c5436e4ab"", ""detection_evaluation"": ""TBD"", ""exposure"": 53120, ""final_epoch_loss"": 25.97773730036724, ""global_cross_class_negative_mean"": 0.8971228083765849, ""ifc_sample_active_ratio"": 0.9961219879518072, ""iterations"": 3320, ""last_learning_rate"": 1.0003e-06, ""local_cross_class_negative_mean"": 0.8078945865387531, ""max_valid_features"": 16089, ""mean_valid_features"": 10411.614457831325, ""optimizer_updates"": 1660, ""peak_cpu_rss"": ""TBD"", ""peak_gpu_allocated_gib"": 7.638413906097412, ""peak_gpu_reserved_gib"": 8.48828125, ""samples_per_second"": 3.204700285037141, ""wall_seconds"": 16575.65303314608}",05_v6_joint/full_training

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "LSFA_PostRehearsal/05_v6_joint/joint.py", line 216, in stress
+    assert observed==[(int(c),m) for c in labels for m in range(4)]
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "LSFA_PostRehearsal/05_v6_joint/joint.py", line 403, in <module>
+    main()
+  File "LSFA_PostRehearsal/05_v6_joint/joint.py", line 395, in main
+    stress(a.batch_size,out)
+  File "LSFA_PostRehearsal/05_v6_joint/joint.py", line 237, in stress
+    result["error"]=str(exc).splitlines()[0]
+IndexError: list index out of range

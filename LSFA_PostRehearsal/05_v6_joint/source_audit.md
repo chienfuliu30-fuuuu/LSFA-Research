@@ -1,0 +1,9 @@
+# Step 6.1 Source Audit
+
+- [V6 Training Entry](../../LSFA/Adaptation/fusion_pretrain_v6.py) 使用含兩個模態分支的同一種 FeatureFusionBlock。Per-class Launcher 以單類 Subset 訓練十個獨立 Adapter。Joint Pilot 直接呼叫相同 V6 FeatureFusionBlock、DINO Rotation Backbone、相同 Loss 和預設 Chunked CLC Tile 2048。
+- V6 Local CLC 使用有效 XYZ index，雙向 Loss，批次的全部有效配對共同進入 logits。Rotation 的 1/6 子集是在有效 indices 中取樣。Global CLC 使用 eligible IFC samples 的 modality means。Step 4 使用 R2-C 的原始 Rotation 取樣位置、雙次 Dense Local CLC 和 Dense Global IFC，因此這些邏輯保留 V6 來源。
+- [R1 Joint Training](../../LSFA_REPRO_R1/Adaptation/fusion_pretrain_r1_ifc.py) 提供共享 Adapter 的歷史對照。原 R1 的梯度清除行為與修正後不同。[R2-C Engine](../../LSFA_REPRO_R1/Adaptation/engine_fusion_pretrain_r2c.py) 校正 Rotation Layout 和 Tail Accumulation。[V6 Engine](../../LSFA/Adaptation/engine_fusion_pretrain_v5.py) 已使用相同 768×56×56 至 3136×768 的 Layout、Window Boundary 清除梯度和正確 Tail Divisor，並支援按 Optimizer Update 的 [LR Scheduler](../../LSFA/Adaptation/utils/lr_sched_v5.py)。
+- [Step 4](../03_memory_ablation/REPORT.md) 驗證 SDPA、Chunked CLC／IFC、DiskQueue 與同類 FIFO 對照。重用這些元件的 V6 實作，包括 [SDPA](../../LSFA/Adaptation/models/models_v5.py)、[Chunked CLC](../../LSFA/Adaptation/chunked_clc.py)、[Chunked IFC](../../LSFA/Adaptation/ifc_distance_v5.py) 與 [DiskQueue](../../LSFA/Adaptation/disk_queue.py)。Step 4 另有 List／Disk 一致的邏輯 Chunk 邊界及 FP32 List 語意；Joint 保留 V6 的 Physical Ring Spans 和原 V6 邊界。
+- Joint Dataset 使用 V6 的十類 Cached Feature Loader 與單一 DistributedSampler（1 Replica、每 Epoch shuffle、seed 0、drop_last=True）。每一步 IFC 依 Class ID 查該類四個 Banks，所有查詢結束後才 enqueue。每類 Local 60,000／Global 100，RGB Local 保存全部 RGB Patch，XYZ Local 保存 valid XYZ Patch；有效 RGB/XYZ 的 Mean 進入 Global Banks。
+- IFC Warm-up 0 開放查詢檢查，仍需 RGB Bank 達 59,900 rows 和其他 Banks 非空。PatchCore Evaluation 逐類新建 M3DM，十類共用同一 Adapter Checkpoint，各自建立 PatchCore Banks。
+- Joint Local CLC 允許跨類負例，且 Global CLC 可能含跨類負例。每步以 class histogram 記錄有序負對中跨類比例 (N² − Σ n_class²) / (N×(N−1))；負對為零時留空。後續可用 Class-restricted CLC 做獨立 Ablation。
