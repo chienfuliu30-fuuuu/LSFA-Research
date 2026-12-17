@@ -1,0 +1,104 @@
+{
+  "configuration": {
+    "accum_iter": 2,
+    "adapters": 1,
+    "amp": true,
+    "batch_size": 16,
+    "clc_tile": 2048,
+    "dataset": "MVTec 3D-AD",
+    "full_epochs": 20,
+    "global_capacity": 100,
+    "ifc_chunk": 4096,
+    "ifc_warmup": 0,
+    "local_capacity": 60000,
+    "lr": 0.0003,
+    "lr_schedule_mode": "update",
+    "min_lr": 1e-06,
+    "pilot_epochs": 2,
+    "sdpa": true,
+    "seed": 0,
+    "source_sha256": {
+      "LSFA/Adaptation/chunked_clc.py": "59f71bcbffe0651b4e2888191024225cc63c5706ed76501ac45085d97958e89e",
+      "LSFA/Adaptation/data/mvtec3d.py": "e0f27220dff58a997c9bffc51c28db71ec9fb3919b96f665c2fcc8072df64b87",
+      "LSFA/Adaptation/disk_queue.py": "baf7be124ccda5d97151e3b7f6609cd2f748f8927f80c5657a7d4a7c9a62fca5",
+      "LSFA/Adaptation/engine_fusion_pretrain_v5.py": "b0e1b4434f13a7dc536640eaa2d85046298c157c735daf3171508848338541e3",
+      "LSFA/Adaptation/fusion_pretrain_v6.py": "226b92fb8692daf71a8e5a99c842f3027f5bdee6cf5cfa46f07613c80f0d2ed8",
+      "LSFA/Adaptation/ifc_distance_v5.py": "be2b2ef8619e0ad34fee6fe5cd75e169771b3f2e5c4fb771e8a3b4573f649d83",
+      "LSFA/Adaptation/models/models_v5.py": "60c07a14ae44882a7e92086ba520c9d3c4e8400b175ea4487adb8cd97ba9e63e",
+      "LSFA/Adaptation/utils/lr_sched_v5.py": "1808579ac421ad3c46e8efcac4437790991752c484a263038619da76d8c98a0b",
+      "LSFA/Adaptation/utils/misc.py": "8c11159642ef0e08c36ed86f763b62da38f53a04441481504db9396eb04d01c1",
+      "LSFA_PostRehearsal/05_v6_joint/configuration.json": "ce4e5823d8e1dff368a001f77d78af32cd7129219a645bb7c34493e91dc3de92",
+      "LSFA_PostRehearsal/05_v6_joint/joint.py": "e8bfefdcf8a1e28ee6e16976643182e3d506a458a0cf24605e89e6788e3875aa"
+    },
+    "strategy": "joint",
+    "warmup_epochs": 1
+  },
+  "training": {
+    "adapter_count": 1,
+    "adapter_parameters": 24006400,
+    "checkpoint_sha256": "f3b7d8a4a4c9a9645e9e77641ccd92665d4ea69687b5560a93a86f171b288a4a",
+    "epochs": [
+      {
+        "epoch": 1,
+        "exposure": 2656,
+        "iterations": 166,
+        "loss": 28.783046653471796,
+        "lr": 0.00015180722891566266,
+        "optimizer_updates": 83,
+        "peak_gpu_allocated_bytes": 8157443584,
+        "peak_gpu_reserved_bytes": 9110028288,
+        "per_class_exposure": {
+          "0": 244,
+          "1": 223,
+          "2": 286,
+          "3": 210,
+          "4": 288,
+          "5": 236,
+          "6": 361,
+          "7": 300,
+          "8": 298,
+          "9": 210
+        },
+        "wall_seconds": 716.0733688109904
+      },
+      {
+        "epoch": 2,
+        "exposure": 2656,
+        "iterations": 166,
+        "loss": 28.00840616800699,
+        "lr": 0.00015230120481927732,
+        "optimizer_updates": 83,
+        "peak_gpu_allocated_bytes": 8165275648,
+        "peak_gpu_reserved_bytes": 9110028288,
+        "per_class_exposure": {
+          "0": 244,
+          "1": 223,
+          "2": 286,
+          "3": 210,
+          "4": 288,
+          "5": 236,
+          "6": 361,
+          "7": 300,
+          "8": 298,
+          "9": 210
+        },
+        "wall_seconds": 780.6725525719812
+      }
+    ],
+    "storage_bytes": 96052086
+  },
+  "evaluation": {
+    "original_i_auroc_pct": "92.84020534597136",
+    "original_p_auroc_pct": "98.90992712699527",
+    "original_aupro_pct": "95.85982108179796",
+    "f2_i_auroc_pct": "95.69792405845784",
+    "f2_delta_pp": "2.8577187124864865"
+  },
+  "marker": {
+    "adapter_sha256": "f3b7d8a4a4c9a9645e9e77641ccd92665d4ea69687b5560a93a86f171b288a4a",
+    "configuration_sha256": "e62422d3a35596cc365b66dcb8f80a6ed2cb56ada118da78d31f55a04257d3c0"
+  },
+  "lr_schedule_horizon_updates": 166,
+  "optimizer": "AdamW; betas=(0.9,0.95), weight_decay=0.01",
+  "amp": "V6 NativeScaler backed by CUDA GradScaler"
+}

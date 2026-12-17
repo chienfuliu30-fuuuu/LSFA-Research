@@ -45,13 +45,14 @@ implementation analysis, and performance improvement of LSFA (ECCV 2024).
 
 ### Post-Rehearsal Research
 
-- [Research progress through Step 6](LSFA_PostRehearsal/PROGRESS.md)
+- [Research progress through Step 7](LSFA_PostRehearsal/PROGRESS.md)
 - [Step 2 qualitative analysis](LSFA_PostRehearsal/01_qualitative/REPORT.md)
 - [Step 3 CUDA Chunked CLC benchmark](LSFA_PostRehearsal/02_clc_benchmark/REPORT.md)
 - [Step 4 controlled training results](LSFA_PostRehearsal/03_memory_ablation/REPORT.md)
 - [Step 5 fixed-adapter ablation and INF7 pilots](LSFA_PostRehearsal/04_inference_ablation/REPORT.md)
 - [Step 6 V6-Joint pilot and full training](LSFA_PostRehearsal/05_v6_joint/REPORT.md)
-- [Step 7 loss ablation plan](LSFA_PostRehearsal/06_loss_ablation/EXPERIMENT_PLAN.md)
+- [Step 7 loss ablation plan and protocol](LSFA_PostRehearsal/06_loss_ablation/EXPERIMENT_PLAN.md)
+- [Step 7 loss ablation results](LSFA_PostRehearsal/06_loss_ablation/REPORT.md)
 - [Experiment manifest](LSFA_PostRehearsal/experiment_manifest.csv)
 
 

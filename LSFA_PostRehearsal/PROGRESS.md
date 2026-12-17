@@ -1,6 +1,6 @@
 # LSFA Post-Rehearsal 實驗進度
 
-更新日期：2026-12-15（Asia/Taipei）
+更新日期：2026-12-17（Asia/Taipei）
 
 ## 目前狀態
 
@@ -98,7 +98,7 @@ Step 4 Detection Evaluation 與 Step 5 剩餘組別的 WSL 指令見 [Step 4–5
 
 [Step 7 實驗計畫](06_loss_ablation/EXPERIMENT_PLAN.md) 保留 2 Epoch LOSS5 作為共同訓練預算的基準。
 
-**Step 7 Implementation 與 CPU／CUDA Validation 完成**。LOSS5 沿用 Step 6 已驗證 Checkpoint 和十類 Evaluation。其餘組別的完整實驗尚未啟動。已備妥 Resume Training／Evaluation，LOSS6 的空 Bank 跳過空 Optimizer Window。實測 Valid Feature 平均／最大 10,411.61／15,155，Class-restricted CLC 留作後續獨立 Ablation。見 [Step 7 Report](06_loss_ablation/EXPERIMENT_PLAN.md)。
+**Step 7 Implementation 與 CPU／CUDA Validation 完成**。LOSS5 沿用 Step 6 已驗證 Checkpoint 和十類 Evaluation。LOSS1–4／6 的 Training 與 LOSS0–6 的十類 Evaluation 已完成並核對。LOSS3 Original／F2 I-AUROC 為 93.48%／95.98%，LOSS1 P-AUROC／AUPRO 為 99.35%／96.88%。已備妥 Resume Training／Evaluation，LOSS6 的空 Bank 跳過空 Optimizer Window。實測 Valid Feature 平均／最大 10,411.61／15,155，Class-restricted CLC 留作後續獨立 Ablation。見 [Step 7 Report](06_loss_ablation/REPORT.md)。
 
 在 `06_loss_ablation/` 維持共同 Architecture 和 Training Settings，先做 Pilot。測 LOSS0 No Adapter、LOSS1 Local CLC、LOSS2 加 Global CLC、LOSS3 加 Local IFC、LOSS4 加 Global IFC、LOSS5 加 Rotation Loss、LOSS6 IFC-only。核對 Source Code 的 Weights、Distance 和 Reduction。既有概念式為 Local CLC + 0.1 Global CLC + 0.9(Local IFC + 0.4 Global IFC) + 0.05 Rotation Loss。除 Detection Metrics，也記錄 Positive/Negative Pair Cosine、Nearest Neighbor Distance、Feature Variance、Loss Curves、IFC Active Ratio。
 

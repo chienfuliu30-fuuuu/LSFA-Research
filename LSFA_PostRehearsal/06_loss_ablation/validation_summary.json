@@ -1,0 +1,58 @@
+{
+  "step6_configuration_sha256": "e62422d3a35596cc365b66dcb8f80a6ed2cb56ada118da78d31f55a04257d3c0",
+  "step6_checkpoint_sha256": "f3b7d8a4a4c9a9645e9e77641ccd92665d4ea69687b5560a93a86f171b288a4a",
+  "step6_eval_verified_classes": 10,
+  "cpu": {
+    "status": "PASS",
+    "queue_insertion_all_flags": true,
+    "disabled_ifc_no_gradient_calls": true,
+    "disabled_clc_heads_no_gradient": true,
+    "ifc_only_empty_bank_no_graph": true
+  },
+  "gpu": {
+    "status": "PASS",
+    "variants": {
+      "LOSS1": {
+        "loss": 15.480707168579102,
+        "gradient_tensors": 26,
+        "ifc_active_samples": 0,
+        "original_forward": false
+      },
+      "LOSS2": {
+        "loss": 15.618549346923828,
+        "gradient_tensors": 26,
+        "ifc_active_samples": 0,
+        "original_forward": false
+      },
+      "LOSS3": {
+        "loss": 27.586153030395508,
+        "gradient_tensors": 26,
+        "ifc_active_samples": 2,
+        "original_forward": false
+      },
+      "LOSS4": {
+        "loss": 31.08492660522461,
+        "gradient_tensors": 26,
+        "ifc_active_samples": 2,
+        "original_forward": false
+      },
+      "LOSS5": {
+        "loss": 31.618356704711914,
+        "gradient_tensors": 26,
+        "ifc_active_samples": 2,
+        "original_forward": true
+      },
+      "LOSS6": {
+        "loss": 0.002256924519315362,
+        "gradient_tensors": 22,
+        "ifc_active_samples": 2,
+        "original_forward": false
+      }
+    },
+    "amp_empty_and_mixed_windows_verified": true,
+    "scope": "one synthetic mixed-class backward per variant with active-eligible queues"
+  },
+  "loss0": "inference only; production disable_adapter path prepared; real run TBD",
+  "loss5": "exact original forward; archived evaluation reused",
+  "real_training_and_evaluation": "TBD (except LOSS5)"
+}

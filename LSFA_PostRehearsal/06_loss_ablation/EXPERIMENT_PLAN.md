@@ -31,4 +31,4 @@ bash 06_loss_ablation/train_all_loss.sh
 bash 06_loss_ablation/evaluate_all_loss.sh
 ```
 
-結果表在 `06_loss_ablation/loss_summary.csv` 與 `evaluation_per_class.csv`。各組現況見 [PROGRESS.md](../PROGRESS.md)。
+結果表在 `06_loss_ablation/loss_summary.csv` 與 `evaluation_per_class.csv`。各組現況見 [Step 7 報告](REPORT.md)。
