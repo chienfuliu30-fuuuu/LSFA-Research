@@ -1,0 +1,13 @@
+suite,method,batch_size,n_valid,n_theoretical_max,n_source,tile,precision,statistic,source_iteration,status,forward_ms,backward_ms,total_ms,peak_allocated_bytes,peak_reserved_bytes
+observed_count_replay,dense,16,5885,50176,joint full training actual count; synthetic vectors,0,FP32,min,1271,OK,2.925055980682373,4.164127826690674,7.089184045791626,621517312,775946240
+observed_count_replay,chunked,16,5885,50176,joint full training actual count; synthetic vectors,2048,FP32,min,1271,OK,3.8476799726486206,4.076032042503357,7.9237120151519775,190560768,247463936
+observed_count_replay,dense,16,5885,50176,joint full training actual count; synthetic vectors,0,AMP_FP16,min,1271,OK,2.3116480112075806,3.1498239040374756,5.461472034454346,595422720,799014912
+observed_count_replay,chunked,16,5885,50176,joint full training actual count; synthetic vectors,2048,AMP_FP16,min,1271,OK,2.6870559453964233,3.9955679178237915,6.682623863220215,178508288,230686720
+observed_count_replay,dense,16,10412,50176,joint full training actual count; synthetic vectors,0,FP32,median,212,OK,8.61184024810791,12.766720294952393,21.387264251708984,1839030272,1900019712
+observed_count_replay,chunked,16,10412,50176,joint full training actual count; synthetic vectors,2048,FP32,median,212,OK,19.400192260742188,13.122560024261475,32.56780815124512,245899776,304087040
+observed_count_replay,dense,16,10412,50176,joint full training actual count; synthetic vectors,0,AMP_FP16,median,212,OK,5.789695978164673,8.285183906555176,14.076416015625,1795912192,2338324480
+observed_count_replay,chunked,16,10412,50176,joint full training actual count; synthetic vectors,2048,AMP_FP16,median,212,OK,13.533647537231445,12.729856014251709,26.263504028320312,224576000,253755392
+observed_count_replay,dense,16,16089,50176,joint full training actual count; synthetic vectors,0,FP32,max,1762,OK,20.204544067382812,28.439040184020996,48.641536712646484,4293390848,4307550208
+observed_count_replay,chunked,16,16089,50176,joint full training actual count; synthetic vectors,2048,FP32,max,1762,OK,30.83675193786621,28.851696014404297,60.35353660583496,318210560,398458880
+observed_count_replay,dense,16,16089,50176,joint full training actual count; synthetic vectors,0,AMP_FP16,max,1762,OK,13.617152214050293,19.42886447906494,33.133039474487305,4227490816,5343543296
+observed_count_replay,chunked,16,16089,50176,joint full training actual count; synthetic vectors,2048,AMP_FP16,max,1762,OK,31.885855674743652,28.841952323913574,61.62790489196777,284656128,348127232

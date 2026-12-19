@@ -74,3 +74,12 @@ MEM0 到 MEM5 的 Peak GPU Allocated 由 11.67 降至 1.78 GiB（約降 84.7%）
 | MEM5 | 93.37% | 99.05% | 95.93% |
 
 [逐類結果](evaluation/per_class.csv) · [Macro Summary](evaluation/summary.csv)
+
+
+## 2026-12-18 補充實驗更新
+
+BS8 六組 GPU 短測與 Configuration 驗證完成，真實資料兩 Epoch Training/Evaluation 已備妥指令，Metrics TBD。 詳見 [補充實驗紀錄](../SUPPLEMENTAL_STEP3_4_6.md#step-4--bs8-controlled-component-benchmark)。
+
+## 2026-12-19 實際結果更新
+
+Step 4 BS8 真實資料實驗完成五組（MEM1–MEM5），50 類別 Evaluation metrics hashes 和五組 checkpoint verification 通過。MEM0 backward CUDA OOM，Detection Metrics TBD，保留原始錯誤 log。

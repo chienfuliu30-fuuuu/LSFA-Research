@@ -216,3 +216,9 @@ difference was approximately 0.0058%.
 
 This is a single-run comparison, and system cache
 conditions were not completely identical.
+
+## Post-rehearsal research update — 2026-12-19
+
+Steps 2–7 are documented in [research progress](LSFA_PostRehearsal/PROGRESS.md). The supplemental CLC benchmark uses observed valid feature counts; BS8 component benchmarking succeeded for all six variants, with real training and evaluation completed for MEM1–MEM5 (MEM0 encountered CUDA OOM). Matched-exposure V6-Joint completed 20 epochs, 51,520 image-visits and 1,620 successful optimizer updates. Original I-AUROC/P-AUROC/AUPRO: 88.4123/99.1074/95.9409%; normal-only F2 I-AUROC: 93.0674%.
+
+[Step 8 fine-tuning development protocol](LSFA_PostRehearsal/07_finetuning/REPORT.md) is prepared; new training and evaluation metrics are TBD. The published snapshot includes code, experimental records, figures, and checkpoint hashes. Large model weights, feature caches, queues and datasets are stored locally. Personal paths in exported logs are redacted; original local artifact checksums are preserved for provenance.

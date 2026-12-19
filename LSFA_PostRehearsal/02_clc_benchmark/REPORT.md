@@ -39,3 +39,8 @@ Dense logits 為 O(N²)，Chunked 單 Tile logits 為 O(B²)，Features 為 O(ND
 [Timing Summary](short_final/timing_summary.csv) · [逐次量測](short_final/timing_repeats.csv) · [Numerical Equivalence](short_final/equivalence.csv) · [Smoke Test](smoke_final/equivalence.csv) · [第一輪短測](short/equivalence.csv)
 
 [Batch Scaling](short_final/batch_scaling.png) · [Tile Sensitivity](short_final/tile_sensitivity.png) · [Equivalence Figure](short_final/equivalence.png) · [Theory Figure](short_final/theoretical_workspace.png)
+
+
+## 2026-12-18 補充實驗更新
+
+Full training 實測計數 5,885／10,412／16,089 已用合成 features 重現，12 組、48 次 GPU 量測成功。 詳見 [補充實驗紀錄](../SUPPLEMENTAL_STEP3_4_6.md#step-3--observed-valid-feature-count-benchmark)。

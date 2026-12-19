@@ -1,0 +1,7 @@
+variant,parent,component,peak_allocated_gib,peak_reserved_gib,peak_cpu_rss_gib,epoch_seconds_total,samples_per_second,write_gib,macro_i_auroc_pct,macro_p_auroc_pct,macro_aupro_pct,delta_peak_allocated_gib,delta_peak_reserved_gib,delta_peak_cpu_rss_gib,delta_epoch_seconds_total,delta_samples_per_second,delta_write_gib,delta_macro_i_auroc_pct,delta_macro_p_auroc_pct,delta_macro_aupro_pct
+MEM0,,Baseline,11.6671,12.627,8.6761,1899.422,2.7966,0.0,93.21,99.03,95.89,,,,,,,,,
+MEM1,MEM0,SDPA,7.7151,8.5605,9.0942,1949.626,2.7246,0.0,92.7,99.05,95.98,-3.952,-4.0665,0.4181,50.204,-0.072,0.0,-0.51,0.02,0.09
+MEM2,MEM1,IFC Activation Checkpointing,5.7072,7.1582,8.934,2024.033,2.6245,0.0,92.79,99.05,96.07,-2.0079,-1.4023,-0.1602,74.407,-0.1001,0.0,0.09,0.0,0.09
+MEM3,MEM2,Chunked CLC,5.671,7.1582,9.1312,2005.112,2.6492,0.0,92.89,99.08,95.95,-0.0362,0.0,0.1972,-18.921,0.0247,0.0,0.1,0.03,-0.12
+MEM4,MEM3,Chunked IFC replaces IFC Activation Checkpointing,1.7802,1.9082,8.3974,1806.797,2.94,0.0,93.34,99.12,96.13,-3.8908,-5.25,-0.7338,-198.315,0.2908,0.0,0.45,0.04,0.18
+MEM5,MEM4,DiskQueue,1.7802,1.9082,6.8051,1621.957,3.2751,63.4128,93.37,99.05,95.93,0.0,0.0,-1.5923,-184.84,0.3351,63.4128,0.03,-0.07,-0.2

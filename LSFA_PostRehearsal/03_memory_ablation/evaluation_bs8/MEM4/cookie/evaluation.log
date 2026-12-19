@@ -1,0 +1,2887 @@
+unexpected_keys
+['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
+[Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
+Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvcookie.pkl
+point: <All keys matched successfully>
+Adapter checkpoint: LSFA_PostRehearsal/03_memory_ablation/training_bs8/MEM4/final_checkpoint.pkl
+Loaded Adapter tensors: 26
+Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
+R1 ADAPTER CHECKPOINT VERIFIED
+Extracting train features for class cookie:   0%|          | 0/210 [00:00<?, ?it/s]Extracting train features for class cookie:   0%|          | 1/210 [00:01<06:10,  1.77s/it]Extracting train features for class cookie:   1%|          | 2/210 [00:02<04:04,  1.18s/it]Extracting train features for class cookie:   1%|▏         | 3/210 [00:03<03:24,  1.01it/s]Extracting train features for class cookie:   2%|▏         | 4/210 [00:03<03:00,  1.14it/s]Extracting train features for class cookie:   2%|▏         | 5/210 [00:04<02:52,  1.19it/s]Extracting train features for class cookie:   3%|▎         | 6/210 [00:05<02:41,  1.26it/s]Extracting train features for class cookie:   3%|▎         | 7/210 [00:06<02:39,  1.27it/s]Extracting train features for class cookie:   4%|▍         | 8/210 [00:06<02:34,  1.31it/s]Extracting train features for class cookie:   4%|▍         | 9/210 [00:07<02:30,  1.33it/s]Extracting train features for class cookie:   5%|▍         | 10/210 [00:08<02:30,  1.33it/s]Extracting train features for class cookie:   5%|▌         | 11/210 [00:09<02:26,  1.36it/s]Extracting train features for class cookie:   6%|▌         | 12/210 [00:09<02:24,  1.37it/s]Extracting train features for class cookie:   6%|▌         | 13/210 [00:10<02:21,  1.39it/s]Extracting train features for class cookie:   7%|▋         | 14/210 [00:11<02:22,  1.37it/s]Extracting train features for class cookie:   7%|▋         | 15/210 [00:12<02:25,  1.34it/s]Extracting train features for class cookie:   8%|▊         | 16/210 [00:12<02:24,  1.34it/s]Extracting train features for class cookie:   8%|▊         | 17/210 [00:13<02:21,  1.37it/s]Extracting train features for class cookie:   9%|▊         | 18/210 [00:14<02:23,  1.33it/s]Extracting train features for class cookie:   9%|▉         | 19/210 [00:15<02:22,  1.34it/s]Extracting train features for class cookie:  10%|▉         | 20/210 [00:15<02:17,  1.38it/s]Extracting train features for class cookie:  10%|█         | 21/210 [00:16<02:20,  1.35it/s]Extracting train features for class cookie:  10%|█         | 22/210 [00:17<02:17,  1.37it/s]Extracting train features for class cookie:  11%|█         | 23/210 [00:17<02:15,  1.38it/s]Extracting train features for class cookie:  11%|█▏        | 24/210 [00:18<02:13,  1.39it/s]Extracting train features for class cookie:  12%|█▏        | 25/210 [00:19<02:11,  1.40it/s]Extracting train features for class cookie:  12%|█▏        | 26/210 [00:20<02:14,  1.37it/s]Extracting train features for class cookie:  13%|█▎        | 27/210 [00:20<02:16,  1.34it/s]Extracting train features for class cookie:  13%|█▎        | 28/210 [00:21<02:19,  1.30it/s]Extracting train features for class cookie:  14%|█▍        | 29/210 [00:22<02:18,  1.31it/s]Extracting train features for class cookie:  14%|█▍        | 30/210 [00:23<02:14,  1.34it/s]Extracting train features for class cookie:  15%|█▍        | 31/210 [00:23<02:17,  1.30it/s]Extracting train features for class cookie:  15%|█▌        | 32/210 [00:28<05:12,  1.76s/it]Extracting train features for class cookie:  16%|█▌        | 33/210 [00:28<04:20,  1.47s/it]Extracting train features for class cookie:  16%|█▌        | 34/210 [00:29<03:41,  1.26s/it]Extracting train features for class cookie:  17%|█▋        | 35/210 [00:30<03:14,  1.11s/it]Extracting train features for class cookie:  17%|█▋        | 36/210 [00:31<02:52,  1.01it/s]Extracting train features for class cookie:  18%|█▊        | 37/210 [00:31<02:36,  1.10it/s]Extracting train features for class cookie:  18%|█▊        | 38/210 [00:32<02:28,  1.16it/s]Extracting train features for class cookie:  19%|█▊        | 39/210 [00:33<02:24,  1.18it/s]Extracting train features for class cookie:  19%|█▉        | 40/210 [00:34<02:19,  1.22it/s]Extracting train features for class cookie:  20%|█▉        | 41/210 [00:34<02:15,  1.25it/s]Extracting train features for class cookie:  20%|██        | 42/210 [00:35<02:11,  1.28it/s]Extracting train features for class cookie:  20%|██        | 43/210 [00:36<02:06,  1.32it/s]Extracting train features for class cookie:  21%|██        | 44/210 [00:37<02:04,  1.33it/s]Extracting train features for class cookie:  21%|██▏       | 45/210 [00:37<02:01,  1.36it/s]Extracting train features for class cookie:  22%|██▏       | 46/210 [00:38<02:02,  1.34it/s]Extracting train features for class cookie:  22%|██▏       | 47/210 [00:39<02:03,  1.32it/s]Extracting train features for class cookie:  23%|██▎       | 48/210 [00:40<02:01,  1.33it/s]Extracting train features for class cookie:  23%|██▎       | 49/210 [00:40<02:02,  1.32it/s]Extracting train features for class cookie:  24%|██▍       | 50/210 [00:41<02:02,  1.31it/s]Extracting train features for class cookie:  24%|██▍       | 51/210 [00:42<01:58,  1.34it/s]Extracting train features for class cookie:  25%|██▍       | 52/210 [00:42<01:54,  1.38it/s]Extracting train features for class cookie:  25%|██▌       | 53/210 [00:43<01:51,  1.40it/s]Extracting train features for class cookie:  26%|██▌       | 54/210 [00:44<01:52,  1.39it/s]Extracting train features for class cookie:  26%|██▌       | 55/210 [00:45<01:53,  1.36it/s]Extracting train features for class cookie:  27%|██▋       | 56/210 [00:45<01:55,  1.33it/s]Extracting train features for class cookie:  27%|██▋       | 57/210 [00:46<01:52,  1.36it/s]Extracting train features for class cookie:  28%|██▊       | 58/210 [00:47<01:51,  1.36it/s]Extracting train features for class cookie:  28%|██▊       | 59/210 [00:48<01:49,  1.38it/s]Extracting train features for class cookie:  29%|██▊       | 60/210 [00:48<01:47,  1.39it/s]Extracting train features for class cookie:  29%|██▉       | 61/210 [00:49<01:46,  1.39it/s]Extracting train features for class cookie:  30%|██▉       | 62/210 [00:50<01:45,  1.40it/s]Extracting train features for class cookie:  30%|███       | 63/210 [00:50<01:46,  1.37it/s]Extracting train features for class cookie:  30%|███       | 64/210 [00:51<01:44,  1.40it/s]Extracting train features for class cookie:  31%|███       | 65/210 [00:52<01:42,  1.41it/s]Extracting train features for class cookie:  31%|███▏      | 66/210 [00:53<01:41,  1.42it/s]Extracting train features for class cookie:  32%|███▏      | 67/210 [00:53<01:40,  1.42it/s]Extracting train features for class cookie:  32%|███▏      | 68/210 [00:54<01:42,  1.38it/s]Extracting train features for class cookie:  33%|███▎      | 69/210 [00:55<01:44,  1.35it/s]Extracting train features for class cookie:  33%|███▎      | 70/210 [00:56<01:46,  1.32it/s]Extracting train features for class cookie:  34%|███▍      | 71/210 [00:56<01:45,  1.32it/s]Extracting train features for class cookie:  34%|███▍      | 72/210 [00:57<01:42,  1.34it/s]Extracting train features for class cookie:  35%|███▍      | 73/210 [00:58<01:43,  1.33it/s]Extracting train features for class cookie:  35%|███▌      | 74/210 [00:59<01:44,  1.30it/s]Extracting train features for class cookie:  36%|███▌      | 75/210 [00:59<01:46,  1.27it/s]Extracting train features for class cookie:  36%|███▌      | 76/210 [01:04<03:56,  1.77s/it]Extracting train features for class cookie:  37%|███▋      | 77/210 [01:04<03:12,  1.45s/it]Extracting train features for class cookie:  37%|███▋      | 78/210 [01:05<02:43,  1.24s/it]Extracting train features for class cookie:  38%|███▊      | 79/210 [01:06<02:21,  1.08s/it]Extracting train features for class cookie:  38%|███▊      | 80/210 [01:06<02:06,  1.03it/s]Extracting train features for class cookie:  39%|███▊      | 81/210 [01:07<01:59,  1.08it/s]Extracting train features for class cookie:  39%|███▉      | 82/210 [01:08<01:50,  1.16it/s]Extracting train features for class cookie:  40%|███▉      | 83/210 [01:09<01:46,  1.19it/s]Extracting train features for class cookie:  40%|████      | 84/210 [01:09<01:40,  1.25it/s]Extracting train features for class cookie:  40%|████      | 85/210 [01:10<01:35,  1.32it/s]Extracting train features for class cookie:  41%|████      | 86/210 [01:11<01:31,  1.35it/s]Extracting train features for class cookie:  41%|████▏     | 87/210 [01:12<01:30,  1.37it/s]Extracting train features for class cookie:  42%|████▏     | 88/210 [01:12<01:31,  1.34it/s]Extracting train features for class cookie:  42%|████▏     | 89/210 [01:13<01:29,  1.35it/s]Extracting train features for class cookie:  43%|████▎     | 90/210 [01:14<01:27,  1.37it/s]Extracting train features for class cookie:  43%|████▎     | 91/210 [01:14<01:25,  1.39it/s]Extracting train features for class cookie:  44%|████▍     | 92/210 [01:15<01:26,  1.36it/s]Extracting train features for class cookie:  44%|████▍     | 93/210 [01:16<01:27,  1.34it/s]Extracting train features for class cookie:  45%|████▍     | 94/210 [01:17<01:25,  1.35it/s]Extracting train features for class cookie:  45%|████▌     | 95/210 [01:17<01:23,  1.37it/s]Extracting train features for class cookie:  46%|████▌     | 96/210 [01:18<01:21,  1.40it/s]Extracting train features for class cookie:  46%|████▌     | 97/210 [01:19<01:22,  1.38it/s]Extracting train features for class cookie:  47%|████▋     | 98/210 [01:20<01:20,  1.38it/s]Extracting train features for class cookie:  47%|████▋     | 99/210 [01:20<01:22,  1.34it/s]Extracting train features for class cookie:  48%|████▊     | 100/210 [01:21<01:21,  1.36it/s]Extracting train features for class cookie:  48%|████▊     | 101/210 [01:22<01:21,  1.34it/s]Extracting train features for class cookie:  49%|████▊     | 102/210 [01:23<01:18,  1.37it/s]Extracting train features for class cookie:  49%|████▉     | 103/210 [01:23<01:17,  1.38it/s]Extracting train features for class cookie:  50%|████▉     | 104/210 [01:24<01:17,  1.36it/s]Extracting train features for class cookie:  50%|█████     | 105/210 [01:25<01:16,  1.38it/s]Extracting train features for class cookie:  50%|█████     | 106/210 [01:25<01:15,  1.38it/s]Extracting train features for class cookie:  51%|█████     | 107/210 [01:26<01:15,  1.37it/s]Extracting train features for class cookie:  51%|█████▏    | 108/210 [01:27<01:15,  1.36it/s]Extracting train features for class cookie:  52%|█████▏    | 109/210 [01:28<01:14,  1.36it/s]Extracting train features for class cookie:  52%|█████▏    | 110/210 [01:28<01:12,  1.37it/s]Extracting train features for class cookie:  53%|█████▎    | 111/210 [01:29<01:12,  1.36it/s]Extracting train features for class cookie:  53%|█████▎    | 112/210 [01:30<01:10,  1.38it/s]Extracting train features for class cookie:  54%|█████▍    | 113/210 [01:31<01:10,  1.37it/s]Extracting train features for class cookie:  54%|█████▍    | 114/210 [01:31<01:10,  1.35it/s]Extracting train features for class cookie:  55%|█████▍    | 115/210 [01:32<01:09,  1.37it/s]Extracting train features for class cookie:  55%|█████▌    | 116/210 [01:33<01:09,  1.34it/s]Extracting train features for class cookie:  56%|█████▌    | 117/210 [01:34<01:10,  1.32it/s]Extracting train features for class cookie:  56%|█████▌    | 118/210 [01:34<01:08,  1.34it/s]Extracting train features for class cookie:  57%|█████▋    | 119/210 [01:35<01:09,  1.31it/s]Extracting train features for class cookie:  57%|█████▋    | 120/210 [01:39<02:38,  1.76s/it]Extracting train features for class cookie:  58%|█████▊    | 121/210 [01:40<02:10,  1.47s/it]Extracting train features for class cookie:  58%|█████▊    | 122/210 [01:41<01:50,  1.26s/it]Extracting train features for class cookie:  59%|█████▊    | 123/210 [01:41<01:35,  1.10s/it]Extracting train features for class cookie:  59%|█████▉    | 124/210 [01:42<01:24,  1.02it/s]Extracting train features for class cookie:  60%|█████▉    | 125/210 [01:43<01:17,  1.10it/s]Extracting train features for class cookie:  60%|██████    | 126/210 [01:44<01:11,  1.17it/s]Extracting train features for class cookie:  60%|██████    | 127/210 [01:44<01:09,  1.19it/s]Extracting train features for class cookie:  61%|██████    | 128/210 [01:45<01:07,  1.22it/s]Extracting train features for class cookie:  61%|██████▏   | 129/210 [01:46<01:04,  1.26it/s]Extracting train features for class cookie:  62%|██████▏   | 130/210 [01:47<01:03,  1.27it/s]Extracting train features for class cookie:  62%|██████▏   | 131/210 [01:48<01:02,  1.27it/s]Extracting train features for class cookie:  63%|██████▎   | 132/210 [01:48<00:59,  1.31it/s]Extracting train features for class cookie:  63%|██████▎   | 133/210 [01:49<00:57,  1.33it/s]Extracting train features for class cookie:  64%|██████▍   | 134/210 [01:50<00:58,  1.31it/s]Extracting train features for class cookie:  64%|██████▍   | 135/210 [01:50<00:56,  1.32it/s]Extracting train features for class cookie:  65%|██████▍   | 136/210 [01:51<00:54,  1.35it/s]Extracting train features for class cookie:  65%|██████▌   | 137/210 [01:52<00:53,  1.37it/s]Extracting train features for class cookie:  66%|██████▌   | 138/210 [01:53<00:52,  1.36it/s]Extracting train features for class cookie:  66%|██████▌   | 139/210 [01:53<00:51,  1.38it/s]Extracting train features for class cookie:  67%|██████▋   | 140/210 [01:54<00:50,  1.38it/s]Extracting train features for class cookie:  67%|██████▋   | 141/210 [01:55<00:49,  1.39it/s]Extracting train features for class cookie:  68%|██████▊   | 142/210 [01:55<00:48,  1.40it/s]Extracting train features for class cookie:  68%|██████▊   | 143/210 [01:56<00:48,  1.39it/s]Extracting train features for class cookie:  69%|██████▊   | 144/210 [01:57<00:47,  1.39it/s]Extracting train features for class cookie:  69%|██████▉   | 145/210 [01:58<00:46,  1.41it/s]Extracting train features for class cookie:  70%|██████▉   | 146/210 [01:58<00:45,  1.40it/s]Extracting train features for class cookie:  70%|███████   | 147/210 [01:59<00:45,  1.39it/s]Extracting train features for class cookie:  70%|███████   | 148/210 [02:00<00:44,  1.39it/s]Extracting train features for class cookie:  71%|███████   | 149/210 [02:01<00:44,  1.38it/s]Extracting train features for class cookie:  71%|███████▏  | 150/210 [02:01<00:44,  1.35it/s]Extracting train features for class cookie:  72%|███████▏  | 151/210 [02:02<00:43,  1.35it/s]Extracting train features for class cookie:  72%|███████▏  | 152/210 [02:03<00:43,  1.34it/s]Extracting train features for class cookie:  73%|███████▎  | 153/210 [02:04<00:43,  1.32it/s]Extracting train features for class cookie:  73%|███████▎  | 154/210 [02:04<00:42,  1.31it/s]Extracting train features for class cookie:  74%|███████▍  | 155/210 [02:05<00:41,  1.31it/s]Extracting train features for class cookie:  74%|███████▍  | 156/210 [02:06<00:41,  1.30it/s]Extracting train features for class cookie:  75%|███████▍  | 157/210 [02:07<00:39,  1.34it/s]Extracting train features for class cookie:  75%|███████▌  | 158/210 [02:07<00:39,  1.33it/s]Extracting train features for class cookie:  76%|███████▌  | 159/210 [02:08<00:37,  1.34it/s]Extracting train features for class cookie:  76%|███████▌  | 160/210 [02:09<00:38,  1.31it/s]Extracting train features for class cookie:  77%|███████▋  | 161/210 [02:10<00:36,  1.32it/s]Extracting train features for class cookie:  77%|███████▋  | 162/210 [02:10<00:35,  1.35it/s]Extracting train features for class cookie:  78%|███████▊  | 163/210 [02:14<01:20,  1.72s/it]Extracting train features for class cookie:  78%|███████▊  | 164/210 [02:15<01:05,  1.43s/it]Extracting train features for class cookie:  79%|███████▊  | 165/210 [02:16<00:56,  1.25s/it]Extracting train features for class cookie:  79%|███████▉  | 166/210 [02:17<00:48,  1.11s/it]Extracting train features for class cookie:  80%|███████▉  | 167/210 [02:17<00:42,  1.00it/s]Extracting train features for class cookie:  80%|████████  | 168/210 [02:18<00:38,  1.10it/s]Extracting train features for class cookie:  80%|████████  | 169/210 [02:19<00:34,  1.18it/s]Extracting train features for class cookie:  81%|████████  | 170/210 [02:20<00:32,  1.23it/s]Extracting train features for class cookie:  81%|████████▏ | 171/210 [02:20<00:30,  1.26it/s]Extracting train features for class cookie:  82%|████████▏ | 172/210 [02:21<00:29,  1.27it/s]Extracting train features for class cookie:  82%|████████▏ | 173/210 [02:22<00:28,  1.28it/s]Extracting train features for class cookie:  83%|████████▎ | 174/210 [02:23<00:27,  1.31it/s]Extracting train features for class cookie:  83%|████████▎ | 175/210 [02:23<00:27,  1.29it/s]Extracting train features for class cookie:  84%|████████▍ | 176/210 [02:24<00:26,  1.29it/s]Extracting train features for class cookie:  84%|████████▍ | 177/210 [02:25<00:25,  1.30it/s]Extracting train features for class cookie:  85%|████████▍ | 178/210 [02:26<00:23,  1.34it/s]Extracting train features for class cookie:  85%|████████▌ | 179/210 [02:26<00:22,  1.37it/s]Extracting train features for class cookie:  86%|████████▌ | 180/210 [02:27<00:21,  1.39it/s]Extracting train features for class cookie:  86%|████████▌ | 181/210 [02:28<00:21,  1.38it/s]Extracting train features for class cookie:  87%|████████▋ | 182/210 [02:28<00:20,  1.37it/s]Extracting train features for class cookie:  87%|████████▋ | 183/210 [02:29<00:20,  1.34it/s]Extracting train features for class cookie:  88%|████████▊ | 184/210 [02:30<00:19,  1.35it/s]Extracting train features for class cookie:  88%|████████▊ | 185/210 [02:31<00:18,  1.33it/s]Extracting train features for class cookie:  89%|████████▊ | 186/210 [02:31<00:17,  1.35it/s]Extracting train features for class cookie:  89%|████████▉ | 187/210 [02:32<00:17,  1.32it/s]Extracting train features for class cookie:  90%|████████▉ | 188/210 [02:33<00:16,  1.34it/s]Extracting train features for class cookie:  90%|█████████ | 189/210 [02:34<00:15,  1.36it/s]Extracting train features for class cookie:  90%|█████████ | 190/210 [02:34<00:14,  1.38it/s]Extracting train features for class cookie:  91%|█████████ | 191/210 [02:35<00:13,  1.37it/s]Extracting train features for class cookie:  91%|█████████▏| 192/210 [02:36<00:13,  1.35it/s]Extracting train features for class cookie:  92%|█████████▏| 193/210 [02:37<00:12,  1.37it/s]Extracting train features for class cookie:  92%|█████████▏| 194/210 [02:37<00:11,  1.35it/s]Extracting train features for class cookie:  93%|█████████▎| 195/210 [02:38<00:11,  1.34it/s]Extracting train features for class cookie:  93%|█████████▎| 196/210 [02:39<00:10,  1.37it/s]Extracting train features for class cookie:  94%|█████████▍| 197/210 [02:40<00:09,  1.40it/s]Extracting train features for class cookie:  94%|█████████▍| 198/210 [02:40<00:08,  1.41it/s]Extracting train features for class cookie:  95%|█████████▍| 199/210 [02:41<00:07,  1.42it/s]Extracting train features for class cookie:  95%|█████████▌| 200/210 [02:42<00:07,  1.40it/s]Extracting train features for class cookie:  96%|█████████▌| 201/210 [02:42<00:06,  1.41it/s]Extracting train features for class cookie:  96%|█████████▌| 202/210 [02:43<00:05,  1.41it/s]Extracting train features for class cookie:  97%|█████████▋| 203/210 [02:44<00:04,  1.40it/s]Extracting train features for class cookie:  97%|█████████▋| 204/210 [02:44<00:04,  1.41it/s]Extracting train features for class cookie:  98%|█████████▊| 205/210 [02:45<00:03,  1.43it/s]Extracting train features for class cookie:  98%|█████████▊| 206/210 [02:46<00:02,  1.40it/s]Extracting train features for class cookie:  99%|█████████▊| 207/210 [02:47<00:02,  1.39it/s]Extracting train features for class cookie:  99%|█████████▉| 208/210 [02:51<00:03,  1.71s/it]Extracting train features for class cookie: 100%|█████████▉| 209/210 [02:51<00:01,  1.40s/it]Extracting train features for class cookie: 100%|██████████| 210/210 [02:52<00:00,  1.18s/it]Extracting train features for class cookie: 100%|██████████| 210/210 [02:52<00:00,  1.22it/s]
+
+
+Running coreset for DINO+Point_MAE on class cookie...
+  0%|          | 0/65855 [00:00<?, ?it/s]  0%|          | 1/65855 [00:00<8:43:10,  2.10it/s]  0%|          | 3/65855 [00:00<2:59:12,  6.12it/s]  0%|          | 6/65855 [00:00<1:42:04, 10.75it/s]  0%|          | 23/65855 [00:00<22:29, 48.78it/s]   0%|          | 83/65855 [00:00<05:49, 188.27it/s]  0%|          | 145/65855 [00:01<03:36, 302.98it/s]  0%|          | 205/65855 [00:01<02:51, 383.71it/s]  0%|          | 266/65855 [00:01<02:26, 446.52it/s]  1%|          | 331/65855 [00:01<02:10, 503.01it/s]  1%|          | 396/65855 [00:01<02:00, 543.56it/s]  1%|          | 460/65855 [00:01<01:54, 569.76it/s]  1%|          | 524/65855 [00:01<01:51, 588.38it/s]  1%|          | 585/65855 [00:01<01:49, 593.44it/s]  1%|          | 649/65855 [00:01<01:47, 604.82it/s]  1%|          | 713/65855 [00:01<01:46, 614.46it/s]  1%|          | 777/65855 [00:02<01:44, 619.90it/s]  1%|▏         | 842/65855 [00:02<01:43, 627.75it/s]  1%|▏         | 907/65855 [00:02<01:42, 633.51it/s]  1%|▏         | 973/65855 [00:02<01:41, 640.55it/s]  2%|▏         | 1038/65855 [00:02<01:41, 639.89it/s]  2%|▏         | 1103/65855 [00:02<01:40, 641.62it/s]  2%|▏         | 1169/65855 [00:02<01:40, 644.35it/s]  2%|▏         | 1234/65855 [00:02<01:48, 594.98it/s]  2%|▏         | 1299/65855 [00:02<01:45, 610.03it/s]  2%|▏         | 1363/65855 [00:02<01:44, 616.74it/s]  2%|▏         | 1428/65855 [00:03<01:43, 624.74it/s]  2%|▏         | 1493/65855 [00:03<01:42, 630.97it/s]  2%|▏         | 1557/65855 [00:03<01:42, 628.80it/s]  2%|▏         | 1623/65855 [00:03<01:40, 636.31it/s]  3%|▎         | 1687/65855 [00:03<01:40, 636.26it/s]  3%|▎         | 1752/65855 [00:03<01:40, 639.83it/s]  3%|▎         | 1817/65855 [00:03<01:40, 636.87it/s]  3%|▎         | 1882/65855 [00:03<01:40, 638.10it/s]  3%|▎         | 1946/65855 [00:07<18:37, 57.20it/s]   3%|▎         | 2010/65855 [00:07<13:33, 78.50it/s]  3%|▎         | 2074/65855 [00:07<09:59, 106.35it/s]  3%|▎         | 2140/65855 [00:07<07:25, 142.92it/s]  3%|▎         | 2204/65855 [00:07<05:42, 185.69it/s]  3%|▎         | 2268/65855 [00:07<04:30, 235.23it/s]  4%|▎         | 2334/65855 [00:07<03:37, 292.21it/s]  4%|▎         | 2399/65855 [00:08<03:01, 350.05it/s]  4%|▎         | 2465/65855 [00:08<02:35, 407.53it/s]  4%|▍         | 2529/65855 [00:08<02:18, 456.61it/s]  4%|▍         | 2595/65855 [00:08<02:05, 502.52it/s]  4%|▍         | 2661/65855 [00:08<01:57, 539.75it/s]  4%|▍         | 2728/65855 [00:08<01:50, 573.23it/s]  4%|▍         | 2794/65855 [00:08<01:45, 596.77it/s]  4%|▍         | 2860/65855 [00:08<01:43, 610.33it/s]  4%|▍         | 2926/65855 [00:08<01:40, 623.75it/s]  5%|▍         | 2994/65855 [00:08<01:38, 638.71it/s]  5%|▍         | 3062/65855 [00:09<01:36, 649.77it/s]  5%|▍         | 3129/65855 [00:09<01:35, 653.98it/s]  5%|▍         | 3196/65855 [00:09<01:35, 654.72it/s]  5%|▍         | 3263/65855 [00:09<01:35, 657.71it/s]  5%|▌         | 3330/65855 [00:09<01:34, 658.65it/s]  5%|▌         | 3397/65855 [00:09<01:34, 658.71it/s]  5%|▌         | 3464/65855 [00:09<01:35, 656.29it/s]  5%|▌         | 3531/65855 [00:09<01:34, 659.33it/s]  5%|▌         | 3598/65855 [00:09<01:35, 655.31it/s]  6%|▌         | 3665/65855 [00:09<01:34, 658.99it/s]  6%|▌         | 3732/65855 [00:10<01:34, 659.59it/s]  6%|▌         | 3799/65855 [00:10<01:34, 657.53it/s]  6%|▌         | 3866/65855 [00:10<01:34, 658.43it/s]  6%|▌         | 3932/65855 [00:10<01:34, 654.46it/s]  6%|▌         | 3998/65855 [00:10<01:34, 654.98it/s]  6%|▌         | 4064/65855 [00:10<01:34, 654.48it/s]  6%|▋         | 4130/65855 [00:10<01:34, 654.56it/s]  6%|▋         | 4197/65855 [00:10<01:33, 657.31it/s]  6%|▋         | 4263/65855 [00:10<01:33, 657.48it/s]  7%|▋         | 4329/65855 [00:10<01:34, 652.36it/s]  7%|▋         | 4396/65855 [00:11<01:33, 655.08it/s]  7%|▋         | 4462/65855 [00:11<01:33, 654.87it/s]  7%|▋         | 4528/65855 [00:11<01:33, 655.39it/s]  7%|▋         | 4595/65855 [00:11<01:33, 657.15it/s]  7%|▋         | 4661/65855 [00:11<01:33, 655.92it/s]  7%|▋         | 4727/65855 [00:11<01:33, 656.46it/s]  7%|▋         | 4793/65855 [00:11<01:34, 644.57it/s]  7%|▋         | 4860/65855 [00:11<01:33, 649.94it/s]  7%|▋         | 4926/65855 [00:11<01:33, 650.07it/s]  8%|▊         | 4992/65855 [00:11<01:33, 651.67it/s]  8%|▊         | 5058/65855 [00:12<01:33, 652.57it/s]  8%|▊         | 5125/65855 [00:12<01:32, 655.51it/s]  8%|▊         | 5191/65855 [00:12<01:33, 649.32it/s]  8%|▊         | 5258/65855 [00:12<01:32, 653.85it/s]  8%|▊         | 5327/65855 [00:12<01:31, 662.07it/s]  8%|▊         | 5394/65855 [00:12<01:31, 662.50it/s]  8%|▊         | 5461/65855 [00:12<01:31, 658.90it/s]  8%|▊         | 5527/65855 [00:12<01:32, 654.27it/s]  8%|▊         | 5593/65855 [00:12<01:32, 654.52it/s]  9%|▊         | 5660/65855 [00:12<01:31, 656.76it/s]  9%|▊         | 5726/65855 [00:13<01:33, 644.63it/s]  9%|▉         | 5792/65855 [00:13<01:32, 649.13it/s]  9%|▉         | 5858/65855 [00:13<01:31, 652.17it/s]  9%|▉         | 5924/65855 [00:13<01:31, 652.45it/s]  9%|▉         | 5990/65855 [00:13<01:31, 652.74it/s]  9%|▉         | 6056/65855 [00:13<01:31, 652.88it/s]  9%|▉         | 6125/65855 [00:13<01:30, 661.78it/s]  9%|▉         | 6192/65855 [00:13<01:30, 658.94it/s] 10%|▉         | 6258/65855 [00:13<01:31, 653.45it/s] 10%|▉         | 6326/65855 [00:14<01:30, 658.73it/s] 10%|▉         | 6396/65855 [00:14<01:28, 669.63it/s] 10%|▉         | 6466/65855 [00:14<01:27, 676.04it/s] 10%|▉         | 6534/65855 [00:14<01:27, 677.11it/s] 10%|█         | 6602/65855 [00:14<01:28, 669.23it/s] 10%|█         | 6669/65855 [00:14<01:29, 664.37it/s] 10%|█         | 6736/65855 [00:14<01:28, 665.69it/s] 10%|█         | 6804/65855 [00:14<01:28, 667.29it/s] 10%|█         | 6871/65855 [00:14<01:28, 668.04it/s] 11%|█         | 6938/65855 [00:14<01:28, 665.63it/s] 11%|█         | 7005/65855 [00:15<01:29, 657.71it/s] 11%|█         | 7071/65855 [00:15<01:30, 647.11it/s] 11%|█         | 7138/65855 [00:15<01:30, 651.33it/s] 11%|█         | 7204/65855 [00:15<01:30, 649.21it/s] 11%|█         | 7272/65855 [00:15<01:29, 657.66it/s] 11%|█         | 7338/65855 [00:15<01:29, 657.39it/s] 11%|█         | 7404/65855 [00:15<01:29, 653.98it/s] 11%|█▏        | 7470/65855 [00:15<01:29, 651.62it/s] 11%|█▏        | 7537/65855 [00:15<01:28, 655.98it/s] 12%|█▏        | 7603/65855 [00:15<01:28, 656.91it/s] 12%|█▏        | 7669/65855 [00:16<01:28, 655.49it/s] 12%|█▏        | 7735/65855 [00:16<01:29, 649.50it/s] 12%|█▏        | 7801/65855 [00:16<01:28, 652.40it/s] 12%|█▏        | 7867/65855 [00:16<01:29, 650.76it/s] 12%|█▏        | 7933/65855 [00:16<01:29, 650.34it/s] 12%|█▏        | 8000/65855 [00:16<01:28, 655.87it/s] 12%|█▏        | 8066/65855 [00:16<01:28, 655.03it/s] 12%|█▏        | 8133/65855 [00:16<01:27, 658.04it/s] 12%|█▏        | 8199/65855 [00:16<01:27, 658.44it/s] 13%|█▎        | 8265/65855 [00:16<01:27, 654.56it/s] 13%|█▎        | 8332/65855 [00:17<01:27, 657.45it/s] 13%|█▎        | 8398/65855 [00:17<01:27, 653.35it/s] 13%|█▎        | 8464/65855 [00:17<01:28, 650.50it/s] 13%|█▎        | 8530/65855 [00:17<01:28, 650.94it/s] 13%|█▎        | 8597/65855 [00:17<01:27, 655.52it/s] 13%|█▎        | 8665/65855 [00:17<01:26, 661.01it/s] 13%|█▎        | 8732/65855 [00:17<01:26, 662.61it/s] 13%|█▎        | 8799/65855 [00:17<01:25, 664.28it/s] 13%|█▎        | 8866/65855 [00:17<01:26, 657.51it/s] 14%|█▎        | 8933/65855 [00:17<01:26, 658.43it/s] 14%|█▎        | 9001/65855 [00:18<01:25, 663.72it/s] 14%|█▍        | 9068/65855 [00:18<01:26, 658.88it/s] 14%|█▍        | 9134/65855 [00:18<01:26, 658.43it/s] 14%|█▍        | 9201/65855 [00:18<01:25, 661.78it/s] 14%|█▍        | 9268/65855 [00:18<01:25, 662.87it/s] 14%|█▍        | 9335/65855 [00:18<01:26, 655.21it/s] 14%|█▍        | 9401/65855 [00:18<01:27, 644.24it/s] 14%|█▍        | 9466/65855 [00:18<01:28, 637.72it/s] 14%|█▍        | 9530/65855 [00:18<01:28, 638.03it/s] 15%|█▍        | 9594/65855 [00:18<01:29, 626.38it/s] 15%|█▍        | 9660/65855 [00:19<01:28, 634.98it/s] 15%|█▍        | 9725/65855 [00:19<01:28, 637.52it/s] 15%|█▍        | 9789/65855 [00:19<01:28, 635.10it/s] 15%|█▍        | 9855/65855 [00:19<01:27, 640.26it/s] 15%|█▌        | 9920/65855 [00:19<01:27, 636.52it/s] 15%|█▌        | 9984/65855 [00:19<01:28, 632.65it/s] 15%|█▌        | 10048/65855 [00:19<01:28, 633.16it/s] 15%|█▌        | 10115/65855 [00:19<01:26, 641.23it/s] 15%|█▌        | 10181/65855 [00:19<01:26, 644.81it/s] 16%|█▌        | 10248/65855 [00:20<01:25, 649.91it/s] 16%|█▌        | 10315/65855 [00:20<01:24, 655.05it/s] 16%|█▌        | 10383/65855 [00:20<01:24, 660.14it/s] 16%|█▌        | 10450/65855 [00:20<01:23, 661.09it/s] 16%|█▌        | 10517/65855 [00:20<01:24, 653.92it/s] 16%|█▌        | 10583/65855 [00:20<01:25, 650.06it/s] 16%|█▌        | 10650/65855 [00:20<01:24, 653.02it/s] 16%|█▋        | 10716/65855 [00:20<01:24, 650.88it/s] 16%|█▋        | 10783/65855 [00:20<01:23, 655.93it/s] 16%|█▋        | 10849/65855 [00:20<01:23, 656.66it/s] 17%|█▋        | 10916/65855 [00:21<01:23, 657.91it/s] 17%|█▋        | 10983/65855 [00:21<01:23, 659.85it/s] 17%|█▋        | 11050/65855 [00:21<01:22, 662.36it/s] 17%|█▋        | 11117/65855 [00:21<01:22, 661.40it/s] 17%|█▋        | 11185/65855 [00:21<01:22, 664.84it/s] 17%|█▋        | 11252/65855 [00:21<01:22, 661.34it/s] 17%|█▋        | 11320/65855 [00:21<01:21, 665.44it/s] 17%|█▋        | 11387/65855 [00:21<01:21, 664.66it/s] 17%|█▋        | 11454/65855 [00:21<01:21, 663.55it/s] 17%|█▋        | 11521/65855 [00:21<01:23, 654.56it/s] 18%|█▊        | 11587/65855 [00:22<01:23, 653.21it/s] 18%|█▊        | 11653/65855 [00:22<01:23, 650.36it/s] 18%|█▊        | 11720/65855 [00:22<01:22, 655.51it/s] 18%|█▊        | 11787/65855 [00:22<01:22, 658.19it/s] 18%|█▊        | 11854/65855 [00:22<01:21, 660.79it/s] 18%|█▊        | 11921/65855 [00:22<01:22, 653.70it/s] 18%|█▊        | 11988/65855 [00:22<01:21, 657.08it/s] 18%|█▊        | 12055/65855 [00:22<01:21, 659.44it/s] 18%|█▊        | 12121/65855 [00:22<01:21, 658.27it/s] 19%|█▊        | 12189/65855 [00:22<01:20, 662.64it/s] 19%|█▊        | 12257/65855 [00:23<01:20, 665.84it/s] 19%|█▊        | 12324/65855 [00:23<01:20, 667.03it/s] 19%|█▉        | 12391/65855 [00:23<01:20, 662.14it/s] 19%|█▉        | 12458/65855 [00:23<01:21, 659.04it/s] 19%|█▉        | 12524/65855 [00:23<01:20, 659.17it/s] 19%|█▉        | 12590/65855 [00:23<01:20, 659.32it/s] 19%|█▉        | 12656/65855 [00:23<01:20, 658.17it/s] 19%|█▉        | 12724/65855 [00:23<01:20, 663.15it/s] 19%|█▉        | 12791/65855 [00:23<01:20, 659.79it/s] 20%|█▉        | 12857/65855 [00:23<01:21, 653.28it/s] 20%|█▉        | 12924/65855 [00:24<01:20, 658.07it/s] 20%|█▉        | 12990/65855 [00:24<01:20, 658.44it/s] 20%|█▉        | 13058/65855 [00:24<01:19, 662.21it/s] 20%|█▉        | 13125/65855 [00:24<01:19, 661.11it/s] 20%|██        | 13192/65855 [00:24<01:20, 656.66it/s] 20%|██        | 13258/65855 [00:24<01:20, 653.75it/s] 20%|██        | 13324/65855 [00:24<01:20, 653.88it/s] 20%|██        | 13391/65855 [00:24<01:19, 656.78it/s] 20%|██        | 13458/65855 [00:24<01:19, 658.89it/s] 21%|██        | 13525/65855 [00:24<01:19, 659.39it/s] 21%|██        | 13592/65855 [00:25<01:18, 661.72it/s] 21%|██        | 13659/65855 [00:25<01:18, 661.05it/s] 21%|██        | 13726/65855 [00:25<01:19, 658.20it/s] 21%|██        | 13793/65855 [00:25<01:18, 659.72it/s] 21%|██        | 13860/65855 [00:25<01:18, 661.19it/s] 21%|██        | 13927/65855 [00:25<01:18, 662.32it/s] 21%|██        | 13994/65855 [00:25<01:18, 660.89it/s] 21%|██▏       | 14061/65855 [00:25<01:18, 660.11it/s] 21%|██▏       | 14128/65855 [00:25<01:18, 661.33it/s] 22%|██▏       | 14195/65855 [00:25<01:18, 662.17it/s] 22%|██▏       | 14262/65855 [00:26<01:17, 661.64it/s] 22%|██▏       | 14329/65855 [00:26<01:18, 658.52it/s] 22%|██▏       | 14396/65855 [00:26<01:17, 660.23it/s] 22%|██▏       | 14463/65855 [00:26<01:17, 662.65it/s] 22%|██▏       | 14531/65855 [00:26<01:16, 667.03it/s] 22%|██▏       | 14598/65855 [00:26<01:16, 667.79it/s] 22%|██▏       | 14666/65855 [00:26<01:16, 669.73it/s] 22%|██▏       | 14733/65855 [00:26<01:16, 667.79it/s] 22%|██▏       | 14800/65855 [00:26<01:16, 666.89it/s] 23%|██▎       | 14867/65855 [00:27<01:16, 667.27it/s] 23%|██▎       | 14934/65855 [00:27<01:16, 666.60it/s] 23%|██▎       | 15001/65855 [00:27<01:16, 664.20it/s] 23%|██▎       | 15068/65855 [00:27<01:16, 664.88it/s] 23%|██▎       | 15135/65855 [00:27<01:17, 652.12it/s] 23%|██▎       | 15202/65855 [00:27<01:17, 655.00it/s] 23%|██▎       | 15269/65855 [00:27<01:16, 658.55it/s] 23%|██▎       | 15336/65855 [00:27<01:16, 659.87it/s] 23%|██▎       | 15403/65855 [00:27<01:16, 658.90it/s] 23%|██▎       | 15469/65855 [00:27<01:16, 654.93it/s] 24%|██▎       | 15535/65855 [00:28<01:16, 654.56it/s] 24%|██▎       | 15601/65855 [00:28<01:16, 655.21it/s] 24%|██▍       | 15667/65855 [00:28<01:16, 652.87it/s] 24%|██▍       | 15733/65855 [00:28<01:16, 653.27it/s] 24%|██▍       | 15801/65855 [00:28<01:15, 659.01it/s] 24%|██▍       | 15869/65855 [00:28<01:15, 663.91it/s] 24%|██▍       | 15938/65855 [00:28<01:14, 669.58it/s] 24%|██▍       | 16005/65855 [00:28<01:14, 668.91it/s] 24%|██▍       | 16073/65855 [00:28<01:14, 670.86it/s] 25%|██▍       | 16141/65855 [00:28<01:14, 671.71it/s] 25%|██▍       | 16209/65855 [00:29<01:13, 671.80it/s] 25%|██▍       | 16277/65855 [00:29<01:13, 671.60it/s] 25%|██▍       | 16345/65855 [00:29<01:13, 670.23it/s] 25%|██▍       | 16413/65855 [00:29<01:13, 672.45it/s] 25%|██▌       | 16481/65855 [00:29<01:13, 667.32it/s] 25%|██▌       | 16548/65855 [00:29<01:14, 659.82it/s] 25%|██▌       | 16615/65855 [00:29<01:14, 659.50it/s] 25%|██▌       | 16683/65855 [00:29<01:14, 663.62it/s] 25%|██▌       | 16751/65855 [00:29<01:13, 667.61it/s] 26%|██▌       | 16818/65855 [00:29<01:13, 666.85it/s] 26%|██▌       | 16885/65855 [00:30<01:13, 665.74it/s] 26%|██▌       | 16952/65855 [00:30<01:13, 663.00it/s] 26%|██▌       | 17019/65855 [00:30<01:13, 660.20it/s] 26%|██▌       | 17086/65855 [00:30<01:14, 654.56it/s] 26%|██▌       | 17154/65855 [00:30<01:13, 659.34it/s] 26%|██▌       | 17221/65855 [00:30<01:13, 660.91it/s] 26%|██▋       | 17288/65855 [00:30<01:13, 663.02it/s] 26%|██▋       | 17356/65855 [00:30<01:12, 666.08it/s] 26%|██▋       | 17423/65855 [00:30<01:12, 665.68it/s] 27%|██▋       | 17490/65855 [00:30<01:12, 665.77it/s] 27%|██▋       | 17557/65855 [00:31<01:12, 664.34it/s] 27%|██▋       | 17624/65855 [00:31<01:13, 660.26it/s] 27%|██▋       | 17691/65855 [00:31<01:13, 656.69it/s] 27%|██▋       | 17758/65855 [00:31<01:13, 658.19it/s] 27%|██▋       | 17825/65855 [00:31<01:12, 659.30it/s] 27%|██▋       | 17891/65855 [00:31<01:12, 659.40it/s] 27%|██▋       | 17957/65855 [00:31<01:12, 657.64it/s] 27%|██▋       | 18024/65855 [00:31<01:12, 660.20it/s] 27%|██▋       | 18092/65855 [00:31<01:12, 663.15it/s] 28%|██▊       | 18160/65855 [00:31<01:11, 665.86it/s] 28%|██▊       | 18227/65855 [00:32<01:11, 666.71it/s] 28%|██▊       | 18294/65855 [00:32<01:11, 665.93it/s] 28%|██▊       | 18361/65855 [00:32<01:11, 666.84it/s] 28%|██▊       | 18429/65855 [00:32<01:10, 668.71it/s] 28%|██▊       | 18496/65855 [00:32<01:11, 665.77it/s] 28%|██▊       | 18563/65855 [00:32<01:10, 666.60it/s] 28%|██▊       | 18630/65855 [00:32<01:10, 665.34it/s] 28%|██▊       | 18697/65855 [00:32<01:11, 660.38it/s] 28%|██▊       | 18764/65855 [00:32<01:11, 661.16it/s] 29%|██▊       | 18831/65855 [00:32<01:11, 659.87it/s] 29%|██▊       | 18898/65855 [00:33<01:10, 661.67it/s] 29%|██▉       | 18965/65855 [00:33<01:10, 662.30it/s] 29%|██▉       | 19032/65855 [00:33<01:11, 652.68it/s] 29%|██▉       | 19099/65855 [00:33<01:11, 655.52it/s] 29%|██▉       | 19165/65855 [00:33<01:11, 653.68it/s] 29%|██▉       | 19231/65855 [00:33<01:11, 655.01it/s] 29%|██▉       | 19297/65855 [00:33<01:11, 652.39it/s] 29%|██▉       | 19363/65855 [00:33<01:11, 654.47it/s] 30%|██▉       | 19431/65855 [00:33<01:10, 659.61it/s] 30%|██▉       | 19499/65855 [00:34<01:09, 665.21it/s] 30%|██▉       | 19566/65855 [00:34<01:09, 661.38it/s] 30%|██▉       | 19633/65855 [00:34<01:09, 662.54it/s] 30%|██▉       | 19700/65855 [00:34<01:09, 664.04it/s] 30%|███       | 19767/65855 [00:34<01:09, 662.38it/s] 30%|███       | 19834/65855 [00:34<01:09, 663.35it/s] 30%|███       | 19901/65855 [00:34<01:09, 662.69it/s] 30%|███       | 19968/65855 [00:34<01:09, 659.30it/s] 30%|███       | 20036/65855 [00:34<01:09, 662.85it/s] 31%|███       | 20103/65855 [00:34<01:08, 663.28it/s] 31%|███       | 20170/65855 [00:35<01:08, 663.38it/s] 31%|███       | 20238/65855 [00:35<01:08, 666.37it/s] 31%|███       | 20306/65855 [00:35<01:08, 668.84it/s] 31%|███       | 20373/65855 [00:35<01:08, 665.86it/s] 31%|███       | 20441/65855 [00:35<01:07, 667.98it/s] 31%|███       | 20508/65855 [00:35<01:08, 664.29it/s] 31%|███       | 20576/65855 [00:35<01:07, 667.06it/s] 31%|███▏      | 20643/65855 [00:35<01:08, 664.61it/s] 31%|███▏      | 20710/65855 [00:35<01:08, 662.29it/s] 32%|███▏      | 20777/65855 [00:35<01:07, 664.40it/s] 32%|███▏      | 20844/65855 [00:36<01:07, 662.76it/s] 32%|███▏      | 20911/65855 [00:36<01:08, 657.72it/s] 32%|███▏      | 20979/65855 [00:36<01:07, 663.40it/s] 32%|███▏      | 21046/65855 [00:36<01:07, 663.98it/s] 32%|███▏      | 21113/65855 [00:36<01:07, 665.40it/s] 32%|███▏      | 21180/65855 [00:36<01:07, 662.73it/s] 32%|███▏      | 21247/65855 [00:36<01:07, 661.16it/s] 32%|███▏      | 21314/65855 [00:36<01:07, 660.71it/s] 32%|███▏      | 21381/65855 [00:36<01:07, 663.25it/s] 33%|███▎      | 21448/65855 [00:36<01:06, 663.56it/s] 33%|███▎      | 21515/65855 [00:37<01:06, 664.77it/s] 33%|███▎      | 21582/65855 [00:37<01:06, 661.27it/s] 33%|███▎      | 21649/65855 [00:37<01:06, 660.03it/s] 33%|███▎      | 21716/65855 [00:37<01:07, 657.73it/s] 33%|███▎      | 21782/65855 [00:37<01:07, 655.50it/s] 33%|███▎      | 21848/65855 [00:37<01:07, 655.56it/s] 33%|███▎      | 21915/65855 [00:37<01:06, 658.12it/s] 33%|███▎      | 21982/65855 [00:37<01:06, 660.68it/s] 33%|███▎      | 22049/65855 [00:37<01:06, 662.90it/s] 34%|███▎      | 22117/65855 [00:37<01:05, 665.80it/s] 34%|███▎      | 22184/65855 [00:38<01:05, 666.94it/s] 34%|███▍      | 22251/65855 [00:38<01:05, 666.97it/s] 34%|███▍      | 22318/65855 [00:38<01:05, 662.31it/s] 34%|███▍      | 22385/65855 [00:38<01:05, 658.84it/s] 34%|███▍      | 22452/65855 [00:38<01:05, 659.50it/s] 34%|███▍      | 22519/65855 [00:38<01:05, 661.47it/s] 34%|███▍      | 22586/65855 [00:38<01:05, 661.66it/s] 34%|███▍      | 22653/65855 [00:38<01:05, 662.69it/s] 35%|███▍      | 22720/65855 [00:38<01:05, 663.15it/s] 35%|███▍      | 22787/65855 [00:38<01:05, 659.73it/s] 35%|███▍      | 22854/65855 [00:39<01:05, 660.76it/s] 35%|███▍      | 22921/65855 [00:39<01:05, 658.91it/s] 35%|███▍      | 22987/65855 [00:39<01:05, 656.07it/s] 35%|███▌      | 23053/65855 [00:39<01:05, 655.90it/s] 35%|███▌      | 23119/65855 [00:39<01:05, 655.22it/s] 35%|███▌      | 23185/65855 [00:39<01:05, 651.36it/s] 35%|███▌      | 23251/65855 [00:39<01:05, 650.39it/s] 35%|███▌      | 23317/65855 [00:43<12:42, 55.79it/s]  36%|███▌      | 23384/65855 [00:43<09:10, 77.20it/s] 36%|███▌      | 23450/65855 [00:43<06:44, 104.87it/s] 36%|███▌      | 23517/65855 [00:43<05:01, 140.64it/s] 36%|███▌      | 23583/65855 [00:43<03:50, 183.68it/s] 36%|███▌      | 23650/65855 [00:43<02:59, 234.97it/s] 36%|███▌      | 23716/65855 [00:43<02:25, 290.43it/s] 36%|███▌      | 23782/65855 [00:44<02:00, 348.47it/s] 36%|███▌      | 23848/65855 [00:44<01:43, 405.31it/s] 36%|███▋      | 23916/65855 [00:44<01:30, 461.24it/s] 36%|███▋      | 23982/65855 [00:44<01:22, 504.81it/s] 37%|███▋      | 24049/65855 [00:44<01:16, 543.29it/s] 37%|███▋      | 24115/65855 [00:44<01:13, 571.05it/s] 37%|███▋      | 24182/65855 [00:44<01:09, 597.38it/s] 37%|███▋      | 24248/65855 [00:44<01:08, 607.06it/s] 37%|███▋      | 24316/65855 [00:44<01:06, 625.96it/s] 37%|███▋      | 24382/65855 [00:45<01:05, 631.17it/s] 37%|███▋      | 24448/65855 [00:45<01:04, 638.30it/s] 37%|███▋      | 24515/65855 [00:45<01:04, 644.91it/s] 37%|███▋      | 24582/65855 [00:45<01:03, 650.76it/s] 37%|███▋      | 24649/65855 [00:45<01:03, 654.00it/s] 38%|███▊      | 24716/65855 [00:45<01:02, 657.36it/s] 38%|███▊      | 24783/65855 [00:45<01:02, 659.53it/s] 38%|███▊      | 24850/65855 [00:45<01:02, 658.86it/s] 38%|███▊      | 24917/65855 [00:45<01:02, 659.76it/s] 38%|███▊      | 24986/65855 [00:45<01:01, 667.85it/s] 38%|███▊      | 25053/65855 [00:46<01:01, 663.69it/s] 38%|███▊      | 25120/65855 [00:46<01:01, 660.66it/s] 38%|███▊      | 25187/65855 [00:46<01:01, 660.13it/s] 38%|███▊      | 25254/65855 [00:46<01:01, 656.67it/s] 38%|███▊      | 25320/65855 [00:46<01:01, 656.57it/s] 39%|███▊      | 25387/65855 [00:46<01:01, 659.02it/s] 39%|███▊      | 25453/65855 [00:46<01:01, 659.18it/s] 39%|███▉      | 25520/65855 [00:46<01:01, 660.52it/s] 39%|███▉      | 25587/65855 [00:46<01:00, 662.27it/s] 39%|███▉      | 25654/65855 [00:46<01:00, 662.54it/s] 39%|███▉      | 25722/65855 [00:47<01:00, 665.72it/s] 39%|███▉      | 25789/65855 [00:47<01:00, 662.98it/s] 39%|███▉      | 25856/65855 [00:47<01:00, 661.62it/s] 39%|███▉      | 25923/65855 [00:47<01:00, 663.04it/s] 39%|███▉      | 25990/65855 [00:47<00:59, 665.03it/s] 40%|███▉      | 26057/65855 [00:47<00:59, 664.84it/s] 40%|███▉      | 26124/65855 [00:47<00:59, 663.72it/s] 40%|███▉      | 26192/65855 [00:47<00:59, 666.04it/s] 40%|███▉      | 26259/65855 [00:47<00:59, 665.94it/s] 40%|███▉      | 26326/65855 [00:47<00:59, 664.19it/s] 40%|████      | 26393/65855 [00:48<00:59, 664.76it/s] 40%|████      | 26460/65855 [00:48<00:59, 660.46it/s] 40%|████      | 26527/65855 [00:48<00:59, 663.17it/s] 40%|████      | 26595/65855 [00:48<00:59, 665.18it/s] 40%|████      | 26662/65855 [00:48<00:59, 656.01it/s] 41%|████      | 26729/65855 [00:48<00:59, 659.98it/s] 41%|████      | 26797/65855 [00:48<00:58, 663.88it/s] 41%|████      | 26864/65855 [00:48<00:58, 665.66it/s] 41%|████      | 26932/65855 [00:48<00:58, 669.11it/s] 41%|████      | 26999/65855 [00:48<00:58, 667.31it/s] 41%|████      | 27067/65855 [00:49<00:57, 668.89it/s] 41%|████      | 27134/65855 [00:49<00:58, 667.26it/s] 41%|████▏     | 27201/65855 [00:49<00:58, 665.78it/s] 41%|████▏     | 27268/65855 [00:49<00:58, 664.74it/s] 42%|████▏     | 27335/65855 [00:49<00:58, 663.02it/s] 42%|████▏     | 27402/65855 [00:49<00:57, 664.52it/s] 42%|████▏     | 27469/65855 [00:49<00:57, 663.34it/s] 42%|████▏     | 27536/65855 [00:49<00:57, 661.78it/s] 42%|████▏     | 27604/65855 [00:49<00:57, 664.93it/s] 42%|████▏     | 27671/65855 [00:49<00:57, 661.24it/s] 42%|████▏     | 27738/65855 [00:50<00:57, 661.43it/s] 42%|████▏     | 27805/65855 [00:50<00:57, 660.19it/s] 42%|████▏     | 27872/65855 [00:50<00:57, 658.91it/s] 42%|████▏     | 27939/65855 [00:50<00:57, 659.66it/s] 43%|████▎     | 28005/65855 [00:50<00:57, 657.63it/s] 43%|████▎     | 28072/65855 [00:50<00:57, 660.95it/s] 43%|████▎     | 28139/65855 [00:50<00:56, 662.28it/s] 43%|████▎     | 28206/65855 [00:50<00:56, 660.66it/s] 43%|████▎     | 28273/65855 [00:50<00:56, 661.77it/s] 43%|████▎     | 28340/65855 [00:50<00:57, 652.65it/s] 43%|████▎     | 28406/65855 [00:51<00:58, 645.30it/s] 43%|████▎     | 28471/65855 [00:51<00:58, 639.67it/s] 43%|████▎     | 28535/65855 [00:51<00:58, 635.09it/s] 43%|████▎     | 28599/65855 [00:51<00:58, 635.31it/s] 44%|████▎     | 28663/65855 [00:51<00:58, 635.94it/s] 44%|████▎     | 28727/65855 [00:51<00:58, 633.35it/s] 44%|████▎     | 28791/65855 [00:51<00:58, 631.44it/s] 44%|████▍     | 28855/65855 [00:51<00:58, 628.54it/s] 44%|████▍     | 28919/65855 [00:51<00:58, 629.96it/s] 44%|████▍     | 28984/65855 [00:52<00:57, 635.75it/s] 44%|████▍     | 29048/65855 [00:52<00:58, 632.77it/s] 44%|████▍     | 29112/65855 [00:52<00:57, 634.30it/s] 44%|████▍     | 29176/65855 [00:52<00:57, 633.32it/s] 44%|████▍     | 29241/65855 [00:52<00:57, 637.37it/s] 44%|████▍     | 29305/65855 [00:52<00:57, 631.90it/s] 45%|████▍     | 29369/65855 [00:52<00:58, 628.55it/s] 45%|████▍     | 29432/65855 [00:52<00:57, 628.62it/s] 45%|████▍     | 29495/65855 [00:52<00:57, 628.49it/s] 45%|████▍     | 29558/65855 [00:52<00:57, 628.43it/s] 45%|████▍     | 29621/65855 [00:53<00:57, 625.58it/s] 45%|████▌     | 29684/65855 [00:53<00:57, 625.24it/s] 45%|████▌     | 29748/65855 [00:53<00:57, 626.80it/s] 45%|████▌     | 29811/65855 [00:53<00:57, 627.59it/s] 45%|████▌     | 29874/65855 [00:53<00:57, 626.27it/s] 45%|████▌     | 29937/65855 [00:53<00:57, 625.51it/s] 46%|████▌     | 30000/65855 [00:53<00:57, 624.24it/s] 46%|████▌     | 30064/65855 [00:53<00:57, 626.80it/s] 46%|████▌     | 30127/65855 [00:53<00:56, 627.70it/s] 46%|████▌     | 30190/65855 [00:53<00:56, 626.82it/s] 46%|████▌     | 30254/65855 [00:54<00:56, 628.40it/s] 46%|████▌     | 30317/65855 [00:54<00:57, 622.61it/s] 46%|████▌     | 30383/65855 [00:54<00:56, 632.42it/s] 46%|████▌     | 30447/65855 [00:54<00:55, 633.07it/s] 46%|████▋     | 30511/65855 [00:54<00:56, 629.81it/s] 46%|████▋     | 30576/65855 [00:54<00:55, 634.08it/s] 47%|████▋     | 30640/65855 [00:54<00:55, 631.99it/s] 47%|████▋     | 30705/65855 [00:54<00:55, 636.66it/s] 47%|████▋     | 30770/65855 [00:54<00:54, 639.13it/s] 47%|████▋     | 30835/65855 [00:54<00:54, 642.07it/s] 47%|████▋     | 30901/65855 [00:55<00:54, 645.40it/s] 47%|████▋     | 30968/65855 [00:55<00:53, 651.70it/s] 47%|████▋     | 31034/65855 [00:55<00:53, 652.35it/s] 47%|████▋     | 31102/65855 [00:55<00:52, 658.34it/s] 47%|████▋     | 31168/65855 [00:55<00:52, 656.34it/s] 47%|████▋     | 31234/65855 [00:55<00:52, 656.86it/s] 48%|████▊     | 31300/65855 [00:55<00:53, 648.99it/s] 48%|████▊     | 31367/65855 [00:55<00:52, 653.17it/s] 48%|████▊     | 31435/65855 [00:55<00:52, 658.75it/s] 48%|████▊     | 31501/65855 [00:55<00:52, 649.15it/s] 48%|████▊     | 31566/65855 [00:56<00:53, 642.81it/s] 48%|████▊     | 31631/65855 [00:56<00:53, 640.21it/s] 48%|████▊     | 31696/65855 [00:56<00:53, 642.61it/s] 48%|████▊     | 31761/65855 [00:56<00:53, 640.58it/s] 48%|████▊     | 31827/65855 [00:56<00:52, 645.82it/s] 48%|████▊     | 31893/65855 [00:56<00:52, 647.21it/s] 49%|████▊     | 31960/65855 [00:56<00:51, 651.97it/s] 49%|████▊     | 32027/65855 [00:56<00:51, 656.45it/s] 49%|████▊     | 32093/65855 [00:56<00:51, 653.66it/s] 49%|████▉     | 32159/65855 [00:56<00:51, 651.28it/s] 49%|████▉     | 32226/65855 [00:57<00:51, 656.06it/s] 49%|████▉     | 32294/65855 [00:57<00:50, 660.43it/s] 49%|████▉     | 32361/65855 [00:57<00:50, 658.78it/s] 49%|████▉     | 32428/65855 [00:57<00:50, 661.39it/s] 49%|████▉     | 32495/65855 [00:57<00:50, 661.78it/s] 49%|████▉     | 32562/65855 [00:57<00:50, 657.25it/s] 50%|████▉     | 32628/65855 [00:57<00:51, 648.00it/s] 50%|████▉     | 32693/65855 [00:57<00:51, 644.57it/s] 50%|████▉     | 32758/65855 [00:57<00:51, 645.10it/s] 50%|████▉     | 32824/65855 [00:57<00:50, 649.17it/s] 50%|████▉     | 32890/65855 [00:58<00:50, 651.17it/s] 50%|█████     | 32956/65855 [00:58<00:51, 643.96it/s] 50%|█████     | 33021/65855 [00:58<00:50, 645.22it/s] 50%|█████     | 33086/65855 [00:58<00:51, 637.77it/s] 50%|█████     | 33150/65855 [00:58<00:51, 632.75it/s] 50%|█████     | 33215/65855 [00:58<00:51, 637.82it/s] 51%|█████     | 33279/65855 [00:58<00:51, 635.97it/s] 51%|█████     | 33344/65855 [00:58<00:50, 637.87it/s] 51%|█████     | 33408/65855 [00:58<00:50, 638.41it/s] 51%|█████     | 33473/65855 [00:59<00:50, 641.07it/s] 51%|█████     | 33538/65855 [00:59<00:50, 637.74it/s] 51%|█████     | 33604/65855 [00:59<00:50, 641.95it/s] 51%|█████     | 33669/65855 [00:59<00:50, 642.36it/s] 51%|█████     | 33734/65855 [00:59<00:50, 640.53it/s] 51%|█████▏    | 33799/65855 [00:59<00:49, 641.91it/s] 51%|█████▏    | 33866/65855 [00:59<00:49, 647.73it/s] 52%|█████▏    | 33931/65855 [00:59<00:49, 639.83it/s] 52%|█████▏    | 33996/65855 [00:59<00:50, 633.24it/s] 52%|█████▏    | 34060/65855 [00:59<00:50, 633.71it/s] 52%|█████▏    | 34125/65855 [01:00<00:49, 637.15it/s] 52%|█████▏    | 34192/65855 [01:00<00:49, 645.48it/s] 52%|█████▏    | 34257/65855 [01:00<00:48, 646.67it/s] 52%|█████▏    | 34323/65855 [01:00<00:48, 648.18it/s] 52%|█████▏    | 34389/65855 [01:00<00:48, 649.32it/s] 52%|█████▏    | 34455/65855 [01:00<00:48, 651.02it/s] 52%|█████▏    | 34521/65855 [01:00<00:48, 649.09it/s] 53%|█████▎    | 34586/65855 [01:00<00:48, 644.92it/s] 53%|█████▎    | 34651/65855 [01:00<00:48, 641.43it/s] 53%|█████▎    | 34716/65855 [01:00<00:48, 637.08it/s] 53%|█████▎    | 34784/65855 [01:01<00:48, 647.16it/s] 53%|█████▎    | 34849/65855 [01:01<00:48, 641.31it/s] 53%|█████▎    | 34916/65855 [01:01<00:47, 647.30it/s] 53%|█████▎    | 34981/65855 [01:01<00:47, 647.36it/s] 53%|█████▎    | 35046/65855 [01:01<00:47, 647.73it/s] 53%|█████▎    | 35111/65855 [01:01<00:47, 642.37it/s] 53%|█████▎    | 35176/65855 [01:01<00:47, 643.23it/s] 54%|█████▎    | 35242/65855 [01:01<00:47, 647.58it/s] 54%|█████▎    | 35308/65855 [01:01<00:46, 650.46it/s] 54%|█████▎    | 35375/65855 [01:01<00:46, 654.09it/s] 54%|█████▍    | 35441/65855 [01:02<00:46, 655.76it/s] 54%|█████▍    | 35508/65855 [01:02<00:46, 658.82it/s] 54%|█████▍    | 35575/65855 [01:02<00:45, 660.31it/s] 54%|█████▍    | 35642/65855 [01:02<00:45, 661.76it/s] 54%|█████▍    | 35709/65855 [01:02<00:45, 661.82it/s] 54%|█████▍    | 35776/65855 [01:02<00:45, 662.08it/s] 54%|█████▍    | 35843/65855 [01:02<00:45, 662.98it/s] 55%|█████▍    | 35910/65855 [01:02<00:45, 664.28it/s] 55%|█████▍    | 35977/65855 [01:02<00:45, 661.00it/s] 55%|█████▍    | 36044/65855 [01:02<00:45, 658.05it/s] 55%|█████▍    | 36110/65855 [01:03<00:45, 650.31it/s] 55%|█████▍    | 36177/65855 [01:03<00:45, 654.66it/s] 55%|█████▌    | 36243/65855 [01:03<00:45, 653.95it/s] 55%|█████▌    | 36310/65855 [01:03<00:45, 656.13it/s] 55%|█████▌    | 36376/65855 [01:03<00:45, 654.52it/s] 55%|█████▌    | 36443/65855 [01:03<00:44, 656.24it/s] 55%|█████▌    | 36510/65855 [01:03<00:44, 657.78it/s] 56%|█████▌    | 36576/65855 [01:03<00:44, 656.29it/s] 56%|█████▌    | 36642/65855 [01:03<00:44, 655.33it/s] 56%|█████▌    | 36709/65855 [01:03<00:44, 658.70it/s] 56%|█████▌    | 36776/65855 [01:04<00:44, 660.34it/s] 56%|█████▌    | 36843/65855 [01:04<00:43, 661.22it/s] 56%|█████▌    | 36910/65855 [01:04<00:43, 658.49it/s] 56%|█████▌    | 36977/65855 [01:04<00:43, 661.36it/s] 56%|█████▋    | 37044/65855 [01:04<00:43, 660.48it/s] 56%|█████▋    | 37111/65855 [01:04<00:43, 660.69it/s] 56%|█████▋    | 37178/65855 [01:04<00:43, 658.55it/s] 57%|█████▋    | 37244/65855 [01:04<00:44, 649.62it/s] 57%|█████▋    | 37311/65855 [01:04<00:43, 654.19it/s] 57%|█████▋    | 37377/65855 [01:05<00:43, 655.19it/s] 57%|█████▋    | 37443/65855 [01:05<00:43, 652.89it/s] 57%|█████▋    | 37509/65855 [01:05<00:43, 646.50it/s] 57%|█████▋    | 37574/65855 [01:05<00:44, 640.10it/s] 57%|█████▋    | 37639/65855 [01:05<00:44, 637.03it/s] 57%|█████▋    | 37704/65855 [01:05<00:44, 638.23it/s] 57%|█████▋    | 37768/65855 [01:05<00:44, 634.34it/s] 57%|█████▋    | 37832/65855 [01:05<00:44, 629.43it/s] 58%|█████▊    | 37895/65855 [01:05<00:44, 626.84it/s] 58%|█████▊    | 37959/65855 [01:05<00:44, 628.74it/s] 58%|█████▊    | 38022/65855 [01:06<00:44, 626.85it/s] 58%|█████▊    | 38086/65855 [01:06<00:44, 628.15it/s] 58%|█████▊    | 38149/65855 [01:06<00:44, 626.61it/s] 58%|█████▊    | 38212/65855 [01:06<00:44, 626.42it/s] 58%|█████▊    | 38276/65855 [01:06<00:43, 628.09it/s] 58%|█████▊    | 38339/65855 [01:06<00:43, 628.22it/s] 58%|█████▊    | 38404/65855 [01:06<00:43, 632.86it/s] 58%|█████▊    | 38468/65855 [01:06<00:43, 634.97it/s] 59%|█████▊    | 38533/65855 [01:06<00:42, 639.13it/s] 59%|█████▊    | 38598/65855 [01:06<00:42, 640.55it/s] 59%|█████▊    | 38663/65855 [01:07<00:42, 634.72it/s] 59%|█████▉    | 38727/65855 [01:07<00:42, 632.21it/s] 59%|█████▉    | 38792/65855 [01:07<00:42, 637.29it/s] 59%|█████▉    | 38857/65855 [01:07<00:42, 640.20it/s] 59%|█████▉    | 38922/65855 [01:07<00:42, 638.56it/s] 59%|█████▉    | 38986/65855 [01:07<00:42, 634.53it/s] 59%|█████▉    | 39050/65855 [01:07<00:43, 623.11it/s] 59%|█████▉    | 39113/65855 [01:07<00:42, 624.51it/s] 59%|█████▉    | 39177/65855 [01:07<00:42, 626.58it/s] 60%|█████▉    | 39242/65855 [01:07<00:42, 632.29it/s] 60%|█████▉    | 39306/65855 [01:08<00:42, 630.51it/s] 60%|█████▉    | 39370/65855 [01:08<00:41, 633.11it/s] 60%|█████▉    | 39434/65855 [01:08<00:41, 633.76it/s] 60%|█████▉    | 39498/65855 [01:08<00:41, 634.13it/s] 60%|██████    | 39562/65855 [01:08<00:41, 630.43it/s] 60%|██████    | 39626/65855 [01:08<00:41, 626.60it/s] 60%|██████    | 39689/65855 [01:08<00:41, 626.51it/s] 60%|██████    | 39752/65855 [01:08<00:41, 621.55it/s] 60%|██████    | 39815/65855 [01:08<00:41, 622.19it/s] 61%|██████    | 39879/65855 [01:08<00:41, 626.15it/s] 61%|██████    | 39942/65855 [01:09<00:41, 626.37it/s] 61%|██████    | 40006/65855 [01:09<00:41, 630.33it/s] 61%|██████    | 40070/65855 [01:09<00:40, 629.72it/s] 61%|██████    | 40133/65855 [01:09<00:41, 621.54it/s] 61%|██████    | 40196/65855 [01:09<00:41, 621.67it/s] 61%|██████    | 40259/65855 [01:09<00:41, 622.49it/s] 61%|██████    | 40323/65855 [01:09<00:40, 625.00it/s] 61%|██████▏   | 40386/65855 [01:09<00:40, 623.51it/s] 61%|██████▏   | 40449/65855 [01:09<00:40, 624.26it/s] 62%|██████▏   | 40514/65855 [01:09<00:40, 631.58it/s] 62%|██████▏   | 40578/65855 [01:10<00:40, 629.28it/s] 62%|██████▏   | 40641/65855 [01:10<00:40, 628.43it/s] 62%|██████▏   | 40704/65855 [01:10<00:40, 624.97it/s] 62%|██████▏   | 40770/65855 [01:10<00:39, 633.03it/s] 62%|██████▏   | 40834/65855 [01:10<00:39, 632.69it/s] 62%|██████▏   | 40898/65855 [01:10<00:39, 633.48it/s] 62%|██████▏   | 40962/65855 [01:10<00:39, 628.46it/s] 62%|██████▏   | 41026/65855 [01:10<00:39, 629.55it/s] 62%|██████▏   | 41091/65855 [01:10<00:38, 635.13it/s] 62%|██████▏   | 41157/65855 [01:11<00:38, 639.76it/s] 63%|██████▎   | 41223/65855 [01:11<00:38, 642.76it/s] 63%|██████▎   | 41288/65855 [01:11<00:38, 635.02it/s] 63%|██████▎   | 41354/65855 [01:11<00:38, 642.13it/s] 63%|██████▎   | 41419/65855 [01:11<00:38, 640.56it/s] 63%|██████▎   | 41484/65855 [01:11<00:38, 634.79it/s] 63%|██████▎   | 41550/65855 [01:11<00:37, 641.54it/s] 63%|██████▎   | 41615/65855 [01:11<00:37, 639.10it/s] 63%|██████▎   | 41679/65855 [01:11<00:38, 634.33it/s] 63%|██████▎   | 41743/65855 [01:11<00:37, 634.72it/s] 63%|██████▎   | 41807/65855 [01:12<00:38, 630.93it/s] 64%|██████▎   | 41871/65855 [01:12<00:38, 628.09it/s] 64%|██████▎   | 41934/65855 [01:12<00:38, 626.16it/s] 64%|██████▍   | 41999/65855 [01:12<00:37, 631.78it/s] 64%|██████▍   | 42065/65855 [01:12<00:37, 639.82it/s] 64%|██████▍   | 42131/65855 [01:12<00:36, 644.59it/s] 64%|██████▍   | 42197/65855 [01:12<00:36, 646.56it/s] 64%|██████▍   | 42262/65855 [01:12<00:36, 637.82it/s] 64%|██████▍   | 42326/65855 [01:12<00:37, 632.75it/s] 64%|██████▍   | 42390/65855 [01:12<00:37, 632.85it/s] 64%|██████▍   | 42454/65855 [01:13<00:36, 633.17it/s] 65%|██████▍   | 42518/65855 [01:13<00:36, 634.77it/s] 65%|██████▍   | 42582/65855 [01:13<00:36, 630.22it/s] 65%|██████▍   | 42646/65855 [01:13<00:36, 629.51it/s] 65%|██████▍   | 42709/65855 [01:13<00:36, 627.51it/s] 65%|██████▍   | 42772/65855 [01:13<00:36, 627.28it/s] 65%|██████▌   | 42835/65855 [01:13<00:36, 626.76it/s] 65%|██████▌   | 42899/65855 [01:13<00:36, 628.21it/s] 65%|██████▌   | 42962/65855 [01:13<00:36, 626.10it/s] 65%|██████▌   | 43025/65855 [01:13<00:36, 622.77it/s] 65%|██████▌   | 43089/65855 [01:14<00:36, 627.57it/s] 66%|██████▌   | 43153/65855 [01:14<00:36, 629.00it/s] 66%|██████▌   | 43216/65855 [01:14<00:36, 627.45it/s] 66%|██████▌   | 43279/65855 [01:14<00:36, 617.85it/s] 66%|██████▌   | 43342/65855 [01:14<00:36, 621.09it/s] 66%|██████▌   | 43408/65855 [01:14<00:35, 630.97it/s] 66%|██████▌   | 43472/65855 [01:14<00:35, 633.02it/s] 66%|██████▌   | 43537/65855 [01:14<00:35, 636.61it/s] 66%|██████▌   | 43601/65855 [01:14<00:35, 635.60it/s] 66%|██████▋   | 43667/65855 [01:14<00:34, 641.45it/s] 66%|██████▋   | 43733/65855 [01:15<00:34, 644.99it/s] 67%|██████▋   | 43798/65855 [01:15<00:34, 646.04it/s] 67%|██████▋   | 43863/65855 [01:15<00:33, 646.84it/s] 67%|██████▋   | 43928/65855 [01:22<13:07, 27.85it/s]  67%|██████▋   | 43991/65855 [01:22<09:24, 38.70it/s] 67%|██████▋   | 44058/65855 [01:23<06:39, 54.53it/s] 67%|██████▋   | 44125/65855 [01:23<04:46, 75.79it/s] 67%|██████▋   | 44192/65855 [01:23<03:28, 103.72it/s] 67%|██████▋   | 44254/65855 [01:23<02:38, 136.21it/s] 67%|██████▋   | 44317/65855 [01:23<02:01, 176.85it/s] 67%|██████▋   | 44380/65855 [01:23<01:35, 224.53it/s] 67%|██████▋   | 44444/65855 [01:23<01:16, 278.34it/s] 68%|██████▊   | 44508/65855 [01:23<01:03, 334.34it/s] 68%|██████▊   | 44571/65855 [01:23<00:55, 386.83it/s] 68%|██████▊   | 44634/65855 [01:23<00:48, 435.30it/s] 68%|██████▊   | 44697/65855 [01:24<00:44, 478.90it/s] 68%|██████▊   | 44762/65855 [01:24<00:40, 519.76it/s] 68%|██████▊   | 44825/65855 [01:24<00:38, 545.95it/s] 68%|██████▊   | 44891/65855 [01:24<00:36, 575.39it/s] 68%|██████▊   | 44957/65855 [01:24<00:35, 596.97it/s] 68%|██████▊   | 45023/65855 [01:24<00:33, 614.14it/s] 68%|██████▊   | 45090/65855 [01:24<00:33, 628.99it/s] 69%|██████▊   | 45156/65855 [01:24<00:32, 633.04it/s] 69%|██████▊   | 45221/65855 [01:24<00:32, 626.44it/s] 69%|██████▉   | 45286/65855 [01:24<00:32, 632.50it/s] 69%|██████▉   | 45351/65855 [01:25<00:32, 635.72it/s] 69%|██████▉   | 45416/65855 [01:25<00:32, 636.27it/s] 69%|██████▉   | 45481/65855 [01:25<00:32, 625.77it/s] 69%|██████▉   | 45547/65855 [01:25<00:32, 634.36it/s] 69%|██████▉   | 45613/65855 [01:25<00:31, 641.27it/s] 69%|██████▉   | 45680/65855 [01:25<00:31, 647.12it/s] 69%|██████▉   | 45745/65855 [01:25<00:31, 641.77it/s] 70%|██████▉   | 45810/65855 [01:25<00:31, 632.57it/s] 70%|██████▉   | 45874/65855 [01:25<00:31, 630.56it/s] 70%|██████▉   | 45938/65855 [01:25<00:31, 630.83it/s] 70%|██████▉   | 46003/65855 [01:26<00:31, 633.72it/s] 70%|██████▉   | 46068/65855 [01:26<00:31, 635.80it/s] 70%|███████   | 46132/65855 [01:26<00:30, 636.52it/s] 70%|███████   | 46196/65855 [01:26<00:31, 630.53it/s] 70%|███████   | 46260/65855 [01:26<00:31, 627.76it/s] 70%|███████   | 46323/65855 [01:26<00:31, 622.34it/s] 70%|███████   | 46386/65855 [01:26<00:31, 623.09it/s] 71%|███████   | 46450/65855 [01:26<00:31, 625.46it/s] 71%|███████   | 46513/65855 [01:26<00:30, 624.78it/s] 71%|███████   | 46576/65855 [01:26<00:30, 625.58it/s] 71%|███████   | 46642/65855 [01:27<00:30, 633.51it/s] 71%|███████   | 46707/65855 [01:27<00:30, 637.01it/s] 71%|███████   | 46771/65855 [01:27<00:30, 633.94it/s] 71%|███████   | 46836/65855 [01:27<00:29, 637.97it/s] 71%|███████   | 46900/65855 [01:27<00:29, 633.54it/s] 71%|███████▏  | 46964/65855 [01:27<00:29, 631.81it/s] 71%|███████▏  | 47028/65855 [01:27<00:29, 632.90it/s] 72%|███████▏  | 47092/65855 [01:27<00:29, 628.69it/s] 72%|███████▏  | 47155/65855 [01:27<00:29, 628.44it/s] 72%|███████▏  | 47218/65855 [01:28<00:29, 627.71it/s] 72%|███████▏  | 47283/65855 [01:28<00:29, 634.07it/s] 72%|███████▏  | 47349/65855 [01:28<00:28, 639.75it/s] 72%|███████▏  | 47415/65855 [01:28<00:28, 645.31it/s] 72%|███████▏  | 47481/65855 [01:28<00:28, 648.61it/s] 72%|███████▏  | 47546/65855 [01:28<00:28, 648.41it/s] 72%|███████▏  | 47612/65855 [01:28<00:28, 650.89it/s] 72%|███████▏  | 47678/65855 [01:28<00:28, 646.09it/s] 73%|███████▎  | 47745/65855 [01:28<00:27, 650.41it/s] 73%|███████▎  | 47811/65855 [01:28<00:28, 644.35it/s] 73%|███████▎  | 47876/65855 [01:29<00:28, 641.99it/s] 73%|███████▎  | 47941/65855 [01:29<00:28, 634.06it/s] 73%|███████▎  | 48007/65855 [01:29<00:27, 640.01it/s] 73%|███████▎  | 48073/65855 [01:29<00:27, 642.91it/s] 73%|███████▎  | 48139/65855 [01:29<00:27, 646.26it/s] 73%|███████▎  | 48205/65855 [01:29<00:27, 649.37it/s] 73%|███████▎  | 48270/65855 [01:29<00:27, 648.15it/s] 73%|███████▎  | 48335/65855 [01:29<00:27, 648.18it/s] 73%|███████▎  | 48401/65855 [01:29<00:26, 650.36it/s] 74%|███████▎  | 48468/65855 [01:29<00:26, 653.61it/s] 74%|███████▎  | 48534/65855 [01:30<00:26, 652.86it/s] 74%|███████▍  | 48600/65855 [01:30<00:26, 652.65it/s] 74%|███████▍  | 48666/65855 [01:30<00:26, 652.43it/s] 74%|███████▍  | 48732/65855 [01:30<00:26, 646.15it/s] 74%|███████▍  | 48799/65855 [01:30<00:26, 650.35it/s] 74%|███████▍  | 48865/65855 [01:30<00:26, 642.14it/s] 74%|███████▍  | 48931/65855 [01:30<00:26, 646.13it/s] 74%|███████▍  | 48998/65855 [01:30<00:25, 651.29it/s] 75%|███████▍  | 49064/65855 [01:30<00:25, 652.43it/s] 75%|███████▍  | 49130/65855 [01:30<00:25, 649.75it/s] 75%|███████▍  | 49195/65855 [01:31<00:25, 647.70it/s] 75%|███████▍  | 49260/65855 [01:31<00:25, 641.46it/s] 75%|███████▍  | 49325/65855 [01:31<00:25, 637.11it/s] 75%|███████▍  | 49389/65855 [01:31<00:26, 612.64it/s] 75%|███████▌  | 49455/65855 [01:31<00:26, 624.61it/s] 75%|███████▌  | 49519/65855 [01:31<00:26, 627.36it/s] 75%|███████▌  | 49584/65855 [01:31<00:25, 632.56it/s] 75%|███████▌  | 49649/65855 [01:31<00:25, 635.48it/s] 75%|███████▌  | 49713/65855 [01:31<00:25, 632.69it/s] 76%|███████▌  | 49780/65855 [01:31<00:25, 642.32it/s] 76%|███████▌  | 49846/65855 [01:32<00:24, 647.28it/s] 76%|███████▌  | 49913/65855 [01:32<00:24, 651.32it/s] 76%|███████▌  | 49980/65855 [01:32<00:24, 655.19it/s] 76%|███████▌  | 50046/65855 [01:32<00:24, 647.59it/s] 76%|███████▌  | 50111/65855 [01:32<00:24, 639.97it/s] 76%|███████▌  | 50176/65855 [01:32<00:24, 641.79it/s] 76%|███████▋  | 50241/65855 [01:32<00:24, 634.94it/s] 76%|███████▋  | 50306/65855 [01:32<00:24, 637.10it/s] 76%|███████▋  | 50370/65855 [01:32<00:24, 630.16it/s] 77%|███████▋  | 50434/65855 [01:33<00:24, 631.87it/s] 77%|███████▋  | 50498/65855 [01:33<00:24, 631.70it/s] 77%|███████▋  | 50563/65855 [01:33<00:24, 634.25it/s] 77%|███████▋  | 50629/65855 [01:33<00:23, 639.78it/s] 77%|███████▋  | 50693/65855 [01:33<00:23, 638.04it/s] 77%|███████▋  | 50759/65855 [01:33<00:23, 643.05it/s] 77%|███████▋  | 50825/65855 [01:33<00:23, 647.38it/s] 77%|███████▋  | 50891/65855 [01:33<00:23, 648.79it/s] 77%|███████▋  | 50957/65855 [01:33<00:22, 649.96it/s] 77%|███████▋  | 51023/65855 [01:33<00:22, 650.69it/s] 78%|███████▊  | 51089/65855 [01:34<00:23, 637.75it/s] 78%|███████▊  | 51153/65855 [01:34<00:23, 631.83it/s] 78%|███████▊  | 51219/65855 [01:34<00:22, 638.14it/s] 78%|███████▊  | 51284/65855 [01:34<00:22, 641.62it/s] 78%|███████▊  | 51349/65855 [01:34<00:22, 641.57it/s] 78%|███████▊  | 51414/65855 [01:34<00:22, 633.69it/s] 78%|███████▊  | 51480/65855 [01:34<00:22, 640.01it/s] 78%|███████▊  | 51547/65855 [01:34<00:22, 647.03it/s] 78%|███████▊  | 51614/65855 [01:34<00:21, 652.10it/s] 78%|███████▊  | 51680/65855 [01:34<00:21, 649.05it/s] 79%|███████▊  | 51745/65855 [01:35<00:22, 640.80it/s] 79%|███████▊  | 51810/65855 [01:35<00:21, 641.51it/s] 79%|███████▉  | 51875/65855 [01:35<00:21, 636.65it/s] 79%|███████▉  | 51939/65855 [01:35<00:22, 631.69it/s] 79%|███████▉  | 52003/65855 [01:35<00:21, 633.95it/s] 79%|███████▉  | 52069/65855 [01:35<00:21, 641.11it/s] 79%|███████▉  | 52136/65855 [01:35<00:21, 647.95it/s] 79%|███████▉  | 52203/65855 [01:35<00:20, 653.40it/s] 79%|███████▉  | 52270/65855 [01:35<00:20, 656.03it/s] 79%|███████▉  | 52337/65855 [01:35<00:20, 658.14it/s] 80%|███████▉  | 52404/65855 [01:36<00:20, 659.51it/s] 80%|███████▉  | 52470/65855 [01:36<00:20, 652.85it/s] 80%|███████▉  | 52536/65855 [01:36<00:20, 638.40it/s] 80%|███████▉  | 52600/65855 [01:36<00:20, 638.49it/s] 80%|███████▉  | 52664/65855 [01:36<00:20, 632.51it/s] 80%|████████  | 52731/65855 [01:36<00:20, 641.29it/s] 80%|████████  | 52797/65855 [01:36<00:20, 646.22it/s] 80%|████████  | 52862/65855 [01:36<00:20, 644.66it/s] 80%|████████  | 52927/65855 [01:36<00:20, 638.19it/s] 80%|████████  | 52993/65855 [01:36<00:19, 643.99it/s] 81%|████████  | 53060/65855 [01:37<00:19, 649.34it/s] 81%|████████  | 53126/65855 [01:37<00:19, 649.53it/s] 81%|████████  | 53192/65855 [01:37<00:19, 651.42it/s] 81%|████████  | 53258/65855 [01:37<00:19, 649.87it/s] 81%|████████  | 53323/65855 [01:37<00:19, 645.32it/s] 81%|████████  | 53389/65855 [01:37<00:19, 649.40it/s] 81%|████████  | 53454/65855 [01:37<00:19, 639.13it/s] 81%|████████▏ | 53518/65855 [01:37<00:19, 637.04it/s] 81%|████████▏ | 53582/65855 [01:37<00:19, 632.14it/s] 81%|████████▏ | 53646/65855 [01:38<00:19, 630.07it/s] 82%|████████▏ | 53710/65855 [01:38<00:19, 631.10it/s] 82%|████████▏ | 53774/65855 [01:38<00:19, 632.65it/s] 82%|████████▏ | 53839/65855 [01:38<00:18, 637.32it/s] 82%|████████▏ | 53904/65855 [01:38<00:18, 640.18it/s] 82%|████████▏ | 53969/65855 [01:38<00:18, 638.65it/s] 82%|████████▏ | 54033/65855 [01:38<00:18, 633.97it/s] 82%|████████▏ | 54097/65855 [01:38<00:18, 629.85it/s] 82%|████████▏ | 54161/65855 [01:38<00:18, 631.19it/s] 82%|████████▏ | 54225/65855 [01:38<00:18, 630.80it/s] 82%|████████▏ | 54289/65855 [01:39<00:18, 631.36it/s] 83%|████████▎ | 54353/65855 [01:39<00:18, 630.07it/s] 83%|████████▎ | 54418/65855 [01:39<00:18, 634.35it/s] 83%|████████▎ | 54482/65855 [01:39<00:18, 627.31it/s] 83%|████████▎ | 54545/65855 [01:39<00:18, 627.63it/s] 83%|████████▎ | 54610/65855 [01:39<00:17, 631.80it/s] 83%|████████▎ | 54674/65855 [01:39<00:17, 632.48it/s] 83%|████████▎ | 54738/65855 [01:39<00:17, 634.04it/s] 83%|████████▎ | 54805/65855 [01:39<00:17, 643.70it/s] 83%|████████▎ | 54870/65855 [01:39<00:17, 636.24it/s] 83%|████████▎ | 54934/65855 [01:40<00:17, 633.57it/s] 84%|████████▎ | 54998/65855 [01:40<00:17, 628.73it/s] 84%|████████▎ | 55063/65855 [01:40<00:17, 632.90it/s] 84%|████████▎ | 55127/65855 [01:40<00:16, 632.01it/s] 84%|████████▍ | 55191/65855 [01:40<00:16, 631.27it/s] 84%|████████▍ | 55255/65855 [01:40<00:16, 628.33it/s] 84%|████████▍ | 55318/65855 [01:40<00:16, 628.61it/s] 84%|████████▍ | 55382/65855 [01:40<00:16, 630.39it/s] 84%|████████▍ | 55446/65855 [01:40<00:16, 629.37it/s] 84%|████████▍ | 55512/65855 [01:40<00:16, 638.21it/s] 84%|████████▍ | 55576/65855 [01:41<00:16, 633.97it/s] 84%|████████▍ | 55640/65855 [01:41<00:16, 633.49it/s] 85%|████████▍ | 55704/65855 [01:41<00:16, 631.93it/s] 85%|████████▍ | 55768/65855 [01:41<00:15, 633.96it/s] 85%|████████▍ | 55832/65855 [01:41<00:15, 634.19it/s] 85%|████████▍ | 55896/65855 [01:41<00:15, 635.53it/s] 85%|████████▍ | 55961/65855 [01:41<00:15, 638.27it/s] 85%|████████▌ | 56025/65855 [01:41<00:15, 637.40it/s] 85%|████████▌ | 56089/65855 [01:41<00:15, 634.85it/s] 85%|████████▌ | 56153/65855 [01:41<00:15, 634.12it/s] 85%|████████▌ | 56217/65855 [01:42<00:15, 632.56it/s] 85%|████████▌ | 56282/65855 [01:42<00:15, 635.92it/s] 86%|████████▌ | 56346/65855 [01:42<00:14, 636.09it/s] 86%|████████▌ | 56410/65855 [01:42<00:14, 635.83it/s] 86%|████████▌ | 56474/65855 [01:42<00:14, 634.64it/s] 86%|████████▌ | 56540/65855 [01:42<00:14, 640.51it/s] 86%|████████▌ | 56606/65855 [01:42<00:14, 644.24it/s] 86%|████████▌ | 56674/65855 [01:42<00:14, 652.73it/s] 86%|████████▌ | 56740/65855 [01:42<00:13, 654.83it/s] 86%|████████▋ | 56807/65855 [01:42<00:13, 657.41it/s] 86%|████████▋ | 56874/65855 [01:43<00:13, 659.27it/s] 86%|████████▋ | 56941/65855 [01:43<00:13, 659.87it/s] 87%|████████▋ | 57007/65855 [01:43<00:13, 656.59it/s] 87%|████████▋ | 57073/65855 [01:43<00:13, 650.81it/s] 87%|████████▋ | 57139/65855 [01:43<00:13, 643.43it/s] 87%|████████▋ | 57204/65855 [01:43<00:13, 639.91it/s] 87%|████████▋ | 57271/65855 [01:43<00:13, 646.34it/s] 87%|████████▋ | 57337/65855 [01:43<00:13, 648.57it/s] 87%|████████▋ | 57402/65855 [01:43<00:13, 647.56it/s] 87%|████████▋ | 57470/65855 [01:43<00:12, 655.22it/s] 87%|████████▋ | 57537/65855 [01:44<00:12, 656.81it/s] 87%|████████▋ | 57604/65855 [01:44<00:12, 658.13it/s] 88%|████████▊ | 57672/65855 [01:44<00:12, 661.81it/s] 88%|████████▊ | 57739/65855 [01:44<00:12, 651.01it/s] 88%|████████▊ | 57805/65855 [01:44<00:12, 646.52it/s] 88%|████████▊ | 57872/65855 [01:44<00:12, 650.69it/s] 88%|████████▊ | 57938/65855 [01:44<00:12, 643.38it/s] 88%|████████▊ | 58003/65855 [01:44<00:12, 640.83it/s] 88%|████████▊ | 58068/65855 [01:44<00:12, 635.34it/s] 88%|████████▊ | 58132/65855 [01:45<00:12, 632.39it/s] 88%|████████▊ | 58196/65855 [01:45<00:12, 630.95it/s] 88%|████████▊ | 58260/65855 [01:45<00:12, 631.45it/s] 89%|████████▊ | 58325/65855 [01:45<00:11, 634.51it/s] 89%|████████▊ | 58390/65855 [01:45<00:11, 638.26it/s] 89%|████████▉ | 58454/65855 [01:45<00:11, 631.62it/s] 89%|████████▉ | 58518/65855 [01:45<00:11, 625.17it/s] 89%|████████▉ | 58584/65855 [01:45<00:11, 633.88it/s] 89%|████████▉ | 58648/65855 [01:45<00:11, 631.08it/s] 89%|████████▉ | 58712/65855 [01:45<00:11, 629.20it/s] 89%|████████▉ | 58775/65855 [01:46<00:11, 626.07it/s] 89%|████████▉ | 58838/65855 [01:46<00:11, 624.86it/s] 89%|████████▉ | 58902/65855 [01:46<00:11, 627.23it/s] 90%|████████▉ | 58966/65855 [01:46<00:10, 630.81it/s] 90%|████████▉ | 59030/65855 [01:46<00:10, 626.99it/s] 90%|████████▉ | 59093/65855 [01:46<00:10, 625.99it/s] 90%|████████▉ | 59156/65855 [01:46<00:10, 624.38it/s] 90%|████████▉ | 59219/65855 [01:46<00:10, 622.54it/s] 90%|█████████ | 59284/65855 [01:46<00:10, 628.12it/s] 90%|█████████ | 59347/65855 [01:46<00:10, 625.78it/s] 90%|█████████ | 59411/65855 [01:47<00:10, 627.40it/s] 90%|█████████ | 59474/65855 [01:47<00:10, 625.09it/s] 90%|█████████ | 59539/65855 [01:47<00:10, 631.37it/s] 91%|█████████ | 59604/65855 [01:47<00:09, 634.70it/s] 91%|█████████ | 59668/65855 [01:47<00:09, 635.58it/s] 91%|█████████ | 59732/65855 [01:47<00:09, 632.29it/s] 91%|█████████ | 59797/65855 [01:47<00:09, 634.94it/s] 91%|█████████ | 59862/65855 [01:47<00:09, 639.31it/s] 91%|█████████ | 59927/65855 [01:47<00:09, 640.51it/s] 91%|█████████ | 59992/65855 [01:47<00:09, 642.07it/s] 91%|█████████ | 60057/65855 [01:48<00:09, 638.30it/s] 91%|█████████▏| 60121/65855 [01:48<00:09, 632.52it/s] 91%|█████████▏| 60185/65855 [01:48<00:09, 629.21it/s] 91%|█████████▏| 60249/65855 [01:48<00:08, 631.37it/s] 92%|█████████▏| 60313/65855 [01:48<00:08, 628.05it/s] 92%|█████████▏| 60376/65855 [01:48<00:08, 624.98it/s] 92%|█████████▏| 60439/65855 [01:48<00:08, 625.50it/s] 92%|█████████▏| 60503/65855 [01:48<00:08, 627.49it/s] 92%|█████████▏| 60567/65855 [01:48<00:08, 631.08it/s] 92%|█████████▏| 60631/65855 [01:48<00:08, 632.37it/s] 92%|█████████▏| 60695/65855 [01:49<00:08, 626.38it/s] 92%|█████████▏| 60759/65855 [01:49<00:08, 627.77it/s] 92%|█████████▏| 60822/65855 [01:49<00:08, 624.11it/s] 92%|█████████▏| 60885/65855 [01:49<00:07, 623.90it/s] 93%|█████████▎| 60949/65855 [01:49<00:07, 627.34it/s] 93%|█████████▎| 61012/65855 [01:49<00:07, 621.72it/s] 93%|█████████▎| 61075/65855 [01:49<00:07, 616.62it/s] 93%|█████████▎| 61138/65855 [01:49<00:07, 618.43it/s] 93%|█████████▎| 61201/65855 [01:49<00:07, 619.28it/s] 93%|█████████▎| 61263/65855 [01:50<00:07, 618.86it/s] 93%|█████████▎| 61326/65855 [01:50<00:07, 619.94it/s] 93%|█████████▎| 61390/65855 [01:50<00:07, 624.43it/s] 93%|█████████▎| 61453/65855 [01:50<00:07, 623.98it/s] 93%|█████████▎| 61516/65855 [01:50<00:06, 625.28it/s] 94%|█████████▎| 61579/65855 [01:50<00:06, 624.27it/s] 94%|█████████▎| 61642/65855 [01:50<00:06, 623.65it/s] 94%|█████████▎| 61705/65855 [01:50<00:06, 624.50it/s] 94%|█████████▍| 61770/65855 [01:50<00:06, 629.69it/s] 94%|█████████▍| 61833/65855 [01:50<00:06, 628.14it/s] 94%|█████████▍| 61896/65855 [01:51<00:06, 625.87it/s] 94%|█████████▍| 61959/65855 [01:51<00:06, 620.65it/s] 94%|█████████▍| 62022/65855 [01:51<00:06, 618.33it/s] 94%|█████████▍| 62085/65855 [01:51<00:06, 621.60it/s] 94%|█████████▍| 62149/65855 [01:51<00:05, 624.98it/s] 94%|█████████▍| 62212/65855 [01:51<00:05, 625.73it/s] 95%|█████████▍| 62275/65855 [01:51<00:05, 622.68it/s] 95%|█████████▍| 62338/65855 [01:51<00:05, 624.60it/s] 95%|█████████▍| 62401/65855 [01:51<00:05, 624.53it/s] 95%|█████████▍| 62464/65855 [01:51<00:05, 625.25it/s] 95%|█████████▍| 62527/65855 [01:55<00:59, 55.57it/s]  95%|█████████▌| 62592/65855 [01:55<00:42, 77.17it/s] 95%|█████████▌| 62659/65855 [01:55<00:30, 106.41it/s] 95%|█████████▌| 62727/65855 [01:55<00:21, 144.11it/s] 95%|█████████▌| 62793/65855 [01:55<00:16, 188.40it/s] 95%|█████████▌| 62860/65855 [01:55<00:12, 240.68it/s] 96%|█████████▌| 62927/65855 [01:56<00:09, 298.53it/s] 96%|█████████▌| 62994/65855 [01:56<00:07, 358.06it/s] 96%|█████████▌| 63061/65855 [01:56<00:06, 416.45it/s] 96%|█████████▌| 63128/65855 [01:56<00:05, 469.94it/s] 96%|█████████▌| 63195/65855 [01:56<00:05, 515.36it/s] 96%|█████████▌| 63262/65855 [01:56<00:04, 552.79it/s] 96%|█████████▌| 63329/65855 [01:56<00:04, 582.20it/s] 96%|█████████▋| 63396/65855 [01:56<00:04, 601.15it/s] 96%|█████████▋| 63462/65855 [01:56<00:03, 616.90it/s] 96%|█████████▋| 63529/65855 [01:56<00:03, 629.56it/s] 97%|█████████▋| 63595/65855 [01:57<00:03, 632.65it/s] 97%|█████████▋| 63661/65855 [01:57<00:03, 636.19it/s] 97%|█████████▋| 63728/65855 [01:57<00:03, 642.30it/s] 97%|█████████▋| 63794/65855 [01:57<00:03, 643.91it/s] 97%|█████████▋| 63860/65855 [01:57<00:03, 646.29it/s] 97%|█████████▋| 63927/65855 [01:57<00:02, 652.67it/s] 97%|█████████▋| 63994/65855 [01:57<00:02, 656.57it/s] 97%|█████████▋| 64060/65855 [01:57<00:02, 657.30it/s] 97%|█████████▋| 64127/65855 [01:57<00:02, 659.00it/s] 97%|█████████▋| 64194/65855 [01:58<00:02, 648.76it/s] 98%|█████████▊| 64261/65855 [01:58<00:02, 654.25it/s] 98%|█████████▊| 64328/65855 [01:58<00:02, 658.13it/s] 98%|█████████▊| 64394/65855 [01:58<00:02, 641.70it/s] 98%|█████████▊| 64461/65855 [01:58<00:02, 648.40it/s] 98%|█████████▊| 64527/65855 [01:58<00:02, 649.92it/s] 98%|█████████▊| 64593/65855 [01:58<00:01, 647.41it/s] 98%|█████████▊| 64658/65855 [01:58<00:01, 645.55it/s] 98%|█████████▊| 64723/65855 [01:58<00:01, 637.83it/s] 98%|█████████▊| 64788/65855 [01:58<00:01, 641.00it/s] 98%|█████████▊| 64853/65855 [01:59<00:01, 638.16it/s] 99%|█████████▊| 64918/65855 [01:59<00:01, 639.32it/s] 99%|█████████▊| 64984/65855 [01:59<00:01, 644.05it/s] 99%|█████████▉| 65049/65855 [01:59<00:01, 643.21it/s] 99%|█████████▉| 65116/65855 [01:59<00:01, 647.97it/s] 99%|█████████▉| 65181/65855 [01:59<00:01, 644.48it/s] 99%|█████████▉| 65246/65855 [01:59<00:00, 640.68it/s] 99%|█████████▉| 65314/65855 [01:59<00:00, 649.44it/s] 99%|█████████▉| 65380/65855 [01:59<00:00, 652.09it/s] 99%|█████████▉| 65446/65855 [01:59<00:00, 651.79it/s] 99%|█████████▉| 65512/65855 [02:00<00:00, 646.13it/s]100%|█████████▉| 65578/65855 [02:00<00:00, 649.90it/s]100%|█████████▉| 65644/65855 [02:00<00:00, 651.78it/s]100%|█████████▉| 65710/65855 [02:00<00:00, 648.85it/s]100%|█████████▉| 65775/65855 [02:00<00:00, 637.76it/s]100%|█████████▉| 65839/65855 [02:00<00:00, 634.14it/s]100%|██████████| 65855/65855 [02:00<00:00, 546.13it/s]
+  0%|          | 0/6584 [00:00<?, ?it/s]  0%|          | 2/6584 [00:00<05:49, 18.86it/s]  0%|          | 18/6584 [00:00<01:06, 99.14it/s]  1%|▏         | 85/6584 [00:00<00:18, 355.22it/s]  2%|▏         | 153/6584 [00:00<00:13, 480.06it/s]  3%|▎         | 220/6584 [00:00<00:11, 546.39it/s]  4%|▍         | 287/6584 [00:00<00:10, 587.40it/s]  5%|▌         | 353/6584 [00:00<00:10, 609.82it/s]  6%|▋         | 421/6584 [00:00<00:09, 629.43it/s]  7%|▋         | 487/6584 [00:00<00:09, 637.74it/s]  8%|▊         | 554/6584 [00:01<00:09, 646.15it/s]  9%|▉         | 621/6584 [00:01<00:09, 653.38it/s] 10%|█         | 687/6584 [00:01<00:09, 654.81it/s] 11%|█▏        | 753/6584 [00:01<00:08, 648.49it/s] 12%|█▏        | 820/6584 [00:01<00:08, 652.89it/s] 13%|█▎        | 886/6584 [00:01<00:08, 654.78it/s] 14%|█▍        | 953/6584 [00:01<00:08, 657.76it/s] 15%|█▌        | 1019/6584 [00:01<00:08, 639.37it/s] 16%|█▋        | 1084/6584 [00:01<00:08, 640.89it/s] 17%|█▋        | 1150/6584 [00:01<00:08, 645.26it/s] 18%|█▊        | 1217/6584 [00:02<00:08, 650.25it/s] 20%|█▉        | 1284/6584 [00:02<00:08, 653.71it/s] 21%|██        | 1351/6584 [00:02<00:07, 656.49it/s] 22%|██▏       | 1418/6584 [00:02<00:07, 660.06it/s] 23%|██▎       | 1485/6584 [00:02<00:07, 658.53it/s] 24%|██▎       | 1551/6584 [00:02<00:07, 653.33it/s] 25%|██▍       | 1617/6584 [00:02<00:07, 654.17it/s] 26%|██▌       | 1683/6584 [00:02<00:07, 652.81it/s] 27%|██▋       | 1749/6584 [00:02<00:07, 642.68it/s] 28%|██▊       | 1816/6584 [00:02<00:07, 648.04it/s] 29%|██▊       | 1881/6584 [00:03<00:07, 646.42it/s] 30%|██▉       | 1948/6584 [00:03<00:07, 653.19it/s] 31%|███       | 2015/6584 [00:03<00:06, 656.43it/s] 32%|███▏      | 2082/6584 [00:03<00:06, 659.37it/s] 33%|███▎      | 2149/6584 [00:03<00:06, 659.88it/s] 34%|███▎      | 2216/6584 [00:03<00:06, 662.17it/s] 35%|███▍      | 2285/6584 [00:03<00:06, 667.64it/s] 36%|███▌      | 2353/6584 [00:03<00:06, 670.63it/s] 37%|███▋      | 2421/6584 [00:03<00:06, 647.78it/s] 38%|███▊      | 2486/6584 [00:03<00:06, 644.11it/s] 39%|███▉      | 2553/6584 [00:04<00:06, 650.82it/s] 40%|███▉      | 2620/6584 [00:04<00:06, 654.31it/s] 41%|████      | 2686/6584 [00:04<00:05, 654.19it/s] 42%|████▏     | 2753/6584 [00:04<00:05, 658.58it/s] 43%|████▎     | 2820/6584 [00:04<00:05, 661.78it/s] 44%|████▍     | 2887/6584 [00:04<00:05, 661.54it/s] 45%|████▍     | 2954/6584 [00:04<00:05, 662.09it/s] 46%|████▌     | 3021/6584 [00:04<00:05, 660.72it/s] 47%|████▋     | 3089/6584 [00:04<00:05, 665.33it/s] 48%|████▊     | 3156/6584 [00:04<00:05, 658.44it/s] 49%|████▉     | 3222/6584 [00:05<00:05, 643.06it/s] 50%|████▉     | 3287/6584 [00:05<00:05, 644.34it/s] 51%|█████     | 3354/6584 [00:05<00:04, 650.33it/s] 52%|█████▏    | 3422/6584 [00:05<00:04, 656.48it/s] 53%|█████▎    | 3489/6584 [00:05<00:04, 658.36it/s] 54%|█████▍    | 3556/6584 [00:05<00:04, 660.14it/s] 55%|█████▌    | 3623/6584 [00:05<00:04, 659.73it/s] 56%|█████▌    | 3691/6584 [00:05<00:04, 663.32it/s] 57%|█████▋    | 3759/6584 [00:05<00:04, 665.82it/s] 58%|█████▊    | 3826/6584 [00:06<00:04, 640.97it/s] 59%|█████▉    | 3891/6584 [00:06<00:04, 642.42it/s] 60%|██████    | 3958/6584 [00:06<00:04, 648.51it/s] 61%|██████    | 4025/6584 [00:06<00:03, 652.42it/s] 62%|██████▏   | 4091/6584 [00:06<00:03, 653.89it/s] 63%|██████▎   | 4157/6584 [00:06<00:03, 654.81it/s] 64%|██████▍   | 4225/6584 [00:06<00:03, 660.10it/s] 65%|██████▌   | 4292/6584 [00:06<00:03, 660.32it/s] 66%|██████▌   | 4359/6584 [00:06<00:03, 662.76it/s] 67%|██████▋   | 4426/6584 [00:06<00:03, 663.48it/s] 68%|██████▊   | 4493/6584 [00:07<00:03, 661.72it/s] 69%|██████▉   | 4560/6584 [00:07<00:03, 658.40it/s] 70%|███████   | 4628/6584 [00:07<00:02, 662.80it/s] 71%|███████▏  | 4696/6584 [00:07<00:02, 665.89it/s] 72%|███████▏  | 4763/6584 [00:07<00:02, 665.24it/s] 73%|███████▎  | 4830/6584 [00:07<00:02, 664.95it/s] 74%|███████▍  | 4898/6584 [00:07<00:02, 668.14it/s] 75%|███████▌  | 4966/6584 [00:07<00:02, 669.62it/s] 76%|███████▋  | 5033/6584 [00:07<00:02, 669.30it/s] 77%|███████▋  | 5100/6584 [00:07<00:02, 666.58it/s] 78%|███████▊  | 5168/6584 [00:08<00:02, 668.18it/s] 80%|███████▉  | 5235/6584 [00:08<00:02, 651.50it/s] 81%|████████  | 5301/6584 [00:08<00:01, 647.92it/s] 82%|████████▏ | 5366/6584 [00:08<00:01, 647.64it/s] 83%|████████▎ | 5432/6584 [00:08<00:01, 650.13it/s] 84%|████████▎ | 5499/6584 [00:08<00:01, 654.39it/s] 85%|████████▍ | 5565/6584 [00:08<00:01, 653.37it/s] 86%|████████▌ | 5633/6584 [00:08<00:01, 658.44it/s] 87%|████████▋ | 5699/6584 [00:08<00:01, 658.46it/s] 88%|████████▊ | 5766/6584 [00:08<00:01, 659.85it/s] 89%|████████▊ | 5833/6584 [00:09<00:01, 661.04it/s] 90%|████████▉ | 5900/6584 [00:09<00:01, 660.55it/s] 91%|█████████ | 5967/6584 [00:09<00:00, 657.38it/s] 92%|█████████▏| 6034/6584 [00:09<00:00, 658.80it/s] 93%|█████████▎| 6101/6584 [00:09<00:00, 660.24it/s] 94%|█████████▎| 6168/6584 [00:09<00:00, 662.46it/s] 95%|█████████▍| 6237/6584 [00:09<00:00, 668.08it/s] 96%|█████████▌| 6305/6584 [00:09<00:00, 668.85it/s] 97%|█████████▋| 6372/6584 [00:09<00:00, 665.23it/s] 98%|█████████▊| 6439/6584 [00:09<00:00, 663.91it/s] 99%|█████████▉| 6506/6584 [00:10<00:00, 665.30it/s]100%|█████████▉| 6573/6584 [00:10<00:00, 661.86it/s]100%|██████████| 6584/6584 [00:10<00:00, 646.36it/s]
+Extracting training set score for class cookie:   0%|          | 0/210 [00:00<?, ?it/s]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5562)
+xyz tensor(0.2662)
+rgb tensor(13.7383)
+rgb tensor(17.7917)
+xyz tensor(1.9832)
+xyz tensor(3.5765)
+rgb tensor(14.1292)
+rgb tensor(18.5701)
+Extracting training set score for class cookie:   0%|          | 1/210 [00:03<13:25,  3.85s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5814)
+xyz tensor(0.3098)
+rgb tensor(13.4290)
+rgb tensor(16.8388)
+xyz tensor(2.0420)
+xyz tensor(3.5640)
+rgb tensor(13.0049)
+rgb tensor(17.7881)
+Extracting training set score for class cookie:   1%|          | 2/210 [00:09<17:08,  4.95s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5921)
+xyz tensor(0.2858)
+rgb tensor(14.2694)
+rgb tensor(17.5160)
+xyz tensor(2.0586)
+xyz tensor(3.5707)
+rgb tensor(14.4630)
+rgb tensor(18.3492)
+Extracting training set score for class cookie:   1%|▏         | 3/210 [00:11<12:32,  3.63s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5608)
+xyz tensor(0.4406)
+rgb tensor(13.8916)
+rgb tensor(17.8582)
+xyz tensor(1.9817)
+xyz tensor(3.5583)
+rgb tensor(14.1269)
+rgb tensor(18.6067)
+Extracting training set score for class cookie:   2%|▏         | 4/210 [00:13<09:59,  2.91s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5758)
+xyz tensor(0.3168)
+rgb tensor(13.4116)
+rgb tensor(17.7834)
+xyz tensor(2.0136)
+xyz tensor(3.5842)
+rgb tensor(13.3022)
+rgb tensor(18.5540)
+Extracting training set score for class cookie:   2%|▏         | 5/210 [00:15<08:35,  2.52s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5698)
+xyz tensor(0.3492)
+rgb tensor(14.4678)
+rgb tensor(17.2900)
+xyz tensor(2.0040)
+xyz tensor(3.5675)
+rgb tensor(14.5519)
+rgb tensor(18.1387)
+Extracting training set score for class cookie:   3%|▎         | 6/210 [00:17<07:45,  2.28s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5712)
+xyz tensor(0.3168)
+rgb tensor(13.4176)
+rgb tensor(17.0989)
+xyz tensor(1.9857)
+xyz tensor(3.5692)
+rgb tensor(13.2326)
+rgb tensor(18.0395)
+Extracting training set score for class cookie:   3%|▎         | 7/210 [00:18<07:12,  2.13s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5827)
+xyz tensor(0.3004)
+rgb tensor(14.2013)
+rgb tensor(17.7105)
+xyz tensor(1.9577)
+xyz tensor(3.5733)
+rgb tensor(14.3224)
+rgb tensor(18.5007)
+Extracting training set score for class cookie:   4%|▍         | 8/210 [00:20<06:41,  1.99s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5681)
+xyz tensor(0.2969)
+rgb tensor(13.7603)
+rgb tensor(17.5730)
+xyz tensor(1.9788)
+xyz tensor(3.5766)
+rgb tensor(13.9144)
+rgb tensor(18.3816)
+Extracting training set score for class cookie:   4%|▍         | 9/210 [00:22<06:19,  1.89s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5969)
+xyz tensor(0.3263)
+rgb tensor(14.3554)
+rgb tensor(18.1194)
+xyz tensor(1.9705)
+xyz tensor(3.5763)
+rgb tensor(14.4976)
+rgb tensor(18.8359)
+Extracting training set score for class cookie:   5%|▍         | 10/210 [00:23<06:02,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5794)
+xyz tensor(0.3394)
+rgb tensor(13.5816)
+rgb tensor(17.0612)
+xyz tensor(1.9656)
+xyz tensor(3.5593)
+rgb tensor(13.7554)
+rgb tensor(17.9810)
+Extracting training set score for class cookie:   5%|▌         | 11/210 [00:25<06:02,  1.82s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5567)
+xyz tensor(0.3933)
+rgb tensor(14.0295)
+rgb tensor(17.5858)
+xyz tensor(1.9840)
+xyz tensor(3.5571)
+rgb tensor(13.9039)
+rgb tensor(18.4140)
+Extracting training set score for class cookie:   6%|▌         | 12/210 [00:27<05:52,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5649)
+xyz tensor(0.3321)
+rgb tensor(13.3674)
+rgb tensor(17.3761)
+xyz tensor(1.9868)
+xyz tensor(3.5620)
+rgb tensor(13.9850)
+rgb tensor(18.2447)
+Extracting training set score for class cookie:   6%|▌         | 13/210 [00:29<05:40,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5810)
+xyz tensor(0.3448)
+rgb tensor(13.4397)
+rgb tensor(17.2508)
+xyz tensor(2.0138)
+xyz tensor(3.5591)
+rgb tensor(14.6556)
+rgb tensor(18.1478)
+Extracting training set score for class cookie:   7%|▋         | 14/210 [00:30<05:32,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5623)
+xyz tensor(0.3703)
+rgb tensor(13.2811)
+rgb tensor(17.6496)
+xyz tensor(1.9802)
+xyz tensor(3.5602)
+rgb tensor(13.4114)
+rgb tensor(18.4385)
+Extracting training set score for class cookie:   7%|▋         | 15/210 [00:32<05:27,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5925)
+xyz tensor(0.3381)
+rgb tensor(14.0042)
+rgb tensor(17.4997)
+xyz tensor(2.0077)
+xyz tensor(3.5687)
+rgb tensor(14.1129)
+rgb tensor(18.3134)
+Extracting training set score for class cookie:   8%|▊         | 16/210 [00:33<05:21,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5711)
+xyz tensor(0.3708)
+rgb tensor(13.2941)
+rgb tensor(17.6879)
+xyz tensor(1.9731)
+xyz tensor(3.5619)
+rgb tensor(14.0105)
+rgb tensor(18.4766)
+Extracting training set score for class cookie:   8%|▊         | 17/210 [00:35<05:20,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5772)
+xyz tensor(0.3554)
+rgb tensor(13.3014)
+rgb tensor(17.6038)
+xyz tensor(2.0013)
+xyz tensor(3.5669)
+rgb tensor(13.7373)
+rgb tensor(18.3515)
+Extracting training set score for class cookie:   9%|▊         | 18/210 [00:37<05:24,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5700)
+xyz tensor(0.4027)
+rgb tensor(14.1968)
+rgb tensor(17.4652)
+xyz tensor(1.9862)
+xyz tensor(3.5515)
+rgb tensor(14.4023)
+rgb tensor(18.2881)
+Extracting training set score for class cookie:   9%|▉         | 19/210 [00:38<05:17,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5832)
+xyz tensor(0.3584)
+rgb tensor(13.8525)
+rgb tensor(17.4094)
+xyz tensor(1.9921)
+xyz tensor(3.5577)
+rgb tensor(14.0287)
+rgb tensor(18.2296)
+Extracting training set score for class cookie:  10%|▉         | 20/210 [00:40<05:13,  1.65s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5772)
+xyz tensor(0.3116)
+rgb tensor(15.0011)
+rgb tensor(17.0574)
+xyz tensor(1.9680)
+xyz tensor(3.5610)
+rgb tensor(15.2144)
+rgb tensor(17.9779)
+Extracting training set score for class cookie:  10%|█         | 21/210 [00:45<08:27,  2.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5788)
+xyz tensor(0.3002)
+rgb tensor(13.6812)
+rgb tensor(17.7054)
+xyz tensor(1.9912)
+xyz tensor(3.5624)
+rgb tensor(13.9778)
+rgb tensor(18.5283)
+Extracting training set score for class cookie:  10%|█         | 22/210 [00:47<07:26,  2.38s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5849)
+xyz tensor(0.3466)
+rgb tensor(13.4306)
+rgb tensor(17.6374)
+xyz tensor(1.9779)
+xyz tensor(3.5675)
+rgb tensor(13.0169)
+rgb tensor(18.4373)
+Extracting training set score for class cookie:  11%|█         | 23/210 [00:48<06:45,  2.17s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5824)
+xyz tensor(0.3193)
+rgb tensor(13.9007)
+rgb tensor(17.7977)
+xyz tensor(2.0034)
+xyz tensor(3.5659)
+rgb tensor(13.7102)
+rgb tensor(18.5553)
+Extracting training set score for class cookie:  11%|█▏        | 24/210 [00:50<06:13,  2.01s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5648)
+xyz tensor(0.2917)
+rgb tensor(14.3001)
+rgb tensor(17.5963)
+xyz tensor(1.9666)
+xyz tensor(3.5657)
+rgb tensor(14.0967)
+rgb tensor(18.4768)
+Extracting training set score for class cookie:  12%|█▏        | 25/210 [00:52<05:51,  1.90s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5755)
+xyz tensor(0.3181)
+rgb tensor(13.3927)
+rgb tensor(17.4747)
+xyz tensor(1.9893)
+xyz tensor(3.5725)
+rgb tensor(13.5441)
+rgb tensor(18.3773)
+Extracting training set score for class cookie:  12%|█▏        | 26/210 [00:53<05:35,  1.82s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5619)
+xyz tensor(0.3550)
+rgb tensor(13.8958)
+rgb tensor(17.7423)
+xyz tensor(1.9979)
+xyz tensor(3.5689)
+rgb tensor(14.0675)
+rgb tensor(18.4981)
+Extracting training set score for class cookie:  13%|█▎        | 27/210 [00:55<05:24,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5699)
+xyz tensor(0.3185)
+rgb tensor(13.0382)
+rgb tensor(17.6321)
+xyz tensor(1.9764)
+xyz tensor(3.5743)
+rgb tensor(13.3475)
+rgb tensor(18.4263)
+Extracting training set score for class cookie:  13%|█▎        | 28/210 [00:57<05:17,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5695)
+xyz tensor(0.3432)
+rgb tensor(13.7766)
+rgb tensor(17.3412)
+xyz tensor(2.0331)
+xyz tensor(3.5633)
+rgb tensor(14.2729)
+rgb tensor(18.2055)
+Extracting training set score for class cookie:  14%|█▍        | 29/210 [00:58<05:11,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5735)
+xyz tensor(0.3816)
+rgb tensor(13.8441)
+rgb tensor(17.7342)
+xyz tensor(1.9784)
+xyz tensor(3.5575)
+rgb tensor(14.2820)
+rgb tensor(18.5242)
+Extracting training set score for class cookie:  14%|█▍        | 30/210 [01:00<05:03,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5668)
+xyz tensor(0.3127)
+rgb tensor(14.8494)
+rgb tensor(17.6159)
+xyz tensor(1.9729)
+xyz tensor(3.5725)
+rgb tensor(15.1849)
+rgb tensor(18.4112)
+Extracting training set score for class cookie:  15%|█▍        | 31/210 [01:02<05:00,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5750)
+xyz tensor(0.3199)
+rgb tensor(15.2942)
+rgb tensor(17.5538)
+xyz tensor(1.9875)
+xyz tensor(3.5734)
+rgb tensor(15.4201)
+rgb tensor(18.3516)
+Extracting training set score for class cookie:  15%|█▌        | 32/210 [01:03<04:59,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5639)
+xyz tensor(0.3146)
+rgb tensor(14.1311)
+rgb tensor(17.8192)
+xyz tensor(2.0214)
+xyz tensor(3.5729)
+rgb tensor(14.4037)
+rgb tensor(18.5789)
+Extracting training set score for class cookie:  16%|█▌        | 33/210 [01:05<04:56,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5820)
+xyz tensor(0.3137)
+rgb tensor(14.5611)
+rgb tensor(17.0655)
+xyz tensor(1.9652)
+xyz tensor(3.5653)
+rgb tensor(13.3170)
+rgb tensor(18.0052)
+Extracting training set score for class cookie:  16%|█▌        | 34/210 [01:07<04:54,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5686)
+xyz tensor(0.3356)
+rgb tensor(13.8313)
+rgb tensor(18.0275)
+xyz tensor(1.9810)
+xyz tensor(3.5659)
+rgb tensor(13.8786)
+rgb tensor(18.7738)
+Extracting training set score for class cookie:  17%|█▋        | 35/210 [01:08<04:50,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5779)
+xyz tensor(0.3770)
+rgb tensor(13.9016)
+rgb tensor(17.3405)
+xyz tensor(1.9772)
+xyz tensor(3.5611)
+rgb tensor(14.1303)
+rgb tensor(18.1079)
+Extracting training set score for class cookie:  17%|█▋        | 36/210 [01:10<04:45,  1.64s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5866)
+xyz tensor(0.3790)
+rgb tensor(13.7898)
+rgb tensor(17.4153)
+xyz tensor(1.9754)
+xyz tensor(3.5590)
+rgb tensor(14.0122)
+rgb tensor(18.1790)
+Extracting training set score for class cookie:  18%|█▊        | 37/210 [01:12<04:44,  1.64s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5758)
+xyz tensor(0.2977)
+rgb tensor(14.5144)
+rgb tensor(17.4882)
+xyz tensor(1.9938)
+xyz tensor(3.5730)
+rgb tensor(13.9611)
+rgb tensor(18.2819)
+Extracting training set score for class cookie:  18%|█▊        | 38/210 [01:13<04:46,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5777)
+xyz tensor(0.2923)
+rgb tensor(13.4433)
+rgb tensor(17.8045)
+xyz tensor(1.9867)
+xyz tensor(3.5799)
+rgb tensor(13.6677)
+rgb tensor(18.5508)
+Extracting training set score for class cookie:  19%|█▊        | 39/210 [01:15<04:44,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5668)
+xyz tensor(0.3101)
+rgb tensor(12.8561)
+rgb tensor(17.0064)
+xyz tensor(1.9602)
+xyz tensor(3.5698)
+rgb tensor(13.0675)
+rgb tensor(17.9158)
+Extracting training set score for class cookie:  19%|█▉        | 40/210 [01:17<04:41,  1.65s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5699)
+xyz tensor(0.3160)
+rgb tensor(14.0623)
+rgb tensor(17.2692)
+xyz tensor(1.9577)
+xyz tensor(3.5681)
+rgb tensor(13.6193)
+rgb tensor(18.1762)
+Extracting training set score for class cookie:  20%|█▉        | 41/210 [01:22<07:40,  2.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5557)
+xyz tensor(0.3226)
+rgb tensor(14.2292)
+rgb tensor(17.6125)
+xyz tensor(1.9901)
+xyz tensor(3.5755)
+rgb tensor(15.0874)
+rgb tensor(18.3845)
+Extracting training set score for class cookie:  20%|██        | 42/210 [01:24<06:46,  2.42s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5718)
+xyz tensor(0.2969)
+rgb tensor(14.5712)
+rgb tensor(17.1132)
+xyz tensor(2.0632)
+xyz tensor(3.5668)
+rgb tensor(13.8853)
+rgb tensor(18.0577)
+Extracting training set score for class cookie:  20%|██        | 43/210 [01:25<06:07,  2.20s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5761)
+xyz tensor(0.3577)
+rgb tensor(13.0681)
+rgb tensor(17.8228)
+xyz tensor(2.0075)
+xyz tensor(3.5589)
+rgb tensor(13.3442)
+rgb tensor(18.5853)
+Extracting training set score for class cookie:  21%|██        | 44/210 [01:27<05:40,  2.05s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5843)
+xyz tensor(0.3367)
+rgb tensor(14.0964)
+rgb tensor(17.4022)
+xyz tensor(2.0176)
+xyz tensor(3.5617)
+rgb tensor(14.3999)
+rgb tensor(18.2679)
+Extracting training set score for class cookie:  21%|██▏       | 45/210 [01:29<05:17,  1.92s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5806)
+xyz tensor(0.3171)
+rgb tensor(13.8597)
+rgb tensor(17.1449)
+xyz tensor(1.9941)
+xyz tensor(3.5688)
+rgb tensor(14.4851)
+rgb tensor(18.0622)
+Extracting training set score for class cookie:  22%|██▏       | 46/210 [01:30<05:01,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5864)
+xyz tensor(0.3154)
+rgb tensor(13.2457)
+rgb tensor(17.8064)
+xyz tensor(2.0189)
+xyz tensor(3.5704)
+rgb tensor(13.1155)
+rgb tensor(18.5964)
+Extracting training set score for class cookie:  22%|██▏       | 47/210 [01:32<04:50,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5816)
+xyz tensor(0.3419)
+rgb tensor(12.8116)
+rgb tensor(17.2795)
+xyz tensor(1.9911)
+xyz tensor(3.5666)
+rgb tensor(14.4048)
+rgb tensor(18.1447)
+Extracting training set score for class cookie:  23%|██▎       | 48/210 [01:33<04:42,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5587)
+xyz tensor(0.3177)
+rgb tensor(14.4452)
+rgb tensor(17.8225)
+xyz tensor(1.9659)
+xyz tensor(3.5689)
+rgb tensor(14.5012)
+rgb tensor(18.6356)
+Extracting training set score for class cookie:  23%|██▎       | 49/210 [01:35<04:35,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6050)
+xyz tensor(0.3294)
+rgb tensor(13.9930)
+rgb tensor(17.0563)
+xyz tensor(2.0046)
+xyz tensor(3.5661)
+rgb tensor(14.0864)
+rgb tensor(17.9391)
+Extracting training set score for class cookie:  24%|██▍       | 50/210 [01:37<04:31,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5824)
+xyz tensor(0.3287)
+rgb tensor(12.6854)
+rgb tensor(17.5452)
+xyz tensor(1.9893)
+xyz tensor(3.5625)
+rgb tensor(14.3060)
+rgb tensor(18.3972)
+Extracting training set score for class cookie:  24%|██▍       | 51/210 [01:38<04:27,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5703)
+xyz tensor(0.3313)
+rgb tensor(13.9409)
+rgb tensor(17.3223)
+xyz tensor(1.9791)
+xyz tensor(3.5550)
+rgb tensor(13.9759)
+rgb tensor(18.1992)
+Extracting training set score for class cookie:  25%|██▍       | 52/210 [01:40<04:23,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5697)
+xyz tensor(0.3319)
+rgb tensor(13.6792)
+rgb tensor(17.3786)
+xyz tensor(1.9711)
+xyz tensor(3.5659)
+rgb tensor(13.8201)
+rgb tensor(18.2495)
+Extracting training set score for class cookie:  25%|██▌       | 53/210 [01:42<04:20,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5980)
+xyz tensor(0.3706)
+rgb tensor(14.7646)
+rgb tensor(17.8580)
+xyz tensor(2.0237)
+xyz tensor(3.5587)
+rgb tensor(14.9748)
+rgb tensor(18.6198)
+Extracting training set score for class cookie:  26%|██▌       | 54/210 [01:43<04:17,  1.65s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5684)
+xyz tensor(0.3108)
+rgb tensor(14.9592)
+rgb tensor(17.4161)
+xyz tensor(1.9790)
+xyz tensor(3.5589)
+rgb tensor(15.1550)
+rgb tensor(18.2773)
+Extracting training set score for class cookie:  26%|██▌       | 55/210 [01:45<04:14,  1.64s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5734)
+xyz tensor(0.3226)
+rgb tensor(14.5682)
+rgb tensor(17.1424)
+xyz tensor(1.9999)
+xyz tensor(3.5682)
+rgb tensor(13.9555)
+rgb tensor(18.0028)
+Extracting training set score for class cookie:  27%|██▋       | 56/210 [01:47<04:14,  1.65s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5764)
+xyz tensor(0.3475)
+rgb tensor(13.6348)
+rgb tensor(17.7167)
+xyz tensor(1.9617)
+xyz tensor(3.5689)
+rgb tensor(13.9251)
+rgb tensor(18.4664)
+Extracting training set score for class cookie:  27%|██▋       | 57/210 [01:48<04:12,  1.65s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5692)
+xyz tensor(0.3367)
+rgb tensor(13.8157)
+rgb tensor(17.2675)
+xyz tensor(1.9941)
+xyz tensor(3.5694)
+rgb tensor(14.2122)
+rgb tensor(18.1525)
+Extracting training set score for class cookie:  28%|██▊       | 58/210 [01:50<04:10,  1.65s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5939)
+xyz tensor(0.3461)
+rgb tensor(13.9222)
+rgb tensor(17.3720)
+xyz tensor(1.9871)
+xyz tensor(3.5642)
+rgb tensor(13.6503)
+rgb tensor(18.2499)
+Extracting training set score for class cookie:  28%|██▊       | 59/210 [01:52<04:16,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5671)
+xyz tensor(0.3103)
+rgb tensor(13.8932)
+rgb tensor(17.7121)
+xyz tensor(1.9883)
+xyz tensor(3.5794)
+rgb tensor(14.0657)
+rgb tensor(18.4812)
+Extracting training set score for class cookie:  29%|██▊       | 60/210 [01:57<06:48,  2.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5643)
+xyz tensor(0.3045)
+rgb tensor(14.0692)
+rgb tensor(17.7007)
+xyz tensor(1.9770)
+xyz tensor(3.5697)
+rgb tensor(14.3296)
+rgb tensor(18.4547)
+Extracting training set score for class cookie:  29%|██▉       | 61/210 [01:58<05:58,  2.41s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5716)
+xyz tensor(0.3132)
+rgb tensor(13.1410)
+rgb tensor(17.6337)
+xyz tensor(2.0203)
+xyz tensor(3.5700)
+rgb tensor(13.3353)
+rgb tensor(18.3942)
+Extracting training set score for class cookie:  30%|██▉       | 62/210 [02:00<05:22,  2.18s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5800)
+xyz tensor(0.3022)
+rgb tensor(12.9865)
+rgb tensor(17.3086)
+xyz tensor(1.9787)
+xyz tensor(3.5722)
+rgb tensor(13.2320)
+rgb tensor(18.2012)
+Extracting training set score for class cookie:  30%|███       | 63/210 [02:02<04:58,  2.03s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5565)
+xyz tensor(0.3466)
+rgb tensor(13.9535)
+rgb tensor(17.6595)
+xyz tensor(1.9809)
+xyz tensor(3.5712)
+rgb tensor(14.0146)
+rgb tensor(18.4803)
+Extracting training set score for class cookie:  30%|███       | 64/210 [02:03<04:38,  1.91s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5845)
+xyz tensor(0.3543)
+rgb tensor(13.5142)
+rgb tensor(17.2956)
+xyz tensor(2.0324)
+xyz tensor(3.5623)
+rgb tensor(14.3117)
+rgb tensor(18.1928)
+Extracting training set score for class cookie:  31%|███       | 65/210 [02:05<04:25,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5780)
+xyz tensor(0.3066)
+rgb tensor(13.2239)
+rgb tensor(17.5036)
+xyz tensor(2.0293)
+xyz tensor(3.5649)
+rgb tensor(13.4286)
+rgb tensor(18.3506)
+Extracting training set score for class cookie:  31%|███▏      | 66/210 [02:07<04:17,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5767)
+xyz tensor(0.3201)
+rgb tensor(14.1289)
+rgb tensor(17.2486)
+xyz tensor(1.9814)
+xyz tensor(3.5576)
+rgb tensor(14.0934)
+rgb tensor(18.1590)
+Extracting training set score for class cookie:  32%|███▏      | 67/210 [02:08<04:09,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5728)
+xyz tensor(0.3509)
+rgb tensor(13.7364)
+rgb tensor(17.4279)
+xyz tensor(1.9939)
+xyz tensor(3.5606)
+rgb tensor(14.3652)
+rgb tensor(18.2414)
+Extracting training set score for class cookie:  32%|███▏      | 68/210 [02:10<04:04,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5754)
+xyz tensor(0.3558)
+rgb tensor(13.2019)
+rgb tensor(17.2016)
+xyz tensor(1.9828)
+xyz tensor(3.5628)
+rgb tensor(13.3847)
+rgb tensor(18.0708)
+Extracting training set score for class cookie:  33%|███▎      | 69/210 [02:12<03:58,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5807)
+xyz tensor(0.3217)
+rgb tensor(14.1015)
+rgb tensor(17.3640)
+xyz tensor(1.9765)
+xyz tensor(3.5687)
+rgb tensor(13.3602)
+rgb tensor(18.1937)
+Extracting training set score for class cookie:  33%|███▎      | 70/210 [02:13<03:56,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5629)
+xyz tensor(0.3424)
+rgb tensor(14.3697)
+rgb tensor(17.8420)
+xyz tensor(1.9745)
+xyz tensor(3.5673)
+rgb tensor(14.4757)
+rgb tensor(18.5549)
+Extracting training set score for class cookie:  34%|███▍      | 71/210 [02:15<03:53,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5721)
+xyz tensor(0.4066)
+rgb tensor(13.4388)
+rgb tensor(17.4430)
+xyz tensor(1.9987)
+xyz tensor(3.5617)
+rgb tensor(13.6103)
+rgb tensor(18.3469)
+Extracting training set score for class cookie:  34%|███▍      | 72/210 [02:17<03:49,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5825)
+xyz tensor(0.3323)
+rgb tensor(14.2677)
+rgb tensor(17.4683)
+xyz tensor(1.9959)
+xyz tensor(3.5607)
+rgb tensor(14.4290)
+rgb tensor(18.3124)
+Extracting training set score for class cookie:  35%|███▍      | 73/210 [02:18<03:48,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6062)
+xyz tensor(0.3119)
+rgb tensor(15.3174)
+rgb tensor(17.4043)
+xyz tensor(1.9795)
+xyz tensor(3.5826)
+rgb tensor(15.6019)
+rgb tensor(18.2257)
+Extracting training set score for class cookie:  35%|███▌      | 74/210 [02:20<03:47,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5642)
+xyz tensor(0.3387)
+rgb tensor(13.6250)
+rgb tensor(17.8527)
+xyz tensor(1.9824)
+xyz tensor(3.5766)
+rgb tensor(13.3966)
+rgb tensor(18.5478)
+Extracting training set score for class cookie:  36%|███▌      | 75/210 [02:22<03:47,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5857)
+xyz tensor(0.3369)
+rgb tensor(13.4301)
+rgb tensor(17.5976)
+xyz tensor(2.0094)
+xyz tensor(3.5836)
+rgb tensor(14.7292)
+rgb tensor(18.3606)
+Extracting training set score for class cookie:  36%|███▌      | 76/210 [02:23<03:47,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5781)
+xyz tensor(0.3138)
+rgb tensor(14.2049)
+rgb tensor(17.0717)
+xyz tensor(1.9926)
+xyz tensor(3.5751)
+rgb tensor(14.0595)
+rgb tensor(17.9476)
+Extracting training set score for class cookie:  37%|███▋      | 77/210 [02:25<03:43,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5602)
+xyz tensor(0.3388)
+rgb tensor(13.6846)
+rgb tensor(17.8229)
+xyz tensor(1.9874)
+xyz tensor(3.5738)
+rgb tensor(13.7386)
+rgb tensor(18.6039)
+Extracting training set score for class cookie:  37%|███▋      | 78/210 [02:27<03:43,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5669)
+xyz tensor(0.3438)
+rgb tensor(13.9130)
+rgb tensor(17.7652)
+xyz tensor(1.9718)
+xyz tensor(3.5862)
+rgb tensor(14.1248)
+rgb tensor(18.5754)
+Extracting training set score for class cookie:  38%|███▊      | 79/210 [02:29<03:41,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5669)
+xyz tensor(0.3647)
+rgb tensor(13.3148)
+rgb tensor(18.1837)
+xyz tensor(2.0215)
+xyz tensor(3.5847)
+rgb tensor(13.2598)
+rgb tensor(18.8660)
+Extracting training set score for class cookie:  38%|███▊      | 80/210 [02:34<05:57,  2.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5689)
+xyz tensor(0.3340)
+rgb tensor(13.6281)
+rgb tensor(17.8257)
+xyz tensor(1.9939)
+xyz tensor(3.5908)
+rgb tensor(13.7806)
+rgb tensor(18.5788)
+Extracting training set score for class cookie:  39%|███▊      | 81/210 [02:35<05:14,  2.44s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5703)
+xyz tensor(0.3427)
+rgb tensor(14.6152)
+rgb tensor(17.7691)
+xyz tensor(1.9800)
+xyz tensor(3.5800)
+rgb tensor(14.2396)
+rgb tensor(18.5341)
+Extracting training set score for class cookie:  39%|███▉      | 82/210 [02:37<04:43,  2.21s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5718)
+xyz tensor(0.3314)
+rgb tensor(13.9639)
+rgb tensor(17.6031)
+xyz tensor(1.9958)
+xyz tensor(3.5699)
+rgb tensor(14.7650)
+rgb tensor(18.3170)
+Extracting training set score for class cookie:  40%|███▉      | 83/210 [02:39<04:21,  2.06s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5899)
+xyz tensor(0.3386)
+rgb tensor(14.0731)
+rgb tensor(17.8197)
+xyz tensor(1.9675)
+xyz tensor(3.5779)
+rgb tensor(14.2529)
+rgb tensor(18.5703)
+Extracting training set score for class cookie:  40%|████      | 84/210 [02:41<04:04,  1.94s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5721)
+xyz tensor(0.3382)
+rgb tensor(13.1785)
+rgb tensor(17.3277)
+xyz tensor(1.9624)
+xyz tensor(3.5649)
+rgb tensor(13.6712)
+rgb tensor(18.1780)
+Extracting training set score for class cookie:  40%|████      | 85/210 [02:42<03:51,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5717)
+xyz tensor(0.3944)
+rgb tensor(14.2203)
+rgb tensor(17.3417)
+xyz tensor(1.9880)
+xyz tensor(3.5716)
+rgb tensor(14.2923)
+rgb tensor(18.2179)
+Extracting training set score for class cookie:  41%|████      | 86/210 [02:44<03:44,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5781)
+xyz tensor(0.3708)
+rgb tensor(13.6239)
+rgb tensor(17.4705)
+xyz tensor(1.9590)
+xyz tensor(3.5701)
+rgb tensor(13.9962)
+rgb tensor(18.3211)
+Extracting training set score for class cookie:  41%|████▏     | 87/210 [02:46<03:37,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5806)
+xyz tensor(0.3333)
+rgb tensor(12.5315)
+rgb tensor(17.9278)
+xyz tensor(2.0186)
+xyz tensor(3.5841)
+rgb tensor(13.3502)
+rgb tensor(18.6483)
+Extracting training set score for class cookie:  42%|████▏     | 88/210 [02:47<03:31,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5643)
+xyz tensor(0.3310)
+rgb tensor(14.2272)
+rgb tensor(17.2752)
+xyz tensor(2.0286)
+xyz tensor(3.5793)
+rgb tensor(14.2997)
+rgb tensor(18.1484)
+Extracting training set score for class cookie:  42%|████▏     | 89/210 [02:49<03:28,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5668)
+xyz tensor(0.3442)
+rgb tensor(14.1601)
+rgb tensor(18.0327)
+xyz tensor(1.9836)
+xyz tensor(3.5730)
+rgb tensor(13.6455)
+rgb tensor(18.7683)
+Extracting training set score for class cookie:  43%|████▎     | 90/210 [02:51<03:23,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5616)
+xyz tensor(0.3203)
+rgb tensor(13.4792)
+rgb tensor(17.4551)
+xyz tensor(1.9742)
+xyz tensor(3.5690)
+rgb tensor(13.6915)
+rgb tensor(18.3527)
+Extracting training set score for class cookie:  43%|████▎     | 91/210 [02:52<03:20,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5810)
+xyz tensor(0.3330)
+rgb tensor(15.0134)
+rgb tensor(17.7444)
+xyz tensor(1.9815)
+xyz tensor(3.5713)
+rgb tensor(14.9307)
+rgb tensor(18.4870)
+Extracting training set score for class cookie:  44%|████▍     | 92/210 [02:54<03:18,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6073)
+xyz tensor(0.3246)
+rgb tensor(14.5248)
+rgb tensor(17.5369)
+xyz tensor(1.9570)
+xyz tensor(3.5836)
+rgb tensor(14.7334)
+rgb tensor(18.3655)
+Extracting training set score for class cookie:  44%|████▍     | 93/210 [02:56<03:17,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5611)
+xyz tensor(0.3299)
+rgb tensor(12.9991)
+rgb tensor(18.1625)
+xyz tensor(2.0156)
+xyz tensor(3.5750)
+rgb tensor(13.3224)
+rgb tensor(18.8847)
+Extracting training set score for class cookie:  45%|████▍     | 94/210 [02:57<03:15,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5694)
+xyz tensor(0.3728)
+rgb tensor(14.5432)
+rgb tensor(17.6909)
+xyz tensor(1.9962)
+xyz tensor(3.5764)
+rgb tensor(14.2921)
+rgb tensor(18.4805)
+Extracting training set score for class cookie:  45%|████▌     | 95/210 [02:59<03:17,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5888)
+xyz tensor(0.3742)
+rgb tensor(14.1706)
+rgb tensor(17.2169)
+xyz tensor(1.9813)
+xyz tensor(3.5691)
+rgb tensor(13.1570)
+rgb tensor(18.1195)
+Extracting training set score for class cookie:  46%|████▌     | 96/210 [03:01<03:12,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5740)
+xyz tensor(0.3571)
+rgb tensor(13.1913)
+rgb tensor(17.8065)
+xyz tensor(1.9616)
+xyz tensor(3.5726)
+rgb tensor(13.4258)
+rgb tensor(18.5292)
+Extracting training set score for class cookie:  46%|████▌     | 97/210 [03:02<03:09,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5982)
+xyz tensor(0.3175)
+rgb tensor(13.3179)
+rgb tensor(17.7307)
+xyz tensor(2.0168)
+xyz tensor(3.5786)
+rgb tensor(13.6556)
+rgb tensor(18.5484)
+Extracting training set score for class cookie:  47%|████▋     | 98/210 [03:04<03:07,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5757)
+xyz tensor(0.3485)
+rgb tensor(14.5324)
+rgb tensor(17.3222)
+xyz tensor(1.9895)
+xyz tensor(3.5790)
+rgb tensor(14.6522)
+rgb tensor(18.2099)
+Extracting training set score for class cookie:  47%|████▋     | 99/210 [03:09<04:58,  2.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5798)
+xyz tensor(0.3299)
+rgb tensor(14.2891)
+rgb tensor(17.8766)
+xyz tensor(1.9899)
+xyz tensor(3.5796)
+rgb tensor(15.0904)
+rgb tensor(18.6225)
+Extracting training set score for class cookie:  48%|████▊     | 100/210 [03:11<04:21,  2.38s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5775)
+xyz tensor(0.3680)
+rgb tensor(13.7833)
+rgb tensor(17.6888)
+xyz tensor(2.0890)
+xyz tensor(3.5840)
+rgb tensor(13.9678)
+rgb tensor(18.5506)
+Extracting training set score for class cookie:  48%|████▊     | 101/210 [03:12<03:55,  2.16s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5837)
+xyz tensor(0.3633)
+rgb tensor(13.4248)
+rgb tensor(17.7819)
+xyz tensor(1.9935)
+xyz tensor(3.5607)
+rgb tensor(13.4766)
+rgb tensor(18.6097)
+Extracting training set score for class cookie:  49%|████▊     | 102/210 [03:14<03:36,  2.00s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5598)
+xyz tensor(0.3335)
+rgb tensor(14.0337)
+rgb tensor(17.5487)
+xyz tensor(1.9651)
+xyz tensor(3.5673)
+rgb tensor(14.2225)
+rgb tensor(18.3219)
+Extracting training set score for class cookie:  49%|████▉     | 103/210 [03:16<03:24,  1.91s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5772)
+xyz tensor(0.3077)
+rgb tensor(13.1575)
+rgb tensor(17.5675)
+xyz tensor(1.9887)
+xyz tensor(3.5734)
+rgb tensor(13.3560)
+rgb tensor(18.3809)
+Extracting training set score for class cookie:  50%|████▉     | 104/210 [03:17<03:16,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5782)
+xyz tensor(0.3427)
+rgb tensor(14.2738)
+rgb tensor(17.9663)
+xyz tensor(1.9831)
+xyz tensor(3.5785)
+rgb tensor(14.2802)
+rgb tensor(18.6855)
+Extracting training set score for class cookie:  50%|█████     | 105/210 [03:19<03:08,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5660)
+xyz tensor(0.3300)
+rgb tensor(13.8495)
+rgb tensor(17.5683)
+xyz tensor(2.0492)
+xyz tensor(3.5823)
+rgb tensor(14.0412)
+rgb tensor(18.3870)
+Extracting training set score for class cookie:  50%|█████     | 106/210 [03:21<03:02,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5757)
+xyz tensor(0.3446)
+rgb tensor(12.9981)
+rgb tensor(18.0068)
+xyz tensor(1.9950)
+xyz tensor(3.5771)
+rgb tensor(13.2598)
+rgb tensor(18.7619)
+Extracting training set score for class cookie:  51%|█████     | 107/210 [03:22<02:58,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5782)
+xyz tensor(0.3161)
+rgb tensor(13.4117)
+rgb tensor(17.5421)
+xyz tensor(1.9628)
+xyz tensor(3.5736)
+rgb tensor(14.1038)
+rgb tensor(18.3477)
+Extracting training set score for class cookie:  51%|█████▏    | 108/210 [03:24<02:55,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5796)
+xyz tensor(0.3506)
+rgb tensor(14.0474)
+rgb tensor(17.6641)
+xyz tensor(1.9798)
+xyz tensor(3.5694)
+rgb tensor(14.0412)
+rgb tensor(18.4640)
+Extracting training set score for class cookie:  52%|█████▏    | 109/210 [03:26<02:52,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6017)
+xyz tensor(0.3362)
+rgb tensor(14.1575)
+rgb tensor(17.2002)
+xyz tensor(1.9813)
+xyz tensor(3.5709)
+rgb tensor(14.1765)
+rgb tensor(18.0791)
+Extracting training set score for class cookie:  52%|█████▏    | 110/210 [03:27<02:48,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5614)
+xyz tensor(0.3473)
+rgb tensor(14.9278)
+rgb tensor(17.6579)
+xyz tensor(1.9740)
+xyz tensor(3.5740)
+rgb tensor(15.1856)
+rgb tensor(18.4391)
+Extracting training set score for class cookie:  53%|█████▎    | 111/210 [03:29<02:45,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5606)
+xyz tensor(0.3981)
+rgb tensor(13.4391)
+rgb tensor(18.1778)
+xyz tensor(1.9656)
+xyz tensor(3.5671)
+rgb tensor(14.1007)
+rgb tensor(18.9272)
+Extracting training set score for class cookie:  53%|█████▎    | 112/210 [03:31<02:42,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5775)
+xyz tensor(0.3389)
+rgb tensor(12.9599)
+rgb tensor(17.4256)
+xyz tensor(2.0069)
+xyz tensor(3.5716)
+rgb tensor(13.7746)
+rgb tensor(18.2762)
+Extracting training set score for class cookie:  54%|█████▍    | 113/210 [03:32<02:41,  1.66s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5777)
+xyz tensor(0.3263)
+rgb tensor(13.5891)
+rgb tensor(17.6618)
+xyz tensor(1.9848)
+xyz tensor(3.5825)
+rgb tensor(14.0717)
+rgb tensor(18.4859)
+Extracting training set score for class cookie:  54%|█████▍    | 114/210 [03:34<02:44,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5625)
+xyz tensor(0.3479)
+rgb tensor(13.8317)
+rgb tensor(17.2884)
+xyz tensor(1.9787)
+xyz tensor(3.5822)
+rgb tensor(14.0369)
+rgb tensor(18.1568)
+Extracting training set score for class cookie:  55%|█████▍    | 115/210 [03:36<02:42,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5600)
+xyz tensor(0.3459)
+rgb tensor(13.5177)
+rgb tensor(17.9989)
+xyz tensor(1.9786)
+xyz tensor(3.5825)
+rgb tensor(14.5266)
+rgb tensor(18.7263)
+Extracting training set score for class cookie:  55%|█████▌    | 116/210 [03:38<02:39,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5894)
+xyz tensor(0.3558)
+rgb tensor(14.3987)
+rgb tensor(18.0766)
+xyz tensor(1.9989)
+xyz tensor(3.5883)
+rgb tensor(13.6345)
+rgb tensor(18.7581)
+Extracting training set score for class cookie:  56%|█████▌    | 117/210 [03:39<02:37,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5666)
+xyz tensor(0.3821)
+rgb tensor(12.7980)
+rgb tensor(17.9582)
+xyz tensor(1.9824)
+xyz tensor(3.5795)
+rgb tensor(13.0312)
+rgb tensor(18.7283)
+Extracting training set score for class cookie:  56%|█████▌    | 118/210 [03:44<04:12,  2.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5742)
+xyz tensor(0.3005)
+rgb tensor(14.0095)
+rgb tensor(17.1759)
+xyz tensor(2.0047)
+xyz tensor(3.5784)
+rgb tensor(13.9959)
+rgb tensor(18.0688)
+Extracting training set score for class cookie:  57%|█████▋    | 119/210 [03:46<03:42,  2.45s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5771)
+xyz tensor(0.3338)
+rgb tensor(13.5843)
+rgb tensor(17.8724)
+xyz tensor(1.9810)
+xyz tensor(3.5786)
+rgb tensor(14.2820)
+rgb tensor(18.5677)
+Extracting training set score for class cookie:  57%|█████▋    | 120/210 [03:48<03:20,  2.22s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5717)
+xyz tensor(0.3436)
+rgb tensor(14.2999)
+rgb tensor(17.9028)
+xyz tensor(2.0293)
+xyz tensor(3.5828)
+rgb tensor(14.4959)
+rgb tensor(18.5991)
+Extracting training set score for class cookie:  58%|█████▊    | 121/210 [03:50<03:02,  2.05s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5842)
+xyz tensor(0.3470)
+rgb tensor(13.6610)
+rgb tensor(17.8131)
+xyz tensor(2.0013)
+xyz tensor(3.5893)
+rgb tensor(13.8073)
+rgb tensor(18.5759)
+Extracting training set score for class cookie:  58%|█████▊    | 122/210 [03:51<02:52,  1.96s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5803)
+xyz tensor(0.3555)
+rgb tensor(13.4199)
+rgb tensor(18.0832)
+xyz tensor(1.9650)
+xyz tensor(3.5786)
+rgb tensor(13.0297)
+rgb tensor(18.8212)
+Extracting training set score for class cookie:  59%|█████▊    | 123/210 [03:53<02:43,  1.88s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5750)
+xyz tensor(0.3405)
+rgb tensor(12.9329)
+rgb tensor(18.0209)
+xyz tensor(1.9777)
+xyz tensor(3.5672)
+rgb tensor(13.2868)
+rgb tensor(18.7475)
+Extracting training set score for class cookie:  59%|█████▉    | 124/210 [03:55<02:36,  1.82s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5590)
+xyz tensor(0.3416)
+rgb tensor(14.0473)
+rgb tensor(17.5621)
+xyz tensor(2.0005)
+xyz tensor(3.5796)
+rgb tensor(14.2183)
+rgb tensor(18.3502)
+Extracting training set score for class cookie:  60%|█████▉    | 125/210 [03:56<02:30,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5923)
+xyz tensor(0.3409)
+rgb tensor(14.1653)
+rgb tensor(17.8305)
+xyz tensor(1.9940)
+xyz tensor(3.5793)
+rgb tensor(14.3226)
+rgb tensor(18.5586)
+Extracting training set score for class cookie:  60%|██████    | 126/210 [03:58<02:25,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5675)
+xyz tensor(0.3519)
+rgb tensor(13.7581)
+rgb tensor(17.7783)
+xyz tensor(2.0193)
+xyz tensor(3.5832)
+rgb tensor(14.0211)
+rgb tensor(18.5432)
+Extracting training set score for class cookie:  60%|██████    | 127/210 [04:00<02:23,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5658)
+xyz tensor(0.3070)
+rgb tensor(13.2963)
+rgb tensor(17.6110)
+xyz tensor(1.9918)
+xyz tensor(3.5743)
+rgb tensor(14.2900)
+rgb tensor(18.4254)
+Extracting training set score for class cookie:  61%|██████    | 128/210 [04:01<02:23,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5728)
+xyz tensor(0.3366)
+rgb tensor(13.9856)
+rgb tensor(17.7161)
+xyz tensor(2.0133)
+xyz tensor(3.5823)
+rgb tensor(14.3729)
+rgb tensor(18.5052)
+Extracting training set score for class cookie:  61%|██████▏   | 129/210 [04:03<02:20,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5716)
+xyz tensor(0.3368)
+rgb tensor(13.8140)
+rgb tensor(17.4592)
+xyz tensor(1.9710)
+xyz tensor(3.5845)
+rgb tensor(14.1259)
+rgb tensor(18.3121)
+Extracting training set score for class cookie:  62%|██████▏   | 130/210 [04:05<02:17,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5767)
+xyz tensor(0.3588)
+rgb tensor(13.3561)
+rgb tensor(17.4882)
+xyz tensor(2.0066)
+xyz tensor(3.5871)
+rgb tensor(13.5489)
+rgb tensor(18.3719)
+Extracting training set score for class cookie:  62%|██████▏   | 131/210 [04:07<02:14,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5812)
+xyz tensor(0.3367)
+rgb tensor(13.8819)
+rgb tensor(17.4933)
+xyz tensor(1.9959)
+xyz tensor(3.5762)
+rgb tensor(14.0269)
+rgb tensor(18.2741)
+Extracting training set score for class cookie:  63%|██████▎   | 132/210 [04:08<02:11,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5746)
+xyz tensor(0.3303)
+rgb tensor(12.7425)
+rgb tensor(17.1296)
+xyz tensor(1.9806)
+xyz tensor(3.5800)
+rgb tensor(12.9004)
+rgb tensor(18.0316)
+Extracting training set score for class cookie:  63%|██████▎   | 133/210 [04:10<02:11,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5813)
+xyz tensor(0.3185)
+rgb tensor(14.0303)
+rgb tensor(17.7795)
+xyz tensor(1.9753)
+xyz tensor(3.5770)
+rgb tensor(13.3355)
+rgb tensor(18.6119)
+Extracting training set score for class cookie:  64%|██████▍   | 134/210 [04:12<02:09,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5685)
+xyz tensor(0.3216)
+rgb tensor(13.8083)
+rgb tensor(17.2987)
+xyz tensor(2.0099)
+xyz tensor(3.5795)
+rgb tensor(15.1989)
+rgb tensor(18.2116)
+Extracting training set score for class cookie:  64%|██████▍   | 135/210 [04:13<02:08,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5702)
+xyz tensor(0.3229)
+rgb tensor(14.2037)
+rgb tensor(17.7625)
+xyz tensor(2.0058)
+xyz tensor(3.5807)
+rgb tensor(13.6997)
+rgb tensor(18.5164)
+Extracting training set score for class cookie:  65%|██████▍   | 136/210 [04:15<02:06,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5898)
+xyz tensor(0.3358)
+rgb tensor(12.9779)
+rgb tensor(17.9121)
+xyz tensor(1.9686)
+xyz tensor(3.5805)
+rgb tensor(13.2855)
+rgb tensor(18.6890)
+Extracting training set score for class cookie:  65%|██████▌   | 137/210 [04:20<03:19,  2.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5737)
+xyz tensor(0.3494)
+rgb tensor(13.4547)
+rgb tensor(17.4728)
+xyz tensor(1.9967)
+xyz tensor(3.5675)
+rgb tensor(13.6947)
+rgb tensor(18.3362)
+Extracting training set score for class cookie:  66%|██████▌   | 138/210 [04:22<02:53,  2.40s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5643)
+xyz tensor(0.3457)
+rgb tensor(13.0372)
+rgb tensor(17.5822)
+xyz tensor(1.9642)
+xyz tensor(3.5781)
+rgb tensor(13.4916)
+rgb tensor(18.3720)
+Extracting training set score for class cookie:  66%|██████▌   | 139/210 [04:24<02:37,  2.21s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5758)
+xyz tensor(0.3411)
+rgb tensor(13.5592)
+rgb tensor(17.6868)
+xyz tensor(2.0021)
+xyz tensor(3.5843)
+rgb tensor(13.7723)
+rgb tensor(18.4737)
+Extracting training set score for class cookie:  67%|██████▋   | 140/210 [04:25<02:24,  2.07s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5650)
+xyz tensor(0.3161)
+rgb tensor(13.9116)
+rgb tensor(17.2730)
+xyz tensor(1.9730)
+xyz tensor(3.5771)
+rgb tensor(13.9595)
+rgb tensor(18.1483)
+Extracting training set score for class cookie:  67%|██████▋   | 141/210 [04:27<02:15,  1.97s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5756)
+xyz tensor(0.3222)
+rgb tensor(14.2439)
+rgb tensor(17.8344)
+xyz tensor(2.0038)
+xyz tensor(3.5795)
+rgb tensor(14.5889)
+rgb tensor(18.6093)
+Extracting training set score for class cookie:  68%|██████▊   | 142/210 [04:29<02:08,  1.89s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5716)
+xyz tensor(0.3416)
+rgb tensor(14.6228)
+rgb tensor(17.7255)
+xyz tensor(1.9856)
+xyz tensor(3.5814)
+rgb tensor(14.7020)
+rgb tensor(18.4642)
+Extracting training set score for class cookie:  68%|██████▊   | 143/210 [04:30<02:02,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5859)
+xyz tensor(0.3618)
+rgb tensor(13.8861)
+rgb tensor(17.2475)
+xyz tensor(2.0078)
+xyz tensor(3.5903)
+rgb tensor(13.7142)
+rgb tensor(18.0993)
+Extracting training set score for class cookie:  69%|██████▊   | 144/210 [04:32<01:57,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5666)
+xyz tensor(0.3083)
+rgb tensor(14.2212)
+rgb tensor(17.8849)
+xyz tensor(1.9636)
+xyz tensor(3.5724)
+rgb tensor(13.4759)
+rgb tensor(18.6627)
+Extracting training set score for class cookie:  69%|██████▉   | 145/210 [04:34<01:53,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5704)
+xyz tensor(0.3520)
+rgb tensor(13.0629)
+rgb tensor(17.8723)
+xyz tensor(2.0184)
+xyz tensor(3.5820)
+rgb tensor(13.2315)
+rgb tensor(18.6665)
+Extracting training set score for class cookie:  70%|██████▉   | 146/210 [04:36<01:51,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5592)
+xyz tensor(0.3420)
+rgb tensor(13.4743)
+rgb tensor(17.8174)
+xyz tensor(1.9995)
+xyz tensor(3.5779)
+rgb tensor(13.6822)
+rgb tensor(18.5747)
+Extracting training set score for class cookie:  70%|███████   | 147/210 [04:37<01:48,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5863)
+xyz tensor(0.3138)
+rgb tensor(13.4954)
+rgb tensor(17.4455)
+xyz tensor(1.9930)
+xyz tensor(3.5769)
+rgb tensor(13.4883)
+rgb tensor(18.2995)
+Extracting training set score for class cookie:  70%|███████   | 148/210 [04:39<01:47,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5966)
+xyz tensor(0.3292)
+rgb tensor(13.5186)
+rgb tensor(17.5861)
+xyz tensor(1.9957)
+xyz tensor(3.5667)
+rgb tensor(14.1251)
+rgb tensor(18.3760)
+Extracting training set score for class cookie:  71%|███████   | 149/210 [04:41<01:46,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5767)
+xyz tensor(0.3103)
+rgb tensor(13.6188)
+rgb tensor(17.6170)
+xyz tensor(2.0069)
+xyz tensor(3.5806)
+rgb tensor(13.6786)
+rgb tensor(18.5008)
+Extracting training set score for class cookie:  71%|███████▏  | 150/210 [04:43<01:46,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5690)
+xyz tensor(0.3046)
+rgb tensor(14.0577)
+rgb tensor(16.5110)
+xyz tensor(1.9842)
+xyz tensor(3.5704)
+rgb tensor(12.8186)
+rgb tensor(17.5007)
+Extracting training set score for class cookie:  72%|███████▏  | 151/210 [04:44<01:43,  1.76s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5768)
+xyz tensor(0.2977)
+rgb tensor(12.5948)
+rgb tensor(17.3787)
+xyz tensor(2.0336)
+xyz tensor(3.5745)
+rgb tensor(12.7606)
+rgb tensor(18.2305)
+Extracting training set score for class cookie:  72%|███████▏  | 152/210 [04:46<01:41,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5862)
+xyz tensor(0.3240)
+rgb tensor(13.4626)
+rgb tensor(17.6192)
+xyz tensor(1.9935)
+xyz tensor(3.5734)
+rgb tensor(13.6852)
+rgb tensor(18.3778)
+Extracting training set score for class cookie:  73%|███████▎  | 153/210 [04:48<01:39,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5853)
+xyz tensor(0.3256)
+rgb tensor(14.1017)
+rgb tensor(17.4750)
+xyz tensor(1.9987)
+xyz tensor(3.5708)
+rgb tensor(14.0834)
+rgb tensor(18.2644)
+Extracting training set score for class cookie:  73%|███████▎  | 154/210 [04:50<01:38,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5854)
+xyz tensor(0.3408)
+rgb tensor(13.5832)
+rgb tensor(17.5244)
+xyz tensor(1.9995)
+xyz tensor(3.5661)
+rgb tensor(13.8294)
+rgb tensor(18.3436)
+Extracting training set score for class cookie:  74%|███████▍  | 155/210 [04:51<01:37,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5675)
+xyz tensor(0.3624)
+rgb tensor(13.2154)
+rgb tensor(17.6508)
+xyz tensor(2.0302)
+xyz tensor(3.5692)
+rgb tensor(15.0859)
+rgb tensor(18.4128)
+Extracting training set score for class cookie:  74%|███████▍  | 156/210 [04:57<02:32,  2.82s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5754)
+xyz tensor(0.3885)
+rgb tensor(13.9256)
+rgb tensor(16.9140)
+xyz tensor(1.9803)
+xyz tensor(3.5677)
+rgb tensor(14.0709)
+rgb tensor(17.8039)
+Extracting training set score for class cookie:  75%|███████▍  | 157/210 [04:58<02:12,  2.51s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5941)
+xyz tensor(0.3697)
+rgb tensor(13.6849)
+rgb tensor(17.4163)
+xyz tensor(2.0013)
+xyz tensor(3.5656)
+rgb tensor(14.8154)
+rgb tensor(18.3035)
+Extracting training set score for class cookie:  75%|███████▌  | 158/210 [05:00<01:58,  2.29s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6271)
+xyz tensor(0.3121)
+rgb tensor(13.6801)
+rgb tensor(17.5647)
+xyz tensor(1.9773)
+xyz tensor(3.5728)
+rgb tensor(13.7402)
+rgb tensor(18.3159)
+Extracting training set score for class cookie:  76%|███████▌  | 159/210 [05:02<01:49,  2.14s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5776)
+xyz tensor(0.3607)
+rgb tensor(13.7829)
+rgb tensor(17.5281)
+xyz tensor(2.0616)
+xyz tensor(3.5857)
+rgb tensor(14.5075)
+rgb tensor(18.3457)
+Extracting training set score for class cookie:  76%|███████▌  | 160/210 [05:04<01:42,  2.05s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5767)
+xyz tensor(0.3374)
+rgb tensor(13.0360)
+rgb tensor(17.8049)
+xyz tensor(1.9618)
+xyz tensor(3.5859)
+rgb tensor(13.1651)
+rgb tensor(18.5814)
+Extracting training set score for class cookie:  77%|███████▋  | 161/210 [05:06<01:37,  1.99s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5690)
+xyz tensor(0.3532)
+rgb tensor(13.7516)
+rgb tensor(17.9587)
+xyz tensor(2.0169)
+xyz tensor(3.5806)
+rgb tensor(14.1941)
+rgb tensor(18.7125)
+Extracting training set score for class cookie:  77%|███████▋  | 162/210 [05:07<01:31,  1.91s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5881)
+xyz tensor(0.3227)
+rgb tensor(14.3088)
+rgb tensor(17.6575)
+xyz tensor(1.9773)
+xyz tensor(3.5787)
+rgb tensor(13.6463)
+rgb tensor(18.4846)
+Extracting training set score for class cookie:  78%|███████▊  | 163/210 [05:09<01:28,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5691)
+xyz tensor(0.3590)
+rgb tensor(13.7411)
+rgb tensor(17.7101)
+xyz tensor(2.0035)
+xyz tensor(3.5733)
+rgb tensor(14.7634)
+rgb tensor(18.4334)
+Extracting training set score for class cookie:  78%|███████▊  | 164/210 [05:11<01:24,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5823)
+xyz tensor(0.3514)
+rgb tensor(13.9508)
+rgb tensor(17.7170)
+xyz tensor(2.0284)
+xyz tensor(3.5779)
+rgb tensor(13.4069)
+rgb tensor(18.4705)
+Extracting training set score for class cookie:  79%|███████▊  | 165/210 [05:13<01:22,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5843)
+xyz tensor(0.3181)
+rgb tensor(13.2649)
+rgb tensor(17.6142)
+xyz tensor(1.9803)
+xyz tensor(3.5732)
+rgb tensor(13.4393)
+rgb tensor(18.4415)
+Extracting training set score for class cookie:  79%|███████▉  | 166/210 [05:15<01:20,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5863)
+xyz tensor(0.3136)
+rgb tensor(14.2880)
+rgb tensor(17.3188)
+xyz tensor(2.0552)
+xyz tensor(3.5661)
+rgb tensor(14.3800)
+rgb tensor(18.2539)
+Extracting training set score for class cookie:  80%|███████▉  | 167/210 [05:16<01:18,  1.82s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6017)
+xyz tensor(0.3381)
+rgb tensor(14.2206)
+rgb tensor(17.7663)
+xyz tensor(1.9867)
+xyz tensor(3.5744)
+rgb tensor(14.3801)
+rgb tensor(18.5959)
+Extracting training set score for class cookie:  80%|████████  | 168/210 [05:18<01:18,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5629)
+xyz tensor(0.3228)
+rgb tensor(13.6380)
+rgb tensor(16.8134)
+xyz tensor(1.9687)
+xyz tensor(3.5715)
+rgb tensor(13.6350)
+rgb tensor(17.7758)
+Extracting training set score for class cookie:  80%|████████  | 169/210 [05:20<01:14,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5880)
+xyz tensor(0.3172)
+rgb tensor(14.2589)
+rgb tensor(16.9404)
+xyz tensor(2.0272)
+xyz tensor(3.5751)
+rgb tensor(14.5133)
+rgb tensor(17.8712)
+Extracting training set score for class cookie:  81%|████████  | 170/210 [05:22<01:14,  1.86s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5684)
+xyz tensor(0.3415)
+rgb tensor(14.3286)
+rgb tensor(17.3085)
+xyz tensor(1.9882)
+xyz tensor(3.5892)
+rgb tensor(14.6504)
+rgb tensor(18.2031)
+Extracting training set score for class cookie:  81%|████████▏ | 171/210 [05:24<01:15,  1.92s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5868)
+xyz tensor(0.3224)
+rgb tensor(13.5711)
+rgb tensor(17.7059)
+xyz tensor(1.9820)
+xyz tensor(3.5740)
+rgb tensor(13.6267)
+rgb tensor(18.4748)
+Extracting training set score for class cookie:  82%|████████▏ | 172/210 [05:26<01:13,  1.94s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5686)
+xyz tensor(0.3329)
+rgb tensor(13.0816)
+rgb tensor(17.5661)
+xyz tensor(2.0149)
+xyz tensor(3.5742)
+rgb tensor(13.8904)
+rgb tensor(18.3275)
+Extracting training set score for class cookie:  82%|████████▏ | 173/210 [05:28<01:10,  1.89s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5897)
+xyz tensor(0.3433)
+rgb tensor(13.4099)
+rgb tensor(17.7033)
+xyz tensor(1.9822)
+xyz tensor(3.5744)
+rgb tensor(13.6011)
+rgb tensor(18.4800)
+Extracting training set score for class cookie:  83%|████████▎ | 174/210 [05:33<01:44,  2.92s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5737)
+xyz tensor(0.3284)
+rgb tensor(13.6636)
+rgb tensor(17.8260)
+xyz tensor(1.9893)
+xyz tensor(3.5834)
+rgb tensor(13.7566)
+rgb tensor(18.6144)
+Extracting training set score for class cookie:  83%|████████▎ | 175/210 [05:35<01:31,  2.62s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5735)
+xyz tensor(0.3317)
+rgb tensor(14.1679)
+rgb tensor(17.4808)
+xyz tensor(1.9772)
+xyz tensor(3.5772)
+rgb tensor(14.2694)
+rgb tensor(18.2672)
+Extracting training set score for class cookie:  84%|████████▍ | 176/210 [05:37<01:21,  2.41s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5776)
+xyz tensor(0.3280)
+rgb tensor(13.5015)
+rgb tensor(17.3322)
+xyz tensor(1.9706)
+xyz tensor(3.5839)
+rgb tensor(14.0686)
+rgb tensor(18.1930)
+Extracting training set score for class cookie:  84%|████████▍ | 177/210 [05:39<01:12,  2.21s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5599)
+xyz tensor(0.3177)
+rgb tensor(13.5950)
+rgb tensor(17.6437)
+xyz tensor(1.9578)
+xyz tensor(3.5797)
+rgb tensor(13.2176)
+rgb tensor(18.4548)
+Extracting training set score for class cookie:  85%|████████▍ | 178/210 [05:40<01:05,  2.04s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5700)
+xyz tensor(0.3132)
+rgb tensor(14.9174)
+rgb tensor(17.6911)
+xyz tensor(1.9867)
+xyz tensor(3.5793)
+rgb tensor(15.0020)
+rgb tensor(18.4363)
+Extracting training set score for class cookie:  85%|████████▌ | 179/210 [05:42<00:59,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5573)
+xyz tensor(0.3231)
+rgb tensor(14.7973)
+rgb tensor(17.6917)
+xyz tensor(1.9992)
+xyz tensor(3.5725)
+rgb tensor(14.9970)
+rgb tensor(18.5381)
+Extracting training set score for class cookie:  86%|████████▌ | 180/210 [05:44<00:55,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.6066)
+xyz tensor(0.3325)
+rgb tensor(13.2326)
+rgb tensor(17.9942)
+xyz tensor(1.9771)
+xyz tensor(3.5826)
+rgb tensor(13.8323)
+rgb tensor(18.7337)
+Extracting training set score for class cookie:  86%|████████▌ | 181/210 [05:45<00:52,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5651)
+xyz tensor(0.3283)
+rgb tensor(14.3441)
+rgb tensor(17.6001)
+xyz tensor(1.9939)
+xyz tensor(3.5822)
+rgb tensor(14.4147)
+rgb tensor(18.4067)
+Extracting training set score for class cookie:  87%|████████▋ | 182/210 [05:47<00:49,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5869)
+xyz tensor(0.3374)
+rgb tensor(13.4954)
+rgb tensor(18.1431)
+xyz tensor(1.9928)
+xyz tensor(3.5792)
+rgb tensor(13.7452)
+rgb tensor(18.8052)
+Extracting training set score for class cookie:  87%|████████▋ | 183/210 [05:49<00:47,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5833)
+xyz tensor(0.3045)
+rgb tensor(14.0851)
+rgb tensor(17.4176)
+xyz tensor(2.0079)
+xyz tensor(3.5771)
+rgb tensor(15.6461)
+rgb tensor(18.2505)
+Extracting training set score for class cookie:  88%|████████▊ | 184/210 [05:50<00:44,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5816)
+xyz tensor(0.3402)
+rgb tensor(14.9784)
+rgb tensor(17.5319)
+xyz tensor(2.0016)
+xyz tensor(3.5869)
+rgb tensor(15.1198)
+rgb tensor(18.4239)
+Extracting training set score for class cookie:  88%|████████▊ | 185/210 [05:52<00:43,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5832)
+xyz tensor(0.3291)
+rgb tensor(14.2076)
+rgb tensor(17.3650)
+xyz tensor(1.9793)
+xyz tensor(3.5798)
+rgb tensor(12.7371)
+rgb tensor(18.1936)
+Extracting training set score for class cookie:  89%|████████▊ | 186/210 [05:54<00:41,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5838)
+xyz tensor(0.3284)
+rgb tensor(13.9702)
+rgb tensor(17.2133)
+xyz tensor(1.9800)
+xyz tensor(3.5938)
+rgb tensor(14.0183)
+rgb tensor(18.1413)
+Extracting training set score for class cookie:  89%|████████▉ | 187/210 [05:56<00:39,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5804)
+xyz tensor(0.3100)
+rgb tensor(13.4967)
+rgb tensor(17.5367)
+xyz tensor(1.9721)
+xyz tensor(3.5762)
+rgb tensor(12.9364)
+rgb tensor(18.3383)
+Extracting training set score for class cookie:  90%|████████▉ | 188/210 [05:57<00:37,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5777)
+xyz tensor(0.3225)
+rgb tensor(14.4566)
+rgb tensor(17.5869)
+xyz tensor(2.0048)
+xyz tensor(3.5750)
+rgb tensor(14.6689)
+rgb tensor(18.4359)
+Extracting training set score for class cookie:  90%|█████████ | 189/210 [05:59<00:36,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5713)
+xyz tensor(0.3524)
+rgb tensor(14.0318)
+rgb tensor(17.6299)
+xyz tensor(1.9814)
+xyz tensor(3.5759)
+rgb tensor(13.0155)
+rgb tensor(18.3665)
+Extracting training set score for class cookie:  90%|█████████ | 190/210 [06:01<00:34,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5833)
+xyz tensor(0.3251)
+rgb tensor(14.3621)
+rgb tensor(17.7583)
+xyz tensor(1.9710)
+xyz tensor(3.5720)
+rgb tensor(14.3642)
+rgb tensor(18.5481)
+Extracting training set score for class cookie:  91%|█████████ | 191/210 [06:02<00:32,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5577)
+xyz tensor(0.3609)
+rgb tensor(13.5584)
+rgb tensor(18.0994)
+xyz tensor(2.0169)
+xyz tensor(3.5821)
+rgb tensor(14.5221)
+rgb tensor(18.8397)
+Extracting training set score for class cookie:  91%|█████████▏| 192/210 [06:07<00:48,  2.68s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5796)
+xyz tensor(0.3276)
+rgb tensor(13.7412)
+rgb tensor(17.2713)
+xyz tensor(2.0064)
+xyz tensor(3.5668)
+rgb tensor(13.9275)
+rgb tensor(18.1669)
+Extracting training set score for class cookie:  92%|█████████▏| 193/210 [06:09<00:40,  2.36s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5920)
+xyz tensor(0.3126)
+rgb tensor(13.5873)
+rgb tensor(17.5126)
+xyz tensor(2.0239)
+xyz tensor(3.5747)
+rgb tensor(13.8272)
+rgb tensor(18.3750)
+Extracting training set score for class cookie:  92%|█████████▏| 194/210 [06:11<00:34,  2.15s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5844)
+xyz tensor(0.3349)
+rgb tensor(14.0609)
+rgb tensor(17.7185)
+xyz tensor(1.9744)
+xyz tensor(3.5855)
+rgb tensor(14.2798)
+rgb tensor(18.4863)
+Extracting training set score for class cookie:  93%|█████████▎| 195/210 [06:12<00:30,  2.02s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5743)
+xyz tensor(0.3134)
+rgb tensor(13.7281)
+rgb tensor(17.7090)
+xyz tensor(1.9768)
+xyz tensor(3.5783)
+rgb tensor(13.9461)
+rgb tensor(18.5078)
+Extracting training set score for class cookie:  93%|█████████▎| 196/210 [06:14<00:27,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5640)
+xyz tensor(0.3666)
+rgb tensor(13.6264)
+rgb tensor(17.8162)
+xyz tensor(2.0260)
+xyz tensor(3.5720)
+rgb tensor(13.8782)
+rgb tensor(18.5870)
+Extracting training set score for class cookie:  94%|█████████▍| 197/210 [06:16<00:24,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5686)
+xyz tensor(0.3474)
+rgb tensor(12.9078)
+rgb tensor(17.9440)
+xyz tensor(2.0232)
+xyz tensor(3.5784)
+rgb tensor(12.7256)
+rgb tensor(18.6642)
+Extracting training set score for class cookie:  94%|█████████▍| 198/210 [06:17<00:21,  1.80s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5666)
+xyz tensor(0.3291)
+rgb tensor(13.5016)
+rgb tensor(17.3835)
+xyz tensor(2.0055)
+xyz tensor(3.5772)
+rgb tensor(14.0819)
+rgb tensor(18.2569)
+Extracting training set score for class cookie:  95%|█████████▍| 199/210 [06:19<00:19,  1.76s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5648)
+xyz tensor(0.3465)
+rgb tensor(14.6623)
+rgb tensor(17.8352)
+xyz tensor(1.9620)
+xyz tensor(3.5783)
+rgb tensor(14.6821)
+rgb tensor(18.5577)
+Extracting training set score for class cookie:  95%|█████████▌| 200/210 [06:21<00:17,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5689)
+xyz tensor(0.3346)
+rgb tensor(13.6592)
+rgb tensor(17.7928)
+xyz tensor(1.9706)
+xyz tensor(3.5742)
+rgb tensor(13.8104)
+rgb tensor(18.5476)
+Extracting training set score for class cookie:  96%|█████████▌| 201/210 [06:22<00:15,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5623)
+xyz tensor(0.3348)
+rgb tensor(14.8444)
+rgb tensor(17.5487)
+xyz tensor(1.9676)
+xyz tensor(3.5701)
+rgb tensor(15.0595)
+rgb tensor(18.3392)
+Extracting training set score for class cookie:  96%|█████████▌| 202/210 [06:24<00:13,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5616)
+xyz tensor(0.3443)
+rgb tensor(13.7983)
+rgb tensor(17.9040)
+xyz tensor(1.9931)
+xyz tensor(3.5788)
+rgb tensor(13.9920)
+rgb tensor(18.6252)
+Extracting training set score for class cookie:  97%|█████████▋| 203/210 [06:26<00:11,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5655)
+xyz tensor(0.3651)
+rgb tensor(13.9107)
+rgb tensor(17.9072)
+xyz tensor(2.0071)
+xyz tensor(3.5700)
+rgb tensor(13.9655)
+rgb tensor(18.6237)
+Extracting training set score for class cookie:  97%|█████████▋| 204/210 [06:28<00:10,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5549)
+xyz tensor(0.3268)
+rgb tensor(14.2227)
+rgb tensor(17.8526)
+xyz tensor(1.9910)
+xyz tensor(3.5724)
+rgb tensor(13.8896)
+rgb tensor(18.5808)
+Extracting training set score for class cookie:  98%|█████████▊| 205/210 [06:29<00:08,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5811)
+xyz tensor(0.3266)
+rgb tensor(13.6546)
+rgb tensor(17.9500)
+xyz tensor(1.9946)
+xyz tensor(3.5762)
+rgb tensor(13.8229)
+rgb tensor(18.6874)
+Extracting training set score for class cookie:  98%|█████████▊| 206/210 [06:31<00:06,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5831)
+xyz tensor(0.3196)
+rgb tensor(14.4712)
+rgb tensor(17.0914)
+xyz tensor(2.0146)
+xyz tensor(3.5724)
+rgb tensor(14.7446)
+rgb tensor(17.9916)
+Extracting training set score for class cookie:  99%|█████████▊| 207/210 [06:33<00:05,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5794)
+xyz tensor(0.3074)
+rgb tensor(13.7965)
+rgb tensor(17.7544)
+xyz tensor(1.9677)
+xyz tensor(3.5682)
+rgb tensor(14.3554)
+rgb tensor(18.5580)
+Extracting training set score for class cookie:  99%|█████████▉| 208/210 [06:34<00:03,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5748)
+xyz tensor(0.3388)
+rgb tensor(13.8413)
+rgb tensor(17.6389)
+xyz tensor(1.9756)
+xyz tensor(3.5814)
+rgb tensor(14.2235)
+rgb tensor(18.4657)
+Extracting training set score for class cookie: 100%|█████████▉| 209/210 [06:36<00:01,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class cookie...
+xyz tensor(0.5783)
+xyz tensor(0.3288)
+rgb tensor(13.4037)
+rgb tensor(17.6806)
+xyz tensor(1.9805)
+xyz tensor(3.5658)
+rgb tensor(13.1039)
+rgb tensor(18.5403)
+Extracting training set score for class cookie: 100%|██████████| 210/210 [06:38<00:00,  1.69s/it]Extracting training set score for class cookie: 100%|██████████| 210/210 [06:38<00:00,  1.90s/it]
+
+
+Training Dicision Layer Fusion for DINO+Point_MAE on class cookie...
+Extracting test features for class cookie:   0%|          | 0/131 [00:00<?, ?it/s]xyz tensor(1.2666)
+xyz tensor(0.4633)
+rgb tensor(16.5950)
+rgb tensor(19.3388)
+Extracting test features for class cookie:   1%|          | 1/131 [00:02<04:27,  2.06s/it]xyz tensor(1.7525)
+xyz tensor(0.6709)
+rgb tensor(15.7797)
+rgb tensor(19.1815)
+Extracting test features for class cookie:   2%|▏         | 2/131 [00:03<03:23,  1.58s/it]xyz tensor(1.5119)
+xyz tensor(0.5723)
+rgb tensor(17.8482)
+rgb tensor(19.4171)
+Extracting test features for class cookie:   2%|▏         | 3/131 [00:04<03:01,  1.42s/it]xyz tensor(1.6415)
+xyz tensor(0.5463)
+rgb tensor(18.6447)
+rgb tensor(19.2778)
+Extracting test features for class cookie:   3%|▎         | 4/131 [00:05<02:48,  1.33s/it]xyz tensor(1.1255)
+xyz tensor(0.5019)
+rgb tensor(16.4092)
+rgb tensor(19.0824)
+Extracting test features for class cookie:   4%|▍         | 5/131 [00:06<02:39,  1.27s/it]xyz tensor(1.3546)
+xyz tensor(0.6059)
+rgb tensor(16.2424)
+rgb tensor(19.6489)
+Extracting test features for class cookie:   5%|▍         | 6/131 [00:08<02:35,  1.24s/it]xyz tensor(1.3075)
+xyz tensor(0.4652)
+rgb tensor(16.9608)
+rgb tensor(19.1313)
+Extracting test features for class cookie:   5%|▌         | 7/131 [00:09<02:31,  1.22s/it]xyz tensor(1.4140)
+xyz tensor(0.5647)
+rgb tensor(17.4668)
+rgb tensor(19.3841)
+Extracting test features for class cookie:   6%|▌         | 8/131 [00:10<02:26,  1.19s/it]xyz tensor(1.7207)
+xyz tensor(0.5748)
+rgb tensor(16.1304)
+rgb tensor(19.5247)
+Extracting test features for class cookie:   7%|▋         | 9/131 [00:11<02:24,  1.18s/it]xyz tensor(1.3812)
+xyz tensor(0.4670)
+rgb tensor(16.6742)
+rgb tensor(19.2685)
+Extracting test features for class cookie:   8%|▊         | 10/131 [00:12<02:23,  1.18s/it]xyz tensor(1.3657)
+xyz tensor(0.4929)
+rgb tensor(15.6122)
+rgb tensor(18.6488)
+Extracting test features for class cookie:   8%|▊         | 11/131 [00:13<02:20,  1.17s/it]xyz tensor(1.7763)
+xyz tensor(0.4890)
+rgb tensor(17.7725)
+rgb tensor(18.9148)
+Extracting test features for class cookie:   9%|▉         | 12/131 [00:15<02:19,  1.17s/it]xyz tensor(1.5150)
+xyz tensor(0.4726)
+rgb tensor(17.7742)
+rgb tensor(18.9026)
+Extracting test features for class cookie:  10%|▉         | 13/131 [00:16<02:18,  1.18s/it]xyz tensor(1.6017)
+xyz tensor(0.4681)
+rgb tensor(17.3139)
+rgb tensor(18.9200)
+Extracting test features for class cookie:  11%|█         | 14/131 [00:17<02:17,  1.17s/it]xyz tensor(1.8111)
+xyz tensor(0.4930)
+rgb tensor(14.8769)
+rgb tensor(18.6722)
+Extracting test features for class cookie:  11%|█▏        | 15/131 [00:18<02:15,  1.16s/it]xyz tensor(2.0330)
+xyz tensor(0.7798)
+rgb tensor(17.4403)
+rgb tensor(19.2945)
+Extracting test features for class cookie:  12%|█▏        | 16/131 [00:19<02:13,  1.16s/it]xyz tensor(1.2302)
+xyz tensor(0.4590)
+rgb tensor(16.8724)
+rgb tensor(19.2588)
+Extracting test features for class cookie:  13%|█▎        | 17/131 [00:20<02:12,  1.16s/it]xyz tensor(1.5830)
+xyz tensor(0.4508)
+rgb tensor(16.5952)
+rgb tensor(18.9532)
+Extracting test features for class cookie:  14%|█▎        | 18/131 [00:25<04:03,  2.16s/it]xyz tensor(2.1991)
+xyz tensor(0.5157)
+rgb tensor(17.8186)
+rgb tensor(18.6866)
+Extracting test features for class cookie:  15%|█▍        | 19/131 [00:26<03:28,  1.86s/it]xyz tensor(1.7816)
+xyz tensor(0.4977)
+rgb tensor(16.5614)
+rgb tensor(18.7808)
+Extracting test features for class cookie:  15%|█▌        | 20/131 [00:27<03:02,  1.64s/it]xyz tensor(2.0541)
+xyz tensor(0.4700)
+rgb tensor(16.2428)
+rgb tensor(18.9811)
+Extracting test features for class cookie:  16%|█▌        | 21/131 [00:28<02:44,  1.50s/it]xyz tensor(2.0532)
+xyz tensor(0.5037)
+rgb tensor(15.3673)
+rgb tensor(18.8951)
+Extracting test features for class cookie:  17%|█▋        | 22/131 [00:29<02:32,  1.40s/it]xyz tensor(1.8794)
+xyz tensor(0.4813)
+rgb tensor(17.0063)
+rgb tensor(19.0535)
+Extracting test features for class cookie:  18%|█▊        | 23/131 [00:31<02:24,  1.34s/it]xyz tensor(1.5459)
+xyz tensor(0.5056)
+rgb tensor(16.8566)
+rgb tensor(18.6000)
+Extracting test features for class cookie:  18%|█▊        | 24/131 [00:32<02:16,  1.28s/it]xyz tensor(1.5625)
+xyz tensor(0.5271)
+rgb tensor(15.9777)
+rgb tensor(18.8899)
+Extracting test features for class cookie:  19%|█▉        | 25/131 [00:33<02:11,  1.24s/it]xyz tensor(1.5856)
+xyz tensor(0.5325)
+rgb tensor(17.6245)
+rgb tensor(19.2171)
+Extracting test features for class cookie:  20%|█▉        | 26/131 [00:34<02:07,  1.22s/it]xyz tensor(1.8569)
+xyz tensor(0.4566)
+rgb tensor(15.5734)
+rgb tensor(18.8544)
+Extracting test features for class cookie:  21%|██        | 27/131 [00:35<02:04,  1.19s/it]xyz tensor(1.1564)
+xyz tensor(0.4740)
+rgb tensor(14.2683)
+rgb tensor(18.8268)
+Extracting test features for class cookie:  21%|██▏       | 28/131 [00:36<02:01,  1.18s/it]xyz tensor(1.3591)
+xyz tensor(0.4790)
+rgb tensor(16.9342)
+rgb tensor(18.5046)
+Extracting test features for class cookie:  22%|██▏       | 29/131 [00:38<01:59,  1.17s/it]xyz tensor(1.4159)
+xyz tensor(0.4979)
+rgb tensor(13.7556)
+rgb tensor(18.5599)
+Extracting test features for class cookie:  23%|██▎       | 30/131 [00:39<01:57,  1.16s/it]xyz tensor(1.5398)
+xyz tensor(0.4602)
+rgb tensor(14.9727)
+rgb tensor(18.4348)
+Extracting test features for class cookie:  24%|██▎       | 31/131 [00:40<01:56,  1.16s/it]xyz tensor(1.2510)
+xyz tensor(0.4534)
+rgb tensor(14.9082)
+rgb tensor(18.5685)
+Extracting test features for class cookie:  24%|██▍       | 32/131 [00:41<01:54,  1.16s/it]xyz tensor(1.3898)
+xyz tensor(0.4607)
+rgb tensor(16.7265)
+rgb tensor(18.5190)
+Extracting test features for class cookie:  25%|██▌       | 33/131 [00:42<01:53,  1.16s/it]xyz tensor(1.4799)
+xyz tensor(0.4494)
+rgb tensor(14.3095)
+rgb tensor(18.5132)
+Extracting test features for class cookie:  26%|██▌       | 34/131 [00:43<01:53,  1.17s/it]xyz tensor(1.6446)
+xyz tensor(0.5045)
+rgb tensor(15.9855)
+rgb tensor(18.7344)
+Extracting test features for class cookie:  27%|██▋       | 35/131 [00:44<01:51,  1.17s/it]xyz tensor(1.5079)
+xyz tensor(0.5341)
+rgb tensor(16.1195)
+rgb tensor(18.8173)
+Extracting test features for class cookie:  27%|██▋       | 36/131 [00:46<01:51,  1.17s/it]xyz tensor(1.4109)
+xyz tensor(0.5031)
+rgb tensor(14.9116)
+rgb tensor(18.6225)
+Extracting test features for class cookie:  28%|██▊       | 37/131 [00:47<01:48,  1.16s/it]xyz tensor(1.6648)
+xyz tensor(0.5011)
+rgb tensor(14.5213)
+rgb tensor(18.7598)
+Extracting test features for class cookie:  29%|██▉       | 38/131 [00:48<01:46,  1.15s/it]xyz tensor(1.4883)
+xyz tensor(0.5318)
+rgb tensor(14.1717)
+rgb tensor(18.4623)
+Extracting test features for class cookie:  30%|██▉       | 39/131 [00:49<01:45,  1.15s/it]xyz tensor(1.5503)
+xyz tensor(0.5270)
+rgb tensor(15.1623)
+rgb tensor(18.8317)
+Extracting test features for class cookie:  31%|███       | 40/131 [00:50<01:44,  1.15s/it]xyz tensor(1.6757)
+xyz tensor(0.5156)
+rgb tensor(14.8956)
+rgb tensor(18.6359)
+Extracting test features for class cookie:  31%|███▏      | 41/131 [00:51<01:43,  1.15s/it]xyz tensor(1.6543)
+xyz tensor(0.5182)
+rgb tensor(15.7249)
+rgb tensor(18.6650)
+Extracting test features for class cookie:  32%|███▏      | 42/131 [00:53<01:42,  1.15s/it]xyz tensor(1.5964)
+xyz tensor(0.5112)
+rgb tensor(17.6360)
+rgb tensor(18.7040)
+Extracting test features for class cookie:  33%|███▎      | 43/131 [00:54<01:40,  1.15s/it]xyz tensor(1.6092)
+xyz tensor(0.4999)
+rgb tensor(15.6213)
+rgb tensor(18.7565)
+Extracting test features for class cookie:  34%|███▎      | 44/131 [00:55<01:40,  1.15s/it]xyz tensor(1.6702)
+xyz tensor(0.5121)
+rgb tensor(14.2093)
+rgb tensor(18.6338)
+Extracting test features for class cookie:  34%|███▍      | 45/131 [00:56<01:37,  1.14s/it]xyz tensor(1.4300)
+xyz tensor(0.5795)
+rgb tensor(15.8334)
+rgb tensor(18.9974)
+Extracting test features for class cookie:  35%|███▌      | 46/131 [01:00<03:01,  2.14s/it]xyz tensor(1.3551)
+xyz tensor(0.5548)
+rgb tensor(15.2450)
+rgb tensor(18.8531)
+Extracting test features for class cookie:  36%|███▌      | 47/131 [01:01<02:33,  1.82s/it]xyz tensor(1.3434)
+xyz tensor(0.5467)
+rgb tensor(15.3396)
+rgb tensor(18.3981)
+Extracting test features for class cookie:  37%|███▋      | 48/131 [01:03<02:13,  1.61s/it]xyz tensor(1.3101)
+xyz tensor(0.5043)
+rgb tensor(14.3724)
+rgb tensor(18.7379)
+Extracting test features for class cookie:  37%|███▋      | 49/131 [01:04<02:01,  1.48s/it]xyz tensor(1.4963)
+xyz tensor(0.5696)
+rgb tensor(16.0256)
+rgb tensor(18.5850)
+Extracting test features for class cookie:  38%|███▊      | 50/131 [01:05<01:51,  1.37s/it]xyz tensor(1.4418)
+xyz tensor(0.5053)
+rgb tensor(16.0821)
+rgb tensor(18.6297)
+Extracting test features for class cookie:  39%|███▉      | 51/131 [01:06<01:44,  1.31s/it]xyz tensor(1.2990)
+xyz tensor(0.5902)
+rgb tensor(13.8007)
+rgb tensor(18.5377)
+Extracting test features for class cookie:  40%|███▉      | 52/131 [01:07<01:38,  1.25s/it]xyz tensor(1.1729)
+xyz tensor(0.4580)
+rgb tensor(14.5008)
+rgb tensor(18.5889)
+Extracting test features for class cookie:  40%|████      | 53/131 [01:08<01:34,  1.21s/it]xyz tensor(1.1300)
+xyz tensor(0.4637)
+rgb tensor(14.5278)
+rgb tensor(18.8553)
+Extracting test features for class cookie:  41%|████      | 54/131 [01:09<01:32,  1.20s/it]xyz tensor(1.0345)
+xyz tensor(0.4474)
+rgb tensor(15.0120)
+rgb tensor(18.5624)
+Extracting test features for class cookie:  42%|████▏     | 55/131 [01:11<01:30,  1.19s/it]xyz tensor(1.1395)
+xyz tensor(0.4802)
+rgb tensor(14.8049)
+rgb tensor(18.6784)
+Extracting test features for class cookie:  43%|████▎     | 56/131 [01:12<01:29,  1.19s/it]xyz tensor(1.1445)
+xyz tensor(0.4693)
+rgb tensor(14.6509)
+rgb tensor(18.3953)
+Extracting test features for class cookie:  44%|████▎     | 57/131 [01:13<01:27,  1.19s/it]xyz tensor(1.0764)
+xyz tensor(0.4476)
+rgb tensor(15.5656)
+rgb tensor(18.3429)
+Extracting test features for class cookie:  44%|████▍     | 58/131 [01:14<01:26,  1.18s/it]xyz tensor(1.1903)
+xyz tensor(0.4500)
+rgb tensor(15.2805)
+rgb tensor(18.6921)
+Extracting test features for class cookie:  45%|████▌     | 59/131 [01:15<01:25,  1.18s/it]xyz tensor(0.9581)
+xyz tensor(0.4355)
+rgb tensor(15.5683)
+rgb tensor(18.6306)
+Extracting test features for class cookie:  46%|████▌     | 60/131 [01:17<01:23,  1.17s/it]xyz tensor(1.0086)
+xyz tensor(0.4495)
+rgb tensor(14.9033)
+rgb tensor(18.5187)
+Extracting test features for class cookie:  47%|████▋     | 61/131 [01:18<01:21,  1.17s/it]xyz tensor(0.9575)
+xyz tensor(0.4497)
+rgb tensor(14.5086)
+rgb tensor(18.7201)
+Extracting test features for class cookie:  47%|████▋     | 62/131 [01:19<01:21,  1.18s/it]xyz tensor(1.0186)
+xyz tensor(0.4895)
+rgb tensor(14.8960)
+rgb tensor(18.5382)
+Extracting test features for class cookie:  48%|████▊     | 63/131 [01:20<01:19,  1.17s/it]xyz tensor(1.1289)
+xyz tensor(0.4401)
+rgb tensor(13.7802)
+rgb tensor(18.4901)
+Extracting test features for class cookie:  49%|████▉     | 64/131 [01:21<01:18,  1.18s/it]xyz tensor(1.2635)
+xyz tensor(0.4733)
+rgb tensor(14.8313)
+rgb tensor(18.7212)
+Extracting test features for class cookie:  50%|████▉     | 65/131 [01:22<01:17,  1.18s/it]xyz tensor(0.9714)
+xyz tensor(0.4519)
+rgb tensor(14.8070)
+rgb tensor(18.4058)
+Extracting test features for class cookie:  50%|█████     | 66/131 [01:24<01:16,  1.18s/it]xyz tensor(1.1102)
+xyz tensor(0.4517)
+rgb tensor(15.3061)
+rgb tensor(18.5865)
+Extracting test features for class cookie:  51%|█████     | 67/131 [01:25<01:14,  1.17s/it]xyz tensor(1.2502)
+xyz tensor(0.4420)
+rgb tensor(14.7030)
+rgb tensor(18.8472)
+Extracting test features for class cookie:  52%|█████▏    | 68/131 [01:26<01:13,  1.17s/it]xyz tensor(1.0124)
+xyz tensor(0.4497)
+rgb tensor(15.6947)
+rgb tensor(18.6549)
+Extracting test features for class cookie:  53%|█████▎    | 69/131 [01:27<01:12,  1.16s/it]xyz tensor(1.1160)
+xyz tensor(0.4887)
+rgb tensor(13.8130)
+rgb tensor(18.6029)
+Extracting test features for class cookie:  53%|█████▎    | 70/131 [01:28<01:10,  1.16s/it]xyz tensor(1.1095)
+xyz tensor(0.5112)
+rgb tensor(15.0051)
+rgb tensor(18.9224)
+Extracting test features for class cookie:  54%|█████▍    | 71/131 [01:29<01:10,  1.17s/it]xyz tensor(1.1416)
+xyz tensor(0.4357)
+rgb tensor(13.7343)
+rgb tensor(18.8108)
+Extracting test features for class cookie:  55%|█████▍    | 72/131 [01:31<01:08,  1.16s/it]xyz tensor(1.0059)
+xyz tensor(0.4948)
+rgb tensor(15.3041)
+rgb tensor(18.6133)
+Extracting test features for class cookie:  56%|█████▌    | 73/131 [01:32<01:07,  1.16s/it]xyz tensor(1.1132)
+xyz tensor(0.4497)
+rgb tensor(13.8609)
+rgb tensor(18.4493)
+Extracting test features for class cookie:  56%|█████▋    | 74/131 [01:36<02:02,  2.16s/it]xyz tensor(1.0231)
+xyz tensor(0.4497)
+rgb tensor(15.4599)
+rgb tensor(18.7793)
+Extracting test features for class cookie:  57%|█████▋    | 75/131 [01:37<01:44,  1.86s/it]xyz tensor(1.0999)
+xyz tensor(0.4471)
+rgb tensor(13.7526)
+rgb tensor(18.7598)
+Extracting test features for class cookie:  58%|█████▊    | 76/131 [01:39<01:31,  1.65s/it]xyz tensor(1.0666)
+xyz tensor(0.5019)
+rgb tensor(16.1866)
+rgb tensor(18.9188)
+Extracting test features for class cookie:  59%|█████▉    | 77/131 [01:40<01:21,  1.51s/it]xyz tensor(1.2305)
+xyz tensor(0.5143)
+rgb tensor(14.2301)
+rgb tensor(19.1649)
+Extracting test features for class cookie:  60%|█████▉    | 78/131 [01:41<01:14,  1.41s/it]xyz tensor(1.0269)
+xyz tensor(0.4569)
+rgb tensor(14.7758)
+rgb tensor(19.1301)
+Extracting test features for class cookie:  60%|██████    | 79/131 [01:42<01:09,  1.33s/it]xyz tensor(0.9866)
+xyz tensor(0.4470)
+rgb tensor(14.4927)
+rgb tensor(18.6515)
+Extracting test features for class cookie:  61%|██████    | 80/131 [01:43<01:05,  1.28s/it]xyz tensor(2.1180)
+xyz tensor(0.4987)
+rgb tensor(18.3097)
+rgb tensor(18.6864)
+Extracting test features for class cookie:  62%|██████▏   | 81/131 [01:44<01:01,  1.24s/it]xyz tensor(1.7193)
+xyz tensor(0.5288)
+rgb tensor(15.1721)
+rgb tensor(18.7406)
+Extracting test features for class cookie:  63%|██████▎   | 82/131 [01:46<00:59,  1.22s/it]xyz tensor(1.5786)
+xyz tensor(0.5153)
+rgb tensor(14.2406)
+rgb tensor(18.4782)
+Extracting test features for class cookie:  63%|██████▎   | 83/131 [01:47<00:58,  1.21s/it]xyz tensor(2.3770)
+xyz tensor(0.4962)
+rgb tensor(15.3677)
+rgb tensor(18.5422)
+Extracting test features for class cookie:  64%|██████▍   | 84/131 [01:48<00:56,  1.20s/it]xyz tensor(2.0615)
+xyz tensor(0.4459)
+rgb tensor(15.5358)
+rgb tensor(18.5736)
+Extracting test features for class cookie:  65%|██████▍   | 85/131 [01:49<00:54,  1.19s/it]xyz tensor(2.3961)
+xyz tensor(0.4230)
+rgb tensor(13.8838)
+rgb tensor(18.6422)
+Extracting test features for class cookie:  66%|██████▌   | 86/131 [01:50<00:52,  1.17s/it]xyz tensor(1.9058)
+xyz tensor(0.4965)
+rgb tensor(14.8189)
+rgb tensor(18.8272)
+Extracting test features for class cookie:  66%|██████▋   | 87/131 [01:51<00:51,  1.17s/it]xyz tensor(1.8192)
+xyz tensor(0.5408)
+rgb tensor(14.4831)
+rgb tensor(18.8575)
+Extracting test features for class cookie:  67%|██████▋   | 88/131 [01:52<00:49,  1.15s/it]xyz tensor(1.8997)
+xyz tensor(0.5115)
+rgb tensor(13.8558)
+rgb tensor(18.6732)
+Extracting test features for class cookie:  68%|██████▊   | 89/131 [01:54<00:48,  1.16s/it]xyz tensor(1.7827)
+xyz tensor(0.4359)
+rgb tensor(15.2522)
+rgb tensor(18.8549)
+Extracting test features for class cookie:  69%|██████▊   | 90/131 [01:55<00:47,  1.16s/it]xyz tensor(2.5452)
+xyz tensor(0.4766)
+rgb tensor(14.5289)
+rgb tensor(18.8157)
+Extracting test features for class cookie:  69%|██████▉   | 91/131 [01:56<00:46,  1.17s/it]xyz tensor(1.5186)
+xyz tensor(0.4717)
+rgb tensor(14.4509)
+rgb tensor(18.6170)
+Extracting test features for class cookie:  70%|███████   | 92/131 [01:57<00:45,  1.17s/it]xyz tensor(1.8212)
+xyz tensor(0.4838)
+rgb tensor(15.2322)
+rgb tensor(18.7365)
+Extracting test features for class cookie:  71%|███████   | 93/131 [01:58<00:44,  1.17s/it]xyz tensor(1.7359)
+xyz tensor(0.5305)
+rgb tensor(14.7330)
+rgb tensor(18.9415)
+Extracting test features for class cookie:  72%|███████▏  | 94/131 [01:59<00:43,  1.17s/it]xyz tensor(2.2402)
+xyz tensor(0.5092)
+rgb tensor(15.4235)
+rgb tensor(18.5840)
+Extracting test features for class cookie:  73%|███████▎  | 95/131 [02:01<00:41,  1.16s/it]xyz tensor(1.9846)
+xyz tensor(0.4874)
+rgb tensor(14.9541)
+rgb tensor(18.7370)
+Extracting test features for class cookie:  73%|███████▎  | 96/131 [02:02<00:40,  1.16s/it]xyz tensor(1.5393)
+xyz tensor(0.4328)
+rgb tensor(15.4321)
+rgb tensor(18.5928)
+Extracting test features for class cookie:  74%|███████▍  | 97/131 [02:03<00:39,  1.16s/it]xyz tensor(1.9411)
+xyz tensor(0.4713)
+rgb tensor(15.8631)
+rgb tensor(18.4485)
+Extracting test features for class cookie:  75%|███████▍  | 98/131 [02:04<00:38,  1.16s/it]xyz tensor(1.3800)
+xyz tensor(0.4283)
+rgb tensor(14.5701)
+rgb tensor(18.5532)
+Extracting test features for class cookie:  76%|███████▌  | 99/131 [02:05<00:37,  1.16s/it]xyz tensor(1.7756)
+xyz tensor(0.4529)
+rgb tensor(16.1453)
+rgb tensor(18.6436)
+Extracting test features for class cookie:  76%|███████▋  | 100/131 [02:06<00:36,  1.16s/it]xyz tensor(1.9866)
+xyz tensor(0.4807)
+rgb tensor(15.4192)
+rgb tensor(18.5740)
+Extracting test features for class cookie:  77%|███████▋  | 101/131 [02:08<00:34,  1.17s/it]xyz tensor(1.9291)
+xyz tensor(0.4222)
+rgb tensor(15.4642)
+rgb tensor(18.5674)
+Extracting test features for class cookie:  78%|███████▊  | 102/131 [02:12<01:02,  2.17s/it]xyz tensor(1.8047)
+xyz tensor(0.4722)
+rgb tensor(15.2921)
+rgb tensor(18.7768)
+Extracting test features for class cookie:  79%|███████▊  | 103/131 [02:13<00:52,  1.87s/it]xyz tensor(1.9461)
+xyz tensor(0.4380)
+rgb tensor(14.7571)
+rgb tensor(18.6316)
+Extracting test features for class cookie:  79%|███████▉  | 104/131 [02:14<00:44,  1.65s/it]xyz tensor(1.8388)
+xyz tensor(0.4740)
+rgb tensor(16.1949)
+rgb tensor(18.6578)
+Extracting test features for class cookie:  80%|████████  | 105/131 [02:16<00:39,  1.51s/it]xyz tensor(1.8338)
+xyz tensor(0.4862)
+rgb tensor(14.5491)
+rgb tensor(18.4358)
+Extracting test features for class cookie:  81%|████████  | 106/131 [02:17<00:35,  1.41s/it]xyz tensor(1.8879)
+xyz tensor(0.5625)
+rgb tensor(15.3605)
+rgb tensor(18.4978)
+Extracting test features for class cookie:  82%|████████▏ | 107/131 [02:18<00:32,  1.34s/it]xyz tensor(2.1781)
+xyz tensor(0.5130)
+rgb tensor(15.2741)
+rgb tensor(18.6568)
+Extracting test features for class cookie:  82%|████████▏ | 108/131 [02:19<00:29,  1.29s/it]xyz tensor(2.3352)
+xyz tensor(0.4652)
+rgb tensor(15.4425)
+rgb tensor(18.6345)
+Extracting test features for class cookie:  83%|████████▎ | 109/131 [02:20<00:27,  1.25s/it]xyz tensor(1.8901)
+xyz tensor(0.5443)
+rgb tensor(16.3154)
+rgb tensor(18.8830)
+Extracting test features for class cookie:  84%|████████▍ | 110/131 [02:21<00:25,  1.23s/it]xyz tensor(2.3147)
+xyz tensor(0.5266)
+rgb tensor(15.1946)
+rgb tensor(18.3494)
+Extracting test features for class cookie:  85%|████████▍ | 111/131 [02:23<00:24,  1.21s/it]xyz tensor(2.0428)
+xyz tensor(0.5292)
+rgb tensor(16.4302)
+rgb tensor(18.9800)
+Extracting test features for class cookie:  85%|████████▌ | 112/131 [02:24<00:22,  1.19s/it]xyz tensor(2.0552)
+xyz tensor(0.6101)
+rgb tensor(16.7409)
+rgb tensor(18.9946)
+Extracting test features for class cookie:  86%|████████▋ | 113/131 [02:25<00:21,  1.17s/it]xyz tensor(1.4318)
+xyz tensor(0.4829)
+rgb tensor(17.5744)
+rgb tensor(19.9575)
+Extracting test features for class cookie:  87%|████████▋ | 114/131 [02:26<00:19,  1.17s/it]xyz tensor(1.8681)
+xyz tensor(0.5959)
+rgb tensor(17.9688)
+rgb tensor(19.2688)
+Extracting test features for class cookie:  88%|████████▊ | 115/131 [02:27<00:18,  1.17s/it]xyz tensor(1.8085)
+xyz tensor(0.6421)
+rgb tensor(15.9373)
+rgb tensor(18.4063)
+Extracting test features for class cookie:  89%|████████▊ | 116/131 [02:28<00:17,  1.14s/it]xyz tensor(2.5263)
+xyz tensor(0.5310)
+rgb tensor(16.6588)
+rgb tensor(19.0351)
+Extracting test features for class cookie:  89%|████████▉ | 117/131 [02:29<00:15,  1.13s/it]xyz tensor(1.8629)
+xyz tensor(0.5813)
+rgb tensor(16.9472)
+rgb tensor(19.5110)
+Extracting test features for class cookie:  90%|█████████ | 118/131 [02:31<00:14,  1.13s/it]xyz tensor(1.4973)
+xyz tensor(0.5320)
+rgb tensor(14.9293)
+rgb tensor(18.3687)
+Extracting test features for class cookie:  91%|█████████ | 119/131 [02:32<00:13,  1.12s/it]xyz tensor(2.1917)
+xyz tensor(0.5921)
+rgb tensor(14.2255)
+rgb tensor(18.3255)
+Extracting test features for class cookie:  92%|█████████▏| 120/131 [02:33<00:12,  1.12s/it]xyz tensor(1.9603)
+xyz tensor(0.6448)
+rgb tensor(16.4564)
+rgb tensor(18.8117)
+Extracting test features for class cookie:  92%|█████████▏| 121/131 [02:34<00:11,  1.14s/it]xyz tensor(1.7696)
+xyz tensor(0.5064)
+rgb tensor(15.2160)
+rgb tensor(18.7525)
+Extracting test features for class cookie:  93%|█████████▎| 122/131 [02:35<00:10,  1.14s/it]xyz tensor(2.1586)
+xyz tensor(0.4800)
+rgb tensor(14.8247)
+rgb tensor(18.7442)
+Extracting test features for class cookie:  94%|█████████▍| 123/131 [02:36<00:09,  1.15s/it]xyz tensor(2.9827)
+xyz tensor(0.5076)
+rgb tensor(14.5737)
+rgb tensor(18.8249)
+Extracting test features for class cookie:  95%|█████████▍| 124/131 [02:37<00:08,  1.15s/it]xyz tensor(1.9701)
+xyz tensor(0.5513)
+rgb tensor(17.2830)
+rgb tensor(19.2732)
+Extracting test features for class cookie:  95%|█████████▌| 125/131 [02:39<00:06,  1.17s/it]xyz tensor(1.6993)
+xyz tensor(0.4863)
+rgb tensor(15.1587)
+rgb tensor(18.7572)
+Extracting test features for class cookie:  96%|█████████▌| 126/131 [02:40<00:05,  1.17s/it]xyz tensor(1.5059)
+xyz tensor(0.4789)
+rgb tensor(17.7436)
+rgb tensor(19.3280)
+Extracting test features for class cookie:  97%|█████████▋| 127/131 [02:41<00:04,  1.16s/it]xyz tensor(1.7363)
+xyz tensor(0.5199)
+rgb tensor(14.7682)
+rgb tensor(18.4906)
+Extracting test features for class cookie:  98%|█████████▊| 128/131 [02:42<00:03,  1.16s/it]xyz tensor(1.9342)
+xyz tensor(0.5423)
+rgb tensor(17.7679)
+rgb tensor(18.8721)
+Extracting test features for class cookie:  98%|█████████▊| 129/131 [02:43<00:02,  1.15s/it]xyz tensor(1.8265)
+xyz tensor(0.4691)
+rgb tensor(18.6413)
+rgb tensor(19.0146)
+Extracting test features for class cookie:  99%|█████████▉| 130/131 [02:48<00:02,  2.17s/it]xyz tensor(1.7374)
+xyz tensor(0.4751)
+rgb tensor(14.0377)
+rgb tensor(18.6309)
+Extracting test features for class cookie: 100%|██████████| 131/131 [02:49<00:00,  1.87s/it]Extracting test features for class cookie: 100%|██████████| 131/131 [02:49<00:00,  1.29s/it]
+Class: cookie, DINO+Point_MAE Image ROCAUC: 0.981, DINO+Point_MAE Pixel ROCAUC: 0.980, DINO+Point_MAE AU-PRO: 0.936
+
+Finished running on class cookie
+################################################################################
+
+
+
+
+################################################################################
+############################# Image ROCAUC Results #############################
+################################################################################
+
+| Method         |   Cookie |   Mean |
+|:---------------|---------:|-------:|
+| DINO+Point_MAE |    0.981 |  0.981 |
+
+
+################################################################################
+############################# Pixel ROCAUC Results #############################
+################################################################################
+
+| Method         |   Cookie |   Mean |
+|:---------------|---------:|-------:|
+| DINO+Point_MAE |     0.98 |   0.98 |
+
+
+##########################################################################
+############################# AU PRO Results #############################
+##########################################################################
+
+| Method         |   Cookie |   Mean |
+|:---------------|---------:|-------:|
+| DINO+Point_MAE |    0.936 |  0.936 |

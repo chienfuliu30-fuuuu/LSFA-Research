@@ -52,7 +52,35 @@
     "amp_empty_and_mixed_windows_verified": true,
     "scope": "one synthetic mixed-class backward per variant with active-eligible queues"
   },
-  "loss0": "inference only; production disable_adapter path prepared; real run TBD",
+  "loss0": "Inference-only control; ten classes verified",
   "loss5": "exact original forward; archived evaluation reused",
-  "real_training_and_evaluation": "TBD (except LOSS5)"
+  "real_training_and_evaluation": "SUCCESS; five new training runs and all seven ten-class evaluations",
+  "controlled_protocol_audit": {
+    "status": "PASS",
+    "variants_evaluated": 7,
+    "class_results": 70,
+    "training_variants": 6,
+    "actual_lr_and_valid_feature_histogram_match": true,
+    "same_initial_hashes_new_variants": {
+      "LOSS1": "6603d7811f12676ad126bb557ee96c79e4de650db0f0fae935820b00a710a89d",
+      "LOSS2": "6603d7811f12676ad126bb557ee96c79e4de650db0f0fae935820b00a710a89d",
+      "LOSS3": "6603d7811f12676ad126bb557ee96c79e4de650db0f0fae935820b00a710a89d",
+      "LOSS4": "6603d7811f12676ad126bb557ee96c79e4de650db0f0fae935820b00a710a89d",
+      "LOSS6": "6603d7811f12676ad126bb557ee96c79e4de650db0f0fae935820b00a710a89d"
+    },
+    "loss5_initialization_provenance": "Verified original seed and source; no archived initial-weight hash",
+    "train_exposure": 5312,
+    "iterations": 332,
+    "optimizer_updates": {
+      "LOSS1": 166,
+      "LOSS2": 166,
+      "LOSS3": 166,
+      "LOSS4": 166,
+      "LOSS5": 166,
+      "LOSS6": 161
+    },
+    "test_samples": 1197,
+    "normal_validation_samples": 294,
+    "sample_ids_and_labels_match": true
+  }
 }

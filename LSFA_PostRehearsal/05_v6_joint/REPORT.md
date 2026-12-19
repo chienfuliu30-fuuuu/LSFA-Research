@@ -30,7 +30,7 @@ bash 05_v6_joint/evaluate_pilot.sh
 
 第一支執行真實 Dataset 的兩個 Epoch，保存逐步 Loss／LR／組成、Exposure、Updates、Checkpoint 與 SHA256。Epoch 提交後保存 Adapter、Optimizer、GradScaler、RNG、Bank 檔案與 FIFO 指標，供中斷後從開始下一 Epoch 續跑。完整 Queue Snapshot 會使用額外本機磁碟空間。第二支於 Pilot 完成後依序跑十類，各類使用新的 PatchCore Bank，分開保存原始 I/P-AUROC、AUPRO 和 Normal-only F2 Image Metrics。完成的類別有雜湊驗證及跳過機制。
 
-真實 Pilot 與十類 Detection Evaluation 已完成。20 Epoch Full Training 已完成，十類 Evaluation 待執行。[正式比較計畫](full_training_protocol.md)
+真實 Pilot 與十類 Detection Evaluation 已完成。20 Epoch Full Training 與十類 Evaluation 已完成。[正式比較計畫](full_training_protocol.md)
 
 
 ## Verified Pilot Results
@@ -61,7 +61,7 @@ Full Training 從 Seed 0 初始化，沿用 V6-Joint 的 BS16、Accumulation 2�
 
 已核對 20 個 Epoch Markers、Configuration SHA256、Source Hashes 和 Final Adapter SHA256。20 Epoch 共 3,320 iterations、1,660 次成功 Optimizer Updates、53,120 image-visits。Epoch 計時加總 16,575.653 秒（4.60 小時），3.205 samples/s。Peak GPU Allocated／Reserved 為 7.6384／8.4883 GiB，最後一個 Epoch Loss 為 25.9777。IFC Active Sample Ratio 為 99.61%。
 
-Final Adapter SHA256：`20933efe9d4a7d1174995cbdcada20e0d6a887580f834a044c319aa248eb1620`。20 Epoch Detection Metrics 和 Peak CPU RSS 為 TBD，先前 Detection Table 屬 2 Epoch Pilot。
+Final Adapter SHA256：`20933efe9d4a7d1174995cbdcada20e0d6a887580f834a044c319aa248eb1620`。20 Epoch Detection Metrics 已完成，Peak CPU RSS 未量測。先前 Detection Table 屬 2 Epoch Pilot。
 
 [訓練彙整](full_training/verified_summary.json) · [逐 Epoch CSV](full_training/epoch_summary.csv)。如需評估 Full checkpoint，從 LSFA_PostRehearsal 執行：
 
@@ -69,4 +69,26 @@ Final Adapter SHA256：`20933efe9d4a7d1174995cbdcada20e0d6a887580f834a044c319aa2
 bash 05_v6_joint/evaluate_pilot.sh 05_v6_joint/full_training 05_v6_joint/full_evaluation
 ```
 
-公開版保存設定、指標、逐步曲線、Evaluation 分數和 SHA256 紀錄。Checkpoint、Optimizer State 和 Memory Bank Snapshots 保存在本機。
+
+## Verified 20 Epoch Full Evaluation
+
+Final Checkpoint、各類 Configuration、Source Hash 與所有輸出 SHA256 均通過。十類的 Test/Normal Validation Sample ID 及 Label 與 Pilot 一致。
+
+| Original I-AUROC | Original P-AUROC | Original AUPRO | F2 I-AUROC |
+| ---: | ---: | ---: | ---: |
+| 88.288958% | 99.017104% | 95.728496% | 92.857806% |
+
+[逐類結果](full_evaluation/per_class.csv) · [Macro](full_evaluation/macro.csv)。Step 7 使用 2 Epoch Pilot 完成相同訓練預算的 LOSS5 對照。
+
+
+## 2026-12-18 補充實驗更新
+
+歷史 per-class sampler membership 已重建，計畫 51,520 visits、1,620 update windows。Training/Evaluation 尚待本機執行，Metrics TBD。 詳見 [補充實驗紀錄](../SUPPLEMENTAL_STEP3_4_6.md#step-6--matched-budget)。
+
+## 2026-12-19 Matched Exposure Resume
+
+16/20 Epochs 已保存，Epoch 17 SIGSEGV。Resume preflight 與兩個相關 CPU batches 驗證通過，完整結果 TBD。詳見 [Debug Report](MATCHED_RESUME_DEBUG.md)。
+
+## 2026-12-19 實際結果更新
+
+Step 6 D Matched Exposure 20 Epoch 已完成並核對所有十類 Evaluation hashes。3,220 iterations、1,620 successful optimizer updates、51,520 visits，Original I/P/AUPRO 88.4123/99.1074/95.9409%，F2 I-AUROC 93.0674%。

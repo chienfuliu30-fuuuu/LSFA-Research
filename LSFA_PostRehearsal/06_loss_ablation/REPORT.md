@@ -2,7 +2,7 @@
 
 ## Step 6 實測基準
 
-1 個 Adapter、24,006,400 參數。BS16／Accumulation 2，共兩個 Epoch、332 iterations、166 Optimizer Updates、5,312 image-visits。Epoch Time 共 1,496.7459 秒，峰值 GPU Allocated／Reserved 為 7.6045／8.4844 GiB。Original I-AUROC／P-AUROC／AUPRO 為 92.840205%／98.909927%／95.859821%；F2 I-AUROC 95.697924%。Configuration、Adapter、來源、Epoch Markers、十類 Evaluation Hash 及 Macro Mean 均核對通過。Step 6 未找到 20 Epoch 完成產物。
+1 個 Adapter、24,006,400 參數。BS16／Accumulation 2，共兩個 Epoch、332 iterations、166 Optimizer Updates、5,312 image-visits。Epoch Time 共 1,496.7459 秒，峰值 GPU Allocated／Reserved 為 7.6045／8.4844 GiB。Original I-AUROC／P-AUROC／AUPRO 為 92.840205%／98.909927%／95.859821%；F2 I-AUROC 95.697924%。Configuration、Adapter、來源、Epoch Markers、十類 Evaluation Hash 及 Macro Mean 均核對通過。Step 6 另有 20 Epoch Training 與十類 Evaluation 完成產物。
 
 [Baseline Snapshot](baseline.json) · [Loss Source Audit](loss_source_audit.md) · [Configurations](configurations.json)
 
@@ -41,6 +41,15 @@ Training 依序跑 LOSS1、2、3、4、6。腳本接受單組名稱。續跑沿�
 | LOSS6 | 93.19% | 99.00% | 95.90% | 95.70% |
 
 
-LOSS3 的 Original I-AUROC 與 F2 I-AUROC 在本次最高。LOSS1 的 Original P-AUROC 與 AUPRO 最高。LOSS6 實際更新 161 次，其他有訓練的組別為 166 次。結果屬此 2 Epoch Controlled Protocol，20 Epoch Joint Full Checkpoint 的 Detection Evaluation 仍待執行。
+LOSS3 的 Original I-AUROC 與 F2 I-AUROC 在本次最高。LOSS1 的 Original P-AUROC 與 AUPRO 最高。LOSS6 實際更新 161 次，其他有訓練的組別為 166 次。結果屬此 2 Epoch Controlled Protocol，20 Epoch Joint Full Checkpoint 的 Detection Evaluation 已完成，詳見 Step 6 報告。
 
 現有 LSFA_4090 環境可以透過 `bash 06_loss_ablation/setup_step7.sh` 核對 Python、PyTorch、CUDA build、依賴、Toolkit 路徑、資料集與 LOSS5 來源。
+
+
+## 共同設定完整性核對
+
+六個 Training 版本的 Source Hash、共同 Configuration、逐 Epoch Exposure、332 步 LR、Valid Feature Counts 和逐類 histogram 全部一致。五個新訓練版本的 Initial Weights Hash 完全相同。LOSS5 的原始 Seed 與初始化來源通過核對，其首次初始化的 Hash 未保存。原始逐步樣本順序未單獨保存，histogram 與固定 Sampler 設定提供比對依據。所有七組十類 Evaluation 使用一致的 Sample IDs、Labels、原始 Normalization/Coreset/Fusion；各組獨立 Normal Validation F2。
+
+相對 Parent，LOSS2→LOSS3 加 Local IFC 後 Original I-AUROC 增加 0.45 pp、F2 I-AUROC 增加 1.48 pp。LOSS3→LOSS4 加 Global IFC 後 Original I-AUROC 減少 0.27 pp。LOSS4→LOSS5 加 Rotation 後 Original I-AUROC 減少 0.37 pp。這些是已實測的 2 Epoch 組合與 Seed 0 差異。
+
+[完整核對 JSON](controlled_protocol_verification.json) · [Parent 差值表](controlled_parent_deltas.csv)

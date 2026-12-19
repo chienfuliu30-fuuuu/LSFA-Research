@@ -10,3 +10,8 @@
 | D | Matched Data Exposure | 每個 Epoch 重建 A 各類 Sampler 的實際保留樣本清單，再以固定 Seed 混合相同 Sample IDs 給 Joint。共 2,576 visits／Epoch，Joint 的跨類樣本分組仍不同。實測 Updates 和 LR Schedule 另報。 |
 
 CLC 中，A 的負對只在同類，B/C/D 的 Joint Batch 允許跨類。IFC 和 PatchCore Banks 各自按類別隔離。純粹隔離 CLC 負例來源，需要另做 Shared Adapter 下 Class-restricted CLC。R1 與 V6-Joint 同時涉及 Optimizer/Schedule、Loss 路徑與 Memory Optimizations，僅做歷史對照。20 Epoch Training 未啟動。
+
+
+## 2026-12-18 補充實驗更新
+
+A、B 已完成。C 的名義更新數已核對，A 的成功 AMP steps 無紀錄。D 已完成 CPU sampler 驗證，長時間 Training 待執行。 詳見 [補充實驗紀錄](../SUPPLEMENTAL_STEP3_4_6.md#step-6--matched-budget)。

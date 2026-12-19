@@ -1,0 +1,20 @@
+Epoch: [0]  [  0/332]  eta: 0:14:55  lr: 0.000000  loss: 17.1373 (17.1373)  time: 2.6970  data: 1.2419  max mem: 26420
+Epoch: [0]  [ 20/332]  eta: 0:13:52  lr: 0.000014  loss: 17.6511 (17.6758)  time: 2.6675  data: 1.5893  max mem: 26699
+Epoch: [0]  [ 40/332]  eta: 0:12:51  lr: 0.000029  loss: 17.6372 (17.6681)  time: 2.6114  data: 1.7297  max mem: 26699
+Traceback (most recent call last):
+  File "LSFA_PostRehearsal/03_memory_ablation/train_bs8.py", line 45, in <module>
+    main()
+  File "LSFA_PostRehearsal/03_memory_ablation/train_bs8.py", line 40, in main
+    train(args.variant, args.output.resolve(), cfg)
+  File "LSFA_PostRehearsal/03_memory_ablation/run_ablation.py", line 282, in train
+    stats = train_one_epoch(model, loader, optimizer, torch.device("cuda"), epoch, scaler,
+  File "LSFA_REPRO_R1/Adaptation/engine_fusion_pretrain_r2c.py", line 149, in train_one_epoch
+    loss_scaler(loss.float(), optimizer, parameters=model.parameters(),
+  File "LSFA_REPRO_R1/Adaptation/utils/misc.py", line 247, in __call__
+    self._scaler.scale(loss).backward(create_graph=create_graph)
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/_tensor.py", line 492, in backward
+    torch.autograd.backward(
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/autograd/__init__.py", line 251, in backward
+    Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 718.00 MiB. GPU 0 has a total capacty of 23.99 GiB of which 0 bytes is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 36.62 GiB is allocated by PyTorch, and 828.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF
+ERROR conda.cli.main_run:execute(149): `conda run python -u LSFA_PostRehearsal/03_memory_ablation/train_bs8.py MEM0 LSFA_PostRehearsal/03_memory_ablation/training_bs8/MEM0` failed. (See above for error)

@@ -1,6 +1,6 @@
 # LSFA Post-Rehearsal 實驗進度
 
-更新日期：2026-12-17（Asia/Taipei）
+更新日期：2026-12-18（Asia/Taipei）
 
 ## 目前狀態
 
@@ -88,9 +88,9 @@ Step 4 Detection Evaluation 與 Step 5 剩餘組別的 WSL 指令見 [Step 4–5
 
 ### Step 6 — V6-Joint
 
-**20 Epoch Full Training 已驗證完成**。3,320 Iterations、1,660 次 Optimizer Updates、53,120 image-visits，Epoch Time 合計 16,575.653 秒，Peak GPU Allocated／Reserved 7.6384／8.4883 GiB。Full Detection Evaluation 待執行。[完整 Training 摘要](05_v6_joint/full_training/verified_summary.json)
+**20 Epoch Full Training 已驗證完成**。3,320 Iterations、1,660 次 Optimizer Updates、53,120 image-visits，Epoch Time 合計 16,575.653 秒，Peak GPU Allocated／Reserved 7.6384／8.4883 GiB。Full 十類 Detection Evaluation 已驗證，Original I/P/AUPRO 為 88.2890／99.0171／95.7285%，F2 I-AUROC 為 92.8578%。[完整 Training 摘要](05_v6_joint/full_training/verified_summary.json)
 
-**Step 6.1–6.4 完成**。V6-Joint 共享一個 24,006,400 參數 Adapter，十類 IFC 分開。CPU/GPU 功能驗證通過，合成 BS8／BS16 的滿 Bank Stress Test 均為 IFC 100% active，Peak Allocated 3.43／6.56 GiB。已建立 2 Epoch Pilot、十類 Evaluation Script 和正式比較 protocol。2 Epoch Pilot 與十類 Evaluation 已驗證。332 Iterations、166 Updates、5,312 visits，峰值 Allocated 7.6045 GiB。Original I/P/AUPRO 為 92.840205／98.909927／95.859821%，F2 I-AUROC 95.697924%。20 Epoch Full Training 已完成，Detection 待評估。見 [Step 6 Report](05_v6_joint/REPORT.md)。
+**Step 6.1–6.4 完成**。V6-Joint 共享一個 24,006,400 參數 Adapter，十類 IFC 分開。CPU/GPU 功能驗證通過，合成 BS8／BS16 的滿 Bank Stress Test 均為 IFC 100% active，Peak Allocated 3.43／6.56 GiB。已建立 2 Epoch Pilot、十類 Evaluation Script 和正式比較 protocol。2 Epoch Pilot 與十類 Evaluation 已驗證。332 Iterations、166 Updates、5,312 visits，峰值 Allocated 7.6045 GiB。Original I/P/AUPRO 為 92.840205／98.909927／95.859821%，F2 I-AUROC 95.697924%。20 Epoch Full Training 與十類 Detection 已驗證完成。見 [Step 6 Report](05_v6_joint/REPORT.md)。
 
 在 `05_v6_joint/` 比較 10 個 Class-specific Adapters 與 1 個 Shared Adapter。V6-Joint 採 BS16、Accumulation 2、LR 3e-4、Min LR 1e-6、SDPA、Chunked CLC/IFC、DiskQueue。先 Smoke Test 再跑 2 Epoch Pilot，核對 Class-specific Banks/Queues、CLC Negative Pairs、Data Exposure、Optimizer Updates 和 LR Schedule。正式比較前定義公平 Training Budget，再評估 20 Epochs。紀錄 Detection、Peak Memory、Training Time、Throughput、Adapter Parameters 和 Weights Storage。Unseen-class Generalization 需另設 Leave-one-class-out。
 
@@ -98,11 +98,13 @@ Step 4 Detection Evaluation 與 Step 5 剩餘組別的 WSL 指令見 [Step 4–5
 
 [Step 7 實驗計畫](06_loss_ablation/EXPERIMENT_PLAN.md) 保留 2 Epoch LOSS5 作為共同訓練預算的基準。
 
-**Step 7 Implementation 與 CPU／CUDA Validation 完成**。LOSS5 沿用 Step 6 已驗證 Checkpoint 和十類 Evaluation。LOSS1–4／6 的 Training 與 LOSS0–6 的十類 Evaluation 已完成並核對。LOSS3 Original／F2 I-AUROC 為 93.48%／95.98%，LOSS1 P-AUROC／AUPRO 為 99.35%／96.88%。已備妥 Resume Training／Evaluation，LOSS6 的空 Bank 跳過空 Optimizer Window。實測 Valid Feature 平均／最大 10,411.61／15,155，Class-restricted CLC 留作後續獨立 Ablation。見 [Step 7 Report](06_loss_ablation/REPORT.md)。
+**Step 7 Implementation 與 CPU／CUDA Validation 完成**。LOSS5 沿用 Step 6 已驗證 Checkpoint 和十類 Evaluation。LOSS1–4／6 的 Training 與 LOSS0–6 的十類 Evaluation 已完成並核對。LOSS3 Original／F2 I-AUROC 為 93.48%／95.98%，LOSS1 P-AUROC／AUPRO 為 99.35%／96.88%。已備妥 Resume Training／Evaluation，LOSS6 的空 Bank 跳過空 Optimizer Window。實測 Valid Feature 平均／最大 10,411.61／15,155，Class-restricted CLC 留作後續獨立 Ablation。2026-12-18 核對了共同 Configuration、初始權重、332 步 LR 和逐類 Feature Histogram、70 組評估 Sample IDs。[固定條件核對表](06_loss_ablation/controlled_protocol_verification.json)。見 [Step 7 Report](06_loss_ablation/REPORT.md)。
 
 在 `06_loss_ablation/` 維持共同 Architecture 和 Training Settings，先做 Pilot。測 LOSS0 No Adapter、LOSS1 Local CLC、LOSS2 加 Global CLC、LOSS3 加 Local IFC、LOSS4 加 Global IFC、LOSS5 加 Rotation Loss、LOSS6 IFC-only。核對 Source Code 的 Weights、Distance 和 Reduction。既有概念式為 Local CLC + 0.1 Global CLC + 0.9(Local IFC + 0.4 Global IFC) + 0.05 Rotation Loss。除 Detection Metrics，也記錄 Positive/Negative Pair Cosine、Nearest Neighbor Distance、Feature Variance、Loss Curves、IFC Active Ratio。
 
 ### Step 8 — Fine-tuning
+
+前七階段的主要實驗已完成，補充項目與研究限制見 [Step 8 前的實驗核對](PRE_STEP8_AUDIT.md)。
 
 在 `07_finetuning/` 根據 Controlled Ablation 選擇可行設定，沿用 R2/H Series 結果。優先以 Bagel、Potato、Tire、Foam 小範圍探索 LR 5e-5/1e-4/3e-4/6e-4 和 Epochs 2/5/10/20。使用 Normal Validation 與事先定義的 Development Protocol，標示 Synthetic Anomalies，揭露既有 Test Results 參與探索性設計。比較 V6、R1、V6-Joint 和 Fine-tuned Version。
 
@@ -117,3 +119,24 @@ Step 4 Detection Evaluation 與 Step 5 剩餘組別的 WSL 指令見 [Step 4–5
 - [ECCV 2024 LSFA Paper](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00180.pdf)
 - [Supplementary Material](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00180-supp.pdf)
 - [Official GitHub](https://github.com/yuanpengtu/LSFA)
+
+
+## 2026-12-18 補充實驗更新
+
+Step 3 補充 12 組／48 次 GPU 量測及 Step 4 BS8 六組合成短測完成。Step 4 真實 BS8 Training/Evaluation 及 Step 6 D Matched Exposure Training/Evaluation 已建立指令、尚待使用者 WSL 執行。Step 8 未啟動。 詳見 [補充實驗紀錄](SUPPLEMENTAL_STEP3_4_6.md)。
+
+## 2026-12-19 Step 6 D Resume Debug
+
+Matched Exposure Training 已完成 16/20 Epochs（2,576 iterations、41,216 visits），第 17 Epoch 發生 native SIGSEGV（libtorch_cpu.so）。CPU Batch 117/118 與存檔 preflight 通過。已增加 faulthandler 與 Resume 驗證；保留原設定/存檔。剩餘四 Epochs 由 WSL 重新執行 train_matched_exposure.sh 自動 Resume，Evaluation TBD。詳見 [Debug Report](05_v6_joint/MATCHED_RESUME_DEBUG.md)。
+
+## 2026-12-19 實際結果更新
+
+Step 6 D Matched Exposure 20 Epoch 已完成並核對所有十類 Evaluation hashes。3,220 iterations、1,620 successful optimizer updates、51,520 visits，Original I/P/AUPRO 88.4123/99.1074/95.9409%，F2 I-AUROC 93.0674%。 Step 4 BS8 真實資料實驗完成五組（MEM1–MEM5），50 類別 Evaluation metrics hashes 和五組 checkpoint verification 通過。MEM0 backward CUDA OOM，Detection Metrics TBD，保留原始錯誤 log。
+
+## 2026-12-19 Storage Cleanup
+
+使用者授權清理八組已完成實驗的舊 Epoch Queue Snapshots 與暫存 Live Banks，共 54 個 Bank directories、約 232.13 GiB。清理前後核對 Final Checkpoint SHA256，保留每組最新 Epoch 的 40 個 Queue files、resume.pt、所有 Adapter Checkpoints、Configuration、SUCCESS、Dataset、Logs 與 Evaluation Results。舊 Epoch 的完整 IFC Queue Resume 已移除。
+
+## 2026-12-19 Step 8 Fine-tuning Preparation
+
+已建立 LOSS3 warm-start 的四類 Development 設定、Training/Evaluation Scripts 與 Normal-only selection criterion。CPU 990 eligible IDs、976 exposure/epoch、61 iterations/epoch；十類 2656 IDs、166 iterations/epoch。Parent normal criterion 0.128003，所有新 GPU Training/Metrics TBD。見 [Step 8 Report](07_finetuning/REPORT.md)。長時間運行等 Windows 實體磁碟空間回收完成後，由使用者啟動。

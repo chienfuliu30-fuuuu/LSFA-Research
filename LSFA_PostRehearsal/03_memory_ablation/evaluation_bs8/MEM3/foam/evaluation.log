@@ -1,0 +1,3049 @@
+unexpected_keys
+['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
+[Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
+Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvfoam.pkl
+point: <All keys matched successfully>
+Adapter checkpoint: LSFA_PostRehearsal/03_memory_ablation/training_bs8/MEM3/final_checkpoint.pkl
+Loaded Adapter tensors: 26
+Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
+R1 ADAPTER CHECKPOINT VERIFIED
+Extracting train features for class foam:   0%|          | 0/236 [00:00<?, ?it/s]Extracting train features for class foam:   0%|          | 1/236 [00:01<06:26,  1.65s/it]Extracting train features for class foam:   1%|          | 2/236 [00:02<04:05,  1.05s/it]Extracting train features for class foam:   1%|▏         | 3/236 [00:02<03:20,  1.16it/s]Extracting train features for class foam:   2%|▏         | 4/236 [00:03<02:58,  1.30it/s]Extracting train features for class foam:   2%|▏         | 5/236 [00:04<02:49,  1.36it/s]Extracting train features for class foam:   3%|▎         | 6/236 [00:04<02:40,  1.43it/s]Extracting train features for class foam:   3%|▎         | 7/236 [00:05<02:35,  1.47it/s]Extracting train features for class foam:   3%|▎         | 8/236 [00:06<02:32,  1.50it/s]Extracting train features for class foam:   4%|▍         | 9/236 [00:06<02:26,  1.55it/s]Extracting train features for class foam:   4%|▍         | 10/236 [00:07<02:22,  1.58it/s]Extracting train features for class foam:   5%|▍         | 11/236 [00:07<02:21,  1.59it/s]Extracting train features for class foam:   5%|▌         | 12/236 [00:08<02:20,  1.59it/s]Extracting train features for class foam:   6%|▌         | 13/236 [00:09<02:19,  1.59it/s]Extracting train features for class foam:   6%|▌         | 14/236 [00:12<05:28,  1.48s/it]Extracting train features for class foam:   6%|▋         | 15/236 [00:13<04:30,  1.22s/it]Extracting train features for class foam:   7%|▋         | 16/236 [00:13<03:51,  1.05s/it]Extracting train features for class foam:   7%|▋         | 17/236 [00:14<03:23,  1.08it/s]Extracting train features for class foam:   8%|▊         | 18/236 [00:15<03:03,  1.19it/s]Extracting train features for class foam:   8%|▊         | 19/236 [00:15<02:50,  1.27it/s]Extracting train features for class foam:   8%|▊         | 20/236 [00:16<02:40,  1.35it/s]Extracting train features for class foam:   9%|▉         | 21/236 [00:17<02:35,  1.38it/s]Extracting train features for class foam:   9%|▉         | 22/236 [00:17<02:31,  1.42it/s]Extracting train features for class foam:  10%|▉         | 23/236 [00:18<02:25,  1.46it/s]Extracting train features for class foam:  10%|█         | 24/236 [00:19<02:21,  1.50it/s]Extracting train features for class foam:  11%|█         | 25/236 [00:19<02:17,  1.54it/s]Extracting train features for class foam:  11%|█         | 26/236 [00:20<02:19,  1.51it/s]Extracting train features for class foam:  11%|█▏        | 27/236 [00:21<02:17,  1.52it/s]Extracting train features for class foam:  12%|█▏        | 28/236 [00:21<02:17,  1.52it/s]Extracting train features for class foam:  12%|█▏        | 29/236 [00:22<02:14,  1.53it/s]Extracting train features for class foam:  13%|█▎        | 30/236 [00:22<02:12,  1.55it/s]Extracting train features for class foam:  13%|█▎        | 31/236 [00:23<02:10,  1.57it/s]Extracting train features for class foam:  14%|█▎        | 32/236 [00:24<02:09,  1.58it/s]Extracting train features for class foam:  14%|█▍        | 33/236 [00:24<02:08,  1.58it/s]Extracting train features for class foam:  14%|█▍        | 34/236 [00:25<02:08,  1.57it/s]Extracting train features for class foam:  15%|█▍        | 35/236 [00:26<02:07,  1.57it/s]Extracting train features for class foam:  15%|█▌        | 36/236 [00:26<02:07,  1.57it/s]Extracting train features for class foam:  16%|█▌        | 37/236 [00:27<02:06,  1.57it/s]Extracting train features for class foam:  16%|█▌        | 38/236 [00:28<02:04,  1.59it/s]Extracting train features for class foam:  17%|█▋        | 39/236 [00:28<02:03,  1.59it/s]Extracting train features for class foam:  17%|█▋        | 40/236 [00:29<02:03,  1.59it/s]Extracting train features for class foam:  17%|█▋        | 41/236 [00:29<02:02,  1.59it/s]Extracting train features for class foam:  18%|█▊        | 42/236 [00:30<02:02,  1.59it/s]Extracting train features for class foam:  18%|█▊        | 43/236 [00:31<02:01,  1.59it/s]Extracting train features for class foam:  19%|█▊        | 44/236 [00:31<01:59,  1.61it/s]Extracting train features for class foam:  19%|█▉        | 45/236 [00:32<01:56,  1.64it/s]Extracting train features for class foam:  19%|█▉        | 46/236 [00:32<01:55,  1.65it/s]Extracting train features for class foam:  20%|█▉        | 47/236 [00:33<01:56,  1.62it/s]Extracting train features for class foam:  20%|██        | 48/236 [00:34<01:59,  1.57it/s]Extracting train features for class foam:  21%|██        | 49/236 [00:34<01:58,  1.58it/s]Extracting train features for class foam:  21%|██        | 50/236 [00:35<01:57,  1.59it/s]Extracting train features for class foam:  22%|██▏       | 51/236 [00:36<01:55,  1.60it/s]Extracting train features for class foam:  22%|██▏       | 52/236 [00:36<01:54,  1.61it/s]Extracting train features for class foam:  22%|██▏       | 53/236 [00:37<01:53,  1.61it/s]Extracting train features for class foam:  23%|██▎       | 54/236 [00:38<01:53,  1.60it/s]Extracting train features for class foam:  23%|██▎       | 55/236 [00:38<01:52,  1.61it/s]Extracting train features for class foam:  24%|██▎       | 56/236 [00:39<01:52,  1.60it/s]Extracting train features for class foam:  24%|██▍       | 57/236 [00:39<01:51,  1.60it/s]Extracting train features for class foam:  25%|██▍       | 58/236 [00:40<01:50,  1.61it/s]Extracting train features for class foam:  25%|██▌       | 59/236 [00:41<01:49,  1.62it/s]Extracting train features for class foam:  25%|██▌       | 60/236 [00:41<01:50,  1.60it/s]Extracting train features for class foam:  26%|██▌       | 61/236 [00:42<01:49,  1.60it/s]Extracting train features for class foam:  26%|██▋       | 62/236 [00:42<01:48,  1.61it/s]Extracting train features for class foam:  27%|██▋       | 63/236 [00:43<01:48,  1.59it/s]Extracting train features for class foam:  27%|██▋       | 64/236 [00:44<01:50,  1.55it/s]Extracting train features for class foam:  28%|██▊       | 65/236 [00:44<01:48,  1.57it/s]Extracting train features for class foam:  28%|██▊       | 66/236 [00:48<04:21,  1.54s/it]Extracting train features for class foam:  28%|██▊       | 67/236 [00:49<03:35,  1.27s/it]Extracting train features for class foam:  29%|██▉       | 68/236 [00:49<03:01,  1.08s/it]Extracting train features for class foam:  29%|██▉       | 69/236 [00:50<02:37,  1.06it/s]Extracting train features for class foam:  30%|██▉       | 70/236 [00:51<02:20,  1.18it/s]Extracting train features for class foam:  30%|███       | 71/236 [00:51<02:07,  1.29it/s]Extracting train features for class foam:  31%|███       | 72/236 [00:52<02:00,  1.36it/s]Extracting train features for class foam:  31%|███       | 73/236 [00:52<01:53,  1.43it/s]Extracting train features for class foam:  31%|███▏      | 74/236 [00:53<01:50,  1.46it/s]Extracting train features for class foam:  32%|███▏      | 75/236 [00:54<01:48,  1.48it/s]Extracting train features for class foam:  32%|███▏      | 76/236 [00:54<01:48,  1.47it/s]Extracting train features for class foam:  33%|███▎      | 77/236 [00:55<01:48,  1.47it/s]Extracting train features for class foam:  33%|███▎      | 78/236 [00:56<01:45,  1.50it/s]Extracting train features for class foam:  33%|███▎      | 79/236 [00:56<01:43,  1.52it/s]Extracting train features for class foam:  34%|███▍      | 80/236 [00:57<01:43,  1.51it/s]Extracting train features for class foam:  34%|███▍      | 81/236 [00:58<01:42,  1.51it/s]Extracting train features for class foam:  35%|███▍      | 82/236 [00:58<01:41,  1.52it/s]Extracting train features for class foam:  35%|███▌      | 83/236 [00:59<01:39,  1.54it/s]Extracting train features for class foam:  36%|███▌      | 84/236 [01:00<01:37,  1.56it/s]Extracting train features for class foam:  36%|███▌      | 85/236 [01:00<01:35,  1.59it/s]Extracting train features for class foam:  36%|███▋      | 86/236 [01:01<01:33,  1.60it/s]Extracting train features for class foam:  37%|███▋      | 87/236 [01:02<01:34,  1.58it/s]Extracting train features for class foam:  37%|███▋      | 88/236 [01:02<01:33,  1.58it/s]Extracting train features for class foam:  38%|███▊      | 89/236 [01:03<01:33,  1.58it/s]Extracting train features for class foam:  38%|███▊      | 90/236 [01:03<01:32,  1.57it/s]Extracting train features for class foam:  39%|███▊      | 91/236 [01:04<01:32,  1.56it/s]Extracting train features for class foam:  39%|███▉      | 92/236 [01:05<01:33,  1.55it/s]Extracting train features for class foam:  39%|███▉      | 93/236 [01:05<01:31,  1.56it/s]Extracting train features for class foam:  40%|███▉      | 94/236 [01:06<01:31,  1.56it/s]Extracting train features for class foam:  40%|████      | 95/236 [01:07<01:30,  1.56it/s]Extracting train features for class foam:  41%|████      | 96/236 [01:07<01:27,  1.59it/s]Extracting train features for class foam:  41%|████      | 97/236 [01:08<01:26,  1.61it/s]Extracting train features for class foam:  42%|████▏     | 98/236 [01:08<01:25,  1.61it/s]Extracting train features for class foam:  42%|████▏     | 99/236 [01:09<01:24,  1.61it/s]Extracting train features for class foam:  42%|████▏     | 100/236 [01:10<01:24,  1.62it/s]Extracting train features for class foam:  43%|████▎     | 101/236 [01:10<01:23,  1.62it/s]Extracting train features for class foam:  43%|████▎     | 102/236 [01:11<01:21,  1.64it/s]Extracting train features for class foam:  44%|████▎     | 103/236 [01:12<01:21,  1.64it/s]Extracting train features for class foam:  44%|████▍     | 104/236 [01:12<01:20,  1.64it/s]Extracting train features for class foam:  44%|████▍     | 105/236 [01:13<01:19,  1.64it/s]Extracting train features for class foam:  45%|████▍     | 106/236 [01:13<01:19,  1.63it/s]Extracting train features for class foam:  45%|████▌     | 107/236 [01:14<01:18,  1.65it/s]Extracting train features for class foam:  46%|████▌     | 108/236 [01:15<01:19,  1.62it/s]Extracting train features for class foam:  46%|████▌     | 109/236 [01:15<01:19,  1.59it/s]Extracting train features for class foam:  47%|████▋     | 110/236 [01:16<01:21,  1.55it/s]Extracting train features for class foam:  47%|████▋     | 111/236 [01:17<01:23,  1.50it/s]Extracting train features for class foam:  47%|████▋     | 112/236 [01:17<01:21,  1.51it/s]Extracting train features for class foam:  48%|████▊     | 113/236 [01:18<01:20,  1.53it/s]Extracting train features for class foam:  48%|████▊     | 114/236 [01:19<01:19,  1.54it/s]Extracting train features for class foam:  49%|████▊     | 115/236 [01:19<01:18,  1.54it/s]Extracting train features for class foam:  49%|████▉     | 116/236 [01:20<01:17,  1.55it/s]Extracting train features for class foam:  50%|████▉     | 117/236 [01:23<03:00,  1.52s/it]Extracting train features for class foam:  50%|█████     | 118/236 [01:24<02:27,  1.25s/it]Extracting train features for class foam:  50%|█████     | 119/236 [01:25<02:04,  1.07s/it]Extracting train features for class foam:  51%|█████     | 120/236 [01:25<01:48,  1.07it/s]Extracting train features for class foam:  51%|█████▏    | 121/236 [01:26<01:38,  1.17it/s]Extracting train features for class foam:  52%|█████▏    | 122/236 [01:27<01:30,  1.26it/s]Extracting train features for class foam:  52%|█████▏    | 123/236 [01:27<01:26,  1.31it/s]Extracting train features for class foam:  53%|█████▎    | 124/236 [01:28<01:21,  1.37it/s]Extracting train features for class foam:  53%|█████▎    | 125/236 [01:29<01:16,  1.44it/s]Extracting train features for class foam:  53%|█████▎    | 126/236 [01:29<01:12,  1.51it/s]Extracting train features for class foam:  54%|█████▍    | 127/236 [01:30<01:11,  1.52it/s]Extracting train features for class foam:  54%|█████▍    | 128/236 [01:30<01:09,  1.55it/s]Extracting train features for class foam:  55%|█████▍    | 129/236 [01:31<01:08,  1.56it/s]Extracting train features for class foam:  55%|█████▌    | 130/236 [01:32<01:08,  1.56it/s]Extracting train features for class foam:  56%|█████▌    | 131/236 [01:32<01:08,  1.54it/s]Extracting train features for class foam:  56%|█████▌    | 132/236 [01:33<01:08,  1.53it/s]Extracting train features for class foam:  56%|█████▋    | 133/236 [01:34<01:06,  1.55it/s]Extracting train features for class foam:  57%|█████▋    | 134/236 [01:34<01:06,  1.53it/s]Extracting train features for class foam:  57%|█████▋    | 135/236 [01:35<01:05,  1.54it/s]Extracting train features for class foam:  58%|█████▊    | 136/236 [01:36<01:04,  1.56it/s]Extracting train features for class foam:  58%|█████▊    | 137/236 [01:36<01:04,  1.53it/s]Extracting train features for class foam:  58%|█████▊    | 138/236 [01:37<01:04,  1.52it/s]Extracting train features for class foam:  59%|█████▉    | 139/236 [01:38<01:03,  1.54it/s]Extracting train features for class foam:  59%|█████▉    | 140/236 [01:38<01:02,  1.52it/s]Extracting train features for class foam:  60%|█████▉    | 141/236 [01:39<01:01,  1.55it/s]Extracting train features for class foam:  60%|██████    | 142/236 [01:39<00:59,  1.58it/s]Extracting train features for class foam:  61%|██████    | 143/236 [01:40<00:59,  1.57it/s]Extracting train features for class foam:  61%|██████    | 144/236 [01:41<01:00,  1.52it/s]Extracting train features for class foam:  61%|██████▏   | 145/236 [01:41<00:59,  1.53it/s]Extracting train features for class foam:  62%|██████▏   | 146/236 [01:42<00:57,  1.56it/s]Extracting train features for class foam:  62%|██████▏   | 147/236 [01:43<00:56,  1.59it/s]Extracting train features for class foam:  63%|██████▎   | 148/236 [01:43<00:55,  1.60it/s]Extracting train features for class foam:  63%|██████▎   | 149/236 [01:44<00:54,  1.60it/s]Extracting train features for class foam:  64%|██████▎   | 150/236 [01:45<00:53,  1.62it/s]Extracting train features for class foam:  64%|██████▍   | 151/236 [01:45<00:52,  1.61it/s]Extracting train features for class foam:  64%|██████▍   | 152/236 [01:46<00:52,  1.61it/s]Extracting train features for class foam:  65%|██████▍   | 153/236 [01:46<00:51,  1.60it/s]Extracting train features for class foam:  65%|██████▌   | 154/236 [01:47<00:51,  1.59it/s]Extracting train features for class foam:  66%|██████▌   | 155/236 [01:48<00:50,  1.60it/s]Extracting train features for class foam:  66%|██████▌   | 156/236 [01:48<00:50,  1.59it/s]Extracting train features for class foam:  67%|██████▋   | 157/236 [01:49<00:49,  1.58it/s]Extracting train features for class foam:  67%|██████▋   | 158/236 [01:50<00:48,  1.60it/s]Extracting train features for class foam:  67%|██████▋   | 159/236 [01:50<00:48,  1.59it/s]Extracting train features for class foam:  68%|██████▊   | 160/236 [01:51<00:47,  1.60it/s]Extracting train features for class foam:  68%|██████▊   | 161/236 [01:51<00:46,  1.61it/s]Extracting train features for class foam:  69%|██████▊   | 162/236 [01:52<00:46,  1.59it/s]Extracting train features for class foam:  69%|██████▉   | 163/236 [01:53<00:46,  1.59it/s]Extracting train features for class foam:  69%|██████▉   | 164/236 [01:53<00:44,  1.61it/s]Extracting train features for class foam:  70%|██████▉   | 165/236 [01:54<00:43,  1.62it/s]Extracting train features for class foam:  70%|███████   | 166/236 [01:55<00:43,  1.62it/s]Extracting train features for class foam:  71%|███████   | 167/236 [01:55<00:41,  1.65it/s]Extracting train features for class foam:  71%|███████   | 168/236 [01:59<01:40,  1.48s/it]Extracting train features for class foam:  72%|███████▏  | 169/236 [01:59<01:22,  1.23s/it]Extracting train features for class foam:  72%|███████▏  | 170/236 [02:00<01:08,  1.05s/it]Extracting train features for class foam:  72%|███████▏  | 171/236 [02:00<00:59,  1.09it/s]Extracting train features for class foam:  73%|███████▎  | 172/236 [02:01<00:53,  1.21it/s]Extracting train features for class foam:  73%|███████▎  | 173/236 [02:02<00:48,  1.30it/s]Extracting train features for class foam:  74%|███████▎  | 174/236 [02:02<00:45,  1.37it/s]Extracting train features for class foam:  74%|███████▍  | 175/236 [02:03<00:44,  1.39it/s]Extracting train features for class foam:  75%|███████▍  | 176/236 [02:04<00:43,  1.39it/s]Extracting train features for class foam:  75%|███████▌  | 177/236 [02:04<00:40,  1.44it/s]Extracting train features for class foam:  75%|███████▌  | 178/236 [02:05<00:40,  1.44it/s]Extracting train features for class foam:  76%|███████▌  | 179/236 [02:06<00:38,  1.48it/s]Extracting train features for class foam:  76%|███████▋  | 180/236 [02:06<00:36,  1.51it/s]Extracting train features for class foam:  77%|███████▋  | 181/236 [02:07<00:36,  1.52it/s]Extracting train features for class foam:  77%|███████▋  | 182/236 [02:08<00:35,  1.51it/s]Extracting train features for class foam:  78%|███████▊  | 183/236 [02:08<00:34,  1.53it/s]Extracting train features for class foam:  78%|███████▊  | 184/236 [02:09<00:33,  1.55it/s]Extracting train features for class foam:  78%|███████▊  | 185/236 [02:10<00:32,  1.57it/s]Extracting train features for class foam:  79%|███████▉  | 186/236 [02:10<00:31,  1.57it/s]Extracting train features for class foam:  79%|███████▉  | 187/236 [02:11<00:30,  1.59it/s]Extracting train features for class foam:  80%|███████▉  | 188/236 [02:11<00:30,  1.58it/s]Extracting train features for class foam:  80%|████████  | 189/236 [02:12<00:29,  1.57it/s]Extracting train features for class foam:  81%|████████  | 190/236 [02:13<00:29,  1.55it/s]Extracting train features for class foam:  81%|████████  | 191/236 [02:13<00:29,  1.53it/s]Extracting train features for class foam:  81%|████████▏ | 192/236 [02:14<00:28,  1.53it/s]Extracting train features for class foam:  82%|████████▏ | 193/236 [02:15<00:28,  1.53it/s]Extracting train features for class foam:  82%|████████▏ | 194/236 [02:15<00:26,  1.56it/s]Extracting train features for class foam:  83%|████████▎ | 195/236 [02:16<00:25,  1.58it/s]Extracting train features for class foam:  83%|████████▎ | 196/236 [02:17<00:25,  1.57it/s]Extracting train features for class foam:  83%|████████▎ | 197/236 [02:17<00:25,  1.54it/s]Extracting train features for class foam:  84%|████████▍ | 198/236 [02:18<00:25,  1.52it/s]Extracting train features for class foam:  84%|████████▍ | 199/236 [02:19<00:24,  1.51it/s]Extracting train features for class foam:  85%|████████▍ | 200/236 [02:19<00:23,  1.51it/s]Extracting train features for class foam:  85%|████████▌ | 201/236 [02:20<00:22,  1.52it/s]Extracting train features for class foam:  86%|████████▌ | 202/236 [02:21<00:22,  1.53it/s]Extracting train features for class foam:  86%|████████▌ | 203/236 [02:21<00:21,  1.55it/s]Extracting train features for class foam:  86%|████████▋ | 204/236 [02:22<00:20,  1.55it/s]Extracting train features for class foam:  87%|████████▋ | 205/236 [02:22<00:19,  1.59it/s]Extracting train features for class foam:  87%|████████▋ | 206/236 [02:23<00:18,  1.62it/s]Extracting train features for class foam:  88%|████████▊ | 207/236 [02:24<00:17,  1.63it/s]Extracting train features for class foam:  88%|████████▊ | 208/236 [02:24<00:17,  1.64it/s]Extracting train features for class foam:  89%|████████▊ | 209/236 [02:25<00:16,  1.61it/s]Extracting train features for class foam:  89%|████████▉ | 210/236 [02:26<00:16,  1.54it/s]Extracting train features for class foam:  89%|████████▉ | 211/236 [02:26<00:16,  1.52it/s]Extracting train features for class foam:  90%|████████▉ | 212/236 [02:27<00:15,  1.52it/s]Extracting train features for class foam:  90%|█████████ | 213/236 [02:28<00:14,  1.56it/s]Extracting train features for class foam:  91%|█████████ | 214/236 [02:28<00:13,  1.58it/s]Extracting train features for class foam:  91%|█████████ | 215/236 [02:29<00:13,  1.57it/s]Extracting train features for class foam:  92%|█████████▏| 216/236 [02:30<00:12,  1.54it/s]Extracting train features for class foam:  92%|█████████▏| 217/236 [02:30<00:12,  1.55it/s]Extracting train features for class foam:  92%|█████████▏| 218/236 [02:34<00:27,  1.52s/it]Extracting train features for class foam:  93%|█████████▎| 219/236 [02:34<00:21,  1.25s/it]Extracting train features for class foam:  93%|█████████▎| 220/236 [02:35<00:17,  1.07s/it]Extracting train features for class foam:  94%|█████████▎| 221/236 [02:36<00:14,  1.06it/s]Extracting train features for class foam:  94%|█████████▍| 222/236 [02:36<00:11,  1.18it/s]Extracting train features for class foam:  94%|█████████▍| 223/236 [02:37<00:10,  1.27it/s]Extracting train features for class foam:  95%|█████████▍| 224/236 [02:38<00:08,  1.35it/s]Extracting train features for class foam:  95%|█████████▌| 225/236 [02:38<00:07,  1.42it/s]Extracting train features for class foam:  96%|█████████▌| 226/236 [02:39<00:06,  1.47it/s]Extracting train features for class foam:  96%|█████████▌| 227/236 [02:39<00:05,  1.50it/s]Extracting train features for class foam:  97%|█████████▋| 228/236 [02:40<00:05,  1.54it/s]Extracting train features for class foam:  97%|█████████▋| 229/236 [02:41<00:04,  1.55it/s]Extracting train features for class foam:  97%|█████████▋| 230/236 [02:41<00:03,  1.56it/s]Extracting train features for class foam:  98%|█████████▊| 231/236 [02:42<00:03,  1.59it/s]Extracting train features for class foam:  98%|█████████▊| 232/236 [02:42<00:02,  1.61it/s]Extracting train features for class foam:  99%|█████████▊| 233/236 [02:43<00:01,  1.58it/s]Extracting train features for class foam:  99%|█████████▉| 234/236 [02:44<00:01,  1.57it/s]Extracting train features for class foam: 100%|█████████▉| 235/236 [02:44<00:00,  1.58it/s]Extracting train features for class foam: 100%|██████████| 236/236 [02:45<00:00,  1.58it/s]Extracting train features for class foam: 100%|██████████| 236/236 [02:45<00:00,  1.43it/s]
+
+
+Running coreset for DINO+Point_MAE on class foam...
+  0%|          | 0/74008 [00:00<?, ?it/s]  0%|          | 1/74008 [00:00<11:49:54,  1.74it/s]  0%|          | 56/74008 [00:00<11:09, 110.43it/s]   0%|          | 114/74008 [00:00<05:45, 213.58it/s]  0%|          | 172/74008 [00:00<04:05, 300.46it/s]  0%|          | 231/74008 [00:00<03:18, 372.53it/s]  0%|          | 289/74008 [00:01<02:52, 427.35it/s]  0%|          | 346/74008 [00:01<02:37, 466.45it/s]  1%|          | 404/74008 [00:01<02:27, 497.99it/s]  1%|          | 463/74008 [00:01<02:20, 522.85it/s]  1%|          | 521/74008 [00:01<02:16, 537.05it/s]  1%|          | 578/74008 [00:01<02:15, 542.25it/s]  1%|          | 635/74008 [00:01<02:14, 545.85it/s]  1%|          | 692/74008 [00:01<02:16, 537.92it/s]  1%|          | 748/74008 [00:01<02:14, 543.48it/s]  1%|          | 804/74008 [00:01<02:13, 548.11it/s]  1%|          | 860/74008 [00:02<02:13, 548.53it/s]  1%|          | 918/74008 [00:02<02:11, 555.33it/s]  1%|▏         | 974/74008 [00:02<02:11, 555.80it/s]  1%|▏         | 1030/74008 [00:02<02:12, 551.86it/s]  1%|▏         | 1086/74008 [00:02<02:12, 552.29it/s]  2%|▏         | 1142/74008 [00:02<02:12, 552.00it/s]  2%|▏         | 1198/74008 [00:02<02:12, 551.01it/s]  2%|▏         | 1254/74008 [00:02<02:20, 517.96it/s]  2%|▏         | 1310/74008 [00:02<02:17, 529.48it/s]  2%|▏         | 1368/74008 [00:03<02:13, 542.25it/s]  2%|▏         | 1423/74008 [00:03<02:13, 543.85it/s]  2%|▏         | 1478/74008 [00:03<02:13, 545.16it/s]  2%|▏         | 1534/74008 [00:03<02:12, 547.73it/s]  2%|▏         | 1589/74008 [00:03<02:12, 545.28it/s]  2%|▏         | 1646/74008 [00:03<02:11, 550.21it/s]  2%|▏         | 1702/74008 [00:03<02:11, 548.10it/s]  2%|▏         | 1758/74008 [00:03<02:11, 549.79it/s]  2%|▏         | 1814/74008 [00:03<02:10, 551.97it/s]  3%|▎         | 1870/74008 [00:03<02:11, 550.67it/s]  3%|▎         | 1926/74008 [00:04<02:11, 548.63it/s]  3%|▎         | 1982/74008 [00:04<02:11, 549.63it/s]  3%|▎         | 2037/74008 [00:04<02:11, 548.58it/s]  3%|▎         | 2093/74008 [00:04<02:10, 550.36it/s]  3%|▎         | 2149/74008 [00:04<02:11, 546.05it/s]  3%|▎         | 2205/74008 [00:04<02:10, 549.41it/s]  3%|▎         | 2262/74008 [00:04<02:09, 555.16it/s]  3%|▎         | 2321/74008 [00:04<02:07, 564.35it/s]  3%|▎         | 2380/74008 [00:04<02:05, 571.03it/s]  3%|▎         | 2440/74008 [00:04<02:03, 579.06it/s]  3%|▎         | 2498/74008 [00:05<02:03, 578.08it/s]  3%|▎         | 2556/74008 [00:05<02:04, 574.38it/s]  4%|▎         | 2614/74008 [00:05<02:05, 569.69it/s]  4%|▎         | 2672/74008 [00:05<02:04, 571.84it/s]  4%|▎         | 2732/74008 [00:05<02:02, 579.61it/s]  4%|▍         | 2792/74008 [00:05<02:01, 584.46it/s]  4%|▍         | 2851/74008 [00:05<02:01, 583.26it/s]  4%|▍         | 2910/74008 [00:05<02:03, 577.83it/s]  4%|▍         | 2968/74008 [00:05<02:03, 576.84it/s]  4%|▍         | 3026/74008 [00:05<02:02, 577.56it/s]  4%|▍         | 3084/74008 [00:06<02:05, 563.90it/s]  4%|▍         | 3142/74008 [00:06<02:04, 568.56it/s]  4%|▍         | 3200/74008 [00:06<02:04, 569.16it/s]  4%|▍         | 3257/74008 [00:06<02:04, 568.43it/s]  4%|▍         | 3316/74008 [00:06<02:03, 572.59it/s]  5%|▍         | 3374/74008 [00:06<02:03, 571.32it/s]  5%|▍         | 3432/74008 [00:06<02:03, 571.23it/s]  5%|▍         | 3490/74008 [00:06<02:03, 569.83it/s]  5%|▍         | 3548/74008 [00:06<02:03, 571.03it/s]  5%|▍         | 3606/74008 [00:06<02:03, 571.81it/s]  5%|▍         | 3664/74008 [00:07<02:03, 567.38it/s]  5%|▌         | 3723/74008 [00:07<02:02, 572.53it/s]  5%|▌         | 3781/74008 [00:07<02:03, 569.93it/s]  5%|▌         | 3839/74008 [00:07<02:04, 561.89it/s]  5%|▌         | 3896/74008 [00:07<02:06, 555.62it/s]  5%|▌         | 3952/74008 [00:07<02:06, 552.52it/s]  5%|▌         | 4008/74008 [00:07<02:06, 554.39it/s]  5%|▌         | 4064/74008 [00:07<02:05, 555.63it/s]  6%|▌         | 4120/74008 [00:07<02:05, 555.06it/s]  6%|▌         | 4176/74008 [00:08<02:07, 547.80it/s]  6%|▌         | 4231/74008 [00:08<02:09, 538.23it/s]  6%|▌         | 4287/74008 [00:08<02:08, 544.16it/s]  6%|▌         | 4344/74008 [00:08<02:06, 549.17it/s]  6%|▌         | 4399/74008 [00:08<02:06, 548.73it/s]  6%|▌         | 4455/74008 [00:08<02:06, 551.01it/s]  6%|▌         | 4511/74008 [00:08<02:06, 548.32it/s]  6%|▌         | 4568/74008 [00:08<02:05, 552.42it/s]  6%|▋         | 4627/74008 [00:08<02:03, 562.24it/s]  6%|▋         | 4684/74008 [00:08<02:02, 563.83it/s]  6%|▋         | 4742/74008 [00:09<02:01, 567.84it/s]  6%|▋         | 4801/74008 [00:09<02:00, 572.60it/s]  7%|▋         | 4859/74008 [00:09<02:02, 562.53it/s]  7%|▋         | 4916/74008 [00:09<02:03, 559.52it/s]  7%|▋         | 4973/74008 [00:09<02:02, 561.34it/s]  7%|▋         | 5031/74008 [00:09<02:01, 565.47it/s]  7%|▋         | 5088/74008 [00:09<02:03, 560.25it/s]  7%|▋         | 5145/74008 [00:09<02:03, 558.24it/s]  7%|▋         | 5201/74008 [00:09<02:04, 554.38it/s]  7%|▋         | 5257/74008 [00:09<02:04, 552.95it/s]  7%|▋         | 5313/74008 [00:10<02:04, 551.44it/s]  7%|▋         | 5369/74008 [00:10<02:04, 550.88it/s]  7%|▋         | 5425/74008 [00:10<02:06, 542.72it/s]  7%|▋         | 5482/74008 [00:10<02:04, 549.66it/s]  7%|▋         | 5541/74008 [00:10<02:02, 558.93it/s]  8%|▊         | 5597/74008 [00:10<02:02, 556.44it/s]  8%|▊         | 5653/74008 [00:10<02:03, 551.84it/s]  8%|▊         | 5712/74008 [00:10<02:01, 560.55it/s]  8%|▊         | 5769/74008 [00:10<02:01, 559.48it/s]  8%|▊         | 5827/74008 [00:10<02:01, 562.85it/s]  8%|▊         | 5885/74008 [00:11<02:00, 565.25it/s]  8%|▊         | 5943/74008 [00:11<01:59, 567.41it/s]  8%|▊         | 6000/74008 [00:11<02:01, 560.22it/s]  8%|▊         | 6057/74008 [00:11<02:02, 555.89it/s]  8%|▊         | 6113/74008 [00:11<02:02, 554.54it/s]  8%|▊         | 6169/74008 [00:11<02:02, 553.87it/s]  8%|▊         | 6225/74008 [00:11<02:02, 554.49it/s]  8%|▊         | 6284/74008 [00:11<02:00, 563.37it/s]  9%|▊         | 6344/74008 [00:11<01:58, 573.28it/s]  9%|▊         | 6403/74008 [00:12<01:57, 577.51it/s]  9%|▊         | 6461/74008 [00:12<01:56, 578.13it/s]  9%|▉         | 6519/74008 [00:12<01:56, 577.08it/s]  9%|▉         | 6577/74008 [00:12<01:59, 562.46it/s]  9%|▉         | 6637/74008 [00:12<01:58, 570.73it/s]  9%|▉         | 6697/74008 [00:12<01:56, 578.28it/s]  9%|▉         | 6757/74008 [00:12<01:55, 582.43it/s]  9%|▉         | 6817/74008 [00:12<01:54, 587.22it/s]  9%|▉         | 6877/74008 [00:12<01:53, 590.38it/s]  9%|▉         | 6937/74008 [00:12<01:53, 590.13it/s]  9%|▉         | 6997/74008 [00:13<01:54, 585.94it/s] 10%|▉         | 7056/74008 [00:13<01:55, 580.80it/s] 10%|▉         | 7115/74008 [00:13<01:56, 572.91it/s] 10%|▉         | 7173/74008 [00:13<01:58, 565.36it/s] 10%|▉         | 7230/74008 [00:13<01:58, 562.09it/s] 10%|▉         | 7287/74008 [00:13<01:59, 560.30it/s] 10%|▉         | 7344/74008 [00:13<02:00, 554.34it/s] 10%|▉         | 7400/74008 [00:13<02:01, 549.03it/s] 10%|█         | 7456/74008 [00:13<02:00, 551.45it/s] 10%|█         | 7514/74008 [00:13<01:59, 557.23it/s] 10%|█         | 7572/74008 [00:14<01:58, 562.16it/s] 10%|█         | 7630/74008 [00:14<01:57, 564.78it/s] 10%|█         | 7688/74008 [00:14<01:56, 568.13it/s] 10%|█         | 7746/74008 [00:14<01:56, 570.34it/s] 11%|█         | 7804/74008 [00:14<01:57, 564.80it/s] 11%|█         | 7862/74008 [00:14<01:56, 568.18it/s] 11%|█         | 7919/74008 [00:14<01:56, 567.55it/s] 11%|█         | 7976/74008 [00:14<01:56, 566.11it/s] 11%|█         | 8033/74008 [00:14<01:58, 558.80it/s] 11%|█         | 8091/74008 [00:14<01:57, 562.41it/s] 11%|█         | 8150/74008 [00:15<01:55, 568.98it/s] 11%|█         | 8207/74008 [00:15<01:56, 565.33it/s] 11%|█         | 8266/74008 [00:15<01:54, 572.61it/s] 11%|█         | 8324/74008 [00:15<01:54, 574.75it/s] 11%|█▏        | 8382/74008 [00:15<01:54, 574.11it/s] 11%|█▏        | 8440/74008 [00:15<01:54, 574.47it/s] 11%|█▏        | 8498/74008 [00:15<01:54, 572.54it/s] 12%|█▏        | 8556/74008 [00:15<01:58, 551.78it/s] 12%|█▏        | 8612/74008 [00:15<02:04, 526.86it/s] 12%|█▏        | 8665/74008 [00:16<02:07, 514.05it/s] 12%|█▏        | 8722/74008 [00:16<02:03, 528.08it/s] 12%|█▏        | 8780/74008 [00:16<02:00, 542.31it/s] 12%|█▏        | 8835/74008 [00:16<02:00, 542.65it/s] 12%|█▏        | 8890/74008 [00:16<02:02, 530.14it/s] 12%|█▏        | 8944/74008 [00:16<02:03, 527.15it/s] 12%|█▏        | 8997/74008 [00:16<02:03, 527.64it/s] 12%|█▏        | 9050/74008 [00:16<02:04, 519.71it/s] 12%|█▏        | 9106/74008 [00:16<02:02, 528.93it/s] 12%|█▏        | 9159/74008 [00:16<02:04, 520.17it/s] 12%|█▏        | 9215/74008 [00:17<02:02, 529.51it/s] 13%|█▎        | 9272/74008 [00:17<01:59, 541.00it/s] 13%|█▎        | 9327/74008 [00:17<02:03, 525.36it/s] 13%|█▎        | 9380/74008 [00:17<02:04, 517.30it/s] 13%|█▎        | 9432/74008 [00:17<02:07, 508.36it/s] 13%|█▎        | 9483/74008 [00:17<02:09, 498.33it/s] 13%|█▎        | 9538/74008 [00:17<02:05, 512.62it/s] 13%|█▎        | 9594/74008 [00:17<02:02, 524.67it/s] 13%|█▎        | 9649/74008 [00:17<02:01, 530.61it/s] 13%|█▎        | 9704/74008 [00:17<02:00, 534.35it/s] 13%|█▎        | 9759/74008 [00:18<01:59, 538.48it/s] 13%|█▎        | 9814/74008 [00:18<01:58, 541.83it/s] 13%|█▎        | 9869/74008 [00:18<01:58, 540.16it/s] 13%|█▎        | 9924/74008 [00:18<01:59, 535.25it/s] 13%|█▎        | 9978/74008 [00:18<02:01, 527.82it/s] 14%|█▎        | 10031/74008 [00:18<02:02, 522.03it/s] 14%|█▎        | 10086/74008 [00:18<02:00, 529.25it/s] 14%|█▎        | 10139/74008 [00:18<02:01, 527.35it/s] 14%|█▍        | 10193/74008 [00:18<02:00, 530.53it/s] 14%|█▍        | 10248/74008 [00:19<01:59, 534.49it/s] 14%|█▍        | 10303/74008 [00:19<01:58, 538.01it/s] 14%|█▍        | 10358/74008 [00:19<01:57, 540.43it/s] 14%|█▍        | 10413/74008 [00:19<01:57, 543.15it/s] 14%|█▍        | 10470/74008 [00:19<01:55, 549.09it/s] 14%|█▍        | 10525/74008 [00:19<01:55, 547.93it/s] 14%|█▍        | 10581/74008 [00:19<01:55, 550.70it/s] 14%|█▍        | 10637/74008 [00:19<01:55, 548.31it/s] 14%|█▍        | 10692/74008 [00:19<01:57, 537.52it/s] 15%|█▍        | 10748/74008 [00:19<01:56, 541.24it/s] 15%|█▍        | 10803/74008 [00:20<01:56, 542.09it/s] 15%|█▍        | 10858/74008 [00:20<01:56, 542.43it/s] 15%|█▍        | 10913/74008 [00:20<01:57, 536.63it/s] 15%|█▍        | 10967/74008 [00:20<01:59, 528.98it/s] 15%|█▍        | 11020/74008 [00:20<02:01, 519.98it/s] 15%|█▍        | 11073/74008 [00:20<02:13, 470.20it/s] 15%|█▌        | 11131/74008 [00:20<02:06, 497.83it/s] 15%|█▌        | 11186/74008 [00:20<02:02, 511.36it/s] 15%|█▌        | 11238/74008 [00:23<18:49, 55.56it/s]  15%|█▌        | 11295/74008 [00:23<13:32, 77.19it/s] 15%|█▌        | 11350/74008 [00:23<10:03, 103.79it/s] 15%|█▌        | 11400/74008 [00:24<07:49, 133.25it/s] 15%|█▌        | 11451/74008 [00:24<06:09, 169.39it/s] 16%|█▌        | 11504/74008 [00:24<04:53, 212.66it/s] 16%|█▌        | 11556/74008 [00:24<04:02, 257.76it/s] 16%|█▌        | 11611/74008 [00:24<03:22, 308.22it/s] 16%|█▌        | 11666/74008 [00:24<02:55, 355.55it/s] 16%|█▌        | 11723/74008 [00:24<02:35, 401.81it/s] 16%|█▌        | 11778/74008 [00:24<02:22, 436.28it/s] 16%|█▌        | 11833/74008 [00:24<02:14, 463.78it/s] 16%|█▌        | 11888/74008 [00:25<02:08, 484.62it/s] 16%|█▌        | 11943/74008 [00:25<02:06, 490.64it/s] 16%|█▌        | 11998/74008 [00:25<02:02, 505.48it/s] 16%|█▋        | 12056/74008 [00:25<01:57, 525.16it/s] 16%|█▋        | 12113/74008 [00:25<01:55, 537.69it/s] 16%|█▋        | 12171/74008 [00:25<01:52, 547.27it/s] 17%|█▋        | 12229/74008 [00:25<01:51, 555.90it/s] 17%|█▋        | 12287/74008 [00:25<01:50, 560.41it/s] 17%|█▋        | 12344/74008 [00:25<01:50, 560.32it/s] 17%|█▋        | 12401/74008 [00:25<01:50, 557.52it/s] 17%|█▋        | 12458/74008 [00:26<01:50, 554.66it/s] 17%|█▋        | 12517/74008 [00:26<01:49, 562.58it/s] 17%|█▋        | 12576/74008 [00:26<01:48, 568.57it/s] 17%|█▋        | 12633/74008 [00:26<01:49, 562.23it/s] 17%|█▋        | 12690/74008 [00:26<01:48, 563.14it/s] 17%|█▋        | 12747/74008 [00:26<01:49, 558.05it/s] 17%|█▋        | 12803/74008 [00:26<01:50, 553.88it/s] 17%|█▋        | 12862/74008 [00:26<01:48, 562.59it/s] 17%|█▋        | 12919/74008 [00:26<01:49, 557.34it/s] 18%|█▊        | 12977/74008 [00:26<01:48, 562.18it/s] 18%|█▊        | 13035/74008 [00:27<01:47, 565.71it/s] 18%|█▊        | 13092/74008 [00:27<01:48, 560.79it/s] 18%|█▊        | 13149/74008 [00:27<01:48, 558.91it/s] 18%|█▊        | 13205/74008 [00:27<01:48, 558.01it/s] 18%|█▊        | 13261/74008 [00:27<01:49, 555.39it/s] 18%|█▊        | 13318/74008 [00:27<01:48, 557.72it/s] 18%|█▊        | 13376/74008 [00:27<01:47, 562.32it/s] 18%|█▊        | 13433/74008 [00:27<01:47, 561.70it/s] 18%|█▊        | 13490/74008 [00:27<01:48, 559.85it/s] 18%|█▊        | 13549/74008 [00:27<01:46, 566.24it/s] 18%|█▊        | 13607/74008 [00:28<01:45, 570.09it/s] 18%|█▊        | 13666/74008 [00:28<01:45, 573.25it/s] 19%|█▊        | 13724/74008 [00:28<01:45, 569.24it/s] 19%|█▊        | 13782/74008 [00:28<01:45, 571.26it/s] 19%|█▊        | 13840/74008 [00:28<01:46, 564.92it/s] 19%|█▉        | 13897/74008 [00:28<01:47, 556.70it/s] 19%|█▉        | 13954/74008 [00:28<01:47, 559.78it/s] 19%|█▉        | 14011/74008 [00:28<01:47, 559.40it/s] 19%|█▉        | 14069/74008 [00:28<01:46, 564.92it/s] 19%|█▉        | 14126/74008 [00:28<01:45, 565.22it/s] 19%|█▉        | 14183/74008 [00:29<01:46, 562.12it/s] 19%|█▉        | 14240/74008 [00:29<01:47, 556.43it/s] 19%|█▉        | 14297/74008 [00:29<01:46, 558.69it/s] 19%|█▉        | 14354/74008 [00:29<01:46, 559.05it/s] 19%|█▉        | 14410/74008 [00:29<01:47, 554.37it/s] 20%|█▉        | 14466/74008 [00:29<01:48, 550.84it/s] 20%|█▉        | 14522/74008 [00:29<01:47, 551.61it/s] 20%|█▉        | 14578/74008 [00:29<01:48, 550.24it/s] 20%|█▉        | 14634/74008 [00:29<01:48, 548.15it/s] 20%|█▉        | 14690/74008 [00:30<01:47, 549.25it/s] 20%|█▉        | 14745/74008 [00:30<01:48, 548.11it/s] 20%|█▉        | 14801/74008 [00:30<01:47, 550.25it/s] 20%|██        | 14857/74008 [00:30<01:47, 551.07it/s] 20%|██        | 14914/74008 [00:30<01:46, 554.95it/s] 20%|██        | 14970/74008 [00:30<01:46, 555.43it/s] 20%|██        | 15026/74008 [00:30<01:46, 552.86it/s] 20%|██        | 15082/74008 [00:30<01:46, 552.01it/s] 20%|██        | 15138/74008 [00:30<01:47, 549.73it/s] 21%|██        | 15193/74008 [00:30<01:47, 545.03it/s] 21%|██        | 15251/74008 [00:31<01:46, 553.28it/s] 21%|██        | 15309/74008 [00:31<01:44, 559.75it/s] 21%|██        | 15367/74008 [00:31<01:43, 564.03it/s] 21%|██        | 15424/74008 [00:31<01:44, 558.18it/s] 21%|██        | 15480/74008 [00:31<01:45, 553.98it/s] 21%|██        | 15537/74008 [00:31<01:45, 556.82it/s] 21%|██        | 15593/74008 [00:31<01:45, 553.51it/s] 21%|██        | 15650/74008 [00:31<01:44, 556.58it/s] 21%|██        | 15706/74008 [00:31<01:45, 554.51it/s] 21%|██▏       | 15762/74008 [00:31<01:45, 551.37it/s] 21%|██▏       | 15818/74008 [00:32<01:45, 552.22it/s] 21%|██▏       | 15876/74008 [00:32<01:43, 559.06it/s] 22%|██▏       | 15932/74008 [00:32<01:44, 554.33it/s] 22%|██▏       | 15988/74008 [00:32<01:44, 554.99it/s] 22%|██▏       | 16044/74008 [00:32<01:44, 553.63it/s] 22%|██▏       | 16100/74008 [00:32<01:44, 555.37it/s] 22%|██▏       | 16157/74008 [00:32<01:43, 558.19it/s] 22%|██▏       | 16213/74008 [00:32<01:43, 557.32it/s] 22%|██▏       | 16269/74008 [00:32<01:44, 552.38it/s] 22%|██▏       | 16325/74008 [00:32<01:44, 552.77it/s] 22%|██▏       | 16381/74008 [00:33<01:44, 550.45it/s] 22%|██▏       | 16439/74008 [00:33<01:43, 557.00it/s] 22%|██▏       | 16496/74008 [00:33<01:42, 559.97it/s] 22%|██▏       | 16554/74008 [00:33<01:41, 563.81it/s] 22%|██▏       | 16612/74008 [00:33<01:41, 566.17it/s] 23%|██▎       | 16669/74008 [00:33<01:42, 558.15it/s] 23%|██▎       | 16726/74008 [00:33<01:42, 559.58it/s] 23%|██▎       | 16783/74008 [00:33<01:42, 560.31it/s] 23%|██▎       | 16841/74008 [00:33<01:41, 564.07it/s] 23%|██▎       | 16899/74008 [00:33<01:40, 566.21it/s] 23%|██▎       | 16956/74008 [00:34<01:41, 562.71it/s] 23%|██▎       | 17014/74008 [00:34<01:40, 565.33it/s] 23%|██▎       | 17071/74008 [00:34<01:40, 565.27it/s] 23%|██▎       | 17128/74008 [00:34<01:41, 559.81it/s] 23%|██▎       | 17184/74008 [00:34<01:41, 559.32it/s] 23%|██▎       | 17243/74008 [00:34<01:40, 566.31it/s] 23%|██▎       | 17301/74008 [00:34<01:39, 568.20it/s] 23%|██▎       | 17358/74008 [00:34<01:40, 566.31it/s] 24%|██▎       | 17416/74008 [00:34<01:39, 567.97it/s] 24%|██▎       | 17473/74008 [00:35<01:39, 568.42it/s] 24%|██▎       | 17530/74008 [00:35<01:39, 567.95it/s] 24%|██▍       | 17587/74008 [00:35<01:39, 567.99it/s] 24%|██▍       | 17644/74008 [00:35<01:40, 562.44it/s] 24%|██▍       | 17701/74008 [00:35<01:40, 557.65it/s] 24%|██▍       | 17757/74008 [00:35<01:41, 554.49it/s] 24%|██▍       | 17813/74008 [00:35<01:41, 554.49it/s] 24%|██▍       | 17869/74008 [00:35<01:40, 555.95it/s] 24%|██▍       | 17925/74008 [00:35<01:40, 556.98it/s] 24%|██▍       | 17981/74008 [00:35<01:40, 556.44it/s] 24%|██▍       | 18040/74008 [00:36<01:39, 565.15it/s] 24%|██▍       | 18098/74008 [00:36<01:38, 567.38it/s] 25%|██▍       | 18156/74008 [00:36<01:38, 568.56it/s] 25%|██▍       | 18213/74008 [00:36<01:38, 567.64it/s] 25%|██▍       | 18271/74008 [00:36<01:37, 570.84it/s] 25%|██▍       | 18329/74008 [00:36<01:37, 571.04it/s] 25%|██▍       | 18387/74008 [00:36<01:38, 563.08it/s] 25%|██▍       | 18444/74008 [00:36<01:39, 558.45it/s] 25%|██▍       | 18500/74008 [00:36<01:39, 558.00it/s] 25%|██▌       | 18556/74008 [00:36<01:39, 557.03it/s] 25%|██▌       | 18612/74008 [00:37<01:40, 549.76it/s] 25%|██▌       | 18667/74008 [00:37<01:40, 548.68it/s] 25%|██▌       | 18723/74008 [00:37<01:40, 549.75it/s] 25%|██▌       | 18779/74008 [00:37<01:40, 551.53it/s] 25%|██▌       | 18837/74008 [00:37<01:38, 558.61it/s] 26%|██▌       | 18893/74008 [00:37<01:39, 555.10it/s] 26%|██▌       | 18951/74008 [00:37<01:38, 560.71it/s] 26%|██▌       | 19008/74008 [00:37<01:39, 553.12it/s] 26%|██▌       | 19064/74008 [00:37<01:40, 548.75it/s] 26%|██▌       | 19120/74008 [00:37<01:39, 549.61it/s] 26%|██▌       | 19177/74008 [00:38<01:38, 553.94it/s] 26%|██▌       | 19233/74008 [00:38<01:39, 552.53it/s] 26%|██▌       | 19291/74008 [00:38<01:37, 559.28it/s] 26%|██▌       | 19348/74008 [00:38<01:37, 562.12it/s] 26%|██▌       | 19405/74008 [00:38<01:37, 562.46it/s] 26%|██▋       | 19463/74008 [00:38<01:36, 567.10it/s] 26%|██▋       | 19521/74008 [00:38<01:35, 569.74it/s] 26%|██▋       | 19578/74008 [00:38<01:36, 562.47it/s] 27%|██▋       | 19635/74008 [00:38<01:37, 560.31it/s] 27%|██▋       | 19692/74008 [00:38<01:37, 558.87it/s] 27%|██▋       | 19749/74008 [00:39<01:36, 559.75it/s] 27%|██▋       | 19805/74008 [00:39<01:38, 551.86it/s] 27%|██▋       | 19861/74008 [00:39<01:37, 553.09it/s] 27%|██▋       | 19917/74008 [00:39<01:38, 549.84it/s] 27%|██▋       | 19972/74008 [00:39<01:38, 548.33it/s] 27%|██▋       | 20027/74008 [00:39<01:38, 547.68it/s] 27%|██▋       | 20082/74008 [00:39<01:39, 540.94it/s] 27%|██▋       | 20138/74008 [00:39<01:38, 545.68it/s] 27%|██▋       | 20193/74008 [00:39<01:38, 546.13it/s] 27%|██▋       | 20248/74008 [00:39<01:38, 546.24it/s] 27%|██▋       | 20304/74008 [00:40<01:37, 548.05it/s] 28%|██▊       | 20360/74008 [00:40<01:37, 550.41it/s] 28%|██▊       | 20416/74008 [00:40<01:37, 547.41it/s] 28%|██▊       | 20472/74008 [00:40<01:37, 550.97it/s] 28%|██▊       | 20528/74008 [00:40<01:37, 547.23it/s] 28%|██▊       | 20585/74008 [00:40<01:36, 551.80it/s] 28%|██▊       | 20643/74008 [00:40<01:35, 558.60it/s] 28%|██▊       | 20701/74008 [00:40<01:34, 564.84it/s] 28%|██▊       | 20759/74008 [00:40<01:33, 566.91it/s] 28%|██▊       | 20817/74008 [00:41<01:33, 570.23it/s] 28%|██▊       | 20875/74008 [00:41<01:33, 570.32it/s] 28%|██▊       | 20933/74008 [00:41<01:33, 568.79it/s] 28%|██▊       | 20990/74008 [00:41<01:33, 565.90it/s] 28%|██▊       | 21048/74008 [00:41<01:32, 569.60it/s] 29%|██▊       | 21106/74008 [00:41<01:32, 571.37it/s] 29%|██▊       | 21165/74008 [00:41<01:31, 574.70it/s] 29%|██▊       | 21223/74008 [00:41<01:32, 573.24it/s] 29%|██▉       | 21281/74008 [00:41<01:31, 573.88it/s] 29%|██▉       | 21339/74008 [00:41<01:31, 574.88it/s] 29%|██▉       | 21397/74008 [00:42<01:31, 572.21it/s] 29%|██▉       | 21455/74008 [00:42<01:32, 571.05it/s] 29%|██▉       | 21513/74008 [00:42<01:31, 571.82it/s] 29%|██▉       | 21572/74008 [00:42<01:31, 575.95it/s] 29%|██▉       | 21631/74008 [00:42<01:30, 578.85it/s] 29%|██▉       | 21691/74008 [00:42<01:29, 583.47it/s] 29%|██▉       | 21750/74008 [00:42<01:30, 580.45it/s] 29%|██▉       | 21809/74008 [00:42<01:29, 583.27it/s] 30%|██▉       | 21869/74008 [00:42<01:29, 585.38it/s] 30%|██▉       | 21928/74008 [00:42<01:29, 582.01it/s] 30%|██▉       | 21987/74008 [00:43<01:29, 579.31it/s] 30%|██▉       | 22045/74008 [00:43<01:29, 577.53it/s] 30%|██▉       | 22103/74008 [00:43<01:30, 574.38it/s] 30%|██▉       | 22161/74008 [00:43<01:31, 569.22it/s] 30%|███       | 22218/74008 [00:43<01:31, 564.13it/s] 30%|███       | 22276/74008 [00:43<01:31, 567.32it/s] 30%|███       | 22335/74008 [00:43<01:30, 571.44it/s] 30%|███       | 22394/74008 [00:43<01:29, 575.53it/s] 30%|███       | 22453/74008 [00:43<01:29, 578.47it/s] 30%|███       | 22512/74008 [00:43<01:28, 581.16it/s] 30%|███       | 22571/74008 [00:44<01:28, 580.43it/s] 31%|███       | 22630/74008 [00:44<01:28, 578.21it/s] 31%|███       | 22689/74008 [00:44<01:28, 580.27it/s] 31%|███       | 22748/74008 [00:44<01:28, 580.00it/s] 31%|███       | 22807/74008 [00:44<01:28, 577.79it/s] 31%|███       | 22865/74008 [00:44<01:28, 576.92it/s] 31%|███       | 22923/74008 [00:44<01:28, 576.13it/s] 31%|███       | 22982/74008 [00:44<01:28, 578.59it/s] 31%|███       | 23040/74008 [00:44<01:28, 576.87it/s] 31%|███       | 23098/74008 [00:44<01:28, 572.88it/s] 31%|███▏      | 23156/74008 [00:45<01:28, 574.96it/s] 31%|███▏      | 23214/74008 [00:45<01:28, 575.62it/s] 31%|███▏      | 23272/74008 [00:45<01:28, 575.54it/s] 32%|███▏      | 23330/74008 [00:45<01:27, 576.30it/s] 32%|███▏      | 23388/74008 [00:45<01:27, 575.99it/s] 32%|███▏      | 23446/74008 [00:45<01:29, 567.83it/s] 32%|███▏      | 23503/74008 [00:45<01:30, 560.13it/s] 32%|███▏      | 23560/74008 [00:45<01:30, 555.66it/s] 32%|███▏      | 23616/74008 [00:45<01:31, 552.92it/s] 32%|███▏      | 23672/74008 [00:45<01:31, 552.62it/s] 32%|███▏      | 23728/74008 [00:46<01:31, 548.98it/s] 32%|███▏      | 23784/74008 [00:46<01:31, 550.21it/s] 32%|███▏      | 23840/74008 [00:46<01:31, 548.66it/s] 32%|███▏      | 23895/74008 [00:46<01:31, 548.73it/s] 32%|███▏      | 23950/74008 [00:46<01:31, 548.91it/s] 32%|███▏      | 24005/74008 [00:46<01:31, 547.47it/s] 33%|███▎      | 24061/74008 [00:46<01:30, 548.99it/s] 33%|███▎      | 24119/74008 [00:46<01:29, 555.27it/s] 33%|███▎      | 24175/74008 [00:46<01:29, 554.46it/s] 33%|███▎      | 24232/74008 [00:47<01:29, 556.85it/s] 33%|███▎      | 24290/74008 [00:47<01:28, 563.20it/s] 33%|███▎      | 24347/74008 [00:47<01:28, 558.92it/s] 33%|███▎      | 24403/74008 [00:47<01:29, 553.73it/s] 33%|███▎      | 24459/74008 [00:47<01:29, 551.66it/s] 33%|███▎      | 24515/74008 [00:47<01:30, 548.45it/s] 33%|███▎      | 24571/74008 [00:47<01:29, 550.13it/s] 33%|███▎      | 24627/74008 [00:47<01:30, 548.53it/s] 33%|███▎      | 24682/74008 [00:47<01:29, 548.69it/s] 33%|███▎      | 24737/74008 [00:47<01:29, 547.99it/s] 34%|███▎      | 24793/74008 [00:48<01:29, 549.82it/s] 34%|███▎      | 24848/74008 [00:48<01:29, 548.58it/s] 34%|███▎      | 24903/74008 [00:48<01:29, 548.22it/s] 34%|███▎      | 24960/74008 [00:48<01:28, 554.13it/s] 34%|███▍      | 25018/74008 [00:48<01:27, 559.80it/s] 34%|███▍      | 25074/74008 [00:48<01:28, 554.91it/s] 34%|███▍      | 25130/74008 [00:48<01:28, 553.23it/s] 34%|███▍      | 25186/74008 [00:48<01:28, 554.24it/s] 34%|███▍      | 25242/74008 [00:48<01:28, 552.66it/s] 34%|███▍      | 25298/74008 [00:48<01:28, 551.72it/s] 34%|███▍      | 25355/74008 [00:49<01:27, 555.91it/s] 34%|███▍      | 25412/74008 [00:49<01:27, 557.79it/s] 34%|███▍      | 25470/74008 [00:49<01:26, 563.32it/s] 34%|███▍      | 25528/74008 [00:49<01:25, 565.88it/s] 35%|███▍      | 25587/74008 [00:49<01:24, 570.37it/s] 35%|███▍      | 25646/74008 [00:49<01:24, 574.03it/s] 35%|███▍      | 25704/74008 [00:49<01:23, 575.58it/s] 35%|███▍      | 25763/74008 [00:49<01:23, 577.13it/s] 35%|███▍      | 25821/74008 [00:49<01:23, 577.66it/s] 35%|███▍      | 25879/74008 [00:49<01:23, 575.73it/s] 35%|███▌      | 25937/74008 [00:50<01:23, 573.53it/s] 35%|███▌      | 25995/74008 [00:50<01:23, 572.07it/s] 35%|███▌      | 26053/74008 [00:50<01:25, 562.87it/s] 35%|███▌      | 26110/74008 [00:50<01:26, 555.90it/s] 35%|███▌      | 26166/74008 [00:50<01:26, 552.14it/s] 35%|███▌      | 26224/74008 [00:50<01:25, 557.96it/s] 36%|███▌      | 26282/74008 [00:50<01:24, 563.76it/s] 36%|███▌      | 26339/74008 [00:50<01:24, 564.00it/s] 36%|███▌      | 26396/74008 [00:50<01:25, 556.87it/s] 36%|███▌      | 26456/74008 [00:50<01:23, 567.23it/s] 36%|███▌      | 26515/74008 [00:51<01:22, 572.60it/s] 36%|███▌      | 26575/74008 [00:51<01:22, 576.84it/s] 36%|███▌      | 26634/74008 [00:51<01:21, 579.47it/s] 36%|███▌      | 26693/74008 [00:51<01:21, 580.19it/s] 36%|███▌      | 26752/74008 [00:51<01:21, 579.41it/s] 36%|███▌      | 26811/74008 [00:51<01:21, 581.64it/s] 36%|███▋      | 26871/74008 [00:51<01:20, 584.59it/s] 36%|███▋      | 26930/74008 [00:51<01:20, 582.65it/s] 36%|███▋      | 26989/74008 [00:51<01:22, 568.16it/s] 37%|███▋      | 27046/74008 [00:52<01:23, 559.84it/s] 37%|███▋      | 27103/74008 [00:52<01:24, 556.60it/s] 37%|███▋      | 27161/74008 [00:52<01:23, 561.83it/s] 37%|███▋      | 27220/74008 [00:52<01:22, 567.54it/s] 37%|███▋      | 27277/74008 [00:52<01:23, 559.79it/s] 37%|███▋      | 27334/74008 [00:52<01:23, 556.81it/s] 37%|███▋      | 27390/74008 [00:52<01:24, 553.78it/s] 37%|███▋      | 27446/74008 [00:52<01:24, 552.52it/s] 37%|███▋      | 27502/74008 [00:52<01:24, 553.18it/s] 37%|███▋      | 27558/74008 [00:52<01:23, 553.12it/s] 37%|███▋      | 27614/74008 [00:53<01:24, 550.43it/s] 37%|███▋      | 27670/74008 [00:53<01:24, 549.93it/s] 37%|███▋      | 27725/74008 [00:53<01:24, 548.93it/s] 38%|███▊      | 27780/74008 [00:53<01:24, 548.32it/s] 38%|███▊      | 27838/74008 [00:53<01:22, 557.58it/s] 38%|███▊      | 27897/74008 [00:53<01:21, 565.03it/s] 38%|███▊      | 27955/74008 [00:53<01:21, 568.32it/s] 38%|███▊      | 28012/74008 [00:53<01:22, 558.72it/s] 38%|███▊      | 28068/74008 [00:53<01:22, 555.08it/s] 38%|███▊      | 28124/74008 [00:53<01:23, 550.90it/s] 38%|███▊      | 28180/74008 [00:54<01:22, 552.18it/s] 38%|███▊      | 28236/74008 [00:54<01:23, 550.74it/s] 38%|███▊      | 28292/74008 [00:54<01:22, 553.28it/s] 38%|███▊      | 28348/74008 [00:54<01:22, 552.18it/s] 38%|███▊      | 28404/74008 [00:54<01:22, 550.37it/s] 38%|███▊      | 28460/74008 [00:54<01:22, 549.82it/s] 39%|███▊      | 28517/74008 [00:54<01:21, 555.44it/s] 39%|███▊      | 28573/74008 [00:54<01:21, 555.53it/s] 39%|███▊      | 28630/74008 [00:54<01:21, 558.61it/s] 39%|███▉      | 28688/74008 [00:54<01:20, 564.66it/s] 39%|███▉      | 28747/74008 [00:55<01:19, 571.32it/s] 39%|███▉      | 28806/74008 [00:55<01:18, 575.30it/s] 39%|███▉      | 28865/74008 [00:55<01:18, 577.89it/s] 39%|███▉      | 28924/74008 [00:55<01:17, 580.68it/s] 39%|███▉      | 28983/74008 [00:55<01:17, 580.96it/s] 39%|███▉      | 29042/74008 [00:55<01:17, 580.64it/s] 39%|███▉      | 29101/74008 [00:55<01:17, 580.61it/s] 39%|███▉      | 29160/74008 [00:55<01:17, 578.53it/s] 39%|███▉      | 29219/74008 [00:55<01:17, 580.35it/s] 40%|███▉      | 29278/74008 [00:55<01:16, 581.26it/s] 40%|███▉      | 29337/74008 [00:56<01:17, 577.10it/s] 40%|███▉      | 29395/74008 [00:56<01:19, 563.65it/s] 40%|███▉      | 29452/74008 [00:59<12:34, 59.05it/s]  40%|███▉      | 29508/74008 [00:59<09:17, 79.89it/s] 40%|███▉      | 29564/74008 [00:59<06:56, 106.81it/s] 40%|████      | 29619/74008 [00:59<05:17, 139.68it/s] 40%|████      | 29674/74008 [00:59<04:07, 178.98it/s] 40%|████      | 29730/74008 [00:59<03:17, 224.54it/s] 40%|████      | 29787/74008 [00:59<02:40, 274.74it/s] 40%|████      | 29844/74008 [00:59<02:15, 324.82it/s] 40%|████      | 29900/74008 [01:00<01:59, 370.34it/s] 40%|████      | 29956/74008 [01:00<01:47, 410.98it/s] 41%|████      | 30012/74008 [01:00<01:38, 445.46it/s] 41%|████      | 30068/74008 [01:00<01:33, 470.39it/s] 41%|████      | 30125/74008 [01:00<01:28, 495.37it/s] 41%|████      | 30184/74008 [01:00<01:24, 519.19it/s] 41%|████      | 30241/74008 [01:00<01:22, 529.33it/s] 41%|████      | 30297/74008 [01:00<01:21, 534.91it/s] 41%|████      | 30353/74008 [01:00<01:21, 537.52it/s] 41%|████      | 30409/74008 [01:00<01:20, 542.47it/s] 41%|████      | 30465/74008 [01:01<01:19, 544.46it/s] 41%|████      | 30524/74008 [01:01<01:17, 557.58it/s] 41%|████▏     | 30583/74008 [01:01<01:16, 565.04it/s] 41%|████▏     | 30641/74008 [01:01<01:16, 567.76it/s] 41%|████▏     | 30699/74008 [01:01<01:16, 563.12it/s] 42%|████▏     | 30756/74008 [01:01<01:17, 559.28it/s] 42%|████▏     | 30813/74008 [01:01<01:20, 537.49it/s] 42%|████▏     | 30870/74008 [01:01<01:19, 545.85it/s] 42%|████▏     | 30928/74008 [01:01<01:17, 555.56it/s] 42%|████▏     | 30986/74008 [01:01<01:16, 561.79it/s] 42%|████▏     | 31044/74008 [01:02<01:16, 564.39it/s] 42%|████▏     | 31102/74008 [01:02<01:15, 568.45it/s] 42%|████▏     | 31161/74008 [01:02<01:14, 572.33it/s] 42%|████▏     | 31220/74008 [01:02<01:14, 576.38it/s] 42%|████▏     | 31278/74008 [01:02<01:17, 553.75it/s] 42%|████▏     | 31334/74008 [01:02<01:17, 551.62it/s] 42%|████▏     | 31390/74008 [01:02<01:17, 551.97it/s] 42%|████▏     | 31446/74008 [01:02<01:17, 550.83it/s] 43%|████▎     | 31502/74008 [01:02<01:17, 547.32it/s] 43%|████▎     | 31559/74008 [01:03<01:17, 551.11it/s] 43%|████▎     | 31615/74008 [01:03<01:16, 552.58it/s] 43%|████▎     | 31671/74008 [01:03<01:16, 552.83it/s] 43%|████▎     | 31728/74008 [01:03<01:16, 556.02it/s] 43%|████▎     | 31784/74008 [01:03<01:15, 556.11it/s] 43%|████▎     | 31841/74008 [01:03<01:15, 558.08it/s] 43%|████▎     | 31897/74008 [01:03<01:16, 553.18it/s] 43%|████▎     | 31953/74008 [01:03<01:16, 551.41it/s] 43%|████▎     | 32009/74008 [01:03<01:16, 548.37it/s] 43%|████▎     | 32066/74008 [01:03<01:15, 554.59it/s] 43%|████▎     | 32124/74008 [01:04<01:14, 559.48it/s] 43%|████▎     | 32182/74008 [01:04<01:14, 563.49it/s] 44%|████▎     | 32240/74008 [01:04<01:13, 566.47it/s] 44%|████▎     | 32297/74008 [01:04<01:14, 561.82it/s] 44%|████▎     | 32354/74008 [01:04<01:14, 562.57it/s] 44%|████▍     | 32411/74008 [01:04<01:13, 564.29it/s] 44%|████▍     | 32468/74008 [01:04<01:14, 558.57it/s] 44%|████▍     | 32524/74008 [01:04<01:14, 553.92it/s] 44%|████▍     | 32580/74008 [01:04<01:15, 551.87it/s] 44%|████▍     | 32636/74008 [01:04<01:15, 547.91it/s] 44%|████▍     | 32692/74008 [01:05<01:15, 549.04it/s] 44%|████▍     | 32747/74008 [01:05<01:15, 547.19it/s] 44%|████▍     | 32803/74008 [01:05<01:14, 549.58it/s] 44%|████▍     | 32858/74008 [01:05<01:14, 549.03it/s] 44%|████▍     | 32916/74008 [01:05<01:13, 556.53it/s] 45%|████▍     | 32972/74008 [01:05<01:13, 556.13it/s] 45%|████▍     | 33028/74008 [01:05<01:13, 555.41it/s] 45%|████▍     | 33087/74008 [01:05<01:12, 563.91it/s] 45%|████▍     | 33145/74008 [01:05<01:12, 566.62it/s] 45%|████▍     | 33202/74008 [01:05<01:12, 566.72it/s] 45%|████▍     | 33261/74008 [01:06<01:11, 571.47it/s] 45%|████▌     | 33319/74008 [01:06<01:11, 572.06it/s] 45%|████▌     | 33378/74008 [01:06<01:10, 575.21it/s] 45%|████▌     | 33436/74008 [01:06<01:10, 573.72it/s] 45%|████▌     | 33494/74008 [01:06<01:10, 575.16it/s] 45%|████▌     | 33552/74008 [01:06<01:10, 575.79it/s] 45%|████▌     | 33610/74008 [01:06<01:10, 573.66it/s] 45%|████▌     | 33668/74008 [01:06<01:10, 572.28it/s] 46%|████▌     | 33726/74008 [01:06<01:11, 562.83it/s] 46%|████▌     | 33784/74008 [01:06<01:10, 567.02it/s] 46%|████▌     | 33841/74008 [01:07<01:10, 567.66it/s] 46%|████▌     | 33898/74008 [01:07<01:10, 566.69it/s] 46%|████▌     | 33955/74008 [01:07<01:10, 565.19it/s] 46%|████▌     | 34012/74008 [01:07<01:11, 561.95it/s] 46%|████▌     | 34069/74008 [01:07<01:11, 561.77it/s] 46%|████▌     | 34126/74008 [01:07<01:10, 563.87it/s] 46%|████▌     | 34183/74008 [01:07<01:10, 563.41it/s] 46%|████▋     | 34241/74008 [01:07<01:10, 565.46it/s] 46%|████▋     | 34298/74008 [01:07<01:10, 566.22it/s] 46%|████▋     | 34355/74008 [01:07<01:10, 564.20it/s] 46%|████▋     | 34413/74008 [01:08<01:09, 566.52it/s] 47%|████▋     | 34470/74008 [01:08<01:09, 566.05it/s] 47%|████▋     | 34527/74008 [01:08<01:10, 558.78it/s] 47%|████▋     | 34583/74008 [01:08<01:10, 557.00it/s] 47%|████▋     | 34639/74008 [01:08<01:10, 555.76it/s] 47%|████▋     | 34695/74008 [01:08<01:11, 552.64it/s] 47%|████▋     | 34751/74008 [01:08<01:10, 553.32it/s] 47%|████▋     | 34807/74008 [01:08<01:10, 552.53it/s] 47%|████▋     | 34863/74008 [01:08<01:10, 552.88it/s] 47%|████▋     | 34919/74008 [01:08<01:10, 553.00it/s] 47%|████▋     | 34975/74008 [01:09<01:10, 554.70it/s] 47%|████▋     | 35031/74008 [01:09<01:10, 551.63it/s] 47%|████▋     | 35087/74008 [01:09<01:10, 550.57it/s] 47%|████▋     | 35143/74008 [01:09<01:10, 550.66it/s] 48%|████▊     | 35199/74008 [01:09<01:10, 547.67it/s] 48%|████▊     | 35254/74008 [01:09<01:10, 547.77it/s] 48%|████▊     | 35310/74008 [01:09<01:10, 550.28it/s] 48%|████▊     | 35366/74008 [01:09<01:09, 553.01it/s] 48%|████▊     | 35422/74008 [01:09<01:09, 552.01it/s] 48%|████▊     | 35478/74008 [01:10<01:09, 551.37it/s] 48%|████▊     | 35535/74008 [01:10<01:09, 556.03it/s] 48%|████▊     | 35592/74008 [01:10<01:08, 557.37it/s] 48%|████▊     | 35648/74008 [01:10<01:09, 549.16it/s] 48%|████▊     | 35703/74008 [01:10<01:09, 548.19it/s] 48%|████▊     | 35759/74008 [01:10<01:09, 549.53it/s] 48%|████▊     | 35815/74008 [01:10<01:09, 550.21it/s] 48%|████▊     | 35871/74008 [01:10<01:09, 550.72it/s] 49%|████▊     | 35927/74008 [01:10<01:08, 551.96it/s] 49%|████▊     | 35983/74008 [01:10<01:08, 551.66it/s] 49%|████▊     | 36039/74008 [01:11<01:08, 551.29it/s] 49%|████▉     | 36096/74008 [01:11<01:08, 555.01it/s] 49%|████▉     | 36152/74008 [01:11<01:08, 551.99it/s] 49%|████▉     | 36208/74008 [01:11<01:08, 552.92it/s] 49%|████▉     | 36265/74008 [01:11<01:07, 555.41it/s] 49%|████▉     | 36321/74008 [01:11<01:07, 554.91it/s] 49%|████▉     | 36377/74008 [01:11<01:07, 555.91it/s] 49%|████▉     | 36435/74008 [01:11<01:07, 560.44it/s] 49%|████▉     | 36492/74008 [01:11<01:06, 562.88it/s] 49%|████▉     | 36549/74008 [01:11<01:06, 564.83it/s] 49%|████▉     | 36607/74008 [01:12<01:05, 567.88it/s] 50%|████▉     | 36664/74008 [01:12<01:06, 562.01it/s] 50%|████▉     | 36721/74008 [01:12<01:06, 560.77it/s] 50%|████▉     | 36778/74008 [01:12<01:06, 559.18it/s] 50%|████▉     | 36834/74008 [01:12<01:06, 557.20it/s] 50%|████▉     | 36890/74008 [01:12<01:06, 557.45it/s] 50%|████▉     | 36948/74008 [01:12<01:05, 563.11it/s] 50%|█████     | 37006/74008 [01:12<01:05, 566.00it/s] 50%|█████     | 37063/74008 [01:12<01:05, 567.03it/s] 50%|█████     | 37121/74008 [01:12<01:04, 569.26it/s] 50%|█████     | 37179/74008 [01:13<01:04, 571.24it/s] 50%|█████     | 37237/74008 [01:13<01:04, 573.06it/s] 50%|█████     | 37295/74008 [01:13<01:04, 569.68it/s] 50%|█████     | 37352/74008 [01:13<01:04, 568.99it/s] 51%|█████     | 37409/74008 [01:13<01:04, 568.18it/s] 51%|█████     | 37466/74008 [01:13<01:04, 566.65it/s] 51%|█████     | 37524/74008 [01:13<01:04, 568.24it/s] 51%|█████     | 37582/74008 [01:13<01:03, 569.38it/s] 51%|█████     | 37639/74008 [01:13<01:04, 567.08it/s] 51%|█████     | 37697/74008 [01:13<01:03, 568.72it/s] 51%|█████     | 37755/74008 [01:14<01:03, 569.72it/s] 51%|█████     | 37814/74008 [01:14<01:03, 572.55it/s] 51%|█████     | 37872/74008 [01:14<01:03, 572.04it/s] 51%|█████▏    | 37930/74008 [01:14<01:03, 570.61it/s] 51%|█████▏    | 37988/74008 [01:14<01:03, 570.95it/s] 51%|█████▏    | 38047/74008 [01:14<01:02, 574.05it/s] 51%|█████▏    | 38105/74008 [01:14<01:03, 565.83it/s] 52%|█████▏    | 38162/74008 [01:14<01:03, 563.28it/s] 52%|█████▏    | 38219/74008 [01:14<01:03, 562.34it/s] 52%|█████▏    | 38276/74008 [01:14<01:04, 557.27it/s] 52%|█████▏    | 38332/74008 [01:15<01:04, 556.28it/s] 52%|█████▏    | 38389/74008 [01:15<01:03, 559.45it/s] 52%|█████▏    | 38445/74008 [01:15<01:04, 554.59it/s] 52%|█████▏    | 38501/74008 [01:15<01:04, 550.78it/s] 52%|█████▏    | 38557/74008 [01:15<01:04, 551.06it/s] 52%|█████▏    | 38613/74008 [01:15<01:04, 552.65it/s] 52%|█████▏    | 38670/74008 [01:15<01:03, 556.10it/s] 52%|█████▏    | 38726/74008 [01:15<01:03, 556.60it/s] 52%|█████▏    | 38782/74008 [01:15<01:03, 551.74it/s] 52%|█████▏    | 38838/74008 [01:16<01:04, 545.22it/s] 53%|█████▎    | 38893/74008 [01:16<01:04, 542.47it/s] 53%|█████▎    | 38949/74008 [01:16<01:04, 546.76it/s] 53%|█████▎    | 39004/74008 [01:16<01:05, 538.10it/s] 53%|█████▎    | 39060/74008 [01:16<01:04, 541.66it/s] 53%|█████▎    | 39116/74008 [01:16<01:04, 544.28it/s] 53%|█████▎    | 39171/74008 [01:16<01:03, 544.49it/s] 53%|█████▎    | 39226/74008 [01:16<01:03, 545.94it/s] 53%|█████▎    | 39282/74008 [01:16<01:03, 548.37it/s] 53%|█████▎    | 39338/74008 [01:16<01:02, 550.99it/s] 53%|█████▎    | 39394/74008 [01:17<01:02, 551.41it/s] 53%|█████▎    | 39450/74008 [01:17<01:02, 552.33it/s] 53%|█████▎    | 39506/74008 [01:17<01:02, 550.77it/s] 53%|█████▎    | 39562/74008 [01:17<01:02, 550.59it/s] 54%|█████▎    | 39618/74008 [01:17<01:02, 550.20it/s] 54%|█████▎    | 39674/74008 [01:17<01:02, 548.87it/s] 54%|█████▎    | 39730/74008 [01:17<01:02, 549.43it/s] 54%|█████▍    | 39785/74008 [01:17<01:02, 546.75it/s] 54%|█████▍    | 39840/74008 [01:17<01:02, 543.87it/s] 54%|█████▍    | 39895/74008 [01:17<01:02, 542.81it/s] 54%|█████▍    | 39950/74008 [01:18<01:02, 541.80it/s] 54%|█████▍    | 40005/74008 [01:18<01:02, 542.32it/s] 54%|█████▍    | 40060/74008 [01:18<01:02, 544.57it/s] 54%|█████▍    | 40115/74008 [01:18<01:02, 545.46it/s] 54%|█████▍    | 40170/74008 [01:18<01:01, 546.23it/s] 54%|█████▍    | 40225/74008 [01:18<01:01, 545.83it/s] 54%|█████▍    | 40281/74008 [01:18<01:01, 548.30it/s] 55%|█████▍    | 40336/74008 [01:18<01:01, 548.70it/s] 55%|█████▍    | 40391/74008 [01:18<01:01, 547.92it/s] 55%|█████▍    | 40447/74008 [01:18<01:01, 549.37it/s] 55%|█████▍    | 40503/74008 [01:19<01:00, 550.07it/s] 55%|█████▍    | 40559/74008 [01:19<01:00, 551.56it/s] 55%|█████▍    | 40616/74008 [01:19<01:00, 554.82it/s] 55%|█████▍    | 40672/74008 [01:19<01:00, 549.93it/s] 55%|█████▌    | 40728/74008 [01:19<01:01, 544.40it/s] 55%|█████▌    | 40783/74008 [01:19<01:00, 545.60it/s] 55%|█████▌    | 40839/74008 [01:19<01:00, 548.46it/s] 55%|█████▌    | 40894/74008 [01:19<01:00, 546.01it/s] 55%|█████▌    | 40952/74008 [01:19<00:59, 553.85it/s] 55%|█████▌    | 41010/74008 [01:19<00:58, 559.33it/s] 55%|█████▌    | 41068/74008 [01:20<00:58, 563.84it/s] 56%|█████▌    | 41125/74008 [01:20<00:58, 563.85it/s] 56%|█████▌    | 41183/74008 [01:20<00:57, 566.73it/s] 56%|█████▌    | 41240/74008 [01:20<00:57, 566.29it/s] 56%|█████▌    | 41297/74008 [01:20<00:58, 559.97it/s] 56%|█████▌    | 41354/74008 [01:20<00:59, 552.91it/s] 56%|█████▌    | 41410/74008 [01:20<00:59, 550.32it/s] 56%|█████▌    | 41466/74008 [01:20<00:58, 552.49it/s] 56%|█████▌    | 41522/74008 [01:20<00:59, 549.48it/s] 56%|█████▌    | 41577/74008 [01:20<00:59, 547.02it/s] 56%|█████▋    | 41633/74008 [01:21<00:58, 548.86it/s] 56%|█████▋    | 41689/74008 [01:21<00:58, 549.28it/s] 56%|█████▋    | 41744/74008 [01:21<00:58, 548.40it/s] 56%|█████▋    | 41800/74008 [01:21<00:58, 550.09it/s] 57%|█████▋    | 41856/74008 [01:21<00:58, 548.99it/s] 57%|█████▋    | 41911/74008 [01:21<00:58, 548.40it/s] 57%|█████▋    | 41967/74008 [01:21<00:58, 551.36it/s] 57%|█████▋    | 42025/74008 [01:21<00:57, 558.45it/s] 57%|█████▋    | 42081/74008 [01:21<00:57, 555.04it/s] 57%|█████▋    | 42137/74008 [01:22<00:57, 553.04it/s] 57%|█████▋    | 42193/74008 [01:22<00:57, 551.24it/s] 57%|█████▋    | 42249/74008 [01:22<00:57, 549.32it/s] 57%|█████▋    | 42305/74008 [01:22<00:57, 550.96it/s] 57%|█████▋    | 42361/74008 [01:22<00:57, 549.52it/s] 57%|█████▋    | 42416/74008 [01:22<00:57, 549.58it/s] 57%|█████▋    | 42471/74008 [01:22<00:57, 545.84it/s] 57%|█████▋    | 42526/74008 [01:22<00:57, 545.86it/s] 58%|█████▊    | 42581/74008 [01:22<00:57, 545.24it/s] 58%|█████▊    | 42637/74008 [01:22<00:57, 548.49it/s] 58%|█████▊    | 42693/74008 [01:23<00:56, 551.05it/s] 58%|█████▊    | 42749/74008 [01:23<00:57, 545.22it/s] 58%|█████▊    | 42804/74008 [01:23<00:57, 545.58it/s] 58%|█████▊    | 42860/74008 [01:23<00:56, 547.70it/s] 58%|█████▊    | 42915/74008 [01:23<00:56, 548.33it/s] 58%|█████▊    | 42970/74008 [01:23<00:56, 545.24it/s] 58%|█████▊    | 43026/74008 [01:23<00:56, 547.71it/s] 58%|█████▊    | 43082/74008 [01:23<00:56, 549.98it/s] 58%|█████▊    | 43138/74008 [01:23<00:56, 550.36it/s] 58%|█████▊    | 43196/74008 [01:23<00:55, 556.81it/s] 58%|█████▊    | 43252/74008 [01:24<00:55, 553.62it/s] 59%|█████▊    | 43308/74008 [01:24<00:55, 553.16it/s] 59%|█████▊    | 43365/74008 [01:24<00:55, 556.27it/s] 59%|█████▊    | 43424/74008 [01:24<00:54, 564.22it/s] 59%|█████▉    | 43482/74008 [01:24<00:53, 567.53it/s] 59%|█████▉    | 43539/74008 [01:24<00:53, 564.36it/s] 59%|█████▉    | 43596/74008 [01:24<00:53, 565.94it/s] 59%|█████▉    | 43654/74008 [01:24<00:53, 568.25it/s] 59%|█████▉    | 43713/74008 [01:24<00:52, 572.45it/s] 59%|█████▉    | 43772/74008 [01:24<00:52, 575.96it/s] 59%|█████▉    | 43830/74008 [01:25<00:52, 575.48it/s] 59%|█████▉    | 43888/74008 [01:29<13:04, 38.39it/s]  59%|█████▉    | 43929/74008 [01:30<10:25, 48.08it/s] 59%|█████▉    | 43988/74008 [01:30<07:19, 68.33it/s] 60%|█████▉    | 44047/74008 [01:30<05:16, 94.76it/s] 60%|█████▉    | 44106/74008 [01:30<03:53, 128.12it/s] 60%|█████▉    | 44164/74008 [01:30<02:57, 167.77it/s] 60%|█████▉    | 44219/74008 [01:30<02:21, 210.33it/s] 60%|█████▉    | 44275/74008 [01:30<01:55, 257.83it/s] 60%|█████▉    | 44331/74008 [01:30<01:36, 306.93it/s] 60%|█████▉    | 44389/74008 [01:30<01:22, 357.57it/s] 60%|██████    | 44447/74008 [01:30<01:13, 403.72it/s] 60%|██████    | 44505/74008 [01:31<01:06, 443.82it/s] 60%|██████    | 44562/74008 [01:31<01:02, 472.60it/s] 60%|██████    | 44619/74008 [01:31<00:59, 495.54it/s] 60%|██████    | 44676/74008 [01:31<00:57, 513.29it/s] 60%|██████    | 44733/74008 [01:31<00:55, 528.78it/s] 61%|██████    | 44791/74008 [01:31<00:53, 541.26it/s] 61%|██████    | 44848/74008 [01:31<00:53, 546.77it/s] 61%|██████    | 44905/74008 [01:34<08:22, 57.92it/s]  61%|██████    | 44963/74008 [01:34<06:04, 79.60it/s] 61%|██████    | 45020/74008 [01:34<04:30, 107.09it/s] 61%|██████    | 45078/74008 [01:34<03:23, 141.98it/s] 61%|██████    | 45135/74008 [01:35<02:37, 182.83it/s] 61%|██████    | 45193/74008 [01:35<02:05, 230.17it/s] 61%|██████    | 45250/74008 [01:35<01:42, 279.74it/s] 61%|██████    | 45308/74008 [01:35<01:26, 331.16it/s] 61%|██████▏   | 45366/74008 [01:35<01:15, 379.32it/s] 61%|██████▏   | 45423/74008 [01:35<01:08, 416.10it/s] 61%|██████▏   | 45479/74008 [01:35<01:03, 446.85it/s] 62%|██████▏   | 45535/74008 [01:35<01:00, 469.88it/s] 62%|██████▏   | 45591/74008 [01:35<00:57, 491.45it/s] 62%|██████▏   | 45646/74008 [01:35<00:56, 506.01it/s] 62%|██████▏   | 45702/74008 [01:36<00:54, 518.81it/s] 62%|██████▏   | 45757/74008 [01:36<00:53, 526.03it/s] 62%|██████▏   | 45813/74008 [01:36<00:52, 533.28it/s] 62%|██████▏   | 45869/74008 [01:36<00:52, 540.01it/s] 62%|██████▏   | 45925/74008 [01:36<00:51, 544.39it/s] 62%|██████▏   | 45981/74008 [01:36<00:51, 544.82it/s] 62%|██████▏   | 46037/74008 [01:36<00:51, 548.15it/s] 62%|██████▏   | 46093/74008 [01:36<00:50, 549.10it/s] 62%|██████▏   | 46149/74008 [01:36<00:50, 550.50it/s] 62%|██████▏   | 46206/74008 [01:37<00:50, 554.00it/s] 63%|██████▎   | 46262/74008 [01:37<00:50, 551.74it/s] 63%|██████▎   | 46318/74008 [01:37<00:50, 551.02it/s] 63%|██████▎   | 46374/74008 [01:37<00:50, 549.33it/s] 63%|██████▎   | 46430/74008 [01:37<00:50, 550.32it/s] 63%|██████▎   | 46486/74008 [01:37<00:49, 550.52it/s] 63%|██████▎   | 46542/74008 [01:37<00:50, 547.02it/s] 63%|██████▎   | 46597/74008 [01:37<00:50, 543.61it/s] 63%|██████▎   | 46654/74008 [01:37<00:49, 549.28it/s] 63%|██████▎   | 46711/74008 [01:37<00:49, 552.99it/s] 63%|██████▎   | 46767/74008 [01:38<00:49, 552.11it/s] 63%|██████▎   | 46823/74008 [01:38<00:49, 550.45it/s] 63%|██████▎   | 46879/74008 [01:38<00:49, 545.81it/s] 63%|██████▎   | 46934/74008 [01:38<00:50, 541.05it/s] 63%|██████▎   | 46989/74008 [01:38<00:49, 542.25it/s] 64%|██████▎   | 47044/74008 [01:38<00:49, 542.38it/s] 64%|██████▎   | 47099/74008 [01:38<00:49, 541.60it/s] 64%|██████▎   | 47154/74008 [01:38<00:49, 541.34it/s] 64%|██████▍   | 47210/74008 [01:38<00:49, 545.97it/s] 64%|██████▍   | 47266/74008 [01:38<00:48, 548.91it/s] 64%|██████▍   | 47321/74008 [01:39<00:48, 547.09it/s] 64%|██████▍   | 47377/74008 [01:39<00:48, 549.53it/s] 64%|██████▍   | 47433/74008 [01:39<00:48, 551.02it/s] 64%|██████▍   | 47489/74008 [01:39<00:48, 550.07it/s] 64%|██████▍   | 47545/74008 [01:39<00:48, 546.98it/s] 64%|██████▍   | 47603/74008 [01:39<00:47, 554.63it/s] 64%|██████▍   | 47659/74008 [01:39<00:47, 554.71it/s] 64%|██████▍   | 47715/74008 [01:39<00:47, 553.57it/s] 65%|██████▍   | 47771/74008 [01:39<00:47, 554.54it/s] 65%|██████▍   | 47829/74008 [01:39<00:46, 559.93it/s] 65%|██████▍   | 47886/74008 [01:40<00:46, 561.93it/s] 65%|██████▍   | 47944/74008 [01:40<00:45, 567.07it/s] 65%|██████▍   | 48003/74008 [01:40<00:45, 571.39it/s] 65%|██████▍   | 48061/74008 [01:40<00:46, 563.19it/s] 65%|██████▌   | 48118/74008 [01:40<00:45, 563.30it/s] 65%|██████▌   | 48175/74008 [01:40<00:45, 562.23it/s] 65%|██████▌   | 48233/74008 [01:40<00:45, 567.39it/s] 65%|██████▌   | 48290/74008 [01:40<00:45, 566.97it/s] 65%|██████▌   | 48348/74008 [01:40<00:44, 570.81it/s] 65%|██████▌   | 48406/74008 [01:40<00:44, 572.42it/s] 65%|██████▌   | 48465/74008 [01:41<00:44, 575.28it/s] 66%|██████▌   | 48523/74008 [01:41<00:44, 573.13it/s] 66%|██████▌   | 48581/74008 [01:41<00:44, 566.78it/s] 66%|██████▌   | 48638/74008 [01:41<00:44, 566.68it/s] 66%|██████▌   | 48696/74008 [01:41<00:44, 569.41it/s] 66%|██████▌   | 48754/74008 [01:41<00:44, 570.65it/s] 66%|██████▌   | 48812/74008 [01:41<00:44, 568.03it/s] 66%|██████▌   | 48870/74008 [01:41<00:44, 571.12it/s] 66%|██████▌   | 48929/74008 [01:41<00:43, 574.03it/s] 66%|██████▌   | 48987/74008 [01:41<00:43, 574.03it/s] 66%|██████▋   | 49045/74008 [01:42<00:43, 568.23it/s] 66%|██████▋   | 49102/74008 [01:42<00:43, 566.76it/s] 66%|██████▋   | 49159/74008 [01:42<00:43, 565.86it/s] 67%|██████▋   | 49217/74008 [01:42<00:43, 567.48it/s] 67%|██████▋   | 49275/74008 [01:42<00:43, 569.79it/s] 67%|██████▋   | 49332/74008 [01:42<00:43, 567.64it/s] 67%|██████▋   | 49389/74008 [01:42<00:44, 556.82it/s] 67%|██████▋   | 49445/74008 [01:42<00:44, 552.02it/s] 67%|██████▋   | 49501/74008 [01:42<00:44, 552.15it/s] 67%|██████▋   | 49557/74008 [01:43<00:44, 551.45it/s] 67%|██████▋   | 49613/74008 [01:43<00:44, 551.93it/s] 67%|██████▋   | 49669/74008 [01:43<00:43, 553.42it/s] 67%|██████▋   | 49725/74008 [01:43<00:43, 552.37it/s] 67%|██████▋   | 49781/74008 [01:43<00:44, 550.00it/s] 67%|██████▋   | 49838/74008 [01:43<00:43, 554.03it/s] 67%|██████▋   | 49895/74008 [01:43<00:43, 556.78it/s] 67%|██████▋   | 49951/74008 [01:43<00:43, 555.50it/s] 68%|██████▊   | 50007/74008 [01:43<00:43, 552.47it/s] 68%|██████▊   | 50063/74008 [01:43<00:43, 552.74it/s] 68%|██████▊   | 50120/74008 [01:44<00:42, 556.24it/s] 68%|██████▊   | 50176/74008 [01:44<00:43, 553.79it/s] 68%|██████▊   | 50232/74008 [01:44<00:42, 553.12it/s] 68%|██████▊   | 50288/74008 [01:44<00:42, 553.84it/s] 68%|██████▊   | 50344/74008 [01:44<00:42, 551.20it/s] 68%|██████▊   | 50400/74008 [01:44<00:42, 549.26it/s] 68%|██████▊   | 50457/74008 [01:44<00:42, 552.97it/s] 68%|██████▊   | 50513/74008 [01:44<00:42, 549.87it/s] 68%|██████▊   | 50568/74008 [01:44<00:42, 548.60it/s] 68%|██████▊   | 50623/74008 [01:44<00:42, 546.64it/s] 68%|██████▊   | 50678/74008 [01:45<00:42, 547.60it/s] 69%|██████▊   | 50734/74008 [01:45<00:42, 549.54it/s] 69%|██████▊   | 50789/74008 [01:45<00:42, 549.45it/s] 69%|██████▊   | 50844/74008 [01:45<00:42, 548.68it/s] 69%|██████▉   | 50900/74008 [01:45<00:41, 550.70it/s] 69%|██████▉   | 50956/74008 [01:45<00:41, 552.80it/s] 69%|██████▉   | 51012/74008 [01:45<00:41, 553.76it/s] 69%|██████▉   | 51068/74008 [01:45<00:41, 554.52it/s] 69%|██████▉   | 51125/74008 [01:45<00:41, 557.15it/s] 69%|██████▉   | 51182/74008 [01:45<00:40, 559.96it/s] 69%|██████▉   | 51238/74008 [01:46<00:40, 555.56it/s] 69%|██████▉   | 51294/74008 [01:46<00:40, 556.51it/s] 69%|██████▉   | 51350/74008 [01:46<00:41, 551.89it/s] 69%|██████▉   | 51406/74008 [01:46<00:40, 552.89it/s] 70%|██████▉   | 51462/74008 [01:46<00:40, 550.84it/s] 70%|██████▉   | 51518/74008 [01:46<00:40, 551.42it/s] 70%|██████▉   | 51574/74008 [01:46<00:40, 549.65it/s] 70%|██████▉   | 51630/74008 [01:46<00:40, 550.89it/s] 70%|██████▉   | 51686/74008 [01:46<00:40, 553.30it/s] 70%|██████▉   | 51742/74008 [01:46<00:40, 553.71it/s] 70%|██████▉   | 51799/74008 [01:47<00:39, 557.76it/s] 70%|███████   | 51855/74008 [01:47<00:39, 554.99it/s] 70%|███████   | 51911/74008 [01:47<00:40, 550.99it/s] 70%|███████   | 51967/74008 [01:47<00:40, 549.94it/s] 70%|███████   | 52023/74008 [01:47<00:39, 551.83it/s] 70%|███████   | 52080/74008 [01:47<00:39, 556.74it/s] 70%|███████   | 52138/74008 [01:47<00:38, 562.76it/s] 71%|███████   | 52196/74008 [01:47<00:38, 566.44it/s] 71%|███████   | 52253/74008 [01:47<00:38, 562.16it/s] 71%|███████   | 52312/74008 [01:47<00:38, 569.41it/s] 71%|███████   | 52369/74008 [01:48<00:38, 565.61it/s] 71%|███████   | 52426/74008 [01:48<00:38, 561.04it/s] 71%|███████   | 52483/74008 [01:48<00:38, 558.61it/s] 71%|███████   | 52539/74008 [01:48<00:38, 557.05it/s] 71%|███████   | 52595/74008 [01:48<00:38, 556.55it/s] 71%|███████   | 52651/74008 [01:48<00:38, 555.38it/s] 71%|███████   | 52707/74008 [01:48<00:38, 553.92it/s] 71%|███████▏  | 52764/74008 [01:48<00:38, 555.78it/s] 71%|███████▏  | 52820/74008 [01:48<00:38, 553.86it/s] 71%|███████▏  | 52876/74008 [01:49<00:38, 550.54it/s] 72%|███████▏  | 52934/74008 [01:49<00:37, 556.54it/s] 72%|███████▏  | 52991/74008 [01:49<00:37, 559.53it/s] 72%|███████▏  | 53049/74008 [01:49<00:37, 564.33it/s] 72%|███████▏  | 53107/74008 [01:49<00:36, 567.94it/s] 72%|███████▏  | 53164/74008 [01:49<00:36, 568.13it/s] 72%|███████▏  | 53221/74008 [01:49<00:37, 560.21it/s] 72%|███████▏  | 53279/74008 [01:49<00:36, 564.88it/s] 72%|███████▏  | 53336/74008 [01:49<00:36, 565.70it/s] 72%|███████▏  | 53393/74008 [01:49<00:36, 563.31it/s] 72%|███████▏  | 53450/74008 [01:50<00:36, 562.50it/s] 72%|███████▏  | 53507/74008 [01:50<00:36, 564.50it/s] 72%|███████▏  | 53564/74008 [01:50<00:36, 565.71it/s] 72%|███████▏  | 53622/74008 [01:50<00:35, 568.24it/s] 73%|███████▎  | 53679/74008 [01:50<00:35, 564.87it/s] 73%|███████▎  | 53736/74008 [01:50<00:35, 563.51it/s] 73%|███████▎  | 53793/74008 [01:50<00:35, 562.47it/s] 73%|███████▎  | 53850/74008 [01:50<00:36, 556.74it/s] 73%|███████▎  | 53906/74008 [01:50<00:36, 549.05it/s] 73%|███████▎  | 53961/74008 [01:50<00:36, 548.34it/s] 73%|███████▎  | 54017/74008 [01:51<00:36, 551.27it/s] 73%|███████▎  | 54073/74008 [01:51<00:36, 547.77it/s] 73%|███████▎  | 54129/74008 [01:51<00:36, 550.99it/s] 73%|███████▎  | 54187/74008 [01:51<00:35, 557.59it/s] 73%|███████▎  | 54244/74008 [01:51<00:35, 561.15it/s] 73%|███████▎  | 54302/74008 [01:51<00:34, 566.24it/s] 73%|███████▎  | 54361/74008 [01:51<00:34, 570.65it/s] 74%|███████▎  | 54419/74008 [01:51<00:34, 572.25it/s] 74%|███████▎  | 54477/74008 [01:51<00:34, 570.65it/s] 74%|███████▎  | 54535/74008 [01:51<00:34, 571.92it/s] 74%|███████▍  | 54593/74008 [01:52<00:33, 573.37it/s] 74%|███████▍  | 54651/74008 [01:52<00:34, 560.20it/s] 74%|███████▍  | 54708/74008 [01:52<00:34, 555.00it/s] 74%|███████▍  | 54764/74008 [01:52<00:34, 554.67it/s] 74%|███████▍  | 54820/74008 [01:52<00:34, 555.80it/s] 74%|███████▍  | 54878/74008 [01:52<00:34, 561.04it/s] 74%|███████▍  | 54936/74008 [01:52<00:33, 565.01it/s] 74%|███████▍  | 54993/74008 [01:52<00:33, 563.01it/s] 74%|███████▍  | 55050/74008 [01:52<00:33, 563.94it/s] 74%|███████▍  | 55108/74008 [01:52<00:33, 567.96it/s] 75%|███████▍  | 55166/74008 [01:53<00:33, 570.44it/s] 75%|███████▍  | 55224/74008 [01:53<00:32, 572.40it/s] 75%|███████▍  | 55282/74008 [01:53<00:32, 573.89it/s] 75%|███████▍  | 55340/74008 [01:53<00:32, 566.85it/s] 75%|███████▍  | 55399/74008 [01:53<00:32, 572.96it/s] 75%|███████▍  | 55457/74008 [01:53<00:32, 574.57it/s] 75%|███████▌  | 55515/74008 [01:53<00:32, 572.23it/s] 75%|███████▌  | 55573/74008 [01:53<00:32, 559.34it/s] 75%|███████▌  | 55631/74008 [01:53<00:32, 564.52it/s] 75%|███████▌  | 55690/74008 [01:53<00:32, 569.99it/s] 75%|███████▌  | 55749/74008 [01:54<00:31, 575.46it/s] 75%|███████▌  | 55808/74008 [01:54<00:31, 579.44it/s] 75%|███████▌  | 55867/74008 [01:54<00:31, 581.04it/s] 76%|███████▌  | 55926/74008 [01:54<00:31, 582.93it/s] 76%|███████▌  | 55985/74008 [01:54<00:30, 583.02it/s] 76%|███████▌  | 56044/74008 [01:54<00:30, 581.30it/s] 76%|███████▌  | 56103/74008 [01:54<00:30, 581.97it/s] 76%|███████▌  | 56162/74008 [01:54<00:30, 582.30it/s] 76%|███████▌  | 56221/74008 [01:54<00:30, 580.10it/s] 76%|███████▌  | 56280/74008 [01:55<00:31, 571.76it/s] 76%|███████▌  | 56338/74008 [01:55<00:31, 567.97it/s] 76%|███████▌  | 56395/74008 [01:55<00:30, 568.19it/s] 76%|███████▋  | 56453/74008 [01:55<00:30, 571.53it/s] 76%|███████▋  | 56511/74008 [01:55<00:30, 571.38it/s] 76%|███████▋  | 56570/74008 [01:55<00:30, 575.00it/s] 77%|███████▋  | 56629/74008 [01:55<00:30, 578.04it/s] 77%|███████▋  | 56687/74008 [01:55<00:30, 574.20it/s] 77%|███████▋  | 56745/74008 [01:55<00:30, 571.68it/s] 77%|███████▋  | 56803/74008 [01:55<00:30, 568.45it/s] 77%|███████▋  | 56860/74008 [01:56<00:30, 568.70it/s] 77%|███████▋  | 56918/74008 [01:56<00:29, 571.38it/s] 77%|███████▋  | 56977/74008 [01:56<00:29, 574.18it/s] 77%|███████▋  | 57035/74008 [01:56<00:29, 574.61it/s] 77%|███████▋  | 57093/74008 [01:56<00:29, 574.37it/s] 77%|███████▋  | 57151/74008 [01:56<00:29, 574.18it/s] 77%|███████▋  | 57210/74008 [01:56<00:29, 577.48it/s] 77%|███████▋  | 57268/74008 [01:56<00:29, 567.07it/s] 77%|███████▋  | 57325/74008 [01:56<00:29, 562.03it/s] 78%|███████▊  | 57382/74008 [01:56<00:29, 558.41it/s] 78%|███████▊  | 57439/74008 [01:57<00:29, 559.49it/s] 78%|███████▊  | 57498/74008 [01:57<00:29, 566.33it/s] 78%|███████▊  | 57555/74008 [01:57<00:29, 559.01it/s] 78%|███████▊  | 57611/74008 [01:57<00:29, 557.29it/s] 78%|███████▊  | 57667/74008 [01:57<00:29, 557.49it/s] 78%|███████▊  | 57723/74008 [01:57<00:29, 557.39it/s] 78%|███████▊  | 57779/74008 [01:57<00:29, 556.32it/s] 78%|███████▊  | 57835/74008 [01:57<00:29, 555.10it/s] 78%|███████▊  | 57891/74008 [01:57<00:29, 555.08it/s] 78%|███████▊  | 57948/74008 [01:57<00:28, 556.71it/s] 78%|███████▊  | 58007/74008 [01:58<00:28, 564.21it/s] 78%|███████▊  | 58065/74008 [01:58<00:28, 567.23it/s] 79%|███████▊  | 58123/74008 [01:58<00:27, 568.32it/s] 79%|███████▊  | 58180/74008 [01:58<00:27, 565.58it/s] 79%|███████▊  | 58238/74008 [01:58<00:27, 567.30it/s] 79%|███████▉  | 58296/74008 [01:58<00:27, 568.19it/s] 79%|███████▉  | 58353/74008 [01:58<00:27, 568.23it/s] 79%|███████▉  | 58410/74008 [01:58<00:27, 563.25it/s] 79%|███████▉  | 58467/74008 [01:58<00:27, 561.82it/s] 79%|███████▉  | 58526/74008 [01:58<00:27, 568.91it/s] 79%|███████▉  | 58584/74008 [01:59<00:26, 572.02it/s] 79%|███████▉  | 58642/74008 [01:59<00:27, 565.61it/s] 79%|███████▉  | 58699/74008 [01:59<00:27, 565.68it/s] 79%|███████▉  | 58756/74008 [01:59<00:27, 563.51it/s] 79%|███████▉  | 58813/74008 [01:59<00:27, 556.40it/s] 80%|███████▉  | 58870/74008 [01:59<00:27, 557.91it/s] 80%|███████▉  | 58926/74008 [01:59<00:27, 553.65it/s] 80%|███████▉  | 58982/74008 [01:59<00:27, 553.37it/s] 80%|███████▉  | 59039/74008 [01:59<00:26, 557.02it/s] 80%|███████▉  | 59095/74008 [01:59<00:26, 556.50it/s] 80%|███████▉  | 59151/74008 [02:00<00:26, 553.27it/s] 80%|████████  | 59208/74008 [02:00<00:26, 558.12it/s] 80%|████████  | 59264/74008 [02:00<00:26, 552.52it/s] 80%|████████  | 59320/74008 [02:00<00:26, 553.63it/s] 80%|████████  | 59376/74008 [02:00<00:26, 554.14it/s] 80%|████████  | 59432/74008 [02:00<00:26, 547.25it/s] 80%|████████  | 59487/74008 [02:00<00:26, 547.27it/s] 80%|████████  | 59543/74008 [02:00<00:26, 548.18it/s] 81%|████████  | 59600/74008 [02:00<00:26, 551.84it/s] 81%|████████  | 59657/74008 [02:01<00:25, 555.75it/s] 81%|████████  | 59715/74008 [02:01<00:25, 561.49it/s] 81%|████████  | 59772/74008 [02:01<00:25, 563.76it/s] 81%|████████  | 59829/74008 [02:01<00:25, 562.48it/s] 81%|████████  | 59886/74008 [02:01<00:25, 560.23it/s] 81%|████████  | 59943/74008 [02:01<00:25, 559.72it/s] 81%|████████  | 60001/74008 [02:01<00:24, 564.26it/s] 81%|████████  | 60059/74008 [02:01<00:24, 566.18it/s] 81%|████████  | 60117/74008 [02:01<00:24, 568.93it/s] 81%|████████▏ | 60177/74008 [02:01<00:24, 574.76it/s] 81%|████████▏ | 60235/74008 [02:02<00:24, 572.46it/s] 81%|████████▏ | 60293/74008 [02:02<00:23, 572.74it/s] 82%|████████▏ | 60351/74008 [02:02<00:23, 570.92it/s] 82%|████████▏ | 60409/74008 [02:02<00:23, 572.98it/s] 82%|████████▏ | 60467/74008 [02:02<00:23, 573.44it/s] 82%|████████▏ | 60525/74008 [02:02<00:23, 575.19it/s] 82%|████████▏ | 60583/74008 [02:02<00:23, 574.10it/s] 82%|████████▏ | 60641/74008 [02:02<00:23, 571.41it/s] 82%|████████▏ | 60699/74008 [02:02<00:23, 571.10it/s] 82%|████████▏ | 60758/74008 [02:02<00:23, 574.32it/s] 82%|████████▏ | 60817/74008 [02:03<00:22, 576.79it/s] 82%|████████▏ | 60875/74008 [02:03<00:22, 577.61it/s] 82%|████████▏ | 60933/74008 [02:03<00:22, 578.18it/s] 82%|████████▏ | 60992/74008 [02:03<00:22, 579.39it/s] 82%|████████▏ | 61051/74008 [02:03<00:22, 579.86it/s] 83%|████████▎ | 61110/74008 [02:03<00:22, 581.75it/s] 83%|████████▎ | 61169/74008 [02:03<00:22, 581.82it/s] 83%|████████▎ | 61228/74008 [02:03<00:21, 581.50it/s] 83%|████████▎ | 61287/74008 [02:03<00:22, 575.09it/s] 83%|████████▎ | 61346/74008 [02:03<00:21, 577.51it/s] 83%|████████▎ | 61404/74008 [02:04<00:21, 577.36it/s] 83%|████████▎ | 61463/74008 [02:04<00:21, 578.81it/s] 83%|████████▎ | 61521/74008 [02:04<00:21, 577.99it/s] 83%|████████▎ | 61580/74008 [02:04<00:21, 580.71it/s] 83%|████████▎ | 61639/74008 [02:04<00:21, 582.63it/s] 83%|████████▎ | 61698/74008 [02:04<00:21, 581.08it/s] 83%|████████▎ | 61757/74008 [02:04<00:21, 575.69it/s] 84%|████████▎ | 61815/74008 [02:04<00:21, 576.91it/s] 84%|████████▎ | 61874/74008 [02:04<00:20, 578.15it/s] 84%|████████▎ | 61932/74008 [02:04<00:20, 577.58it/s] 84%|████████▍ | 61991/74008 [02:05<00:20, 581.16it/s] 84%|████████▍ | 62050/74008 [02:05<00:20, 576.82it/s] 84%|████████▍ | 62108/74008 [02:05<00:20, 574.04it/s] 84%|████████▍ | 62166/74008 [02:05<00:20, 570.01it/s] 84%|████████▍ | 62224/74008 [02:05<00:20, 566.94it/s] 84%|████████▍ | 62283/74008 [02:05<00:20, 570.92it/s] 84%|████████▍ | 62342/74008 [02:05<00:20, 575.67it/s] 84%|████████▍ | 62400/74008 [02:05<00:20, 575.88it/s] 84%|████████▍ | 62458/74008 [02:05<00:20, 573.05it/s] 84%|████████▍ | 62517/74008 [02:05<00:19, 575.39it/s] 85%|████████▍ | 62575/74008 [02:06<00:20, 568.90it/s] 85%|████████▍ | 62632/74008 [02:06<00:20, 564.41it/s] 85%|████████▍ | 62689/74008 [02:06<00:20, 560.57it/s] 85%|████████▍ | 62746/74008 [02:06<00:20, 556.47it/s] 85%|████████▍ | 62802/74008 [02:06<00:20, 553.38it/s] 85%|████████▍ | 62858/74008 [02:06<00:20, 551.21it/s] 85%|████████▌ | 62914/74008 [02:06<00:20, 553.56it/s] 85%|████████▌ | 62970/74008 [02:06<00:19, 551.94it/s] 85%|████████▌ | 63026/74008 [02:09<03:12, 57.00it/s]  85%|████████▌ | 63081/74008 [02:09<02:20, 77.50it/s] 85%|████████▌ | 63137/74008 [02:10<01:44, 104.47it/s] 85%|████████▌ | 63192/74008 [02:10<01:18, 137.48it/s] 85%|████████▌ | 63248/74008 [02:10<01:00, 177.68it/s] 86%|████████▌ | 63304/74008 [02:10<00:47, 223.18it/s] 86%|████████▌ | 63359/74008 [02:10<00:39, 270.74it/s] 86%|████████▌ | 63415/74008 [02:10<00:33, 320.23it/s] 86%|████████▌ | 63471/74008 [02:10<00:28, 366.67it/s] 86%|████████▌ | 63527/74008 [02:10<00:25, 407.85it/s] 86%|████████▌ | 63582/74008 [02:10<00:23, 438.45it/s] 86%|████████▌ | 63642/74008 [02:10<00:21, 477.40it/s] 86%|████████▌ | 63701/74008 [02:11<00:20, 505.31it/s] 86%|████████▌ | 63758/74008 [02:11<00:19, 517.45it/s] 86%|████████▌ | 63814/74008 [02:11<00:19, 527.24it/s] 86%|████████▋ | 63870/74008 [02:11<00:18, 535.90it/s] 86%|████████▋ | 63927/74008 [02:11<00:18, 545.06it/s] 86%|████████▋ | 63986/74008 [02:11<00:18, 555.38it/s] 87%|████████▋ | 64044/74008 [02:11<00:17, 561.28it/s] 87%|████████▋ | 64101/74008 [02:11<00:17, 554.80it/s] 87%|████████▋ | 64158/74008 [02:11<00:17, 553.06it/s] 87%|████████▋ | 64214/74008 [02:11<00:17, 553.72it/s] 87%|████████▋ | 64270/74008 [02:12<00:17, 552.27it/s] 87%|████████▋ | 64326/74008 [02:12<00:17, 551.26it/s] 87%|████████▋ | 64382/74008 [02:12<00:17, 550.79it/s] 87%|████████▋ | 64439/74008 [02:12<00:17, 554.93it/s] 87%|████████▋ | 64495/74008 [02:12<00:17, 552.86it/s] 87%|████████▋ | 64551/74008 [02:12<00:17, 552.24it/s] 87%|████████▋ | 64607/74008 [02:12<00:17, 550.65it/s] 87%|████████▋ | 64665/74008 [02:12<00:16, 557.49it/s] 87%|████████▋ | 64721/74008 [02:12<00:16, 557.84it/s] 88%|████████▊ | 64777/74008 [02:13<00:16, 555.06it/s] 88%|████████▊ | 64833/74008 [02:13<00:16, 553.70it/s] 88%|████████▊ | 64889/74008 [02:13<00:16, 553.30it/s] 88%|████████▊ | 64946/74008 [02:13<00:16, 557.05it/s] 88%|████████▊ | 65004/74008 [02:13<00:15, 563.26it/s] 88%|████████▊ | 65061/74008 [02:13<00:16, 557.41it/s] 88%|████████▊ | 65119/74008 [02:13<00:15, 563.79it/s] 88%|████████▊ | 65177/74008 [02:13<00:15, 566.54it/s] 88%|████████▊ | 65235/74008 [02:13<00:15, 569.61it/s] 88%|████████▊ | 65292/74008 [02:13<00:15, 563.96it/s] 88%|████████▊ | 65349/74008 [02:14<00:15, 560.52it/s] 88%|████████▊ | 65406/74008 [02:14<00:15, 556.91it/s] 88%|████████▊ | 65462/74008 [02:14<00:15, 555.20it/s] 89%|████████▊ | 65519/74008 [02:14<00:15, 558.33it/s] 89%|████████▊ | 65577/74008 [02:14<00:14, 562.76it/s] 89%|████████▊ | 65634/74008 [02:14<00:15, 554.76it/s] 89%|████████▉ | 65690/74008 [02:14<00:15, 550.67it/s] 89%|████████▉ | 65747/74008 [02:14<00:14, 553.51it/s] 89%|████████▉ | 65803/74008 [02:14<00:14, 552.11it/s] 89%|████████▉ | 65860/74008 [02:14<00:14, 556.29it/s] 89%|████████▉ | 65916/74008 [02:15<00:14, 555.23it/s] 89%|████████▉ | 65972/74008 [02:15<00:14, 552.17it/s] 89%|████████▉ | 66028/74008 [02:15<00:14, 550.42it/s] 89%|████████▉ | 66084/74008 [02:15<00:14, 548.70it/s] 89%|████████▉ | 66140/74008 [02:15<00:14, 550.10it/s] 89%|████████▉ | 66196/74008 [02:15<00:14, 550.61it/s] 90%|████████▉ | 66252/74008 [02:15<00:14, 551.72it/s] 90%|████████▉ | 66308/74008 [02:15<00:13, 550.00it/s] 90%|████████▉ | 66364/74008 [02:15<00:13, 551.49it/s] 90%|████████▉ | 66422/74008 [02:15<00:13, 557.70it/s] 90%|████████▉ | 66480/74008 [02:16<00:13, 563.95it/s] 90%|████████▉ | 66537/74008 [02:16<00:13, 557.51it/s] 90%|████████▉ | 66595/74008 [02:16<00:13, 561.88it/s] 90%|█████████ | 66652/74008 [02:16<00:13, 561.67it/s] 90%|█████████ | 66710/74008 [02:16<00:12, 565.75it/s] 90%|█████████ | 66767/74008 [02:16<00:12, 560.72it/s] 90%|█████████ | 66824/74008 [02:16<00:12, 556.84it/s] 90%|█████████ | 66880/74008 [02:16<00:12, 554.45it/s] 90%|█████████ | 66936/74008 [02:16<00:12, 553.49it/s] 91%|█████████ | 66992/74008 [02:16<00:12, 555.36it/s] 91%|█████████ | 67050/74008 [02:17<00:12, 562.06it/s] 91%|█████████ | 67108/74008 [02:17<00:12, 565.78it/s] 91%|█████████ | 67167/74008 [02:17<00:11, 570.73it/s] 91%|█████████ | 67226/74008 [02:17<00:11, 574.54it/s] 91%|█████████ | 67285/74008 [02:17<00:11, 577.15it/s] 91%|█████████ | 67343/74008 [02:17<00:11, 577.93it/s] 91%|█████████ | 67401/74008 [02:17<00:11, 578.42it/s] 91%|█████████ | 67459/74008 [02:17<00:11, 577.30it/s] 91%|█████████ | 67517/74008 [02:17<00:11, 575.30it/s] 91%|█████████▏| 67575/74008 [02:18<00:11, 570.71it/s] 91%|█████████▏| 67633/74008 [02:18<00:11, 571.33it/s] 91%|█████████▏| 67691/74008 [02:18<00:11, 558.99it/s] 92%|█████████▏| 67747/74008 [02:18<00:11, 556.89it/s] 92%|█████████▏| 67806/74008 [02:18<00:10, 566.48it/s] 92%|█████████▏| 67864/74008 [02:18<00:10, 569.05it/s] 92%|█████████▏| 67923/74008 [02:18<00:10, 572.23it/s] 92%|█████████▏| 67982/74008 [02:18<00:10, 575.39it/s] 92%|█████████▏| 68041/74008 [02:18<00:10, 577.25it/s] 92%|█████████▏| 68100/74008 [02:18<00:10, 579.72it/s] 92%|█████████▏| 68158/74008 [02:19<00:10, 578.35it/s] 92%|█████████▏| 68217/74008 [02:19<00:10, 578.98it/s] 92%|█████████▏| 68275/74008 [02:19<00:10, 566.54it/s] 92%|█████████▏| 68332/74008 [02:19<00:10, 562.08it/s] 92%|█████████▏| 68389/74008 [02:19<00:10, 558.18it/s] 92%|█████████▏| 68445/74008 [02:19<00:10, 555.11it/s] 93%|█████████▎| 68501/74008 [02:19<00:09, 553.51it/s] 93%|█████████▎| 68557/74008 [02:19<00:09, 552.14it/s] 93%|█████████▎| 68613/74008 [02:19<00:09, 550.85it/s] 93%|█████████▎| 68671/74008 [02:19<00:09, 557.50it/s] 93%|█████████▎| 68727/74008 [02:20<00:09, 552.61it/s] 93%|█████████▎| 68783/74008 [02:20<00:09, 550.61it/s] 93%|█████████▎| 68839/74008 [02:20<00:09, 550.50it/s] 93%|█████████▎| 68895/74008 [02:20<00:09, 551.11it/s] 93%|█████████▎| 68951/74008 [02:20<00:09, 549.65it/s] 93%|█████████▎| 69007/74008 [02:20<00:09, 549.71it/s] 93%|█████████▎| 69063/74008 [02:20<00:08, 551.61it/s] 93%|█████████▎| 69119/74008 [02:20<00:08, 551.48it/s] 93%|█████████▎| 69176/74008 [02:20<00:08, 555.09it/s] 94%|█████████▎| 69234/74008 [02:20<00:08, 561.23it/s] 94%|█████████▎| 69291/74008 [02:21<00:08, 553.87it/s] 94%|█████████▎| 69348/74008 [02:21<00:08, 556.19it/s] 94%|█████████▍| 69404/74008 [02:21<00:08, 554.38it/s] 94%|█████████▍| 69460/74008 [02:21<00:08, 551.30it/s] 94%|█████████▍| 69516/74008 [02:21<00:08, 551.29it/s] 94%|█████████▍| 69572/74008 [02:21<00:08, 551.38it/s] 94%|█████████▍| 69629/74008 [02:21<00:07, 554.74it/s] 94%|█████████▍| 69685/74008 [02:21<00:07, 551.94it/s] 94%|█████████▍| 69741/74008 [02:21<00:07, 549.42it/s] 94%|█████████▍| 69797/74008 [02:21<00:07, 550.41it/s] 94%|█████████▍| 69853/74008 [02:22<00:07, 550.06it/s] 94%|█████████▍| 69909/74008 [02:22<00:07, 551.21it/s] 95%|█████████▍| 69965/74008 [02:22<00:07, 550.55it/s] 95%|█████████▍| 70021/74008 [02:22<00:07, 550.19it/s] 95%|█████████▍| 70077/74008 [02:22<00:07, 551.14it/s] 95%|█████████▍| 70134/74008 [02:22<00:06, 555.11it/s] 95%|█████████▍| 70192/74008 [02:22<00:06, 560.93it/s] 95%|█████████▍| 70249/74008 [02:22<00:06, 556.74it/s] 95%|█████████▍| 70307/74008 [02:22<00:06, 562.00it/s] 95%|█████████▌| 70364/74008 [02:23<00:06, 559.93it/s] 95%|█████████▌| 70421/74008 [02:23<00:06, 554.53it/s] 95%|█████████▌| 70477/74008 [02:23<00:06, 554.28it/s] 95%|█████████▌| 70533/74008 [02:23<00:06, 549.68it/s] 95%|█████████▌| 70589/74008 [02:23<00:06, 550.12it/s] 95%|█████████▌| 70646/74008 [02:23<00:06, 555.92it/s] 96%|█████████▌| 70702/74008 [02:23<00:05, 554.62it/s] 96%|█████████▌| 70758/74008 [02:23<00:05, 555.57it/s] 96%|█████████▌| 70814/74008 [02:23<00:05, 555.15it/s] 96%|█████████▌| 70873/74008 [02:23<00:05, 564.55it/s] 96%|█████████▌| 70932/74008 [02:24<00:05, 570.15it/s] 96%|█████████▌| 70990/74008 [02:24<00:05, 572.90it/s] 96%|█████████▌| 71048/74008 [02:24<00:05, 574.77it/s] 96%|█████████▌| 71106/74008 [02:24<00:05, 565.38it/s] 96%|█████████▌| 71163/74008 [02:24<00:05, 563.62it/s] 96%|█████████▌| 71220/74008 [02:24<00:04, 559.98it/s] 96%|█████████▋| 71277/74008 [02:24<00:04, 559.72it/s] 96%|█████████▋| 71333/74008 [02:24<00:04, 555.70it/s] 96%|█████████▋| 71391/74008 [02:24<00:04, 560.99it/s] 97%|█████████▋| 71450/74008 [02:24<00:04, 566.80it/s] 97%|█████████▋| 71508/74008 [02:25<00:04, 569.94it/s] 97%|█████████▋| 71567/74008 [02:25<00:04, 575.73it/s] 97%|█████████▋| 71627/74008 [02:25<00:04, 580.17it/s] 97%|█████████▋| 71686/74008 [02:25<00:03, 580.73it/s] 97%|█████████▋| 71745/74008 [02:25<00:03, 581.19it/s] 97%|█████████▋| 71804/74008 [02:25<00:03, 580.64it/s] 97%|█████████▋| 71863/74008 [02:25<00:03, 578.77it/s] 97%|█████████▋| 71921/74008 [02:25<00:03, 574.36it/s] 97%|█████████▋| 71979/74008 [02:25<00:03, 568.32it/s] 97%|█████████▋| 72037/74008 [02:25<00:03, 569.72it/s] 97%|█████████▋| 72095/74008 [02:26<00:03, 570.52it/s] 97%|█████████▋| 72153/74008 [02:26<00:03, 571.12it/s] 98%|█████████▊| 72211/74008 [02:26<00:03, 569.61it/s] 98%|█████████▊| 72268/74008 [02:26<00:03, 560.86it/s] 98%|█████████▊| 72325/74008 [02:26<00:03, 555.99it/s] 98%|█████████▊| 72381/74008 [02:26<00:02, 552.98it/s] 98%|█████████▊| 72437/74008 [02:26<00:02, 550.91it/s] 98%|█████████▊| 72493/74008 [02:26<00:02, 550.19it/s] 98%|█████████▊| 72551/74008 [02:26<00:02, 557.03it/s] 98%|█████████▊| 72608/74008 [02:26<00:02, 560.56it/s] 98%|█████████▊| 72665/74008 [02:27<00:02, 558.10it/s] 98%|█████████▊| 72722/74008 [02:27<00:02, 560.23it/s] 98%|█████████▊| 72779/74008 [02:27<00:02, 560.19it/s] 98%|█████████▊| 72836/74008 [02:27<00:02, 553.53it/s] 98%|█████████▊| 72892/74008 [02:27<00:02, 551.17it/s] 99%|█████████▊| 72948/74008 [02:27<00:01, 550.67it/s] 99%|█████████▊| 73004/74008 [02:27<00:01, 551.74it/s] 99%|█████████▊| 73060/74008 [02:27<00:01, 552.24it/s] 99%|█████████▉| 73119/74008 [02:27<00:01, 561.03it/s] 99%|█████████▉| 73177/74008 [02:28<00:01, 564.88it/s] 99%|█████████▉| 73234/74008 [02:28<00:01, 560.94it/s] 99%|█████████▉| 73291/74008 [02:28<00:01, 557.60it/s] 99%|█████████▉| 73347/74008 [02:28<00:01, 556.93it/s] 99%|█████████▉| 73403/74008 [02:28<00:01, 554.51it/s] 99%|█████████▉| 73459/74008 [02:28<00:00, 551.29it/s] 99%|█████████▉| 73515/74008 [02:28<00:00, 550.24it/s] 99%|█████████▉| 73571/74008 [02:28<00:00, 548.13it/s] 99%|█████████▉| 73627/74008 [02:28<00:00, 550.05it/s]100%|█████████▉| 73685/74008 [02:28<00:00, 558.19it/s]100%|█████████▉| 73741/74008 [02:29<00:00, 554.40it/s]100%|█████████▉| 73798/74008 [02:29<00:00, 557.47it/s]100%|█████████▉| 73855/74008 [02:29<00:00, 558.83it/s]100%|█████████▉| 73914/74008 [02:29<00:00, 565.36it/s]100%|█████████▉| 73971/74008 [02:29<00:00, 563.97it/s]100%|██████████| 74008/74008 [02:29<00:00, 495.04it/s]
+  0%|          | 0/7399 [00:00<?, ?it/s]  0%|          | 2/7399 [00:00<06:15, 19.70it/s]  1%|          | 60/7399 [00:00<00:21, 345.60it/s]  2%|▏         | 119/7399 [00:00<00:16, 453.61it/s]  2%|▏         | 176/7399 [00:00<00:14, 496.53it/s]  3%|▎         | 234/7399 [00:00<00:13, 524.69it/s]  4%|▍         | 292/7399 [00:00<00:13, 541.24it/s]  5%|▍         | 347/7399 [00:03<02:15, 52.01it/s]   5%|▌         | 405/7399 [00:03<01:34, 74.37it/s]  6%|▌         | 459/7399 [00:03<01:08, 100.92it/s]  7%|▋         | 517/7399 [00:03<00:50, 136.96it/s]  8%|▊         | 575/7399 [00:04<00:37, 179.96it/s]  9%|▊         | 634/7399 [00:04<00:29, 229.57it/s]  9%|▉         | 692/7399 [00:04<00:23, 281.27it/s] 10%|█         | 750/7399 [00:04<00:19, 333.28it/s] 11%|█         | 807/7399 [00:04<00:17, 378.79it/s] 12%|█▏        | 864/7399 [00:04<00:15, 420.35it/s] 12%|█▏        | 921/7399 [00:04<00:14, 456.02it/s] 13%|█▎        | 980/7399 [00:04<00:13, 488.74it/s] 14%|█▍        | 1040/7399 [00:04<00:12, 516.45it/s] 15%|█▍        | 1099/7399 [00:04<00:11, 534.32it/s] 16%|█▌        | 1158/7399 [00:05<00:11, 548.56it/s] 16%|█▋        | 1216/7399 [00:05<00:11, 554.80it/s] 17%|█▋        | 1274/7399 [00:05<00:10, 561.38it/s] 18%|█▊        | 1332/7399 [00:05<00:10, 565.53it/s] 19%|█▉        | 1391/7399 [00:05<00:10, 570.33it/s] 20%|█▉        | 1450/7399 [00:05<00:10, 574.05it/s] 20%|██        | 1508/7399 [00:05<00:10, 575.09it/s] 21%|██        | 1567/7399 [00:05<00:10, 578.71it/s] 22%|██▏       | 1626/7399 [00:05<00:09, 581.70it/s] 23%|██▎       | 1685/7399 [00:05<00:09, 582.03it/s] 24%|██▎       | 1744/7399 [00:06<00:09, 568.65it/s] 24%|██▍       | 1802/7399 [00:06<00:09, 570.62it/s] 25%|██▌       | 1860/7399 [00:06<00:09, 564.81it/s] 26%|██▌       | 1919/7399 [00:06<00:09, 570.37it/s] 27%|██▋       | 1977/7399 [00:06<00:09, 570.79it/s] 28%|██▊       | 2035/7399 [00:06<00:09, 568.83it/s] 28%|██▊       | 2093/7399 [00:06<00:09, 570.81it/s] 29%|██▉       | 2152/7399 [00:06<00:09, 574.43it/s] 30%|██▉       | 2210/7399 [00:06<00:09, 575.60it/s] 31%|███       | 2269/7399 [00:06<00:08, 578.16it/s] 31%|███▏      | 2327/7399 [00:07<00:08, 576.53it/s] 32%|███▏      | 2385/7399 [00:07<00:08, 576.32it/s] 33%|███▎      | 2443/7399 [00:07<00:08, 576.56it/s] 34%|███▍      | 2501/7399 [00:07<00:08, 573.75it/s] 35%|███▍      | 2559/7399 [00:07<00:08, 570.98it/s] 35%|███▌      | 2617/7399 [00:07<00:08, 567.85it/s] 36%|███▌      | 2676/7399 [00:07<00:08, 571.65it/s] 37%|███▋      | 2735/7399 [00:07<00:08, 576.15it/s] 38%|███▊      | 2794/7399 [00:07<00:07, 578.10it/s] 39%|███▊      | 2852/7399 [00:07<00:07, 578.62it/s] 39%|███▉      | 2910/7399 [00:08<00:07, 573.57it/s] 40%|████      | 2968/7399 [00:08<00:07, 567.92it/s] 41%|████      | 3026/7399 [00:08<00:07, 570.16it/s] 42%|████▏     | 3084/7399 [00:08<00:07, 568.45it/s] 42%|████▏     | 3142/7399 [00:08<00:07, 570.60it/s] 43%|████▎     | 3201/7399 [00:08<00:07, 573.85it/s] 44%|████▍     | 3259/7399 [00:08<00:07, 573.95it/s] 45%|████▍     | 3317/7399 [00:08<00:07, 575.08it/s] 46%|████▌     | 3377/7399 [00:08<00:06, 580.37it/s] 46%|████▋     | 3436/7399 [00:09<00:06, 580.20it/s] 47%|████▋     | 3495/7399 [00:09<00:06, 579.15it/s] 48%|████▊     | 3553/7399 [00:09<00:06, 578.56it/s] 49%|████▉     | 3612/7399 [00:09<00:06, 579.05it/s] 50%|████▉     | 3670/7399 [00:09<00:06, 579.08it/s] 50%|█████     | 3729/7399 [00:09<00:06, 579.73it/s] 51%|█████     | 3787/7399 [00:09<00:06, 578.33it/s] 52%|█████▏    | 3845/7399 [00:09<00:06, 575.01it/s] 53%|█████▎    | 3903/7399 [00:09<00:06, 575.81it/s] 54%|█████▎    | 3961/7399 [00:09<00:05, 574.50it/s] 54%|█████▍    | 4019/7399 [00:10<00:05, 571.83it/s] 55%|█████▌    | 4077/7399 [00:10<00:05, 570.81it/s] 56%|█████▌    | 4136/7399 [00:10<00:05, 573.70it/s] 57%|█████▋    | 4194/7399 [00:10<00:05, 561.11it/s] 57%|█████▋    | 4252/7399 [00:10<00:05, 564.93it/s] 58%|█████▊    | 4310/7399 [00:10<00:05, 568.04it/s] 59%|█████▉    | 4368/7399 [00:10<00:05, 570.59it/s] 60%|█████▉    | 4426/7399 [00:10<00:05, 571.80it/s] 61%|██████    | 4484/7399 [00:10<00:05, 570.96it/s] 61%|██████▏   | 4542/7399 [00:10<00:04, 571.92it/s] 62%|██████▏   | 4600/7399 [00:11<00:04, 571.55it/s] 63%|██████▎   | 4659/7399 [00:11<00:04, 574.24it/s] 64%|██████▍   | 4717/7399 [00:11<00:04, 572.98it/s] 65%|██████▍   | 4775/7399 [00:11<00:04, 571.78it/s] 65%|██████▌   | 4833/7399 [00:11<00:04, 570.69it/s] 66%|██████▌   | 4891/7399 [00:11<00:04, 569.23it/s] 67%|██████▋   | 4949/7399 [00:11<00:04, 570.19it/s] 68%|██████▊   | 5007/7399 [00:11<00:04, 571.03it/s] 68%|██████▊   | 5065/7399 [00:11<00:04, 571.57it/s] 69%|██████▉   | 5124/7399 [00:11<00:03, 574.25it/s] 70%|███████   | 5183/7399 [00:12<00:03, 576.88it/s] 71%|███████   | 5241/7399 [00:12<00:03, 573.30it/s] 72%|███████▏  | 5299/7399 [00:12<00:03, 574.74it/s] 72%|███████▏  | 5357/7399 [00:12<00:03, 572.62it/s] 73%|███████▎  | 5415/7399 [00:12<00:03, 560.66it/s] 74%|███████▍  | 5473/7399 [00:12<00:03, 564.78it/s] 75%|███████▍  | 5530/7399 [00:12<00:03, 564.49it/s] 76%|███████▌  | 5587/7399 [00:12<00:03, 564.73it/s] 76%|███████▋  | 5644/7399 [00:12<00:03, 564.94it/s] 77%|███████▋  | 5702/7399 [00:12<00:02, 566.45it/s] 78%|███████▊  | 5759/7399 [00:13<00:02, 561.82it/s] 79%|███████▊  | 5818/7399 [00:13<00:02, 568.23it/s] 79%|███████▉  | 5875/7399 [00:13<00:02, 567.31it/s] 80%|████████  | 5932/7399 [00:13<00:02, 567.64it/s] 81%|████████  | 5991/7399 [00:13<00:02, 571.48it/s] 82%|████████▏ | 6049/7399 [00:13<00:02, 572.72it/s] 83%|████████▎ | 6107/7399 [00:13<00:02, 565.28it/s] 83%|████████▎ | 6165/7399 [00:13<00:02, 567.46it/s] 84%|████████▍ | 6224/7399 [00:13<00:02, 572.91it/s] 85%|████████▍ | 6282/7399 [00:13<00:01, 573.01it/s] 86%|████████▌ | 6341/7399 [00:14<00:01, 575.84it/s] 86%|████████▋ | 6400/7399 [00:14<00:01, 578.51it/s] 87%|████████▋ | 6459/7399 [00:14<00:01, 579.89it/s] 88%|████████▊ | 6517/7399 [00:14<00:01, 569.04it/s] 89%|████████▉ | 6574/7399 [00:14<00:01, 568.25it/s] 90%|████████▉ | 6631/7399 [00:14<00:01, 562.33it/s] 90%|█████████ | 6690/7399 [00:14<00:01, 567.86it/s] 91%|█████████ | 6749/7399 [00:14<00:01, 573.22it/s] 92%|█████████▏| 6807/7399 [00:14<00:01, 573.27it/s] 93%|█████████▎| 6865/7399 [00:15<00:00, 574.97it/s] 94%|█████████▎| 6923/7399 [00:15<00:00, 575.18it/s] 94%|█████████▍| 6981/7399 [00:15<00:00, 572.06it/s] 95%|█████████▌| 7039/7399 [00:15<00:00, 572.63it/s] 96%|█████████▌| 7097/7399 [00:15<00:00, 573.12it/s] 97%|█████████▋| 7155/7399 [00:15<00:00, 570.21it/s] 97%|█████████▋| 7213/7399 [00:15<00:00, 570.03it/s] 98%|█████████▊| 7273/7399 [00:15<00:00, 577.15it/s] 99%|█████████▉| 7331/7399 [00:15<00:00, 577.81it/s]100%|█████████▉| 7390/7399 [00:15<00:00, 579.52it/s]100%|██████████| 7399/7399 [00:15<00:00, 464.34it/s]
+Extracting training set score for class foam:   0%|          | 0/236 [00:00<?, ?it/s]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7307)
+xyz tensor(0.3370)
+rgb tensor(13.1221)
+rgb tensor(17.2756)
+xyz tensor(2.0274)
+xyz tensor(3.7143)
+rgb tensor(13.2560)
+rgb tensor(17.9516)
+Extracting training set score for class foam:   0%|          | 1/236 [00:08<31:46,  8.11s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7052)
+xyz tensor(0.4377)
+rgb tensor(12.8482)
+rgb tensor(17.7348)
+xyz tensor(2.0339)
+xyz tensor(3.7133)
+rgb tensor(13.3583)
+rgb tensor(18.2945)
+Extracting training set score for class foam:   1%|          | 2/236 [00:11<20:49,  5.34s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7175)
+xyz tensor(0.3985)
+rgb tensor(12.6395)
+rgb tensor(17.7606)
+xyz tensor(2.0218)
+xyz tensor(3.7115)
+rgb tensor(12.9789)
+rgb tensor(18.3336)
+Extracting training set score for class foam:   1%|▏         | 3/236 [00:14<15:43,  4.05s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7266)
+xyz tensor(0.4271)
+rgb tensor(14.1692)
+rgb tensor(17.3272)
+xyz tensor(2.0504)
+xyz tensor(3.7217)
+rgb tensor(15.1425)
+rgb tensor(17.9863)
+Extracting training set score for class foam:   2%|▏         | 4/236 [00:16<12:31,  3.24s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.6994)
+xyz tensor(0.4099)
+rgb tensor(13.5119)
+rgb tensor(17.8732)
+xyz tensor(2.0927)
+xyz tensor(3.7084)
+rgb tensor(13.7798)
+rgb tensor(18.4921)
+Extracting training set score for class foam:   2%|▏         | 5/236 [00:17<10:37,  2.76s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7447)
+xyz tensor(0.3864)
+rgb tensor(13.5438)
+rgb tensor(17.5729)
+xyz tensor(2.0873)
+xyz tensor(3.7009)
+rgb tensor(13.1543)
+rgb tensor(18.2428)
+Extracting training set score for class foam:   3%|▎         | 6/236 [00:19<09:15,  2.42s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7239)
+xyz tensor(0.3945)
+rgb tensor(12.3636)
+rgb tensor(17.3940)
+xyz tensor(2.0254)
+xyz tensor(3.7047)
+rgb tensor(12.8300)
+rgb tensor(18.0813)
+Extracting training set score for class foam:   3%|▎         | 7/236 [00:24<11:58,  3.14s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7185)
+xyz tensor(0.4150)
+rgb tensor(13.0356)
+rgb tensor(17.3845)
+xyz tensor(2.0484)
+xyz tensor(3.7119)
+rgb tensor(13.4761)
+rgb tensor(18.0873)
+Extracting training set score for class foam:   3%|▎         | 8/236 [00:26<10:22,  2.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7196)
+xyz tensor(0.4621)
+rgb tensor(13.3099)
+rgb tensor(17.2854)
+xyz tensor(2.0233)
+xyz tensor(3.7023)
+rgb tensor(13.7030)
+rgb tensor(18.0111)
+Extracting training set score for class foam:   4%|▍         | 9/236 [00:27<09:14,  2.44s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7391)
+xyz tensor(0.4251)
+rgb tensor(12.7055)
+rgb tensor(17.3269)
+xyz tensor(2.0928)
+xyz tensor(3.7012)
+rgb tensor(12.5877)
+rgb tensor(18.0827)
+Extracting training set score for class foam:   4%|▍         | 10/236 [00:29<08:17,  2.20s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7276)
+xyz tensor(0.4028)
+rgb tensor(12.2878)
+rgb tensor(17.7792)
+xyz tensor(2.0566)
+xyz tensor(3.7072)
+rgb tensor(12.5297)
+rgb tensor(18.3980)
+Extracting training set score for class foam:   5%|▍         | 11/236 [00:31<07:40,  2.05s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7262)
+xyz tensor(0.3882)
+rgb tensor(13.1498)
+rgb tensor(17.7415)
+xyz tensor(2.0523)
+xyz tensor(3.7148)
+rgb tensor(13.1130)
+rgb tensor(18.3378)
+Extracting training set score for class foam:   5%|▌         | 12/236 [00:33<07:13,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7241)
+xyz tensor(0.4360)
+rgb tensor(12.7922)
+rgb tensor(17.3572)
+xyz tensor(2.0174)
+xyz tensor(3.7114)
+rgb tensor(13.1309)
+rgb tensor(18.0607)
+Extracting training set score for class foam:   6%|▌         | 13/236 [00:34<06:52,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7065)
+xyz tensor(0.4193)
+rgb tensor(12.9003)
+rgb tensor(17.8652)
+xyz tensor(2.0383)
+xyz tensor(3.7113)
+rgb tensor(12.8799)
+rgb tensor(18.4155)
+Extracting training set score for class foam:   6%|▌         | 14/236 [00:36<06:39,  1.80s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7217)
+xyz tensor(0.4282)
+rgb tensor(12.1415)
+rgb tensor(17.8174)
+xyz tensor(2.0406)
+xyz tensor(3.7099)
+rgb tensor(12.3059)
+rgb tensor(18.4207)
+Extracting training set score for class foam:   6%|▋         | 15/236 [00:38<06:28,  1.76s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7269)
+xyz tensor(0.4257)
+rgb tensor(12.7158)
+rgb tensor(17.8610)
+xyz tensor(2.0500)
+xyz tensor(3.7105)
+rgb tensor(14.1797)
+rgb tensor(18.4753)
+Extracting training set score for class foam:   7%|▋         | 16/236 [00:39<06:20,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7136)
+xyz tensor(0.4303)
+rgb tensor(13.4613)
+rgb tensor(16.9560)
+xyz tensor(2.0335)
+xyz tensor(3.7192)
+rgb tensor(13.5164)
+rgb tensor(17.7260)
+Extracting training set score for class foam:   7%|▋         | 17/236 [00:41<06:17,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7297)
+xyz tensor(0.4085)
+rgb tensor(13.5543)
+rgb tensor(17.7446)
+xyz tensor(2.0150)
+xyz tensor(3.7145)
+rgb tensor(12.8127)
+rgb tensor(18.3877)
+Extracting training set score for class foam:   8%|▊         | 18/236 [00:43<06:25,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7138)
+xyz tensor(0.3956)
+rgb tensor(12.9759)
+rgb tensor(17.7011)
+xyz tensor(2.0525)
+xyz tensor(3.7142)
+rgb tensor(13.1202)
+rgb tensor(18.3828)
+Extracting training set score for class foam:   8%|▊         | 19/236 [00:45<06:29,  1.80s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7304)
+xyz tensor(0.3376)
+rgb tensor(12.7294)
+rgb tensor(17.8742)
+xyz tensor(2.0174)
+xyz tensor(3.7108)
+rgb tensor(12.9313)
+rgb tensor(18.4535)
+Extracting training set score for class foam:   8%|▊         | 20/236 [00:46<06:21,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7328)
+xyz tensor(0.4132)
+rgb tensor(12.5390)
+rgb tensor(17.4358)
+xyz tensor(2.0308)
+xyz tensor(3.7068)
+rgb tensor(12.8151)
+rgb tensor(18.0949)
+Extracting training set score for class foam:   9%|▉         | 21/236 [00:48<06:16,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7251)
+xyz tensor(0.4122)
+rgb tensor(12.9805)
+rgb tensor(17.6582)
+xyz tensor(2.0583)
+xyz tensor(3.7093)
+rgb tensor(12.5889)
+rgb tensor(18.3338)
+Extracting training set score for class foam:   9%|▉         | 22/236 [00:50<06:10,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7225)
+xyz tensor(0.4224)
+rgb tensor(13.5519)
+rgb tensor(17.3172)
+xyz tensor(2.0373)
+xyz tensor(3.7113)
+rgb tensor(13.7475)
+rgb tensor(18.0412)
+Extracting training set score for class foam:  10%|▉         | 23/236 [00:51<06:04,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7386)
+xyz tensor(0.3860)
+rgb tensor(13.0774)
+rgb tensor(17.7606)
+xyz tensor(2.0448)
+xyz tensor(3.7118)
+rgb tensor(13.2946)
+rgb tensor(18.3560)
+Extracting training set score for class foam:  10%|█         | 24/236 [00:53<06:01,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7359)
+xyz tensor(0.4025)
+rgb tensor(13.0574)
+rgb tensor(16.8770)
+xyz tensor(2.0475)
+xyz tensor(3.7095)
+rgb tensor(13.3671)
+rgb tensor(17.6681)
+Extracting training set score for class foam:  11%|█         | 25/236 [00:55<06:05,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7259)
+xyz tensor(0.4143)
+rgb tensor(13.9371)
+rgb tensor(17.2651)
+xyz tensor(2.0460)
+xyz tensor(3.7120)
+rgb tensor(13.0123)
+rgb tensor(17.9723)
+Extracting training set score for class foam:  11%|█         | 26/236 [01:00<09:15,  2.64s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7211)
+xyz tensor(0.3833)
+rgb tensor(12.6555)
+rgb tensor(17.3384)
+xyz tensor(2.0714)
+xyz tensor(3.7190)
+rgb tensor(12.8421)
+rgb tensor(18.0344)
+Extracting training set score for class foam:  11%|█▏        | 27/236 [01:01<08:11,  2.35s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7660)
+xyz tensor(0.3868)
+rgb tensor(11.8118)
+rgb tensor(17.5207)
+xyz tensor(2.0232)
+xyz tensor(3.7070)
+rgb tensor(13.0114)
+rgb tensor(18.1389)
+Extracting training set score for class foam:  12%|█▏        | 28/236 [01:03<07:26,  2.15s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.6984)
+xyz tensor(0.3967)
+rgb tensor(12.7416)
+rgb tensor(17.7528)
+xyz tensor(2.0324)
+xyz tensor(3.7095)
+rgb tensor(12.8493)
+rgb tensor(18.3490)
+Extracting training set score for class foam:  12%|█▏        | 29/236 [01:05<06:56,  2.01s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7507)
+xyz tensor(0.4064)
+rgb tensor(13.9399)
+rgb tensor(18.0317)
+xyz tensor(2.0505)
+xyz tensor(3.7174)
+rgb tensor(14.0847)
+rgb tensor(18.6385)
+Extracting training set score for class foam:  13%|█▎        | 30/236 [01:06<06:33,  1.91s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7279)
+xyz tensor(0.3817)
+rgb tensor(12.6890)
+rgb tensor(17.6471)
+xyz tensor(2.0533)
+xyz tensor(3.7152)
+rgb tensor(12.5467)
+rgb tensor(18.2317)
+Extracting training set score for class foam:  13%|█▎        | 31/236 [01:08<06:16,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7186)
+xyz tensor(0.4160)
+rgb tensor(13.3843)
+rgb tensor(17.6166)
+xyz tensor(2.0585)
+xyz tensor(3.7102)
+rgb tensor(14.0985)
+rgb tensor(18.2407)
+Extracting training set score for class foam:  14%|█▎        | 32/236 [01:10<06:04,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7110)
+xyz tensor(0.3905)
+rgb tensor(12.3996)
+rgb tensor(17.3610)
+xyz tensor(2.0649)
+xyz tensor(3.7038)
+rgb tensor(12.6683)
+rgb tensor(18.0971)
+Extracting training set score for class foam:  14%|█▍        | 33/236 [01:11<05:54,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7132)
+xyz tensor(0.3837)
+rgb tensor(12.7478)
+rgb tensor(17.6141)
+xyz tensor(2.0596)
+xyz tensor(3.7169)
+rgb tensor(12.2148)
+rgb tensor(18.2388)
+Extracting training set score for class foam:  14%|█▍        | 34/236 [01:13<05:49,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.6963)
+xyz tensor(0.4030)
+rgb tensor(12.3483)
+rgb tensor(17.8862)
+xyz tensor(2.0376)
+xyz tensor(3.7029)
+rgb tensor(12.1005)
+rgb tensor(18.4854)
+Extracting training set score for class foam:  15%|█▍        | 35/236 [01:15<05:43,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7157)
+xyz tensor(0.4127)
+rgb tensor(13.3189)
+rgb tensor(17.4922)
+xyz tensor(2.0523)
+xyz tensor(3.7132)
+rgb tensor(13.0407)
+rgb tensor(18.1364)
+Extracting training set score for class foam:  15%|█▌        | 36/236 [01:16<05:38,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7357)
+xyz tensor(0.4156)
+rgb tensor(13.2005)
+rgb tensor(17.6456)
+xyz tensor(2.0771)
+xyz tensor(3.7085)
+rgb tensor(13.2019)
+rgb tensor(18.2954)
+Extracting training set score for class foam:  16%|█▌        | 37/236 [01:18<05:34,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7084)
+xyz tensor(0.4200)
+rgb tensor(12.9005)
+rgb tensor(17.1806)
+xyz tensor(2.1109)
+xyz tensor(3.7136)
+rgb tensor(13.0614)
+rgb tensor(17.9370)
+Extracting training set score for class foam:  16%|█▌        | 38/236 [01:20<05:31,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7097)
+xyz tensor(0.3277)
+rgb tensor(12.4609)
+rgb tensor(17.8092)
+xyz tensor(2.0254)
+xyz tensor(3.7078)
+rgb tensor(13.1568)
+rgb tensor(18.4018)
+Extracting training set score for class foam:  17%|█▋        | 39/236 [01:21<05:29,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7572)
+xyz tensor(0.3890)
+rgb tensor(12.5885)
+rgb tensor(17.9858)
+xyz tensor(2.0668)
+xyz tensor(3.7089)
+rgb tensor(12.8185)
+rgb tensor(18.5414)
+Extracting training set score for class foam:  17%|█▋        | 40/236 [01:23<05:27,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7180)
+xyz tensor(0.4037)
+rgb tensor(12.7644)
+rgb tensor(17.1584)
+xyz tensor(2.0039)
+xyz tensor(3.7060)
+rgb tensor(12.6585)
+rgb tensor(17.9190)
+Extracting training set score for class foam:  17%|█▋        | 41/236 [01:25<05:26,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7302)
+xyz tensor(0.4045)
+rgb tensor(13.0869)
+rgb tensor(17.3275)
+xyz tensor(2.0844)
+xyz tensor(3.7112)
+rgb tensor(13.3915)
+rgb tensor(18.0960)
+Extracting training set score for class foam:  18%|█▊        | 42/236 [01:26<05:23,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7178)
+xyz tensor(0.3697)
+rgb tensor(13.3311)
+rgb tensor(17.8892)
+xyz tensor(2.0689)
+xyz tensor(3.6964)
+rgb tensor(12.6729)
+rgb tensor(18.5523)
+Extracting training set score for class foam:  18%|█▊        | 43/236 [01:28<05:22,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7271)
+xyz tensor(0.4205)
+rgb tensor(13.2249)
+rgb tensor(17.1585)
+xyz tensor(2.0773)
+xyz tensor(3.7041)
+rgb tensor(12.4024)
+rgb tensor(17.8863)
+Extracting training set score for class foam:  19%|█▊        | 44/236 [01:30<05:20,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7186)
+xyz tensor(0.4066)
+rgb tensor(13.3529)
+rgb tensor(16.9845)
+xyz tensor(2.0169)
+xyz tensor(3.6934)
+rgb tensor(13.5741)
+rgb tensor(17.7641)
+Extracting training set score for class foam:  19%|█▉        | 45/236 [01:34<08:06,  2.55s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7438)
+xyz tensor(0.3663)
+rgb tensor(13.3170)
+rgb tensor(17.8305)
+xyz tensor(2.0811)
+xyz tensor(3.7092)
+rgb tensor(13.2953)
+rgb tensor(18.4637)
+Extracting training set score for class foam:  19%|█▉        | 46/236 [01:36<07:13,  2.28s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7176)
+xyz tensor(0.4206)
+rgb tensor(13.0560)
+rgb tensor(17.5794)
+xyz tensor(2.0384)
+xyz tensor(3.7086)
+rgb tensor(13.3222)
+rgb tensor(18.1855)
+Extracting training set score for class foam:  20%|█▉        | 47/236 [01:38<06:49,  2.17s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7215)
+xyz tensor(0.3944)
+rgb tensor(12.5281)
+rgb tensor(17.7340)
+xyz tensor(2.0632)
+xyz tensor(3.7134)
+rgb tensor(12.8283)
+rgb tensor(18.3530)
+Extracting training set score for class foam:  20%|██        | 48/236 [01:40<06:21,  2.03s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7082)
+xyz tensor(0.4419)
+rgb tensor(12.9359)
+rgb tensor(17.1299)
+xyz tensor(2.0605)
+xyz tensor(3.7084)
+rgb tensor(12.6448)
+rgb tensor(17.8317)
+Extracting training set score for class foam:  21%|██        | 49/236 [01:41<06:00,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7102)
+xyz tensor(0.4080)
+rgb tensor(13.2294)
+rgb tensor(17.4354)
+xyz tensor(2.0322)
+xyz tensor(3.7184)
+rgb tensor(13.3923)
+rgb tensor(18.1569)
+Extracting training set score for class foam:  21%|██        | 50/236 [01:43<05:44,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7341)
+xyz tensor(0.4176)
+rgb tensor(12.7931)
+rgb tensor(17.4125)
+xyz tensor(2.0353)
+xyz tensor(3.7141)
+rgb tensor(13.1069)
+rgb tensor(18.0401)
+Extracting training set score for class foam:  22%|██▏       | 51/236 [01:45<05:39,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7221)
+xyz tensor(0.4062)
+rgb tensor(13.8381)
+rgb tensor(17.6797)
+xyz tensor(2.0677)
+xyz tensor(3.7178)
+rgb tensor(13.9995)
+rgb tensor(18.2594)
+Extracting training set score for class foam:  22%|██▏       | 52/236 [01:46<05:31,  1.80s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7166)
+xyz tensor(0.3971)
+rgb tensor(12.8599)
+rgb tensor(17.9401)
+xyz tensor(2.0319)
+xyz tensor(3.7009)
+rgb tensor(13.5695)
+rgb tensor(18.5406)
+Extracting training set score for class foam:  22%|██▏       | 53/236 [01:48<05:27,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7222)
+xyz tensor(0.3615)
+rgb tensor(13.0622)
+rgb tensor(17.9915)
+xyz tensor(2.0424)
+xyz tensor(3.7028)
+rgb tensor(13.2682)
+rgb tensor(18.6330)
+Extracting training set score for class foam:  23%|██▎       | 54/236 [01:50<05:22,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7472)
+xyz tensor(0.3750)
+rgb tensor(12.0616)
+rgb tensor(17.3802)
+xyz tensor(2.0778)
+xyz tensor(3.7098)
+rgb tensor(13.0872)
+rgb tensor(18.0236)
+Extracting training set score for class foam:  23%|██▎       | 55/236 [01:52<05:15,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7112)
+xyz tensor(0.3774)
+rgb tensor(12.8351)
+rgb tensor(17.6190)
+xyz tensor(2.0945)
+xyz tensor(3.7112)
+rgb tensor(13.4662)
+rgb tensor(18.2615)
+Extracting training set score for class foam:  24%|██▎       | 56/236 [01:53<05:13,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7329)
+xyz tensor(0.3726)
+rgb tensor(13.2218)
+rgb tensor(17.2075)
+xyz tensor(2.0462)
+xyz tensor(3.7086)
+rgb tensor(13.4075)
+rgb tensor(17.9162)
+Extracting training set score for class foam:  24%|██▍       | 57/236 [01:55<05:12,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7255)
+xyz tensor(0.3938)
+rgb tensor(13.2020)
+rgb tensor(17.3409)
+xyz tensor(2.0333)
+xyz tensor(3.7007)
+rgb tensor(13.4489)
+rgb tensor(17.9946)
+Extracting training set score for class foam:  25%|██▍       | 58/236 [01:57<05:10,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7154)
+xyz tensor(0.4066)
+rgb tensor(13.0076)
+rgb tensor(17.5722)
+xyz tensor(2.0174)
+xyz tensor(3.7067)
+rgb tensor(13.5387)
+rgb tensor(18.2223)
+Extracting training set score for class foam:  25%|██▌       | 59/236 [01:59<05:06,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7070)
+xyz tensor(0.4122)
+rgb tensor(13.3269)
+rgb tensor(17.6802)
+xyz tensor(2.0124)
+xyz tensor(3.7118)
+rgb tensor(13.4200)
+rgb tensor(18.3544)
+Extracting training set score for class foam:  25%|██▌       | 60/236 [02:00<05:04,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7089)
+xyz tensor(0.3747)
+rgb tensor(13.2626)
+rgb tensor(17.3521)
+xyz tensor(2.0505)
+xyz tensor(3.7154)
+rgb tensor(13.4507)
+rgb tensor(18.0395)
+Extracting training set score for class foam:  26%|██▌       | 61/236 [02:02<04:59,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7074)
+xyz tensor(0.4149)
+rgb tensor(13.6032)
+rgb tensor(17.2901)
+xyz tensor(2.0419)
+xyz tensor(3.7193)
+rgb tensor(13.7440)
+rgb tensor(18.0245)
+Extracting training set score for class foam:  26%|██▋       | 62/236 [02:04<04:54,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7250)
+xyz tensor(0.4340)
+rgb tensor(12.5590)
+rgb tensor(17.5894)
+xyz tensor(2.0721)
+xyz tensor(3.7046)
+rgb tensor(13.5842)
+rgb tensor(18.2452)
+Extracting training set score for class foam:  27%|██▋       | 63/236 [02:05<04:51,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7293)
+xyz tensor(0.4191)
+rgb tensor(12.6421)
+rgb tensor(17.4967)
+xyz tensor(2.0382)
+xyz tensor(3.7066)
+rgb tensor(12.9517)
+rgb tensor(18.1572)
+Extracting training set score for class foam:  27%|██▋       | 64/236 [02:10<07:29,  2.61s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7134)
+xyz tensor(0.4257)
+rgb tensor(12.6522)
+rgb tensor(16.8682)
+xyz tensor(2.0347)
+xyz tensor(3.7059)
+rgb tensor(12.6543)
+rgb tensor(17.7249)
+Extracting training set score for class foam:  28%|██▊       | 65/236 [02:12<06:38,  2.33s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7189)
+xyz tensor(0.4306)
+rgb tensor(13.0094)
+rgb tensor(17.7790)
+xyz tensor(2.0570)
+xyz tensor(3.7160)
+rgb tensor(13.2069)
+rgb tensor(18.4160)
+Extracting training set score for class foam:  28%|██▊       | 66/236 [02:13<06:04,  2.15s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7267)
+xyz tensor(0.4304)
+rgb tensor(12.7202)
+rgb tensor(17.4873)
+xyz tensor(2.0701)
+xyz tensor(3.7146)
+rgb tensor(12.8637)
+rgb tensor(18.1896)
+Extracting training set score for class foam:  28%|██▊       | 67/236 [02:15<05:41,  2.02s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7230)
+xyz tensor(0.3632)
+rgb tensor(13.0940)
+rgb tensor(17.9808)
+xyz tensor(2.0337)
+xyz tensor(3.7002)
+rgb tensor(12.7058)
+rgb tensor(18.5623)
+Extracting training set score for class foam:  29%|██▉       | 68/236 [02:17<05:23,  1.92s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7185)
+xyz tensor(0.4205)
+rgb tensor(13.0887)
+rgb tensor(17.7125)
+xyz tensor(2.0372)
+xyz tensor(3.7076)
+rgb tensor(13.3458)
+rgb tensor(18.3288)
+Extracting training set score for class foam:  29%|██▉       | 69/236 [02:18<05:08,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7078)
+xyz tensor(0.4132)
+rgb tensor(12.2472)
+rgb tensor(17.3778)
+xyz tensor(2.0768)
+xyz tensor(3.7043)
+rgb tensor(12.5480)
+rgb tensor(18.0638)
+Extracting training set score for class foam:  30%|██▉       | 70/236 [02:20<04:56,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7346)
+xyz tensor(0.4195)
+rgb tensor(13.5293)
+rgb tensor(17.8703)
+xyz tensor(2.0685)
+xyz tensor(3.7130)
+rgb tensor(12.8772)
+rgb tensor(18.4585)
+Extracting training set score for class foam:  30%|███       | 71/236 [02:22<04:48,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7048)
+xyz tensor(0.4124)
+rgb tensor(12.1425)
+rgb tensor(18.1389)
+xyz tensor(2.0411)
+xyz tensor(3.7053)
+rgb tensor(12.2552)
+rgb tensor(18.7644)
+Extracting training set score for class foam:  31%|███       | 72/236 [02:23<04:43,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7357)
+xyz tensor(0.4248)
+rgb tensor(13.3969)
+rgb tensor(17.3842)
+xyz tensor(2.0514)
+xyz tensor(3.7077)
+rgb tensor(13.5896)
+rgb tensor(18.0932)
+Extracting training set score for class foam:  31%|███       | 73/236 [02:25<04:37,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7092)
+xyz tensor(0.4294)
+rgb tensor(12.3841)
+rgb tensor(17.4945)
+xyz tensor(2.0807)
+xyz tensor(3.7109)
+rgb tensor(12.5226)
+rgb tensor(18.1512)
+Extracting training set score for class foam:  31%|███▏      | 74/236 [02:27<04:33,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7465)
+xyz tensor(0.4020)
+rgb tensor(12.6096)
+rgb tensor(18.1395)
+xyz tensor(2.0580)
+xyz tensor(3.7096)
+rgb tensor(12.8979)
+rgb tensor(18.7135)
+Extracting training set score for class foam:  32%|███▏      | 75/236 [02:28<04:30,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7523)
+xyz tensor(0.4341)
+rgb tensor(12.8802)
+rgb tensor(17.7892)
+xyz tensor(2.0524)
+xyz tensor(3.7160)
+rgb tensor(13.0183)
+rgb tensor(18.3764)
+Extracting training set score for class foam:  32%|███▏      | 76/236 [02:30<04:27,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7127)
+xyz tensor(0.4243)
+rgb tensor(12.1801)
+rgb tensor(17.8865)
+xyz tensor(2.0220)
+xyz tensor(3.7115)
+rgb tensor(12.3222)
+rgb tensor(18.4640)
+Extracting training set score for class foam:  33%|███▎      | 77/236 [02:32<04:28,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7215)
+xyz tensor(0.4202)
+rgb tensor(13.1877)
+rgb tensor(17.8402)
+xyz tensor(2.0307)
+xyz tensor(3.7081)
+rgb tensor(13.4289)
+rgb tensor(18.4688)
+Extracting training set score for class foam:  33%|███▎      | 78/236 [02:33<04:25,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7200)
+xyz tensor(0.4078)
+rgb tensor(12.9950)
+rgb tensor(17.9169)
+xyz tensor(2.0455)
+xyz tensor(3.7110)
+rgb tensor(12.9619)
+rgb tensor(18.5282)
+Extracting training set score for class foam:  33%|███▎      | 79/236 [02:35<04:23,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7603)
+xyz tensor(0.4148)
+rgb tensor(13.1847)
+rgb tensor(17.5486)
+xyz tensor(2.0594)
+xyz tensor(3.7150)
+rgb tensor(13.4755)
+rgb tensor(18.1672)
+Extracting training set score for class foam:  34%|███▍      | 80/236 [02:37<04:23,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7268)
+xyz tensor(0.3636)
+rgb tensor(12.5283)
+rgb tensor(17.7668)
+xyz tensor(2.0262)
+xyz tensor(3.7148)
+rgb tensor(12.9934)
+rgb tensor(18.3596)
+Extracting training set score for class foam:  34%|███▍      | 81/236 [02:39<04:22,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7166)
+xyz tensor(0.3965)
+rgb tensor(12.9064)
+rgb tensor(17.3991)
+xyz tensor(2.0435)
+xyz tensor(3.7122)
+rgb tensor(13.0654)
+rgb tensor(18.0541)
+Extracting training set score for class foam:  35%|███▍      | 82/236 [02:40<04:22,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7116)
+xyz tensor(0.3729)
+rgb tensor(12.3243)
+rgb tensor(17.5654)
+xyz tensor(2.0600)
+xyz tensor(3.7040)
+rgb tensor(12.5832)
+rgb tensor(18.2012)
+Extracting training set score for class foam:  35%|███▌      | 83/236 [02:45<06:51,  2.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7227)
+xyz tensor(0.4095)
+rgb tensor(13.6703)
+rgb tensor(17.5474)
+xyz tensor(2.0501)
+xyz tensor(3.7158)
+rgb tensor(13.7060)
+rgb tensor(18.1360)
+Extracting training set score for class foam:  36%|███▌      | 84/236 [02:47<06:03,  2.39s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7168)
+xyz tensor(0.4310)
+rgb tensor(13.6691)
+rgb tensor(17.5532)
+xyz tensor(2.0589)
+xyz tensor(3.7097)
+rgb tensor(12.4483)
+rgb tensor(18.1648)
+Extracting training set score for class foam:  36%|███▌      | 85/236 [02:49<05:28,  2.18s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7362)
+xyz tensor(0.3873)
+rgb tensor(12.5412)
+rgb tensor(17.6159)
+xyz tensor(2.0561)
+xyz tensor(3.7129)
+rgb tensor(12.8994)
+rgb tensor(18.2162)
+Extracting training set score for class foam:  36%|███▋      | 86/236 [02:50<05:05,  2.04s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7233)
+xyz tensor(0.4311)
+rgb tensor(13.3569)
+rgb tensor(17.1134)
+xyz tensor(2.0668)
+xyz tensor(3.7079)
+rgb tensor(13.5423)
+rgb tensor(17.8282)
+Extracting training set score for class foam:  37%|███▋      | 87/236 [02:52<04:46,  1.92s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7551)
+xyz tensor(0.4243)
+rgb tensor(13.3458)
+rgb tensor(17.8115)
+xyz tensor(2.0250)
+xyz tensor(3.7043)
+rgb tensor(13.6194)
+rgb tensor(18.4150)
+Extracting training set score for class foam:  37%|███▋      | 88/236 [02:54<04:36,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7123)
+xyz tensor(0.3441)
+rgb tensor(13.7859)
+rgb tensor(17.3153)
+xyz tensor(2.0493)
+xyz tensor(3.7123)
+rgb tensor(13.9383)
+rgb tensor(17.9699)
+Extracting training set score for class foam:  38%|███▊      | 89/236 [02:56<04:28,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7108)
+xyz tensor(0.4175)
+rgb tensor(12.6328)
+rgb tensor(17.2702)
+xyz tensor(2.0606)
+xyz tensor(3.7102)
+rgb tensor(13.0758)
+rgb tensor(18.0873)
+Extracting training set score for class foam:  38%|███▊      | 90/236 [02:57<04:20,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7047)
+xyz tensor(0.3723)
+rgb tensor(13.8564)
+rgb tensor(17.7439)
+xyz tensor(2.0613)
+xyz tensor(3.7048)
+rgb tensor(13.6304)
+rgb tensor(18.3580)
+Extracting training set score for class foam:  39%|███▊      | 91/236 [02:59<04:14,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7288)
+xyz tensor(0.4075)
+rgb tensor(13.1875)
+rgb tensor(17.4099)
+xyz tensor(2.0818)
+xyz tensor(3.7166)
+rgb tensor(13.3839)
+rgb tensor(18.0858)
+Extracting training set score for class foam:  39%|███▉      | 92/236 [03:01<04:08,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7071)
+xyz tensor(0.4269)
+rgb tensor(13.2032)
+rgb tensor(17.7575)
+xyz tensor(2.0226)
+xyz tensor(3.7081)
+rgb tensor(13.3809)
+rgb tensor(18.3619)
+Extracting training set score for class foam:  39%|███▉      | 93/236 [03:02<04:14,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7129)
+xyz tensor(0.3952)
+rgb tensor(12.9601)
+rgb tensor(17.9485)
+xyz tensor(2.0469)
+xyz tensor(3.7090)
+rgb tensor(13.2163)
+rgb tensor(18.5529)
+Extracting training set score for class foam:  40%|███▉      | 94/236 [03:04<04:07,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7004)
+xyz tensor(0.4387)
+rgb tensor(13.4354)
+rgb tensor(17.6990)
+xyz tensor(2.0422)
+xyz tensor(3.7116)
+rgb tensor(12.6560)
+rgb tensor(18.2937)
+Extracting training set score for class foam:  40%|████      | 95/236 [03:06<04:05,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7102)
+xyz tensor(0.3912)
+rgb tensor(13.2124)
+rgb tensor(17.6505)
+xyz tensor(2.0578)
+xyz tensor(3.7170)
+rgb tensor(13.1546)
+rgb tensor(18.2532)
+Extracting training set score for class foam:  41%|████      | 96/236 [03:07<03:59,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7166)
+xyz tensor(0.3962)
+rgb tensor(12.8447)
+rgb tensor(17.7414)
+xyz tensor(2.0546)
+xyz tensor(3.7059)
+rgb tensor(14.4080)
+rgb tensor(18.3459)
+Extracting training set score for class foam:  41%|████      | 97/236 [03:09<03:56,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7339)
+xyz tensor(0.3984)
+rgb tensor(12.1752)
+rgb tensor(17.2440)
+xyz tensor(2.0577)
+xyz tensor(3.7074)
+rgb tensor(12.5109)
+rgb tensor(17.9153)
+Extracting training set score for class foam:  42%|████▏     | 98/236 [03:11<03:56,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7274)
+xyz tensor(0.3797)
+rgb tensor(13.6673)
+rgb tensor(16.6953)
+xyz tensor(2.0563)
+xyz tensor(3.7061)
+rgb tensor(13.8801)
+rgb tensor(17.5545)
+Extracting training set score for class foam:  42%|████▏     | 99/236 [03:13<03:52,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7337)
+xyz tensor(0.3834)
+rgb tensor(12.5620)
+rgb tensor(17.3197)
+xyz tensor(2.0735)
+xyz tensor(3.7134)
+rgb tensor(12.8053)
+rgb tensor(18.0363)
+Extracting training set score for class foam:  42%|████▏     | 100/236 [03:14<03:49,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7093)
+xyz tensor(0.3684)
+rgb tensor(12.5606)
+rgb tensor(17.6431)
+xyz tensor(2.0290)
+xyz tensor(3.6951)
+rgb tensor(13.1772)
+rgb tensor(18.2698)
+Extracting training set score for class foam:  43%|████▎     | 101/236 [03:16<03:49,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7099)
+xyz tensor(0.4332)
+rgb tensor(13.4824)
+rgb tensor(17.2230)
+xyz tensor(2.0322)
+xyz tensor(3.7106)
+rgb tensor(14.2002)
+rgb tensor(17.9567)
+Extracting training set score for class foam:  43%|████▎     | 102/236 [03:21<05:53,  2.64s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7105)
+xyz tensor(0.4341)
+rgb tensor(12.6487)
+rgb tensor(17.7119)
+xyz tensor(2.0754)
+xyz tensor(3.7142)
+rgb tensor(12.3032)
+rgb tensor(18.3389)
+Extracting training set score for class foam:  44%|████▎     | 103/236 [03:23<05:17,  2.38s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7130)
+xyz tensor(0.4059)
+rgb tensor(14.0557)
+rgb tensor(17.5212)
+xyz tensor(2.0456)
+xyz tensor(3.7133)
+rgb tensor(12.6977)
+rgb tensor(18.1916)
+Extracting training set score for class foam:  44%|████▍     | 104/236 [03:24<04:49,  2.19s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7088)
+xyz tensor(0.4179)
+rgb tensor(12.5613)
+rgb tensor(17.5554)
+xyz tensor(2.0292)
+xyz tensor(3.7108)
+rgb tensor(13.3155)
+rgb tensor(18.2143)
+Extracting training set score for class foam:  44%|████▍     | 105/236 [03:26<04:29,  2.05s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7137)
+xyz tensor(0.3754)
+rgb tensor(13.7303)
+rgb tensor(17.6384)
+xyz tensor(2.0480)
+xyz tensor(3.7093)
+rgb tensor(13.9853)
+rgb tensor(18.2883)
+Extracting training set score for class foam:  45%|████▍     | 106/236 [03:28<04:11,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7265)
+xyz tensor(0.4084)
+rgb tensor(13.1517)
+rgb tensor(17.7457)
+xyz tensor(2.0632)
+xyz tensor(3.7011)
+rgb tensor(13.4177)
+rgb tensor(18.3356)
+Extracting training set score for class foam:  45%|████▌     | 107/236 [03:29<03:58,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7059)
+xyz tensor(0.4004)
+rgb tensor(13.1164)
+rgb tensor(17.8156)
+xyz tensor(2.0174)
+xyz tensor(3.7139)
+rgb tensor(13.1549)
+rgb tensor(18.4184)
+Extracting training set score for class foam:  46%|████▌     | 108/236 [03:31<03:51,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7232)
+xyz tensor(0.3624)
+rgb tensor(13.2029)
+rgb tensor(17.9816)
+xyz tensor(2.0489)
+xyz tensor(3.7215)
+rgb tensor(13.0480)
+rgb tensor(18.5580)
+Extracting training set score for class foam:  46%|████▌     | 109/236 [03:33<03:47,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7239)
+xyz tensor(0.4370)
+rgb tensor(13.5329)
+rgb tensor(17.8242)
+xyz tensor(2.0572)
+xyz tensor(3.7161)
+rgb tensor(13.3431)
+rgb tensor(18.4258)
+Extracting training set score for class foam:  47%|████▋     | 110/236 [03:35<03:42,  1.76s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7191)
+xyz tensor(0.4174)
+rgb tensor(13.3504)
+rgb tensor(17.7830)
+xyz tensor(2.0588)
+xyz tensor(3.7203)
+rgb tensor(13.4245)
+rgb tensor(18.4410)
+Extracting training set score for class foam:  47%|████▋     | 111/236 [03:36<03:39,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7348)
+xyz tensor(0.4540)
+rgb tensor(12.1918)
+rgb tensor(17.4146)
+xyz tensor(2.0389)
+xyz tensor(3.7137)
+rgb tensor(12.4497)
+rgb tensor(18.1170)
+Extracting training set score for class foam:  47%|████▋     | 112/236 [03:38<03:35,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7329)
+xyz tensor(0.3823)
+rgb tensor(13.6250)
+rgb tensor(17.2936)
+xyz tensor(2.0412)
+xyz tensor(3.7152)
+rgb tensor(14.0034)
+rgb tensor(17.9796)
+Extracting training set score for class foam:  48%|████▊     | 113/236 [03:40<03:32,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7193)
+xyz tensor(0.3753)
+rgb tensor(12.7871)
+rgb tensor(17.5592)
+xyz tensor(2.0976)
+xyz tensor(3.7040)
+rgb tensor(13.1844)
+rgb tensor(18.2406)
+Extracting training set score for class foam:  48%|████▊     | 114/236 [03:41<03:28,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7135)
+xyz tensor(0.4061)
+rgb tensor(13.5097)
+rgb tensor(17.5059)
+xyz tensor(2.0447)
+xyz tensor(3.7198)
+rgb tensor(13.6127)
+rgb tensor(18.2061)
+Extracting training set score for class foam:  49%|████▊     | 115/236 [03:43<03:27,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7367)
+xyz tensor(0.3764)
+rgb tensor(14.1510)
+rgb tensor(17.8112)
+xyz tensor(2.0770)
+xyz tensor(3.7124)
+rgb tensor(14.3956)
+rgb tensor(18.4007)
+Extracting training set score for class foam:  49%|████▉     | 116/236 [03:45<03:25,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7451)
+xyz tensor(0.4074)
+rgb tensor(13.0903)
+rgb tensor(17.8917)
+xyz tensor(2.0499)
+xyz tensor(3.7125)
+rgb tensor(12.5362)
+rgb tensor(18.5178)
+Extracting training set score for class foam:  50%|████▉     | 117/236 [03:46<03:24,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7304)
+xyz tensor(0.3989)
+rgb tensor(13.3557)
+rgb tensor(17.5267)
+xyz tensor(2.0344)
+xyz tensor(3.7010)
+rgb tensor(13.5389)
+rgb tensor(18.2642)
+Extracting training set score for class foam:  50%|█████     | 118/236 [03:48<03:22,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7354)
+xyz tensor(0.4004)
+rgb tensor(12.0959)
+rgb tensor(17.5302)
+xyz tensor(2.0439)
+xyz tensor(3.7113)
+rgb tensor(14.1005)
+rgb tensor(18.1770)
+Extracting training set score for class foam:  50%|█████     | 119/236 [03:50<03:17,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7201)
+xyz tensor(0.4076)
+rgb tensor(12.4237)
+rgb tensor(17.7271)
+xyz tensor(2.0202)
+xyz tensor(3.7127)
+rgb tensor(13.1779)
+rgb tensor(18.3434)
+Extracting training set score for class foam:  51%|█████     | 120/236 [03:52<03:15,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7221)
+xyz tensor(0.4202)
+rgb tensor(12.8988)
+rgb tensor(17.6461)
+xyz tensor(2.0407)
+xyz tensor(3.7187)
+rgb tensor(13.3862)
+rgb tensor(18.2863)
+Extracting training set score for class foam:  51%|█████▏    | 121/236 [03:56<05:07,  2.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7206)
+xyz tensor(0.3444)
+rgb tensor(13.0991)
+rgb tensor(17.1238)
+xyz tensor(2.0518)
+xyz tensor(3.7075)
+rgb tensor(13.2706)
+rgb tensor(18.0024)
+Extracting training set score for class foam:  52%|█████▏    | 122/236 [03:58<04:32,  2.39s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7249)
+xyz tensor(0.4439)
+rgb tensor(14.2268)
+rgb tensor(17.0106)
+xyz tensor(2.0473)
+xyz tensor(3.7218)
+rgb tensor(14.3649)
+rgb tensor(17.7989)
+Extracting training set score for class foam:  52%|█████▏    | 123/236 [04:00<04:08,  2.20s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7188)
+xyz tensor(0.3802)
+rgb tensor(13.6550)
+rgb tensor(17.4360)
+xyz tensor(2.0923)
+xyz tensor(3.7180)
+rgb tensor(13.9071)
+rgb tensor(18.1705)
+Extracting training set score for class foam:  53%|█████▎    | 124/236 [04:02<03:50,  2.06s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7157)
+xyz tensor(0.4300)
+rgb tensor(13.3698)
+rgb tensor(17.7476)
+xyz tensor(2.0760)
+xyz tensor(3.7104)
+rgb tensor(13.4808)
+rgb tensor(18.3346)
+Extracting training set score for class foam:  53%|█████▎    | 125/236 [04:03<03:35,  1.94s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7037)
+xyz tensor(0.4200)
+rgb tensor(12.4717)
+rgb tensor(17.3743)
+xyz tensor(2.0389)
+xyz tensor(3.7096)
+rgb tensor(13.6522)
+rgb tensor(17.9752)
+Extracting training set score for class foam:  53%|█████▎    | 126/236 [04:05<03:25,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.6943)
+xyz tensor(0.4062)
+rgb tensor(13.3786)
+rgb tensor(17.3864)
+xyz tensor(2.0396)
+xyz tensor(3.7171)
+rgb tensor(13.5650)
+rgb tensor(18.0274)
+Extracting training set score for class foam:  54%|█████▍    | 127/236 [04:07<03:17,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7183)
+xyz tensor(0.4140)
+rgb tensor(13.4458)
+rgb tensor(17.5853)
+xyz tensor(2.0557)
+xyz tensor(3.7065)
+rgb tensor(13.0001)
+rgb tensor(18.2391)
+Extracting training set score for class foam:  54%|█████▍    | 128/236 [04:08<03:13,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7449)
+xyz tensor(0.3967)
+rgb tensor(14.3722)
+rgb tensor(17.5971)
+xyz tensor(2.0805)
+xyz tensor(3.7157)
+rgb tensor(14.4866)
+rgb tensor(18.2347)
+Extracting training set score for class foam:  55%|█████▍    | 129/236 [04:10<03:08,  1.76s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7150)
+xyz tensor(0.3245)
+rgb tensor(13.5638)
+rgb tensor(17.8214)
+xyz tensor(2.0405)
+xyz tensor(3.7164)
+rgb tensor(13.9257)
+rgb tensor(18.3945)
+Extracting training set score for class foam:  55%|█████▌    | 130/236 [04:12<03:04,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7188)
+xyz tensor(0.3849)
+rgb tensor(13.4475)
+rgb tensor(17.6995)
+xyz tensor(2.0381)
+xyz tensor(3.7104)
+rgb tensor(13.6902)
+rgb tensor(18.2899)
+Extracting training set score for class foam:  56%|█████▌    | 131/236 [04:14<03:01,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7157)
+xyz tensor(0.4055)
+rgb tensor(13.5659)
+rgb tensor(17.7084)
+xyz tensor(2.0802)
+xyz tensor(3.7158)
+rgb tensor(13.5282)
+rgb tensor(18.3616)
+Extracting training set score for class foam:  56%|█████▌    | 132/236 [04:15<02:58,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7119)
+xyz tensor(0.3873)
+rgb tensor(12.9815)
+rgb tensor(17.2163)
+xyz tensor(2.0362)
+xyz tensor(3.7131)
+rgb tensor(13.1285)
+rgb tensor(17.9105)
+Extracting training set score for class foam:  56%|█████▋    | 133/236 [04:17<02:55,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7296)
+xyz tensor(0.3875)
+rgb tensor(13.4412)
+rgb tensor(17.5996)
+xyz tensor(2.0294)
+xyz tensor(3.7156)
+rgb tensor(13.1617)
+rgb tensor(18.2442)
+Extracting training set score for class foam:  57%|█████▋    | 134/236 [04:19<02:52,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7097)
+xyz tensor(0.3900)
+rgb tensor(12.2632)
+rgb tensor(17.7866)
+xyz tensor(2.0507)
+xyz tensor(3.7099)
+rgb tensor(12.6831)
+rgb tensor(18.4305)
+Extracting training set score for class foam:  57%|█████▋    | 135/236 [04:20<02:54,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7204)
+xyz tensor(0.3891)
+rgb tensor(12.8499)
+rgb tensor(17.3456)
+xyz tensor(2.0697)
+xyz tensor(3.7153)
+rgb tensor(13.5040)
+rgb tensor(18.0082)
+Extracting training set score for class foam:  58%|█████▊    | 136/236 [04:22<02:51,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7233)
+xyz tensor(0.4075)
+rgb tensor(13.3303)
+rgb tensor(17.6985)
+xyz tensor(2.0599)
+xyz tensor(3.7151)
+rgb tensor(13.5697)
+rgb tensor(18.3602)
+Extracting training set score for class foam:  58%|█████▊    | 137/236 [04:24<02:49,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7157)
+xyz tensor(0.4080)
+rgb tensor(12.9147)
+rgb tensor(17.5956)
+xyz tensor(2.0348)
+xyz tensor(3.7162)
+rgb tensor(13.0819)
+rgb tensor(18.2499)
+Extracting training set score for class foam:  58%|█████▊    | 138/236 [04:26<02:47,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7606)
+xyz tensor(0.3768)
+rgb tensor(12.8730)
+rgb tensor(17.5956)
+xyz tensor(2.0566)
+xyz tensor(3.7172)
+rgb tensor(13.6964)
+rgb tensor(18.2074)
+Extracting training set score for class foam:  59%|█████▉    | 139/236 [04:27<02:46,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7516)
+xyz tensor(0.4312)
+rgb tensor(13.3767)
+rgb tensor(17.8122)
+xyz tensor(2.0291)
+xyz tensor(3.7158)
+rgb tensor(12.5517)
+rgb tensor(18.4746)
+Extracting training set score for class foam:  59%|█████▉    | 140/236 [04:32<04:02,  2.53s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7105)
+xyz tensor(0.4178)
+rgb tensor(12.1189)
+rgb tensor(17.5267)
+xyz tensor(2.0236)
+xyz tensor(3.7079)
+rgb tensor(12.4213)
+rgb tensor(18.1305)
+Extracting training set score for class foam:  60%|█████▉    | 141/236 [04:33<03:38,  2.30s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7210)
+xyz tensor(0.4450)
+rgb tensor(12.8582)
+rgb tensor(17.5221)
+xyz tensor(2.0553)
+xyz tensor(3.7072)
+rgb tensor(12.5437)
+rgb tensor(18.1278)
+Extracting training set score for class foam:  60%|██████    | 142/236 [04:35<03:18,  2.11s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7080)
+xyz tensor(0.4027)
+rgb tensor(13.0539)
+rgb tensor(17.3899)
+xyz tensor(2.0496)
+xyz tensor(3.7113)
+rgb tensor(13.2295)
+rgb tensor(18.0361)
+Extracting training set score for class foam:  61%|██████    | 143/236 [04:37<03:04,  1.98s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7438)
+xyz tensor(0.4294)
+rgb tensor(13.5908)
+rgb tensor(17.4980)
+xyz tensor(2.0352)
+xyz tensor(3.7090)
+rgb tensor(13.8864)
+rgb tensor(18.1135)
+Extracting training set score for class foam:  61%|██████    | 144/236 [04:38<02:52,  1.88s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7227)
+xyz tensor(0.4215)
+rgb tensor(13.3901)
+rgb tensor(17.6839)
+xyz tensor(2.0670)
+xyz tensor(3.7151)
+rgb tensor(13.0671)
+rgb tensor(18.2919)
+Extracting training set score for class foam:  61%|██████▏   | 145/236 [04:40<02:47,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7216)
+xyz tensor(0.4280)
+rgb tensor(13.2112)
+rgb tensor(17.4066)
+xyz tensor(2.0347)
+xyz tensor(3.7137)
+rgb tensor(13.5710)
+rgb tensor(18.0791)
+Extracting training set score for class foam:  62%|██████▏   | 146/236 [04:42<02:42,  1.80s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7311)
+xyz tensor(0.4245)
+rgb tensor(12.5841)
+rgb tensor(17.7197)
+xyz tensor(2.0345)
+xyz tensor(3.7046)
+rgb tensor(13.8154)
+rgb tensor(18.2581)
+Extracting training set score for class foam:  62%|██████▏   | 147/236 [04:44<02:38,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7282)
+xyz tensor(0.3738)
+rgb tensor(11.8863)
+rgb tensor(17.8162)
+xyz tensor(2.0345)
+xyz tensor(3.7090)
+rgb tensor(12.1490)
+rgb tensor(18.4194)
+Extracting training set score for class foam:  63%|██████▎   | 148/236 [04:45<02:33,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7296)
+xyz tensor(0.2493)
+rgb tensor(12.7560)
+rgb tensor(16.9335)
+xyz tensor(2.0423)
+xyz tensor(3.6914)
+rgb tensor(12.9370)
+rgb tensor(17.6721)
+Extracting training set score for class foam:  63%|██████▎   | 149/236 [04:47<02:30,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7170)
+xyz tensor(0.3130)
+rgb tensor(13.7828)
+rgb tensor(17.0751)
+xyz tensor(2.0234)
+xyz tensor(3.6967)
+rgb tensor(14.2555)
+rgb tensor(17.8312)
+Extracting training set score for class foam:  64%|██████▎   | 150/236 [04:49<02:26,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7482)
+xyz tensor(0.3303)
+rgb tensor(12.5407)
+rgb tensor(17.0015)
+xyz tensor(2.0612)
+xyz tensor(3.7075)
+rgb tensor(12.6964)
+rgb tensor(17.7633)
+Extracting training set score for class foam:  64%|██████▍   | 151/236 [04:50<02:25,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7237)
+xyz tensor(0.3602)
+rgb tensor(12.9967)
+rgb tensor(17.3262)
+xyz tensor(2.0488)
+xyz tensor(3.7097)
+rgb tensor(13.7524)
+rgb tensor(18.0183)
+Extracting training set score for class foam:  64%|██████▍   | 152/236 [04:52<02:23,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7272)
+xyz tensor(0.3682)
+rgb tensor(12.5059)
+rgb tensor(17.6329)
+xyz tensor(2.0482)
+xyz tensor(3.7132)
+rgb tensor(13.3671)
+rgb tensor(18.2401)
+Extracting training set score for class foam:  65%|██████▍   | 153/236 [04:54<02:21,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7144)
+xyz tensor(0.4192)
+rgb tensor(12.3107)
+rgb tensor(17.6351)
+xyz tensor(2.0704)
+xyz tensor(3.7133)
+rgb tensor(13.2681)
+rgb tensor(18.2276)
+Extracting training set score for class foam:  65%|██████▌   | 154/236 [04:55<02:19,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7254)
+xyz tensor(0.3991)
+rgb tensor(13.2733)
+rgb tensor(17.5635)
+xyz tensor(2.0703)
+xyz tensor(3.7071)
+rgb tensor(13.2811)
+rgb tensor(18.2272)
+Extracting training set score for class foam:  66%|██████▌   | 155/236 [04:57<02:17,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7288)
+xyz tensor(0.4060)
+rgb tensor(13.7065)
+rgb tensor(17.4430)
+xyz tensor(2.0316)
+xyz tensor(3.7063)
+rgb tensor(13.7287)
+rgb tensor(18.0942)
+Extracting training set score for class foam:  66%|██████▌   | 156/236 [04:59<02:16,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7052)
+xyz tensor(0.4230)
+rgb tensor(12.2645)
+rgb tensor(17.4884)
+xyz tensor(2.0136)
+xyz tensor(3.7074)
+rgb tensor(13.2258)
+rgb tensor(18.1266)
+Extracting training set score for class foam:  67%|██████▋   | 157/236 [05:01<02:15,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7039)
+xyz tensor(0.3692)
+rgb tensor(12.7167)
+rgb tensor(17.4048)
+xyz tensor(2.0943)
+xyz tensor(3.7177)
+rgb tensor(12.9255)
+rgb tensor(18.0488)
+Extracting training set score for class foam:  67%|██████▋   | 158/236 [05:02<02:14,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7122)
+xyz tensor(0.4193)
+rgb tensor(13.0589)
+rgb tensor(17.6602)
+xyz tensor(2.0724)
+xyz tensor(3.7130)
+rgb tensor(12.5147)
+rgb tensor(18.2752)
+Extracting training set score for class foam:  67%|██████▋   | 159/236 [05:07<03:19,  2.60s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7234)
+xyz tensor(0.4188)
+rgb tensor(12.6410)
+rgb tensor(17.8339)
+xyz tensor(2.0857)
+xyz tensor(3.7053)
+rgb tensor(13.0163)
+rgb tensor(18.4214)
+Extracting training set score for class foam:  68%|██████▊   | 160/236 [05:09<02:56,  2.32s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7135)
+xyz tensor(0.4214)
+rgb tensor(12.7723)
+rgb tensor(17.8047)
+xyz tensor(2.0521)
+xyz tensor(3.7105)
+rgb tensor(12.6351)
+rgb tensor(18.4167)
+Extracting training set score for class foam:  68%|██████▊   | 161/236 [05:11<02:46,  2.23s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7187)
+xyz tensor(0.4005)
+rgb tensor(13.4155)
+rgb tensor(17.3557)
+xyz tensor(2.0409)
+xyz tensor(3.7147)
+rgb tensor(12.5293)
+rgb tensor(18.0345)
+Extracting training set score for class foam:  69%|██████▊   | 162/236 [05:12<02:32,  2.06s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7060)
+xyz tensor(0.4145)
+rgb tensor(12.5104)
+rgb tensor(17.6273)
+xyz tensor(2.0424)
+xyz tensor(3.7124)
+rgb tensor(12.4487)
+rgb tensor(18.2626)
+Extracting training set score for class foam:  69%|██████▉   | 163/236 [05:14<02:22,  1.95s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7170)
+xyz tensor(0.4129)
+rgb tensor(13.0348)
+rgb tensor(17.6474)
+xyz tensor(2.0263)
+xyz tensor(3.7180)
+rgb tensor(13.3364)
+rgb tensor(18.2326)
+Extracting training set score for class foam:  69%|██████▉   | 164/236 [05:16<02:14,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7253)
+xyz tensor(0.4418)
+rgb tensor(12.3889)
+rgb tensor(17.9104)
+xyz tensor(2.0612)
+xyz tensor(3.7108)
+rgb tensor(12.5416)
+rgb tensor(18.4469)
+Extracting training set score for class foam:  70%|██████▉   | 165/236 [05:17<02:08,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.6989)
+xyz tensor(0.4475)
+rgb tensor(12.7237)
+rgb tensor(17.6876)
+xyz tensor(2.0414)
+xyz tensor(3.7086)
+rgb tensor(12.5830)
+rgb tensor(18.3364)
+Extracting training set score for class foam:  70%|███████   | 166/236 [05:19<02:03,  1.77s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7224)
+xyz tensor(0.4604)
+rgb tensor(11.8740)
+rgb tensor(17.3732)
+xyz tensor(2.0564)
+xyz tensor(3.7121)
+rgb tensor(12.8335)
+rgb tensor(18.0674)
+Extracting training set score for class foam:  71%|███████   | 167/236 [05:21<01:59,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7215)
+xyz tensor(0.4435)
+rgb tensor(12.5907)
+rgb tensor(17.8497)
+xyz tensor(2.0180)
+xyz tensor(3.7086)
+rgb tensor(12.7343)
+rgb tensor(18.4765)
+Extracting training set score for class foam:  71%|███████   | 168/236 [05:22<01:56,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7218)
+xyz tensor(0.3980)
+rgb tensor(13.0633)
+rgb tensor(17.4595)
+xyz tensor(2.0462)
+xyz tensor(3.7158)
+rgb tensor(14.1184)
+rgb tensor(18.1364)
+Extracting training set score for class foam:  72%|███████▏  | 169/236 [05:24<01:55,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7020)
+xyz tensor(0.4232)
+rgb tensor(13.1208)
+rgb tensor(17.7754)
+xyz tensor(2.0323)
+xyz tensor(3.7193)
+rgb tensor(12.3359)
+rgb tensor(18.3304)
+Extracting training set score for class foam:  72%|███████▏  | 170/236 [05:26<01:53,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7102)
+xyz tensor(0.3671)
+rgb tensor(12.4160)
+rgb tensor(17.4468)
+xyz tensor(2.0852)
+xyz tensor(3.7083)
+rgb tensor(12.5452)
+rgb tensor(18.0937)
+Extracting training set score for class foam:  72%|███████▏  | 171/236 [05:28<01:52,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7079)
+xyz tensor(0.4055)
+rgb tensor(12.7498)
+rgb tensor(17.4526)
+xyz tensor(2.0490)
+xyz tensor(3.7074)
+rgb tensor(12.0594)
+rgb tensor(18.1156)
+Extracting training set score for class foam:  73%|███████▎  | 172/236 [05:29<01:49,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7172)
+xyz tensor(0.3529)
+rgb tensor(12.5684)
+rgb tensor(17.4118)
+xyz tensor(2.0320)
+xyz tensor(3.7066)
+rgb tensor(12.7979)
+rgb tensor(18.0608)
+Extracting training set score for class foam:  73%|███████▎  | 173/236 [05:31<01:47,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7026)
+xyz tensor(0.4219)
+rgb tensor(13.3025)
+rgb tensor(17.7626)
+xyz tensor(2.0248)
+xyz tensor(3.7139)
+rgb tensor(13.4374)
+rgb tensor(18.4052)
+Extracting training set score for class foam:  74%|███████▎  | 174/236 [05:33<01:45,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7299)
+xyz tensor(0.4333)
+rgb tensor(12.9952)
+rgb tensor(17.2162)
+xyz tensor(2.0309)
+xyz tensor(3.7186)
+rgb tensor(13.2366)
+rgb tensor(17.9191)
+Extracting training set score for class foam:  74%|███████▍  | 175/236 [05:34<01:44,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7108)
+xyz tensor(0.4050)
+rgb tensor(13.0522)
+rgb tensor(17.6043)
+xyz tensor(2.0426)
+xyz tensor(3.7193)
+rgb tensor(13.3169)
+rgb tensor(18.2467)
+Extracting training set score for class foam:  75%|███████▍  | 176/236 [05:36<01:43,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7383)
+xyz tensor(0.3952)
+rgb tensor(12.6946)
+rgb tensor(17.8640)
+xyz tensor(2.0646)
+xyz tensor(3.7089)
+rgb tensor(13.3613)
+rgb tensor(18.4392)
+Extracting training set score for class foam:  75%|███████▌  | 177/236 [05:38<01:42,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7045)
+xyz tensor(0.3522)
+rgb tensor(13.0047)
+rgb tensor(17.7008)
+xyz tensor(2.0582)
+xyz tensor(3.7160)
+rgb tensor(13.4198)
+rgb tensor(18.2979)
+Extracting training set score for class foam:  75%|███████▌  | 178/236 [05:43<02:31,  2.60s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7347)
+xyz tensor(0.3923)
+rgb tensor(12.6889)
+rgb tensor(17.3327)
+xyz tensor(2.0802)
+xyz tensor(3.7086)
+rgb tensor(12.4529)
+rgb tensor(17.9673)
+Extracting training set score for class foam:  76%|███████▌  | 179/236 [05:44<02:13,  2.35s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7292)
+xyz tensor(0.4127)
+rgb tensor(13.7860)
+rgb tensor(17.9991)
+xyz tensor(2.0604)
+xyz tensor(3.7200)
+rgb tensor(13.0247)
+rgb tensor(18.5607)
+Extracting training set score for class foam:  76%|███████▋  | 180/236 [05:46<02:00,  2.16s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7111)
+xyz tensor(0.3792)
+rgb tensor(12.3156)
+rgb tensor(17.3598)
+xyz tensor(2.1080)
+xyz tensor(3.7089)
+rgb tensor(13.0066)
+rgb tensor(18.0557)
+Extracting training set score for class foam:  77%|███████▋  | 181/236 [05:48<01:50,  2.01s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7211)
+xyz tensor(0.4456)
+rgb tensor(12.8399)
+rgb tensor(17.0878)
+xyz tensor(2.0350)
+xyz tensor(3.7156)
+rgb tensor(12.9392)
+rgb tensor(17.8217)
+Extracting training set score for class foam:  77%|███████▋  | 182/236 [05:49<01:44,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7420)
+xyz tensor(0.4081)
+rgb tensor(12.8844)
+rgb tensor(17.8929)
+xyz tensor(2.0565)
+xyz tensor(3.7178)
+rgb tensor(13.0880)
+rgb tensor(18.4519)
+Extracting training set score for class foam:  78%|███████▊  | 183/236 [05:51<01:38,  1.85s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7187)
+xyz tensor(0.3828)
+rgb tensor(13.3691)
+rgb tensor(17.4877)
+xyz tensor(2.0577)
+xyz tensor(3.7086)
+rgb tensor(13.2659)
+rgb tensor(18.1358)
+Extracting training set score for class foam:  78%|███████▊  | 184/236 [05:53<01:34,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7309)
+xyz tensor(0.4157)
+rgb tensor(12.5524)
+rgb tensor(17.5813)
+xyz tensor(2.0803)
+xyz tensor(3.7126)
+rgb tensor(12.8272)
+rgb tensor(18.2324)
+Extracting training set score for class foam:  78%|███████▊  | 185/236 [05:54<01:30,  1.78s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7179)
+xyz tensor(0.4097)
+rgb tensor(12.8212)
+rgb tensor(17.6955)
+xyz tensor(2.0603)
+xyz tensor(3.7146)
+rgb tensor(13.4544)
+rgb tensor(18.3551)
+Extracting training set score for class foam:  79%|███████▉  | 186/236 [05:56<01:27,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7469)
+xyz tensor(0.4019)
+rgb tensor(12.8245)
+rgb tensor(17.4768)
+xyz tensor(2.0437)
+xyz tensor(3.7111)
+rgb tensor(13.5061)
+rgb tensor(18.1246)
+Extracting training set score for class foam:  79%|███████▉  | 187/236 [05:58<01:24,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7178)
+xyz tensor(0.3485)
+rgb tensor(12.6970)
+rgb tensor(17.8676)
+xyz tensor(2.1144)
+xyz tensor(3.7199)
+rgb tensor(12.9275)
+rgb tensor(18.4897)
+Extracting training set score for class foam:  80%|███████▉  | 188/236 [06:00<01:22,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7210)
+xyz tensor(0.3974)
+rgb tensor(13.1610)
+rgb tensor(17.5086)
+xyz tensor(2.0722)
+xyz tensor(3.7178)
+rgb tensor(12.9618)
+rgb tensor(18.2058)
+Extracting training set score for class foam:  80%|████████  | 189/236 [06:01<01:21,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7463)
+xyz tensor(0.3835)
+rgb tensor(13.7338)
+rgb tensor(17.7755)
+xyz tensor(2.1048)
+xyz tensor(3.7134)
+rgb tensor(13.8367)
+rgb tensor(18.3919)
+Extracting training set score for class foam:  81%|████████  | 190/236 [06:03<01:19,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7346)
+xyz tensor(0.4524)
+rgb tensor(13.5523)
+rgb tensor(17.7267)
+xyz tensor(2.0827)
+xyz tensor(3.7148)
+rgb tensor(13.7661)
+rgb tensor(18.3791)
+Extracting training set score for class foam:  81%|████████  | 191/236 [06:05<01:18,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7267)
+xyz tensor(0.3769)
+rgb tensor(13.2068)
+rgb tensor(17.5959)
+xyz tensor(2.0722)
+xyz tensor(3.7173)
+rgb tensor(13.4108)
+rgb tensor(18.2827)
+Extracting training set score for class foam:  81%|████████▏ | 192/236 [06:07<01:16,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7345)
+xyz tensor(0.4294)
+rgb tensor(13.4885)
+rgb tensor(17.8527)
+xyz tensor(2.0386)
+xyz tensor(3.7074)
+rgb tensor(13.8363)
+rgb tensor(18.4609)
+Extracting training set score for class foam:  82%|████████▏ | 193/236 [06:08<01:15,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7218)
+xyz tensor(0.4258)
+rgb tensor(12.7571)
+rgb tensor(17.3280)
+xyz tensor(2.0485)
+xyz tensor(3.7106)
+rgb tensor(13.7861)
+rgb tensor(18.0623)
+Extracting training set score for class foam:  82%|████████▏ | 194/236 [06:10<01:12,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7026)
+xyz tensor(0.4169)
+rgb tensor(13.0430)
+rgb tensor(17.1432)
+xyz tensor(2.0206)
+xyz tensor(3.7072)
+rgb tensor(13.1022)
+rgb tensor(17.8328)
+Extracting training set score for class foam:  83%|████████▎ | 195/236 [06:12<01:11,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7200)
+xyz tensor(0.4277)
+rgb tensor(12.5930)
+rgb tensor(17.7515)
+xyz tensor(2.0480)
+xyz tensor(3.7114)
+rgb tensor(12.6670)
+rgb tensor(18.3591)
+Extracting training set score for class foam:  83%|████████▎ | 196/236 [06:13<01:09,  1.74s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7321)
+xyz tensor(0.3881)
+rgb tensor(12.9150)
+rgb tensor(17.5642)
+xyz tensor(2.0930)
+xyz tensor(3.7132)
+rgb tensor(12.9932)
+rgb tensor(18.2553)
+Extracting training set score for class foam:  83%|████████▎ | 197/236 [06:18<01:42,  2.62s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7319)
+xyz tensor(0.4292)
+rgb tensor(13.3606)
+rgb tensor(16.8107)
+xyz tensor(2.0593)
+xyz tensor(3.7173)
+rgb tensor(13.1180)
+rgb tensor(17.6001)
+Extracting training set score for class foam:  84%|████████▍ | 198/236 [06:20<01:29,  2.36s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7422)
+xyz tensor(0.3525)
+rgb tensor(13.1944)
+rgb tensor(17.2074)
+xyz tensor(2.0419)
+xyz tensor(3.7176)
+rgb tensor(13.5144)
+rgb tensor(17.9230)
+Extracting training set score for class foam:  84%|████████▍ | 199/236 [06:22<01:19,  2.16s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7248)
+xyz tensor(0.3462)
+rgb tensor(13.0522)
+rgb tensor(17.8096)
+xyz tensor(2.0815)
+xyz tensor(3.7015)
+rgb tensor(13.2852)
+rgb tensor(18.4365)
+Extracting training set score for class foam:  85%|████████▍ | 200/236 [06:23<01:12,  2.02s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7269)
+xyz tensor(0.3776)
+rgb tensor(12.2251)
+rgb tensor(17.6094)
+xyz tensor(2.0511)
+xyz tensor(3.7159)
+rgb tensor(13.3489)
+rgb tensor(18.2141)
+Extracting training set score for class foam:  85%|████████▌ | 201/236 [06:25<01:08,  1.96s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7121)
+xyz tensor(0.4455)
+rgb tensor(12.7804)
+rgb tensor(17.7994)
+xyz tensor(2.0444)
+xyz tensor(3.7143)
+rgb tensor(13.0615)
+rgb tensor(18.3738)
+Extracting training set score for class foam:  86%|████████▌ | 202/236 [06:27<01:03,  1.88s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7190)
+xyz tensor(0.4203)
+rgb tensor(12.6396)
+rgb tensor(17.7551)
+xyz tensor(2.0996)
+xyz tensor(3.7193)
+rgb tensor(12.7715)
+rgb tensor(18.3826)
+Extracting training set score for class foam:  86%|████████▌ | 203/236 [06:28<01:00,  1.82s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7190)
+xyz tensor(0.4350)
+rgb tensor(13.4749)
+rgb tensor(17.8556)
+xyz tensor(2.0752)
+xyz tensor(3.7150)
+rgb tensor(13.3376)
+rgb tensor(18.4774)
+Extracting training set score for class foam:  86%|████████▋ | 204/236 [06:30<00:57,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7095)
+xyz tensor(0.4115)
+rgb tensor(13.0113)
+rgb tensor(16.9614)
+xyz tensor(2.0432)
+xyz tensor(3.7148)
+rgb tensor(13.2913)
+rgb tensor(17.7371)
+Extracting training set score for class foam:  87%|████████▋ | 205/236 [06:32<00:54,  1.75s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7119)
+xyz tensor(0.4328)
+rgb tensor(13.0455)
+rgb tensor(17.1825)
+xyz tensor(2.0829)
+xyz tensor(3.7078)
+rgb tensor(13.1568)
+rgb tensor(17.8574)
+Extracting training set score for class foam:  87%|████████▋ | 206/236 [06:34<00:51,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7185)
+xyz tensor(0.4200)
+rgb tensor(13.8866)
+rgb tensor(16.8052)
+xyz tensor(2.0811)
+xyz tensor(3.7138)
+rgb tensor(13.5614)
+rgb tensor(17.5656)
+Extracting training set score for class foam:  88%|████████▊ | 207/236 [06:35<00:49,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7439)
+xyz tensor(0.3977)
+rgb tensor(13.4019)
+rgb tensor(17.8299)
+xyz tensor(2.0698)
+xyz tensor(3.7138)
+rgb tensor(14.1619)
+rgb tensor(18.4493)
+Extracting training set score for class foam:  88%|████████▊ | 208/236 [06:37<00:47,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7452)
+xyz tensor(0.4533)
+rgb tensor(14.0058)
+rgb tensor(17.5942)
+xyz tensor(2.0328)
+xyz tensor(3.7127)
+rgb tensor(14.4487)
+rgb tensor(18.3095)
+Extracting training set score for class foam:  89%|████████▊ | 209/236 [06:39<00:46,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7095)
+xyz tensor(0.4325)
+rgb tensor(13.5840)
+rgb tensor(16.9505)
+xyz tensor(2.0573)
+xyz tensor(3.7188)
+rgb tensor(13.8162)
+rgb tensor(17.7175)
+Extracting training set score for class foam:  89%|████████▉ | 210/236 [06:40<00:44,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7284)
+xyz tensor(0.3883)
+rgb tensor(12.7801)
+rgb tensor(17.6783)
+xyz tensor(2.0440)
+xyz tensor(3.7207)
+rgb tensor(13.1384)
+rgb tensor(18.3148)
+Extracting training set score for class foam:  89%|████████▉ | 211/236 [06:42<00:42,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7220)
+xyz tensor(0.4150)
+rgb tensor(13.0226)
+rgb tensor(17.8503)
+xyz tensor(2.0632)
+xyz tensor(3.7174)
+rgb tensor(13.2664)
+rgb tensor(18.4257)
+Extracting training set score for class foam:  90%|████████▉ | 212/236 [06:44<00:41,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7160)
+xyz tensor(0.3923)
+rgb tensor(12.9781)
+rgb tensor(17.3187)
+xyz tensor(2.1047)
+xyz tensor(3.7160)
+rgb tensor(13.2206)
+rgb tensor(18.0080)
+Extracting training set score for class foam:  90%|█████████ | 213/236 [06:45<00:39,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7104)
+xyz tensor(0.3900)
+rgb tensor(12.5771)
+rgb tensor(17.6954)
+xyz tensor(2.0391)
+xyz tensor(3.7141)
+rgb tensor(12.3734)
+rgb tensor(18.2787)
+Extracting training set score for class foam:  91%|█████████ | 214/236 [06:47<00:37,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7568)
+xyz tensor(0.3798)
+rgb tensor(13.2493)
+rgb tensor(17.8661)
+xyz tensor(2.0910)
+xyz tensor(3.7200)
+rgb tensor(13.5023)
+rgb tensor(18.4077)
+Extracting training set score for class foam:  91%|█████████ | 215/236 [06:49<00:36,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7266)
+xyz tensor(0.3997)
+rgb tensor(13.0921)
+rgb tensor(17.9129)
+xyz tensor(2.0914)
+xyz tensor(3.7061)
+rgb tensor(13.5628)
+rgb tensor(18.5216)
+Extracting training set score for class foam:  92%|█████████▏| 216/236 [06:54<00:52,  2.62s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7106)
+xyz tensor(0.4107)
+rgb tensor(12.7113)
+rgb tensor(17.7297)
+xyz tensor(2.0505)
+xyz tensor(3.7163)
+rgb tensor(12.7873)
+rgb tensor(18.3251)
+Extracting training set score for class foam:  92%|█████████▏| 217/236 [06:55<00:44,  2.34s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.6988)
+xyz tensor(0.4192)
+rgb tensor(13.0428)
+rgb tensor(17.8643)
+xyz tensor(2.0356)
+xyz tensor(3.7139)
+rgb tensor(13.3065)
+rgb tensor(18.4287)
+Extracting training set score for class foam:  92%|█████████▏| 218/236 [06:57<00:39,  2.17s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7298)
+xyz tensor(0.3677)
+rgb tensor(12.6854)
+rgb tensor(17.7427)
+xyz tensor(2.1003)
+xyz tensor(3.7202)
+rgb tensor(13.8048)
+rgb tensor(18.3411)
+Extracting training set score for class foam:  93%|█████████▎| 219/236 [06:59<00:34,  2.04s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7287)
+xyz tensor(0.4321)
+rgb tensor(12.1543)
+rgb tensor(17.7973)
+xyz tensor(2.0611)
+xyz tensor(3.7055)
+rgb tensor(12.2791)
+rgb tensor(18.3695)
+Extracting training set score for class foam:  93%|█████████▎| 220/236 [07:00<00:30,  1.93s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7189)
+xyz tensor(0.3314)
+rgb tensor(13.0238)
+rgb tensor(17.4805)
+xyz tensor(2.0281)
+xyz tensor(3.7005)
+rgb tensor(13.2184)
+rgb tensor(18.2385)
+Extracting training set score for class foam:  94%|█████████▎| 221/236 [07:02<00:27,  1.86s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7327)
+xyz tensor(0.3828)
+rgb tensor(13.1476)
+rgb tensor(17.4491)
+xyz tensor(2.0452)
+xyz tensor(3.7116)
+rgb tensor(13.4047)
+rgb tensor(18.1811)
+Extracting training set score for class foam:  94%|█████████▍| 222/236 [07:04<00:25,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7357)
+xyz tensor(0.3529)
+rgb tensor(13.0148)
+rgb tensor(17.0471)
+xyz tensor(2.0463)
+xyz tensor(3.7126)
+rgb tensor(13.1410)
+rgb tensor(17.8376)
+Extracting training set score for class foam:  94%|█████████▍| 223/236 [07:06<00:23,  1.79s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7303)
+xyz tensor(0.3324)
+rgb tensor(13.5881)
+rgb tensor(17.1877)
+xyz tensor(2.0523)
+xyz tensor(3.7064)
+rgb tensor(13.8172)
+rgb tensor(17.9373)
+Extracting training set score for class foam:  95%|█████████▍| 224/236 [07:07<00:21,  1.76s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7142)
+xyz tensor(0.4093)
+rgb tensor(13.2845)
+rgb tensor(17.8103)
+xyz tensor(2.0341)
+xyz tensor(3.7026)
+rgb tensor(13.7722)
+rgb tensor(18.3588)
+Extracting training set score for class foam:  95%|█████████▌| 225/236 [07:09<00:19,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7274)
+xyz tensor(0.3964)
+rgb tensor(13.3457)
+rgb tensor(17.3843)
+xyz tensor(2.0494)
+xyz tensor(3.7103)
+rgb tensor(13.6633)
+rgb tensor(18.0278)
+Extracting training set score for class foam:  96%|█████████▌| 226/236 [07:11<00:17,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7380)
+xyz tensor(0.4161)
+rgb tensor(12.7831)
+rgb tensor(17.5325)
+xyz tensor(2.0351)
+xyz tensor(3.7033)
+rgb tensor(14.2505)
+rgb tensor(18.1879)
+Extracting training set score for class foam:  96%|█████████▌| 227/236 [07:12<00:15,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7495)
+xyz tensor(0.4061)
+rgb tensor(12.9617)
+rgb tensor(17.9327)
+xyz tensor(2.0513)
+xyz tensor(3.7112)
+rgb tensor(13.2043)
+rgb tensor(18.4848)
+Extracting training set score for class foam:  97%|█████████▋| 228/236 [07:14<00:13,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7278)
+xyz tensor(0.3961)
+rgb tensor(13.3657)
+rgb tensor(17.8274)
+xyz tensor(2.0322)
+xyz tensor(3.7071)
+rgb tensor(13.5283)
+rgb tensor(18.4195)
+Extracting training set score for class foam:  97%|█████████▋| 229/236 [07:16<00:11,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7195)
+xyz tensor(0.4131)
+rgb tensor(12.9165)
+rgb tensor(17.6963)
+xyz tensor(2.0221)
+xyz tensor(3.7061)
+rgb tensor(13.3355)
+rgb tensor(18.3005)
+Extracting training set score for class foam:  97%|█████████▋| 230/236 [07:17<00:10,  1.67s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7377)
+xyz tensor(0.4068)
+rgb tensor(12.9304)
+rgb tensor(17.5435)
+xyz tensor(2.0351)
+xyz tensor(3.7076)
+rgb tensor(13.0472)
+rgb tensor(18.1793)
+Extracting training set score for class foam:  98%|█████████▊| 231/236 [07:19<00:08,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7274)
+xyz tensor(0.3608)
+rgb tensor(12.5841)
+rgb tensor(17.4795)
+xyz tensor(2.0690)
+xyz tensor(3.7133)
+rgb tensor(12.9684)
+rgb tensor(18.0706)
+Extracting training set score for class foam:  98%|█████████▊| 232/236 [07:21<00:06,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7122)
+xyz tensor(0.4473)
+rgb tensor(13.0525)
+rgb tensor(17.6295)
+xyz tensor(2.0438)
+xyz tensor(3.7193)
+rgb tensor(12.7875)
+rgb tensor(18.2424)
+Extracting training set score for class foam:  99%|█████████▊| 233/236 [07:22<00:05,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7293)
+xyz tensor(0.3964)
+rgb tensor(13.8530)
+rgb tensor(17.6481)
+xyz tensor(2.0643)
+xyz tensor(3.7171)
+rgb tensor(12.6354)
+rgb tensor(18.3062)
+Extracting training set score for class foam:  99%|█████████▉| 234/236 [07:24<00:03,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7247)
+xyz tensor(0.4190)
+rgb tensor(11.9772)
+rgb tensor(17.8241)
+xyz tensor(2.0533)
+xyz tensor(3.7155)
+rgb tensor(12.1901)
+rgb tensor(18.3476)
+Extracting training set score for class foam: 100%|█████████▉| 235/236 [07:29<00:02,  2.58s/it]
+
+Running late fusion for DINO+Point_MAE on class foam...
+xyz tensor(0.7619)
+xyz tensor(0.3836)
+rgb tensor(13.8673)
+rgb tensor(17.9194)
+xyz tensor(2.1171)
+xyz tensor(3.7119)
+rgb tensor(13.5547)
+rgb tensor(18.5079)
+Extracting training set score for class foam: 100%|██████████| 236/236 [07:30<00:00,  2.31s/it]Extracting training set score for class foam: 100%|██████████| 236/236 [07:31<00:00,  1.91s/it]
+
+
+Training Dicision Layer Fusion for DINO+Point_MAE on class foam...
+Extracting test features for class foam:   0%|          | 0/100 [00:00<?, ?it/s]xyz tensor(1.6517)
+xyz tensor(0.5593)
+rgb tensor(12.8041)
+rgb tensor(18.3734)
+Extracting test features for class foam:   1%|          | 1/100 [00:02<03:20,  2.02s/it]xyz tensor(1.8065)
+xyz tensor(0.5372)
+rgb tensor(14.1973)
+rgb tensor(18.5459)
+Extracting test features for class foam:   2%|▏         | 2/100 [00:03<02:35,  1.58s/it]xyz tensor(1.1525)
+xyz tensor(0.5475)
+rgb tensor(14.5593)
+rgb tensor(18.8431)
+Extracting test features for class foam:   3%|▎         | 3/100 [00:04<02:17,  1.42s/it]xyz tensor(1.5606)
+xyz tensor(0.5576)
+rgb tensor(14.7160)
+rgb tensor(18.5979)
+Extracting test features for class foam:   4%|▍         | 4/100 [00:05<02:07,  1.33s/it]xyz tensor(1.0245)
+xyz tensor(0.5417)
+rgb tensor(13.5296)
+rgb tensor(18.2433)
+Extracting test features for class foam:   5%|▌         | 5/100 [00:06<02:00,  1.27s/it]xyz tensor(1.9451)
+xyz tensor(0.5374)
+rgb tensor(14.0442)
+rgb tensor(18.5617)
+Extracting test features for class foam:   6%|▌         | 6/100 [00:08<01:55,  1.23s/it]xyz tensor(1.5348)
+xyz tensor(0.5420)
+rgb tensor(18.2843)
+rgb tensor(18.5342)
+Extracting test features for class foam:   7%|▋         | 7/100 [00:09<01:51,  1.20s/it]xyz tensor(1.3647)
+xyz tensor(0.5610)
+rgb tensor(12.6136)
+rgb tensor(18.5098)
+Extracting test features for class foam:   8%|▊         | 8/100 [00:10<01:49,  1.19s/it]xyz tensor(1.3381)
+xyz tensor(0.5787)
+rgb tensor(13.6313)
+rgb tensor(18.3507)
+Extracting test features for class foam:   9%|▉         | 9/100 [00:11<01:45,  1.16s/it]xyz tensor(1.3866)
+xyz tensor(0.5266)
+rgb tensor(15.3186)
+rgb tensor(18.6212)
+Extracting test features for class foam:  10%|█         | 10/100 [00:12<01:44,  1.16s/it]xyz tensor(1.9355)
+xyz tensor(0.5370)
+rgb tensor(14.7885)
+rgb tensor(18.4239)
+Extracting test features for class foam:  11%|█         | 11/100 [00:13<01:43,  1.16s/it]xyz tensor(1.2304)
+xyz tensor(0.5607)
+rgb tensor(14.1185)
+rgb tensor(18.3100)
+Extracting test features for class foam:  12%|█▏        | 12/100 [00:14<01:41,  1.16s/it]xyz tensor(1.5553)
+xyz tensor(0.5550)
+rgb tensor(15.9372)
+rgb tensor(18.7751)
+Extracting test features for class foam:  13%|█▎        | 13/100 [00:19<02:57,  2.05s/it]xyz tensor(1.2559)
+xyz tensor(0.5275)
+rgb tensor(13.8238)
+rgb tensor(18.6953)
+Extracting test features for class foam:  14%|█▍        | 14/100 [00:20<02:33,  1.79s/it]xyz tensor(1.5526)
+xyz tensor(0.5416)
+rgb tensor(13.9979)
+rgb tensor(18.6130)
+Extracting test features for class foam:  15%|█▌        | 15/100 [00:21<02:15,  1.59s/it]xyz tensor(1.8773)
+xyz tensor(0.5450)
+rgb tensor(13.2678)
+rgb tensor(18.2535)
+Extracting test features for class foam:  16%|█▌        | 16/100 [00:22<02:01,  1.45s/it]xyz tensor(1.7276)
+xyz tensor(0.4852)
+rgb tensor(13.6551)
+rgb tensor(18.5852)
+Extracting test features for class foam:  17%|█▋        | 17/100 [00:23<01:52,  1.36s/it]xyz tensor(1.5049)
+xyz tensor(0.5213)
+rgb tensor(14.4956)
+rgb tensor(18.3774)
+Extracting test features for class foam:  18%|█▊        | 18/100 [00:24<01:46,  1.29s/it]xyz tensor(1.3341)
+xyz tensor(0.5404)
+rgb tensor(13.3000)
+rgb tensor(18.7530)
+Extracting test features for class foam:  19%|█▉        | 19/100 [00:25<01:41,  1.25s/it]xyz tensor(1.4177)
+xyz tensor(0.5243)
+rgb tensor(13.7808)
+rgb tensor(18.8543)
+Extracting test features for class foam:  20%|██        | 20/100 [00:27<01:37,  1.22s/it]xyz tensor(1.1966)
+xyz tensor(0.4803)
+rgb tensor(13.0518)
+rgb tensor(18.2866)
+Extracting test features for class foam:  21%|██        | 21/100 [00:28<01:34,  1.20s/it]xyz tensor(0.9927)
+xyz tensor(0.5772)
+rgb tensor(14.2019)
+rgb tensor(18.3079)
+Extracting test features for class foam:  22%|██▏       | 22/100 [00:29<01:31,  1.18s/it]xyz tensor(1.3232)
+xyz tensor(0.5648)
+rgb tensor(14.3464)
+rgb tensor(18.5062)
+Extracting test features for class foam:  23%|██▎       | 23/100 [00:30<01:29,  1.16s/it]xyz tensor(1.0183)
+xyz tensor(0.5693)
+rgb tensor(13.9439)
+rgb tensor(18.3157)
+Extracting test features for class foam:  24%|██▍       | 24/100 [00:31<01:27,  1.16s/it]xyz tensor(1.1073)
+xyz tensor(0.5165)
+rgb tensor(14.1277)
+rgb tensor(18.8244)
+Extracting test features for class foam:  25%|██▌       | 25/100 [00:32<01:26,  1.15s/it]xyz tensor(1.1008)
+xyz tensor(0.5090)
+rgb tensor(14.9832)
+rgb tensor(18.2980)
+Extracting test features for class foam:  26%|██▌       | 26/100 [00:33<01:25,  1.15s/it]xyz tensor(1.0577)
+xyz tensor(0.4938)
+rgb tensor(13.1357)
+rgb tensor(18.5131)
+Extracting test features for class foam:  27%|██▋       | 27/100 [00:35<01:23,  1.14s/it]xyz tensor(1.0038)
+xyz tensor(0.5169)
+rgb tensor(13.6579)
+rgb tensor(18.4851)
+Extracting test features for class foam:  28%|██▊       | 28/100 [00:36<01:22,  1.15s/it]xyz tensor(0.9905)
+xyz tensor(0.4747)
+rgb tensor(13.3417)
+rgb tensor(18.4074)
+Extracting test features for class foam:  29%|██▉       | 29/100 [00:37<01:21,  1.14s/it]xyz tensor(1.2391)
+xyz tensor(0.5972)
+rgb tensor(13.2674)
+rgb tensor(18.2773)
+Extracting test features for class foam:  30%|███       | 30/100 [00:38<01:19,  1.13s/it]xyz tensor(1.1084)
+xyz tensor(0.5024)
+rgb tensor(16.0394)
+rgb tensor(19.0421)
+Extracting test features for class foam:  31%|███       | 31/100 [00:39<01:18,  1.13s/it]xyz tensor(1.1128)
+xyz tensor(0.5322)
+rgb tensor(14.3248)
+rgb tensor(18.6311)
+Extracting test features for class foam:  32%|███▏      | 32/100 [00:40<01:17,  1.14s/it]xyz tensor(1.0243)
+xyz tensor(0.5513)
+rgb tensor(14.2146)
+rgb tensor(18.2897)
+Extracting test features for class foam:  33%|███▎      | 33/100 [00:41<01:15,  1.12s/it]xyz tensor(1.4648)
+xyz tensor(0.5394)
+rgb tensor(13.2770)
+rgb tensor(18.2005)
+Extracting test features for class foam:  34%|███▍      | 34/100 [00:42<01:13,  1.12s/it]xyz tensor(1.1783)
+xyz tensor(0.5472)
+rgb tensor(13.8877)
+rgb tensor(18.4678)
+Extracting test features for class foam:  35%|███▌      | 35/100 [00:44<01:16,  1.17s/it]xyz tensor(1.0532)
+xyz tensor(0.6450)
+rgb tensor(13.0240)
+rgb tensor(18.5802)
+Extracting test features for class foam:  36%|███▌      | 36/100 [00:45<01:15,  1.18s/it]xyz tensor(0.8884)
+xyz tensor(0.5069)
+rgb tensor(12.8608)
+rgb tensor(18.1382)
+Extracting test features for class foam:  37%|███▋      | 37/100 [00:46<01:14,  1.18s/it]xyz tensor(0.9070)
+xyz tensor(0.5384)
+rgb tensor(13.5000)
+rgb tensor(18.1486)
+Extracting test features for class foam:  38%|███▊      | 38/100 [00:47<01:11,  1.16s/it]xyz tensor(1.4208)
+xyz tensor(0.5066)
+rgb tensor(12.9734)
+rgb tensor(18.4038)
+Extracting test features for class foam:  39%|███▉      | 39/100 [00:48<01:10,  1.15s/it]xyz tensor(1.0431)
+xyz tensor(0.5040)
+rgb tensor(12.8532)
+rgb tensor(18.2763)
+Extracting test features for class foam:  40%|████      | 40/100 [00:49<01:09,  1.15s/it]xyz tensor(0.9264)
+xyz tensor(0.5509)
+rgb tensor(18.0266)
+rgb tensor(19.0949)
+Extracting test features for class foam:  41%|████      | 41/100 [00:54<01:59,  2.03s/it]xyz tensor(0.9011)
+xyz tensor(0.5240)
+rgb tensor(15.5302)
+rgb tensor(18.0877)
+Extracting test features for class foam:  42%|████▏     | 42/100 [00:55<01:42,  1.76s/it]xyz tensor(0.9669)
+xyz tensor(0.5250)
+rgb tensor(18.4003)
+rgb tensor(18.9507)
+Extracting test features for class foam:  43%|████▎     | 43/100 [00:56<01:30,  1.58s/it]xyz tensor(0.9916)
+xyz tensor(0.5252)
+rgb tensor(17.1838)
+rgb tensor(18.6567)
+Extracting test features for class foam:  44%|████▍     | 44/100 [00:57<01:20,  1.44s/it]xyz tensor(0.9722)
+xyz tensor(0.5112)
+rgb tensor(15.0903)
+rgb tensor(18.7984)
+Extracting test features for class foam:  45%|████▌     | 45/100 [00:58<01:14,  1.35s/it]xyz tensor(1.1726)
+xyz tensor(0.5449)
+rgb tensor(15.8514)
+rgb tensor(18.6811)
+Extracting test features for class foam:  46%|████▌     | 46/100 [00:59<01:09,  1.28s/it]xyz tensor(0.9850)
+xyz tensor(0.5294)
+rgb tensor(14.6945)
+rgb tensor(18.2851)
+Extracting test features for class foam:  47%|████▋     | 47/100 [01:00<01:05,  1.23s/it]xyz tensor(1.2082)
+xyz tensor(0.5072)
+rgb tensor(18.7322)
+rgb tensor(18.8069)
+Extracting test features for class foam:  48%|████▊     | 48/100 [01:01<01:03,  1.21s/it]xyz tensor(1.2121)
+xyz tensor(0.5306)
+rgb tensor(19.0069)
+rgb tensor(18.8371)
+Extracting test features for class foam:  49%|████▉     | 49/100 [01:03<01:00,  1.19s/it]xyz tensor(1.0581)
+xyz tensor(0.5286)
+rgb tensor(17.9371)
+rgb tensor(18.8313)
+Extracting test features for class foam:  50%|█████     | 50/100 [01:04<00:58,  1.18s/it]xyz tensor(1.0961)
+xyz tensor(0.5748)
+rgb tensor(16.5989)
+rgb tensor(18.5304)
+Extracting test features for class foam:  51%|█████     | 51/100 [01:05<00:56,  1.16s/it]xyz tensor(1.0803)
+xyz tensor(0.5347)
+rgb tensor(14.4682)
+rgb tensor(18.4549)
+Extracting test features for class foam:  52%|█████▏    | 52/100 [01:06<00:55,  1.15s/it]xyz tensor(1.3989)
+xyz tensor(0.5090)
+rgb tensor(17.5173)
+rgb tensor(18.3741)
+Extracting test features for class foam:  53%|█████▎    | 53/100 [01:07<00:53,  1.14s/it]xyz tensor(0.9849)
+xyz tensor(0.5210)
+rgb tensor(17.3839)
+rgb tensor(18.5318)
+Extracting test features for class foam:  54%|█████▍    | 54/100 [01:08<00:51,  1.13s/it]xyz tensor(1.0484)
+xyz tensor(0.5113)
+rgb tensor(18.4439)
+rgb tensor(18.7556)
+Extracting test features for class foam:  55%|█████▌    | 55/100 [01:09<00:51,  1.14s/it]xyz tensor(1.4333)
+xyz tensor(0.5397)
+rgb tensor(16.7297)
+rgb tensor(18.6704)
+Extracting test features for class foam:  56%|█████▌    | 56/100 [01:10<00:49,  1.13s/it]xyz tensor(1.0750)
+xyz tensor(0.5185)
+rgb tensor(18.7853)
+rgb tensor(18.7591)
+Extracting test features for class foam:  57%|█████▋    | 57/100 [01:12<00:48,  1.13s/it]xyz tensor(1.1781)
+xyz tensor(0.5977)
+rgb tensor(18.2776)
+rgb tensor(19.2406)
+Extracting test features for class foam:  58%|█████▊    | 58/100 [01:13<00:47,  1.14s/it]xyz tensor(0.8945)
+xyz tensor(0.4938)
+rgb tensor(17.4195)
+rgb tensor(18.8450)
+Extracting test features for class foam:  59%|█████▉    | 59/100 [01:14<00:46,  1.14s/it]xyz tensor(1.0717)
+xyz tensor(0.5414)
+rgb tensor(17.1896)
+rgb tensor(18.7565)
+Extracting test features for class foam:  60%|██████    | 60/100 [01:15<00:45,  1.15s/it]xyz tensor(2.5548)
+xyz tensor(0.5477)
+rgb tensor(15.1116)
+rgb tensor(18.3185)
+Extracting test features for class foam:  61%|██████    | 61/100 [01:16<00:44,  1.14s/it]xyz tensor(1.3546)
+xyz tensor(0.5207)
+rgb tensor(13.1843)
+rgb tensor(18.3059)
+Extracting test features for class foam:  62%|██████▏   | 62/100 [01:17<00:43,  1.14s/it]xyz tensor(2.5677)
+xyz tensor(0.5440)
+rgb tensor(13.7344)
+rgb tensor(18.3778)
+Extracting test features for class foam:  63%|██████▎   | 63/100 [01:19<00:42,  1.14s/it]xyz tensor(1.2546)
+xyz tensor(0.5355)
+rgb tensor(13.6360)
+rgb tensor(18.6524)
+Extracting test features for class foam:  64%|██████▍   | 64/100 [01:20<00:40,  1.13s/it]xyz tensor(1.4557)
+xyz tensor(0.5187)
+rgb tensor(14.1467)
+rgb tensor(18.5190)
+Extracting test features for class foam:  65%|██████▌   | 65/100 [01:21<00:39,  1.14s/it]xyz tensor(1.3344)
+xyz tensor(0.5322)
+rgb tensor(14.2571)
+rgb tensor(18.2731)
+Extracting test features for class foam:  66%|██████▌   | 66/100 [01:22<00:38,  1.14s/it]xyz tensor(1.4495)
+xyz tensor(0.5198)
+rgb tensor(14.7104)
+rgb tensor(18.4642)
+Extracting test features for class foam:  67%|██████▋   | 67/100 [01:23<00:37,  1.14s/it]xyz tensor(1.6887)
+xyz tensor(0.5215)
+rgb tensor(13.6141)
+rgb tensor(18.5118)
+Extracting test features for class foam:  68%|██████▊   | 68/100 [01:24<00:36,  1.14s/it]xyz tensor(2.3707)
+xyz tensor(0.6575)
+rgb tensor(13.4207)
+rgb tensor(18.5675)
+Extracting test features for class foam:  69%|██████▉   | 69/100 [01:28<01:03,  2.04s/it]xyz tensor(1.3726)
+xyz tensor(0.5959)
+rgb tensor(13.7074)
+rgb tensor(18.5170)
+Extracting test features for class foam:  70%|███████   | 70/100 [01:29<00:53,  1.77s/it]xyz tensor(1.7877)
+xyz tensor(0.5276)
+rgb tensor(13.4173)
+rgb tensor(18.3911)
+Extracting test features for class foam:  71%|███████   | 71/100 [01:31<00:45,  1.58s/it]xyz tensor(1.2210)
+xyz tensor(0.5670)
+rgb tensor(15.5341)
+rgb tensor(18.4341)
+Extracting test features for class foam:  72%|███████▏  | 72/100 [01:32<00:40,  1.44s/it]xyz tensor(2.1440)
+xyz tensor(0.5700)
+rgb tensor(13.0059)
+rgb tensor(18.2653)
+Extracting test features for class foam:  73%|███████▎  | 73/100 [01:33<00:36,  1.35s/it]xyz tensor(2.4435)
+xyz tensor(0.5243)
+rgb tensor(12.3702)
+rgb tensor(18.2494)
+Extracting test features for class foam:  74%|███████▍  | 74/100 [01:34<00:33,  1.28s/it]xyz tensor(1.8044)
+xyz tensor(0.5168)
+rgb tensor(15.5354)
+rgb tensor(18.5057)
+Extracting test features for class foam:  75%|███████▌  | 75/100 [01:35<00:31,  1.24s/it]xyz tensor(1.7723)
+xyz tensor(0.5863)
+rgb tensor(14.1006)
+rgb tensor(18.5207)
+Extracting test features for class foam:  76%|███████▌  | 76/100 [01:36<00:29,  1.22s/it]xyz tensor(0.9781)
+xyz tensor(0.5563)
+rgb tensor(14.6357)
+rgb tensor(18.6129)
+Extracting test features for class foam:  77%|███████▋  | 77/100 [01:37<00:27,  1.20s/it]xyz tensor(1.6919)
+xyz tensor(0.5354)
+rgb tensor(14.5476)
+rgb tensor(18.1255)
+Extracting test features for class foam:  78%|███████▊  | 78/100 [01:39<00:25,  1.18s/it]xyz tensor(1.2178)
+xyz tensor(0.5373)
+rgb tensor(14.1940)
+rgb tensor(18.6218)
+Extracting test features for class foam:  79%|███████▉  | 79/100 [01:40<00:24,  1.17s/it]xyz tensor(1.5232)
+xyz tensor(0.5080)
+rgb tensor(13.5992)
+rgb tensor(18.4676)
+Extracting test features for class foam:  80%|████████  | 80/100 [01:41<00:23,  1.17s/it]xyz tensor(1.5844)
+xyz tensor(0.5522)
+rgb tensor(13.4406)
+rgb tensor(18.4705)
+Extracting test features for class foam:  81%|████████  | 81/100 [01:42<00:22,  1.16s/it]xyz tensor(2.1109)
+xyz tensor(0.4995)
+rgb tensor(16.5732)
+rgb tensor(18.5863)
+Extracting test features for class foam:  82%|████████▏ | 82/100 [01:43<00:20,  1.16s/it]xyz tensor(1.2687)
+xyz tensor(0.6429)
+rgb tensor(17.3191)
+rgb tensor(18.8599)
+Extracting test features for class foam:  83%|████████▎ | 83/100 [01:44<00:19,  1.15s/it]xyz tensor(1.9420)
+xyz tensor(0.5499)
+rgb tensor(16.7697)
+rgb tensor(18.6504)
+Extracting test features for class foam:  84%|████████▍ | 84/100 [01:45<00:18,  1.15s/it]xyz tensor(1.6550)
+xyz tensor(0.5802)
+rgb tensor(13.1232)
+rgb tensor(18.6743)
+Extracting test features for class foam:  85%|████████▌ | 85/100 [01:47<00:17,  1.14s/it]xyz tensor(1.1801)
+xyz tensor(0.5222)
+rgb tensor(17.0299)
+rgb tensor(18.4749)
+Extracting test features for class foam:  86%|████████▌ | 86/100 [01:48<00:16,  1.14s/it]xyz tensor(1.6954)
+xyz tensor(0.5019)
+rgb tensor(15.6031)
+rgb tensor(18.7357)
+Extracting test features for class foam:  87%|████████▋ | 87/100 [01:49<00:14,  1.15s/it]xyz tensor(1.3934)
+xyz tensor(0.5633)
+rgb tensor(17.6879)
+rgb tensor(18.6644)
+Extracting test features for class foam:  88%|████████▊ | 88/100 [01:50<00:13,  1.15s/it]xyz tensor(1.9383)
+xyz tensor(0.5421)
+rgb tensor(14.3933)
+rgb tensor(18.5754)
+Extracting test features for class foam:  89%|████████▉ | 89/100 [01:51<00:12,  1.14s/it]xyz tensor(1.3344)
+xyz tensor(0.5186)
+rgb tensor(17.4639)
+rgb tensor(18.6630)
+Extracting test features for class foam:  90%|█████████ | 90/100 [01:52<00:11,  1.14s/it]xyz tensor(1.4262)
+xyz tensor(0.5279)
+rgb tensor(13.8073)
+rgb tensor(18.2976)
+Extracting test features for class foam:  91%|█████████ | 91/100 [01:53<00:10,  1.13s/it]xyz tensor(1.0976)
+xyz tensor(0.5418)
+rgb tensor(18.0982)
+rgb tensor(18.9092)
+Extracting test features for class foam:  92%|█████████▏| 92/100 [01:55<00:09,  1.13s/it]xyz tensor(2.1015)
+xyz tensor(0.5728)
+rgb tensor(17.6505)
+rgb tensor(18.8412)
+Extracting test features for class foam:  93%|█████████▎| 93/100 [01:56<00:07,  1.14s/it]xyz tensor(1.9786)
+xyz tensor(0.4881)
+rgb tensor(17.7893)
+rgb tensor(18.5504)
+Extracting test features for class foam:  94%|█████████▍| 94/100 [01:57<00:06,  1.14s/it]xyz tensor(1.6319)
+xyz tensor(0.5388)
+rgb tensor(13.6913)
+rgb tensor(18.7561)
+Extracting test features for class foam:  95%|█████████▌| 95/100 [01:58<00:05,  1.15s/it]xyz tensor(1.9324)
+xyz tensor(0.5010)
+rgb tensor(15.6513)
+rgb tensor(18.4959)
+Extracting test features for class foam:  96%|█████████▌| 96/100 [01:59<00:04,  1.14s/it]xyz tensor(1.4625)
+xyz tensor(0.5128)
+rgb tensor(17.5665)
+rgb tensor(18.8187)
+Extracting test features for class foam:  97%|█████████▋| 97/100 [02:00<00:03,  1.14s/it]xyz tensor(1.7860)
+xyz tensor(0.5405)
+rgb tensor(16.4325)
+rgb tensor(18.5189)
+Extracting test features for class foam:  98%|█████████▊| 98/100 [02:04<00:04,  2.03s/it]xyz tensor(1.8711)
+xyz tensor(0.5221)
+rgb tensor(13.7515)
+rgb tensor(18.5407)
+Extracting test features for class foam:  99%|█████████▉| 99/100 [02:06<00:01,  1.76s/it]xyz tensor(1.4803)
+xyz tensor(0.5334)
+rgb tensor(17.1438)
+rgb tensor(18.4173)
+Extracting test features for class foam: 100%|██████████| 100/100 [02:07<00:00,  1.57s/it]Extracting test features for class foam: 100%|██████████| 100/100 [02:07<00:00,  1.27s/it]
+Class: foam, DINO+Point_MAE Image ROCAUC: 0.936, DINO+Point_MAE Pixel ROCAUC: 0.988, DINO+Point_MAE AU-PRO: 0.946
+
+Finished running on class foam
+################################################################################
+
+
+
+
+################################################################################
+############################# Image ROCAUC Results #############################
+################################################################################
+
+| Method         |   Foam |   Mean |
+|:---------------|-------:|-------:|
+| DINO+Point_MAE |  0.936 |  0.936 |
+
+
+################################################################################
+############################# Pixel ROCAUC Results #############################
+################################################################################
+
+| Method         |   Foam |   Mean |
+|:---------------|-------:|-------:|
+| DINO+Point_MAE |  0.988 |  0.988 |
+
+
+##########################################################################
+############################# AU PRO Results #############################
+##########################################################################
+
+| Method         |   Foam |   Mean |
+|:---------------|-------:|-------:|
+| DINO+Point_MAE |  0.946 |  0.946 |

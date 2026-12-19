@@ -1,7 +1,5 @@
 # Step 2 Qualitative Analysis
 
-含 Dataset 原始影像的案例圖與 Raw Map NPZ 保存在本機研究目錄。案例 CSV 保留 Sample ID 和圖檔路徑。
-
 ## Prediction provenance
 
 - V6 的 1,197 筆 Test IDs 與 Labels 全數對上資料集 RGB、Calibration CSV 和唯一的既有 Prediction JPG，涵蓋 10 類。JPG 檔名分數與 `fused_score` 的最大絕對誤差為 4.9917 × 10⁻⁹，使用原訂 Absolute Tolerance 1e-7、Relative Tolerance 1e-6。
@@ -30,14 +28,14 @@
 
 | Sample | 觀察 |
 | --- | --- |
-| Bagel combined/003 | F0、F2、F3 均為 TP。 |
-| Cookie combined/010 | 兩張原始 JPG 的局部熱點與兩處 GT 大致對應，周圍也有較廣的高反應。 |
-| Carrot hole/004 | F0 漏判，F2 和 F3 都判為 TP。 |
-| Potato cut/011 | F2 的 XYZ/RGB 標準化分數絕對差為 10.72，是 Potato Test 中最大的一例。現有證據屬 Image-level Modality Imbalance。 |
-| Tire cut/004 | F0、F2、F3 均為 FN。 |
-| Foam cut/016 | GT 為一處小缺陷，兩張原始 JPG 的高反應覆蓋物體大範圍。這是目視 Localization 案例。 |
-| Cable Gland hole/020 | F0 與 F2 判為 TP，F3 變為 FN。 |
-| Cable Gland bent/006 | 接近 F2 Threshold，F0 和 F3 漏判，F2 判為 TP。 |
+| [Bagel combined/003](../09_figures/step2_cases/bagel_combined_003.png) | F0、F2、F3 均為 TP。 |
+| [Cookie combined/010](../09_figures/step2_cases/cookie_combined_010.png) | 兩張原始 JPG 的局部熱點與兩處 GT 大致對應，周圍也有較廣的高反應。 |
+| [Carrot hole/004](../09_figures/step2_cases/carrot_hole_004.png) | F0 漏判，F2 和 F3 都判為 TP。 |
+| [Potato cut/011](../09_figures/step2_cases/potato_cut_011.png) | F2 的 XYZ/RGB 標準化分數絕對差為 10.72，是 Potato Test 中最大的一例。現有證據屬 Image-level Modality Imbalance。 |
+| [Tire cut/004](../09_figures/step2_cases/tire_cut_004.png) | F0、F2、F3 均為 FN。 |
+| [Foam cut/016](../09_figures/step2_cases/foam_cut_016.png) | GT 為一處小缺陷，兩張原始 JPG 的高反應覆蓋物體大範圍。這是目視 Localization 案例。 |
+| [Cable Gland hole/020](../09_figures/step2_cases/cable_gland_hole_020.png) | F0 與 F2 判為 TP，F3 變為 FN。 |
+| [Cable Gland bent/006](../09_figures/step2_cases/cable_gland_bent_006.png) | 接近 F2 Threshold，F0 和 F3 漏判，F2 判為 TP。 |
 
 [Good Cases](good_cases.csv) · [Failure Cases](failure_cases.csv) · [完整案例與圖檔索引](selected_cases.csv)
 
@@ -52,8 +50,8 @@
 - `evaluate_v6_calibration.py` 先透過 `M3DM.fit` 建立 Memory Bank 及 Late Fusion，再對 Normal Validation 和 Test 呼叫 `predict`。Exporter 使用相同設定和 Checkpoint，且只對指定 Test Samples 輸出結果。重建後的 Normal Validation 必須完整對上既有 Sample IDs、Labels 和 XYZ／RGB／Fused Scores，才會設定顏色範圍。
 - `DoubleRGBPointFeatures.predict` 呼叫 `Features.compute_s_s_map`。Exporter 從 `compute_single_s_s_map` 擷取 Gaussian Blur 後、RGB 乘上 0.1 及 SVM Fusion 前的 XYZ／RGB Maps，並從 `predictions` 取出 SVM Fusion 後的 Map。暫時 Hook 僅作用於 exporter 建立的實例，保留原函式回傳值。GT 和 Depth 沿用同一個 224×224 Loader 像素格。
 - 絕對路徑的 `LSFA_4090` Python 已通過 CPU Tests。用 Bagel `combined/003`、Potato `cut/011` 及各類一個真實 Normal Validation Sample 測 Loader，配合合成 Predictor 驗證 Hook、Map 和 Mask/Depth 對齊、錯誤分數及 Label 拒絕、NPZ／JSON／PNG 序列化。CPU 測試未初始化 GPU 模型。
-- Bagel `combined/003` 已在 VS Code WSL Terminal 完成 GPU Pilot。RGB／XYZ／Fused Image-level Scores 分別為 16.155436、1.752648、4.227546，皆在既定 Tolerance 內對上 Calibration CSV。輸出的 ID、Label、Checkpoint SHA256、224×224 Raw Maps、GT、Depth 和 PNG 均通過完整性檢查。 Bagel Overlay
-- Potato `cut/011` 已完成 GPU Pilot。RGB／XYZ／Fused Image-level Scores 為 3.622170、0.589634、0.272051，皆在既定 Tolerance 內對上 Calibration CSV。ID、Label、Checkpoint SHA256、224×224 Raw Maps、GT、Depth 和 PNG 通過完整性檢查。 Potato Overlay
+- Bagel `combined/003` 已在 VS Code WSL Terminal 完成 GPU Pilot。RGB／XYZ／Fused Image-level Scores 分別為 16.155436、1.752648、4.227546，皆在既定 Tolerance 內對上 Calibration CSV。輸出的 ID、Label、Checkpoint SHA256、224×224 Raw Maps、GT、Depth 和 PNG 均通過完整性檢查。 [Bagel Overlay](raw_maps/bagel/combined_003.png)
+- Potato `cut/011` 已完成 GPU Pilot。RGB／XYZ／Fused Image-level Scores 為 3.622170、0.589634、0.272051，皆在既定 Tolerance 內對上 Calibration CSV。ID、Label、Checkpoint SHA256、224×224 Raw Maps、GT、Depth 和 PNG 通過完整性檢查。 [Potato Overlay](raw_maps/potato/cut_011.png)
 
 兩個樣本的 Raw Map 平均分數如下。GT 外包含其餘全部像素及背景。
 

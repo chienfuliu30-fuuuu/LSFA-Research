@@ -9,18 +9,18 @@ Traceback (most recent call last):
     from models.models import PointTransformer, Group, Block
   File "LSFA/Adaptation/models/models.py", line 6, in <module>
     from knn_cuda import KNN
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/knn_cuda/__init__.py", line 38, in <module>
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/knn_cuda/__init__.py", line 38, in <module>
     _knn = load_cpp_ext("knn")
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/knn_cuda/__init__.py", line 26, in load_cpp_ext
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/knn_cuda/__init__.py", line 26, in load_cpp_ext
     ext = load(
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1308, in load
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1308, in load
     return _jit_compile(
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1710, in _jit_compile
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1710, in _jit_compile
     _write_ninja_file_and_build_library(
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1800, in _write_ninja_file_and_build_library
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1800, in _write_ninja_file_and_build_library
     extra_ldflags = _prepare_ldflags(
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1899, in _prepare_ldflags
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1899, in _prepare_ldflags
     if (not os.path.exists(_join_cuda_home(extra_lib_dir)) and
-  File "~/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2416, in _join_cuda_home
+  File "${HOME}/miniconda3/envs/LSFA_4090/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2416, in _join_cuda_home
     raise OSError('CUDA_HOME environment variable is not set. '
 OSError: CUDA_HOME environment variable is not set. Please set it to your CUDA install root.

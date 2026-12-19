@@ -1,0 +1,2811 @@
+unexpected_keys
+['mask_token', 'decoder_pos_embed.0.weight', 'decoder_pos_embed.0.bias', 'decoder_pos_embed.2.weight', 'decoder_pos_embed.2.bias', 'MAE_decoder.blocks.0.norm1.weight', 'MAE_decoder.blocks.0.norm1.bias', 'MAE_decoder.blocks.0.norm2.weight', 'MAE_decoder.blocks.0.norm2.bias', 'MAE_decoder.blocks.0.mlp.fc1.weight', 'MAE_decoder.blocks.0.mlp.fc1.bias', 'MAE_decoder.blocks.0.mlp.fc2.weight', 'MAE_decoder.blocks.0.mlp.fc2.bias', 'MAE_decoder.blocks.0.attn.qkv.weight', 'MAE_decoder.blocks.0.attn.proj.weight', 'MAE_decoder.blocks.0.attn.proj.bias', 'MAE_decoder.blocks.1.norm1.weight', 'MAE_decoder.blocks.1.norm1.bias', 'MAE_decoder.blocks.1.norm2.weight', 'MAE_decoder.blocks.1.norm2.bias', 'MAE_decoder.blocks.1.mlp.fc1.weight', 'MAE_decoder.blocks.1.mlp.fc1.bias', 'MAE_decoder.blocks.1.mlp.fc2.weight', 'MAE_decoder.blocks.1.mlp.fc2.bias', 'MAE_decoder.blocks.1.attn.qkv.weight', 'MAE_decoder.blocks.1.attn.proj.weight', 'MAE_decoder.blocks.1.attn.proj.bias', 'MAE_decoder.blocks.2.norm1.weight', 'MAE_decoder.blocks.2.norm1.bias', 'MAE_decoder.blocks.2.norm2.weight', 'MAE_decoder.blocks.2.norm2.bias', 'MAE_decoder.blocks.2.mlp.fc1.weight', 'MAE_decoder.blocks.2.mlp.fc1.bias', 'MAE_decoder.blocks.2.mlp.fc2.weight', 'MAE_decoder.blocks.2.mlp.fc2.bias', 'MAE_decoder.blocks.2.attn.qkv.weight', 'MAE_decoder.blocks.2.attn.proj.weight', 'MAE_decoder.blocks.2.attn.proj.bias', 'MAE_decoder.blocks.3.norm1.weight', 'MAE_decoder.blocks.3.norm1.bias', 'MAE_decoder.blocks.3.norm2.weight', 'MAE_decoder.blocks.3.norm2.bias', 'MAE_decoder.blocks.3.mlp.fc1.weight', 'MAE_decoder.blocks.3.mlp.fc1.bias', 'MAE_decoder.blocks.3.mlp.fc2.weight', 'MAE_decoder.blocks.3.mlp.fc2.bias', 'MAE_decoder.blocks.3.attn.qkv.weight', 'MAE_decoder.blocks.3.attn.proj.weight', 'MAE_decoder.blocks.3.attn.proj.bias', 'MAE_decoder.norm.weight', 'MAE_decoder.norm.bias', 'increase_dim.0.weight', 'increase_dim.0.bias']
+[Transformer] Successful Loading the ckpt from checkpoints/pointmae_pretrain.pth
+Loading BN checkpoint: checkpoints/bn_adapted/modelrgb_vitbase_finetunewholenew_fcall_bnpointnewvtire.pkl
+point: <All keys matched successfully>
+Adapter checkpoint: LSFA_PostRehearsal/03_memory_ablation/training/MEM3/final_checkpoint.pkl
+Loaded Adapter tensors: 26
+Training-only buffers: ['bn1.num_batches_tracked', 'bn1.running_mean', 'bn1.running_var', 'bn2.num_batches_tracked', 'bn2.running_mean', 'bn2.running_var']
+R1 ADAPTER CHECKPOINT VERIFIED
+Extracting train features for class tire:   0%|          | 0/210 [00:00<?, ?it/s]Extracting train features for class tire:   0%|          | 1/210 [00:01<04:14,  1.22s/it]Extracting train features for class tire:   1%|          | 2/210 [00:01<02:34,  1.34it/s]Extracting train features for class tire:   1%|▏         | 3/210 [00:02<02:01,  1.70it/s]Extracting train features for class tire:   2%|▏         | 4/210 [00:02<01:46,  1.94it/s]Extracting train features for class tire:   2%|▏         | 5/210 [00:02<01:36,  2.13it/s]Extracting train features for class tire:   3%|▎         | 6/210 [00:03<01:30,  2.25it/s]Extracting train features for class tire:   3%|▎         | 7/210 [00:03<01:26,  2.36it/s]Extracting train features for class tire:   4%|▍         | 8/210 [00:03<01:23,  2.42it/s]Extracting train features for class tire:   4%|▍         | 9/210 [00:04<01:20,  2.48it/s]Extracting train features for class tire:   5%|▍         | 10/210 [00:04<01:19,  2.50it/s]Extracting train features for class tire:   5%|▌         | 11/210 [00:05<01:18,  2.52it/s]Extracting train features for class tire:   6%|▌         | 12/210 [00:05<01:19,  2.49it/s]Extracting train features for class tire:   6%|▌         | 13/210 [00:05<01:19,  2.49it/s]Extracting train features for class tire:   7%|▋         | 14/210 [00:06<01:18,  2.49it/s]Extracting train features for class tire:   7%|▋         | 15/210 [00:06<01:18,  2.48it/s]Extracting train features for class tire:   8%|▊         | 16/210 [00:07<01:17,  2.51it/s]Extracting train features for class tire:   8%|▊         | 17/210 [00:07<01:17,  2.49it/s]Extracting train features for class tire:   9%|▊         | 18/210 [00:07<01:17,  2.48it/s]Extracting train features for class tire:   9%|▉         | 19/210 [00:08<01:16,  2.50it/s]Extracting train features for class tire:  10%|▉         | 20/210 [00:08<01:15,  2.51it/s]Extracting train features for class tire:  10%|█         | 21/210 [00:09<01:16,  2.48it/s]Extracting train features for class tire:  10%|█         | 22/210 [00:09<01:14,  2.51it/s]Extracting train features for class tire:  11%|█         | 23/210 [00:09<01:14,  2.52it/s]Extracting train features for class tire:  11%|█▏        | 24/210 [00:10<01:13,  2.53it/s]Extracting train features for class tire:  12%|█▏        | 25/210 [00:10<01:13,  2.53it/s]Extracting train features for class tire:  12%|█▏        | 26/210 [00:11<01:12,  2.53it/s]Extracting train features for class tire:  13%|█▎        | 27/210 [00:11<01:11,  2.57it/s]Extracting train features for class tire:  13%|█▎        | 28/210 [00:11<01:10,  2.57it/s]Extracting train features for class tire:  14%|█▍        | 29/210 [00:12<01:10,  2.57it/s]Extracting train features for class tire:  14%|█▍        | 30/210 [00:12<01:09,  2.59it/s]Extracting train features for class tire:  15%|█▍        | 31/210 [00:13<01:08,  2.61it/s]Extracting train features for class tire:  15%|█▌        | 32/210 [00:13<01:08,  2.59it/s]Extracting train features for class tire:  16%|█▌        | 33/210 [00:13<01:09,  2.56it/s]Extracting train features for class tire:  16%|█▌        | 34/210 [00:14<01:09,  2.55it/s]Extracting train features for class tire:  17%|█▋        | 35/210 [00:14<01:08,  2.57it/s]Extracting train features for class tire:  17%|█▋        | 36/210 [00:15<01:07,  2.59it/s]Extracting train features for class tire:  18%|█▊        | 37/210 [00:15<01:07,  2.57it/s]Extracting train features for class tire:  18%|█▊        | 38/210 [00:15<01:06,  2.57it/s]Extracting train features for class tire:  19%|█▊        | 39/210 [00:16<01:07,  2.55it/s]Extracting train features for class tire:  19%|█▉        | 40/210 [00:16<01:07,  2.52it/s]Extracting train features for class tire:  20%|█▉        | 41/210 [00:16<01:06,  2.54it/s]Extracting train features for class tire:  20%|██        | 42/210 [00:17<01:06,  2.54it/s]Extracting train features for class tire:  20%|██        | 43/210 [00:17<01:05,  2.55it/s]Extracting train features for class tire:  21%|██        | 44/210 [00:18<01:04,  2.56it/s]Extracting train features for class tire:  21%|██▏       | 45/210 [00:18<01:03,  2.58it/s]Extracting train features for class tire:  22%|██▏       | 46/210 [00:18<01:02,  2.61it/s]Extracting train features for class tire:  22%|██▏       | 47/210 [00:19<01:02,  2.62it/s]Extracting train features for class tire:  23%|██▎       | 48/210 [00:19<01:02,  2.60it/s]Extracting train features for class tire:  23%|██▎       | 49/210 [00:20<01:01,  2.61it/s]Extracting train features for class tire:  24%|██▍       | 50/210 [00:20<01:02,  2.58it/s]Extracting train features for class tire:  24%|██▍       | 51/210 [00:20<01:01,  2.60it/s]Extracting train features for class tire:  25%|██▍       | 52/210 [00:21<01:00,  2.60it/s]Extracting train features for class tire:  25%|██▌       | 53/210 [00:21<01:01,  2.57it/s]Extracting train features for class tire:  26%|██▌       | 54/210 [00:22<01:00,  2.57it/s]Extracting train features for class tire:  26%|██▌       | 55/210 [00:22<01:00,  2.56it/s]Extracting train features for class tire:  27%|██▋       | 56/210 [00:22<00:59,  2.57it/s]Extracting train features for class tire:  27%|██▋       | 57/210 [00:23<00:59,  2.59it/s]Extracting train features for class tire:  28%|██▊       | 58/210 [00:23<00:58,  2.58it/s]Extracting train features for class tire:  28%|██▊       | 59/210 [00:23<00:58,  2.58it/s]Extracting train features for class tire:  29%|██▊       | 60/210 [00:24<00:58,  2.56it/s]Extracting train features for class tire:  29%|██▉       | 61/210 [00:24<00:58,  2.55it/s]Extracting train features for class tire:  30%|██▉       | 62/210 [00:25<00:57,  2.56it/s]Extracting train features for class tire:  30%|███       | 63/210 [00:25<00:58,  2.52it/s]Extracting train features for class tire:  30%|███       | 64/210 [00:25<00:58,  2.51it/s]Extracting train features for class tire:  31%|███       | 65/210 [00:26<00:57,  2.53it/s]Extracting train features for class tire:  31%|███▏      | 66/210 [00:26<00:56,  2.55it/s]Extracting train features for class tire:  32%|███▏      | 67/210 [00:27<00:55,  2.56it/s]Extracting train features for class tire:  32%|███▏      | 68/210 [00:30<03:11,  1.35s/it]Extracting train features for class tire:  33%|███▎      | 69/210 [00:31<02:28,  1.06s/it]Extracting train features for class tire:  33%|███▎      | 70/210 [00:31<01:59,  1.17it/s]Extracting train features for class tire:  34%|███▍      | 71/210 [00:31<01:39,  1.40it/s]Extracting train features for class tire:  34%|███▍      | 72/210 [00:32<01:24,  1.63it/s]Extracting train features for class tire:  35%|███▍      | 73/210 [00:32<01:14,  1.84it/s]Extracting train features for class tire:  35%|███▌      | 74/210 [00:32<01:07,  2.01it/s]Extracting train features for class tire:  36%|███▌      | 75/210 [00:33<01:02,  2.16it/s]Extracting train features for class tire:  36%|███▌      | 76/210 [00:33<00:58,  2.27it/s]Extracting train features for class tire:  37%|███▋      | 77/210 [00:34<00:56,  2.35it/s]Extracting train features for class tire:  37%|███▋      | 78/210 [00:34<00:54,  2.41it/s]Extracting train features for class tire:  38%|███▊      | 79/210 [00:34<00:53,  2.46it/s]Extracting train features for class tire:  38%|███▊      | 80/210 [00:35<00:53,  2.45it/s]Extracting train features for class tire:  39%|███▊      | 81/210 [00:35<00:52,  2.45it/s]Extracting train features for class tire:  39%|███▉      | 82/210 [00:36<00:51,  2.49it/s]Extracting train features for class tire:  40%|███▉      | 83/210 [00:36<00:50,  2.54it/s]Extracting train features for class tire:  40%|████      | 84/210 [00:36<00:49,  2.56it/s]Extracting train features for class tire:  40%|████      | 85/210 [00:37<00:48,  2.59it/s]Extracting train features for class tire:  41%|████      | 86/210 [00:37<00:47,  2.62it/s]Extracting train features for class tire:  41%|████▏     | 87/210 [00:37<00:46,  2.64it/s]Extracting train features for class tire:  42%|████▏     | 88/210 [00:38<00:46,  2.64it/s]Extracting train features for class tire:  42%|████▏     | 89/210 [00:38<00:45,  2.64it/s]Extracting train features for class tire:  43%|████▎     | 90/210 [00:39<00:45,  2.64it/s]Extracting train features for class tire:  43%|████▎     | 91/210 [00:39<00:45,  2.62it/s]Extracting train features for class tire:  44%|████▍     | 92/210 [00:39<00:45,  2.61it/s]Extracting train features for class tire:  44%|████▍     | 93/210 [00:40<00:44,  2.60it/s]Extracting train features for class tire:  45%|████▍     | 94/210 [00:40<00:44,  2.63it/s]Extracting train features for class tire:  45%|████▌     | 95/210 [00:41<00:43,  2.64it/s]Extracting train features for class tire:  46%|████▌     | 96/210 [00:41<00:43,  2.64it/s]Extracting train features for class tire:  46%|████▌     | 97/210 [00:41<00:42,  2.63it/s]Extracting train features for class tire:  47%|████▋     | 98/210 [00:42<00:42,  2.64it/s]Extracting train features for class tire:  47%|████▋     | 99/210 [00:42<00:42,  2.62it/s]Extracting train features for class tire:  48%|████▊     | 100/210 [00:42<00:42,  2.61it/s]Extracting train features for class tire:  48%|████▊     | 101/210 [00:43<00:41,  2.62it/s]Extracting train features for class tire:  49%|████▊     | 102/210 [00:43<00:41,  2.61it/s]Extracting train features for class tire:  49%|████▉     | 103/210 [00:44<00:41,  2.60it/s]Extracting train features for class tire:  50%|████▉     | 104/210 [00:44<00:40,  2.63it/s]Extracting train features for class tire:  50%|█████     | 105/210 [00:44<00:40,  2.60it/s]Extracting train features for class tire:  50%|█████     | 106/210 [00:45<00:39,  2.62it/s]Extracting train features for class tire:  51%|█████     | 107/210 [00:45<00:39,  2.62it/s]Extracting train features for class tire:  51%|█████▏    | 108/210 [00:46<00:39,  2.60it/s]Extracting train features for class tire:  52%|█████▏    | 109/210 [00:46<00:39,  2.58it/s]Extracting train features for class tire:  52%|█████▏    | 110/210 [00:46<00:39,  2.54it/s]Extracting train features for class tire:  53%|█████▎    | 111/210 [00:47<00:39,  2.49it/s]Extracting train features for class tire:  53%|█████▎    | 112/210 [00:47<00:38,  2.52it/s]Extracting train features for class tire:  54%|█████▍    | 113/210 [00:47<00:37,  2.56it/s]Extracting train features for class tire:  54%|█████▍    | 114/210 [00:48<00:37,  2.58it/s]Extracting train features for class tire:  55%|█████▍    | 115/210 [00:48<00:36,  2.60it/s]Extracting train features for class tire:  55%|█████▌    | 116/210 [00:49<00:35,  2.61it/s]Extracting train features for class tire:  56%|█████▌    | 117/210 [00:49<00:35,  2.62it/s]Extracting train features for class tire:  56%|█████▌    | 118/210 [00:49<00:35,  2.62it/s]Extracting train features for class tire:  57%|█████▋    | 119/210 [00:50<00:34,  2.61it/s]Extracting train features for class tire:  57%|█████▋    | 120/210 [00:50<00:34,  2.62it/s]Extracting train features for class tire:  58%|█████▊    | 121/210 [00:51<00:33,  2.62it/s]Extracting train features for class tire:  58%|█████▊    | 122/210 [00:51<00:33,  2.63it/s]Extracting train features for class tire:  59%|█████▊    | 123/210 [00:51<00:33,  2.61it/s]Extracting train features for class tire:  59%|█████▉    | 124/210 [00:52<00:33,  2.60it/s]Extracting train features for class tire:  60%|█████▉    | 125/210 [00:52<00:32,  2.60it/s]Extracting train features for class tire:  60%|██████    | 126/210 [00:52<00:32,  2.62it/s]Extracting train features for class tire:  60%|██████    | 127/210 [00:53<00:31,  2.62it/s]Extracting train features for class tire:  61%|██████    | 128/210 [00:53<00:31,  2.62it/s]Extracting train features for class tire:  61%|██████▏   | 129/210 [00:54<00:31,  2.59it/s]Extracting train features for class tire:  62%|██████▏   | 130/210 [00:54<00:30,  2.59it/s]Extracting train features for class tire:  62%|██████▏   | 131/210 [00:54<00:30,  2.58it/s]Extracting train features for class tire:  63%|██████▎   | 132/210 [00:55<00:30,  2.57it/s]Extracting train features for class tire:  63%|██████▎   | 133/210 [00:55<00:29,  2.57it/s]Extracting train features for class tire:  64%|██████▍   | 134/210 [00:56<00:29,  2.60it/s]Extracting train features for class tire:  64%|██████▍   | 135/210 [00:56<00:28,  2.61it/s]Extracting train features for class tire:  65%|██████▍   | 136/210 [00:56<00:28,  2.62it/s]Extracting train features for class tire:  65%|██████▌   | 137/210 [00:57<00:27,  2.63it/s]Extracting train features for class tire:  66%|██████▌   | 138/210 [00:57<00:27,  2.59it/s]Extracting train features for class tire:  66%|██████▌   | 139/210 [00:57<00:27,  2.61it/s]Extracting train features for class tire:  67%|██████▋   | 140/210 [00:58<00:26,  2.62it/s]Extracting train features for class tire:  67%|██████▋   | 141/210 [00:58<00:26,  2.63it/s]Extracting train features for class tire:  68%|██████▊   | 142/210 [00:59<00:25,  2.62it/s]Extracting train features for class tire:  68%|██████▊   | 143/210 [00:59<00:25,  2.62it/s]Extracting train features for class tire:  69%|██████▊   | 144/210 [00:59<00:25,  2.60it/s]Extracting train features for class tire:  69%|██████▉   | 145/210 [01:00<00:24,  2.61it/s]Extracting train features for class tire:  70%|██████▉   | 146/210 [01:00<00:24,  2.61it/s]Extracting train features for class tire:  70%|███████   | 147/210 [01:01<00:23,  2.63it/s]Extracting train features for class tire:  70%|███████   | 148/210 [01:01<00:23,  2.63it/s]Extracting train features for class tire:  71%|███████   | 149/210 [01:01<00:22,  2.65it/s]Extracting train features for class tire:  71%|███████▏  | 150/210 [01:02<00:22,  2.65it/s]Extracting train features for class tire:  72%|███████▏  | 151/210 [01:02<00:22,  2.64it/s]Extracting train features for class tire:  72%|███████▏  | 152/210 [01:02<00:22,  2.61it/s]Extracting train features for class tire:  73%|███████▎  | 153/210 [01:06<01:17,  1.36s/it]Extracting train features for class tire:  73%|███████▎  | 154/210 [01:06<00:59,  1.07s/it]Extracting train features for class tire:  74%|███████▍  | 155/210 [01:07<00:47,  1.16it/s]Extracting train features for class tire:  74%|███████▍  | 156/210 [01:07<00:38,  1.39it/s]Extracting train features for class tire:  75%|███████▍  | 157/210 [01:08<00:32,  1.61it/s]Extracting train features for class tire:  75%|███████▌  | 158/210 [01:08<00:28,  1.84it/s]Extracting train features for class tire:  76%|███████▌  | 159/210 [01:08<00:25,  2.00it/s]Extracting train features for class tire:  76%|███████▌  | 160/210 [01:09<00:23,  2.15it/s]Extracting train features for class tire:  77%|███████▋  | 161/210 [01:09<00:21,  2.26it/s]Extracting train features for class tire:  77%|███████▋  | 162/210 [01:10<00:20,  2.37it/s]Extracting train features for class tire:  78%|███████▊  | 163/210 [01:10<00:19,  2.44it/s]Extracting train features for class tire:  78%|███████▊  | 164/210 [01:10<00:18,  2.50it/s]Extracting train features for class tire:  79%|███████▊  | 165/210 [01:11<00:17,  2.52it/s]Extracting train features for class tire:  79%|███████▉  | 166/210 [01:11<00:17,  2.53it/s]Extracting train features for class tire:  80%|███████▉  | 167/210 [01:11<00:17,  2.50it/s]Extracting train features for class tire:  80%|████████  | 168/210 [01:12<00:16,  2.53it/s]Extracting train features for class tire:  80%|████████  | 169/210 [01:12<00:16,  2.55it/s]Extracting train features for class tire:  81%|████████  | 170/210 [01:13<00:15,  2.56it/s]Extracting train features for class tire:  81%|████████▏ | 171/210 [01:13<00:15,  2.58it/s]Extracting train features for class tire:  82%|████████▏ | 172/210 [01:13<00:15,  2.53it/s]Extracting train features for class tire:  82%|████████▏ | 173/210 [01:14<00:14,  2.54it/s]Extracting train features for class tire:  83%|████████▎ | 174/210 [01:14<00:14,  2.56it/s]Extracting train features for class tire:  83%|████████▎ | 175/210 [01:15<00:13,  2.56it/s]Extracting train features for class tire:  84%|████████▍ | 176/210 [01:15<00:13,  2.57it/s]Extracting train features for class tire:  84%|████████▍ | 177/210 [01:15<00:12,  2.59it/s]Extracting train features for class tire:  85%|████████▍ | 178/210 [01:16<00:12,  2.58it/s]Extracting train features for class tire:  85%|████████▌ | 179/210 [01:16<00:11,  2.59it/s]Extracting train features for class tire:  86%|████████▌ | 180/210 [01:17<00:11,  2.56it/s]Extracting train features for class tire:  86%|████████▌ | 181/210 [01:17<00:11,  2.59it/s]Extracting train features for class tire:  87%|████████▋ | 182/210 [01:17<00:10,  2.61it/s]Extracting train features for class tire:  87%|████████▋ | 183/210 [01:18<00:10,  2.61it/s]Extracting train features for class tire:  88%|████████▊ | 184/210 [01:18<00:09,  2.62it/s]Extracting train features for class tire:  88%|████████▊ | 185/210 [01:18<00:09,  2.62it/s]Extracting train features for class tire:  89%|████████▊ | 186/210 [01:19<00:09,  2.62it/s]Extracting train features for class tire:  89%|████████▉ | 187/210 [01:19<00:08,  2.63it/s]Extracting train features for class tire:  90%|████████▉ | 188/210 [01:20<00:08,  2.63it/s]Extracting train features for class tire:  90%|█████████ | 189/210 [01:20<00:08,  2.62it/s]Extracting train features for class tire:  90%|█████████ | 190/210 [01:20<00:07,  2.62it/s]Extracting train features for class tire:  91%|█████████ | 191/210 [01:21<00:07,  2.60it/s]Extracting train features for class tire:  91%|█████████▏| 192/210 [01:21<00:06,  2.60it/s]Extracting train features for class tire:  92%|█████████▏| 193/210 [01:21<00:06,  2.58it/s]Extracting train features for class tire:  92%|█████████▏| 194/210 [01:22<00:06,  2.61it/s]Extracting train features for class tire:  93%|█████████▎| 195/210 [01:22<00:05,  2.63it/s]Extracting train features for class tire:  93%|█████████▎| 196/210 [01:23<00:05,  2.63it/s]Extracting train features for class tire:  94%|█████████▍| 197/210 [01:23<00:04,  2.62it/s]Extracting train features for class tire:  94%|█████████▍| 198/210 [01:23<00:04,  2.61it/s]Extracting train features for class tire:  95%|█████████▍| 199/210 [01:24<00:04,  2.60it/s]Extracting train features for class tire:  95%|█████████▌| 200/210 [01:24<00:03,  2.60it/s]Extracting train features for class tire:  96%|█████████▌| 201/210 [01:25<00:03,  2.61it/s]Extracting train features for class tire:  96%|█████████▌| 202/210 [01:25<00:03,  2.62it/s]Extracting train features for class tire:  97%|█████████▋| 203/210 [01:25<00:02,  2.63it/s]Extracting train features for class tire:  97%|█████████▋| 204/210 [01:26<00:02,  2.62it/s]Extracting train features for class tire:  98%|█████████▊| 205/210 [01:26<00:01,  2.62it/s]Extracting train features for class tire:  98%|█████████▊| 206/210 [01:26<00:01,  2.61it/s]Extracting train features for class tire:  99%|█████████▊| 207/210 [01:27<00:01,  2.59it/s]Extracting train features for class tire:  99%|█████████▉| 208/210 [01:27<00:00,  2.59it/s]Extracting train features for class tire: 100%|█████████▉| 209/210 [01:28<00:00,  2.61it/s]Extracting train features for class tire: 100%|██████████| 210/210 [01:28<00:00,  2.61it/s]Extracting train features for class tire: 100%|██████████| 210/210 [01:28<00:00,  2.37it/s]
+
+
+Running coreset for DINO+Point_MAE on class tire...
+  0%|          | 0/65855 [00:00<?, ?it/s]  0%|          | 1/65855 [00:00<7:49:59,  2.34it/s]  0%|          | 3/65855 [00:00<2:43:57,  6.69it/s]  0%|          | 6/65855 [00:00<1:35:56, 11.44it/s]  0%|          | 44/65855 [00:00<10:35, 103.60it/s]  0%|          | 104/65855 [00:00<04:40, 233.99it/s]  0%|          | 167/65855 [00:00<03:12, 341.17it/s]  0%|          | 230/65855 [00:01<02:35, 420.88it/s]  0%|          | 293/65855 [00:01<02:17, 477.09it/s]  1%|          | 355/65855 [00:01<02:06, 517.68it/s]  1%|          | 420/65855 [00:01<01:57, 556.19it/s]  1%|          | 485/65855 [00:01<01:52, 581.61it/s]  1%|          | 548/65855 [00:01<01:50, 593.38it/s]  1%|          | 613/65855 [00:01<01:47, 607.44it/s]  1%|          | 677/65855 [00:01<01:45, 615.32it/s]  1%|          | 744/65855 [00:01<01:43, 631.26it/s]  1%|          | 812/65855 [00:01<01:41, 643.20it/s]  1%|▏         | 879/65855 [00:02<01:39, 650.31it/s]  1%|▏         | 945/65855 [00:02<01:39, 652.64it/s]  2%|▏         | 1012/65855 [00:02<01:38, 655.08it/s]  2%|▏         | 1079/65855 [00:02<01:38, 658.17it/s]  2%|▏         | 1147/65855 [00:02<01:37, 661.74it/s]  2%|▏         | 1214/65855 [00:02<01:37, 662.43it/s]  2%|▏         | 1281/65855 [00:02<01:42, 628.44it/s]  2%|▏         | 1348/65855 [00:02<01:40, 639.86it/s]  2%|▏         | 1416/65855 [00:02<01:39, 649.14it/s]  2%|▏         | 1483/65855 [00:03<01:38, 653.89it/s]  2%|▏         | 1550/65855 [00:03<01:37, 656.52it/s]  2%|▏         | 1618/65855 [00:03<01:37, 660.64it/s]  3%|▎         | 1685/65855 [00:03<01:38, 649.25it/s]  3%|▎         | 1751/65855 [00:03<01:38, 647.90it/s]  3%|▎         | 1818/65855 [00:03<01:37, 653.82it/s]  3%|▎         | 1885/65855 [00:03<01:37, 656.01it/s]  3%|▎         | 1951/65855 [00:03<01:37, 655.54it/s]  3%|▎         | 2018/65855 [00:03<01:36, 658.49it/s]  3%|▎         | 2085/65855 [00:03<01:36, 659.98it/s]  3%|▎         | 2152/65855 [00:04<01:36, 660.70it/s]  3%|▎         | 2220/65855 [00:04<01:35, 663.50it/s]  3%|▎         | 2287/65855 [00:04<01:36, 660.41it/s]  4%|▎         | 2354/65855 [00:04<01:36, 660.42it/s]  4%|▎         | 2421/65855 [00:04<01:36, 655.70it/s]  4%|▍         | 2487/65855 [00:04<01:36, 656.07it/s]  4%|▍         | 2554/65855 [00:04<01:36, 657.55it/s]  4%|▍         | 2621/65855 [00:04<01:35, 661.07it/s]  4%|▍         | 2689/65855 [00:04<01:34, 666.01it/s]  4%|▍         | 2756/65855 [00:04<01:34, 665.25it/s]  4%|▍         | 2823/65855 [00:05<01:35, 660.81it/s]  4%|▍         | 2891/65855 [00:05<01:34, 666.04it/s]  4%|▍         | 2958/65855 [00:05<01:34, 662.22it/s]  5%|▍         | 3026/65855 [00:05<01:34, 665.19it/s]  5%|▍         | 3093/65855 [00:05<01:35, 659.18it/s]  5%|▍         | 3160/65855 [00:05<01:34, 660.85it/s]  5%|▍         | 3227/65855 [00:05<01:34, 663.36it/s]  5%|▌         | 3295/65855 [00:05<01:33, 666.74it/s]  5%|▌         | 3363/65855 [00:05<01:33, 668.48it/s]  5%|▌         | 3431/65855 [00:05<01:33, 670.64it/s]  5%|▌         | 3499/65855 [00:06<01:33, 666.03it/s]  5%|▌         | 3567/65855 [00:06<01:33, 669.31it/s]  6%|▌         | 3635/65855 [00:06<01:32, 671.66it/s]  6%|▌         | 3704/65855 [00:06<01:32, 675.11it/s]  6%|▌         | 3773/65855 [00:06<01:31, 676.97it/s]  6%|▌         | 3842/65855 [00:06<01:31, 678.00it/s]  6%|▌         | 3912/65855 [00:06<01:30, 681.97it/s]  6%|▌         | 3981/65855 [00:06<01:30, 681.45it/s]  6%|▌         | 4050/65855 [00:06<01:30, 682.35it/s]  6%|▋         | 4119/65855 [00:06<01:30, 681.82it/s]  6%|▋         | 4188/65855 [00:07<01:30, 678.50it/s]  6%|▋         | 4256/65855 [00:07<01:31, 673.92it/s]  7%|▋         | 4324/65855 [00:07<01:31, 672.93it/s]  7%|▋         | 4392/65855 [00:07<01:31, 670.73it/s]  7%|▋         | 4460/65855 [00:07<01:31, 670.77it/s]  7%|▋         | 4528/65855 [00:07<01:33, 659.13it/s]  7%|▋         | 4595/65855 [00:07<01:32, 661.33it/s]  7%|▋         | 4663/65855 [00:07<01:32, 663.96it/s]  7%|▋         | 4732/65855 [00:07<01:31, 668.81it/s]  7%|▋         | 4799/65855 [00:07<01:31, 667.89it/s]  7%|▋         | 4866/65855 [00:08<01:31, 667.20it/s]  7%|▋         | 4933/65855 [00:08<01:31, 663.41it/s]  8%|▊         | 5000/65855 [00:08<01:32, 659.35it/s]  8%|▊         | 5066/65855 [00:08<01:33, 648.78it/s]  8%|▊         | 5132/65855 [00:08<01:33, 651.70it/s]  8%|▊         | 5198/65855 [00:08<01:33, 647.66it/s]  8%|▊         | 5263/65855 [00:08<01:34, 643.85it/s]  8%|▊         | 5331/65855 [00:08<01:32, 651.66it/s]  8%|▊         | 5397/65855 [00:08<01:33, 649.39it/s]  8%|▊         | 5464/65855 [00:09<01:32, 654.23it/s]  8%|▊         | 5531/65855 [00:09<01:31, 657.52it/s]  8%|▊         | 5597/65855 [00:09<01:32, 653.39it/s]  9%|▊         | 5663/65855 [00:09<01:32, 650.33it/s]  9%|▊         | 5729/65855 [00:09<01:32, 650.70it/s]  9%|▉         | 5795/65855 [00:09<01:32, 652.70it/s]  9%|▉         | 5862/65855 [00:09<01:32, 649.49it/s]  9%|▉         | 5927/65855 [00:09<01:34, 635.66it/s]  9%|▉         | 5994/65855 [00:09<01:33, 643.06it/s]  9%|▉         | 6061/65855 [00:09<01:32, 648.78it/s]  9%|▉         | 6129/65855 [00:10<01:31, 655.68it/s]  9%|▉         | 6195/65855 [00:10<01:31, 655.57it/s] 10%|▉         | 6261/65855 [00:10<01:31, 654.73it/s] 10%|▉         | 6327/65855 [00:10<01:31, 650.25it/s] 10%|▉         | 6394/65855 [00:10<01:30, 655.35it/s] 10%|▉         | 6462/65855 [00:10<01:29, 660.06it/s] 10%|▉         | 6529/65855 [00:10<01:30, 658.39it/s] 10%|█         | 6595/65855 [00:10<01:30, 657.29it/s] 10%|█         | 6661/65855 [00:10<01:30, 656.93it/s] 10%|█         | 6729/65855 [00:10<01:29, 661.57it/s] 10%|█         | 6796/65855 [00:11<01:30, 655.92it/s] 10%|█         | 6862/65855 [00:11<01:30, 653.85it/s] 11%|█         | 6928/65855 [00:11<01:30, 653.18it/s] 11%|█         | 6994/65855 [00:11<01:30, 652.55it/s] 11%|█         | 7060/65855 [00:11<01:31, 645.78it/s] 11%|█         | 7127/65855 [00:11<01:30, 652.19it/s] 11%|█         | 7193/65855 [00:11<01:29, 652.54it/s] 11%|█         | 7259/65855 [00:11<01:31, 641.22it/s] 11%|█         | 7324/65855 [00:11<01:31, 639.00it/s] 11%|█         | 7390/65855 [00:11<01:30, 643.71it/s] 11%|█▏        | 7456/65855 [00:12<01:30, 647.24it/s] 11%|█▏        | 7523/65855 [00:12<01:29, 651.58it/s] 12%|█▏        | 7590/65855 [00:12<01:29, 654.25it/s] 12%|█▏        | 7657/65855 [00:12<01:28, 656.36it/s] 12%|█▏        | 7724/65855 [00:12<01:28, 658.40it/s] 12%|█▏        | 7790/65855 [00:12<01:28, 653.74it/s] 12%|█▏        | 7856/65855 [00:12<01:29, 648.28it/s] 12%|█▏        | 7921/65855 [00:12<01:30, 643.70it/s] 12%|█▏        | 7986/65855 [00:12<01:29, 643.40it/s] 12%|█▏        | 8053/65855 [00:12<01:29, 648.48it/s] 12%|█▏        | 8119/65855 [00:13<01:28, 649.55it/s] 12%|█▏        | 8186/65855 [00:13<01:28, 654.91it/s] 13%|█▎        | 8252/65855 [00:13<01:28, 653.88it/s] 13%|█▎        | 8318/65855 [00:13<01:27, 654.79it/s] 13%|█▎        | 8384/65855 [00:13<01:28, 649.56it/s] 13%|█▎        | 8449/65855 [00:13<01:29, 642.93it/s] 13%|█▎        | 8515/65855 [00:13<01:28, 645.95it/s] 13%|█▎        | 8580/65855 [00:13<01:29, 639.87it/s] 13%|█▎        | 8645/65855 [00:13<01:32, 619.77it/s] 13%|█▎        | 8708/65855 [00:14<01:31, 621.53it/s] 13%|█▎        | 8771/65855 [00:14<01:31, 622.97it/s] 13%|█▎        | 8834/65855 [00:14<01:31, 623.15it/s] 14%|█▎        | 8897/65855 [00:14<01:32, 617.67it/s] 14%|█▎        | 8959/65855 [00:14<01:32, 618.09it/s] 14%|█▎        | 9022/65855 [00:14<01:31, 618.22it/s] 14%|█▍        | 9084/65855 [00:14<01:32, 617.02it/s] 14%|█▍        | 9146/65855 [00:14<01:32, 616.34it/s] 14%|█▍        | 9208/65855 [00:14<01:31, 616.28it/s] 14%|█▍        | 9270/65855 [00:14<01:33, 607.15it/s] 14%|█▍        | 9331/65855 [00:15<01:33, 606.45it/s] 14%|█▍        | 9392/65855 [00:15<01:33, 604.82it/s] 14%|█▍        | 9453/65855 [00:15<01:33, 601.04it/s] 14%|█▍        | 9517/65855 [00:15<01:32, 611.10it/s] 15%|█▍        | 9582/65855 [00:15<01:30, 620.53it/s] 15%|█▍        | 9645/65855 [00:15<01:30, 619.33it/s] 15%|█▍        | 9707/65855 [00:15<01:31, 615.68it/s] 15%|█▍        | 9770/65855 [00:15<01:30, 619.71it/s] 15%|█▍        | 9834/65855 [00:15<01:29, 624.27it/s] 15%|█▌        | 9897/65855 [00:15<01:32, 607.89it/s] 15%|█▌        | 9960/65855 [00:16<01:31, 612.82it/s] 15%|█▌        | 10024/65855 [00:16<01:29, 620.49it/s] 15%|█▌        | 10088/65855 [00:16<01:29, 623.61it/s] 15%|█▌        | 10153/65855 [00:16<01:28, 630.64it/s] 16%|█▌        | 10217/65855 [00:16<01:27, 632.37it/s] 16%|█▌        | 10281/65855 [00:16<01:27, 633.38it/s] 16%|█▌        | 10345/65855 [00:16<01:28, 630.07it/s] 16%|█▌        | 10410/65855 [00:16<01:27, 635.11it/s] 16%|█▌        | 10476/65855 [00:16<01:26, 639.92it/s] 16%|█▌        | 10541/65855 [00:16<01:26, 641.09it/s] 16%|█▌        | 10606/65855 [00:17<01:26, 635.20it/s] 16%|█▌        | 10670/65855 [00:17<01:26, 635.36it/s] 16%|█▋        | 10735/65855 [00:17<01:26, 639.14it/s] 16%|█▋        | 10800/65855 [00:17<01:25, 640.49it/s] 16%|█▋        | 10865/65855 [00:17<01:28, 623.85it/s] 17%|█▋        | 10929/65855 [00:17<01:27, 627.17it/s] 17%|█▋        | 10994/65855 [00:17<01:26, 632.27it/s] 17%|█▋        | 11059/65855 [00:17<01:26, 635.37it/s] 17%|█▋        | 11123/65855 [00:17<01:26, 632.66it/s] 17%|█▋        | 11187/65855 [00:17<01:26, 634.01it/s] 17%|█▋        | 11251/65855 [00:18<01:26, 630.69it/s] 17%|█▋        | 11316/65855 [00:18<01:25, 635.53it/s] 17%|█▋        | 11380/65855 [00:18<01:25, 633.94it/s] 17%|█▋        | 11445/65855 [00:18<01:25, 638.04it/s] 17%|█▋        | 11509/65855 [00:18<01:25, 635.71it/s] 18%|█▊        | 11574/65855 [00:18<01:25, 637.34it/s] 18%|█▊        | 11638/65855 [00:18<01:25, 633.23it/s] 18%|█▊        | 11702/65855 [00:18<01:26, 625.24it/s] 18%|█▊        | 11765/65855 [00:18<01:26, 623.83it/s] 18%|█▊        | 11829/65855 [00:19<01:26, 626.36it/s] 18%|█▊        | 11892/65855 [00:19<01:27, 619.54it/s] 18%|█▊        | 11954/65855 [00:19<01:27, 616.72it/s] 18%|█▊        | 12016/65855 [00:19<01:27, 614.48it/s] 18%|█▊        | 12081/65855 [00:19<01:26, 624.00it/s] 18%|█▊        | 12146/65855 [00:19<01:25, 630.01it/s] 19%|█▊        | 12210/65855 [00:19<01:25, 625.63it/s] 19%|█▊        | 12274/65855 [00:19<01:25, 628.13it/s] 19%|█▊        | 12339/65855 [00:19<01:24, 633.90it/s] 19%|█▉        | 12403/65855 [00:19<01:24, 634.01it/s] 19%|█▉        | 12467/65855 [00:20<01:24, 629.15it/s] 19%|█▉        | 12530/65855 [00:20<01:25, 624.71it/s] 19%|█▉        | 12593/65855 [00:20<01:25, 623.46it/s] 19%|█▉        | 12656/65855 [00:20<01:25, 621.18it/s] 19%|█▉        | 12719/65855 [00:20<01:25, 618.66it/s] 19%|█▉        | 12781/65855 [00:20<01:25, 618.10it/s] 20%|█▉        | 12843/65855 [00:20<01:25, 617.30it/s] 20%|█▉        | 12907/65855 [00:20<01:24, 623.40it/s] 20%|█▉        | 12972/65855 [00:20<01:23, 630.04it/s] 20%|█▉        | 13036/65855 [00:20<01:23, 631.41it/s] 20%|█▉        | 13100/65855 [00:24<14:54, 58.99it/s]  20%|█▉        | 13162/65855 [00:24<10:55, 80.36it/s] 20%|██        | 13222/65855 [00:24<08:11, 107.12it/s] 20%|██        | 13284/65855 [00:24<06:09, 142.24it/s] 20%|██        | 13345/65855 [00:24<04:45, 183.77it/s] 20%|██        | 13405/65855 [00:24<03:47, 230.72it/s] 20%|██        | 13466/65855 [00:24<03:04, 283.37it/s] 21%|██        | 13529/65855 [00:25<02:33, 340.49it/s] 21%|██        | 13594/65855 [00:25<02:11, 398.69it/s] 21%|██        | 13659/65855 [00:25<01:55, 452.14it/s] 21%|██        | 13722/65855 [00:25<01:46, 491.07it/s] 21%|██        | 13785/65855 [00:25<01:39, 524.60it/s] 21%|██        | 13850/65855 [00:25<01:33, 555.58it/s] 21%|██        | 13915/65855 [00:25<01:29, 580.43it/s] 21%|██        | 13979/65855 [00:25<01:28, 588.19it/s] 21%|██▏       | 14042/65855 [00:25<01:26, 595.90it/s] 21%|██▏       | 14105/65855 [00:25<01:26, 601.71it/s] 22%|██▏       | 14168/65855 [00:26<01:25, 605.45it/s] 22%|██▏       | 14232/65855 [00:26<01:24, 613.42it/s] 22%|██▏       | 14295/65855 [00:26<01:23, 615.94it/s] 22%|██▏       | 14359/65855 [00:26<01:22, 620.58it/s] 22%|██▏       | 14424/65855 [00:26<01:22, 626.84it/s] 22%|██▏       | 14488/65855 [00:26<01:21, 628.31it/s] 22%|██▏       | 14553/65855 [00:26<01:21, 632.69it/s] 22%|██▏       | 14618/65855 [00:26<01:20, 636.30it/s] 22%|██▏       | 14682/65855 [00:26<01:21, 631.60it/s] 22%|██▏       | 14746/65855 [00:26<01:21, 625.69it/s] 22%|██▏       | 14809/65855 [00:27<01:22, 619.60it/s] 23%|██▎       | 14872/65855 [00:27<01:22, 618.44it/s] 23%|██▎       | 14934/65855 [00:27<01:22, 617.41it/s] 23%|██▎       | 14999/65855 [00:27<01:21, 624.04it/s] 23%|██▎       | 15063/65855 [00:27<01:21, 626.01it/s] 23%|██▎       | 15126/65855 [00:27<01:21, 624.61it/s] 23%|██▎       | 15189/65855 [00:27<01:21, 621.49it/s] 23%|██▎       | 15252/65855 [00:27<01:22, 615.24it/s] 23%|██▎       | 15314/65855 [00:27<01:22, 613.10it/s] 23%|██▎       | 15376/65855 [00:27<01:22, 613.10it/s] 23%|██▎       | 15439/65855 [00:28<01:21, 616.49it/s] 24%|██▎       | 15503/65855 [00:28<01:21, 620.92it/s] 24%|██▎       | 15566/65855 [00:28<01:21, 615.75it/s] 24%|██▎       | 15628/65855 [00:28<01:21, 614.83it/s] 24%|██▍       | 15690/65855 [00:28<01:21, 614.34it/s] 24%|██▍       | 15752/65855 [00:28<01:21, 615.68it/s] 24%|██▍       | 15814/65855 [00:28<01:21, 614.92it/s] 24%|██▍       | 15876/65855 [00:28<01:21, 613.23it/s] 24%|██▍       | 15938/65855 [00:28<01:21, 611.85it/s] 24%|██▍       | 16000/65855 [00:28<01:21, 613.35it/s] 24%|██▍       | 16062/65855 [00:29<01:21, 612.23it/s] 24%|██▍       | 16124/65855 [00:29<01:20, 614.41it/s] 25%|██▍       | 16186/65855 [00:29<01:21, 612.29it/s] 25%|██▍       | 16248/65855 [00:29<01:20, 613.78it/s] 25%|██▍       | 16310/65855 [00:29<01:20, 615.10it/s] 25%|██▍       | 16372/65855 [00:29<01:20, 615.34it/s] 25%|██▍       | 16435/65855 [00:29<01:20, 617.32it/s] 25%|██▌       | 16497/65855 [00:29<01:19, 618.00it/s] 25%|██▌       | 16559/65855 [00:29<01:20, 615.91it/s] 25%|██▌       | 16621/65855 [00:30<01:20, 614.70it/s] 25%|██▌       | 16683/65855 [00:30<01:20, 612.84it/s] 25%|██▌       | 16745/65855 [00:30<01:20, 609.61it/s] 26%|██▌       | 16807/65855 [00:30<01:20, 612.17it/s] 26%|██▌       | 16869/65855 [00:30<01:19, 614.15it/s] 26%|██▌       | 16931/65855 [00:30<01:19, 613.46it/s] 26%|██▌       | 16993/65855 [00:30<01:19, 614.15it/s] 26%|██▌       | 17055/65855 [00:30<01:19, 613.27it/s] 26%|██▌       | 17117/65855 [00:30<01:19, 614.34it/s] 26%|██▌       | 17179/65855 [00:30<01:19, 615.05it/s] 26%|██▌       | 17241/65855 [00:31<01:19, 614.64it/s] 26%|██▋       | 17304/65855 [00:31<01:18, 617.33it/s] 26%|██▋       | 17366/65855 [00:31<01:18, 614.81it/s] 26%|██▋       | 17429/65855 [00:31<01:18, 616.75it/s] 27%|██▋       | 17491/65855 [00:31<01:18, 616.26it/s] 27%|██▋       | 17553/65855 [00:31<01:18, 612.66it/s] 27%|██▋       | 17615/65855 [00:31<01:18, 613.85it/s] 27%|██▋       | 17677/65855 [00:31<01:18, 613.73it/s] 27%|██▋       | 17739/65855 [00:31<01:18, 613.19it/s] 27%|██▋       | 17801/65855 [00:31<01:18, 612.55it/s] 27%|██▋       | 17863/65855 [00:32<01:18, 612.40it/s] 27%|██▋       | 17925/65855 [00:32<01:18, 611.53it/s] 27%|██▋       | 17987/65855 [00:32<01:18, 611.16it/s] 27%|██▋       | 18049/65855 [00:32<01:18, 612.26it/s] 28%|██▊       | 18111/65855 [00:32<01:17, 613.28it/s] 28%|██▊       | 18173/65855 [00:32<01:17, 612.68it/s] 28%|██▊       | 18235/65855 [00:32<01:17, 612.09it/s] 28%|██▊       | 18297/65855 [00:32<01:17, 613.00it/s] 28%|██▊       | 18361/65855 [00:32<01:16, 618.37it/s] 28%|██▊       | 18425/65855 [00:32<01:16, 623.34it/s] 28%|██▊       | 18489/65855 [00:33<01:15, 627.65it/s] 28%|██▊       | 18552/65855 [00:33<01:15, 628.23it/s] 28%|██▊       | 18615/65855 [00:33<01:15, 628.15it/s] 28%|██▊       | 18678/65855 [00:33<01:15, 628.53it/s] 28%|██▊       | 18741/65855 [00:33<01:15, 627.95it/s] 29%|██▊       | 18805/65855 [00:33<01:14, 628.63it/s] 29%|██▊       | 18869/65855 [00:33<01:14, 628.97it/s] 29%|██▊       | 18932/65855 [00:33<01:14, 628.16it/s] 29%|██▉       | 18996/65855 [00:33<01:14, 629.04it/s] 29%|██▉       | 19060/65855 [00:33<01:14, 630.76it/s] 29%|██▉       | 19124/65855 [00:34<01:14, 630.93it/s] 29%|██▉       | 19188/65855 [00:34<01:14, 630.54it/s] 29%|██▉       | 19252/65855 [00:34<01:13, 630.94it/s] 29%|██▉       | 19316/65855 [00:34<01:13, 632.28it/s] 29%|██▉       | 19380/65855 [00:34<01:14, 626.85it/s] 30%|██▉       | 19444/65855 [00:34<01:13, 630.31it/s] 30%|██▉       | 19508/65855 [00:34<01:13, 632.12it/s] 30%|██▉       | 19572/65855 [00:34<01:13, 631.86it/s] 30%|██▉       | 19636/65855 [00:34<01:13, 630.86it/s] 30%|██▉       | 19700/65855 [00:34<01:13, 630.27it/s] 30%|███       | 19764/65855 [00:35<01:12, 631.45it/s] 30%|███       | 19828/65855 [00:35<01:13, 629.67it/s] 30%|███       | 19891/65855 [00:35<01:13, 629.03it/s] 30%|███       | 19956/65855 [00:35<01:12, 632.88it/s] 30%|███       | 20020/65855 [00:35<01:12, 634.85it/s] 30%|███       | 20084/65855 [00:35<01:12, 635.23it/s] 31%|███       | 20148/65855 [00:35<01:12, 633.90it/s] 31%|███       | 20212/65855 [00:35<01:12, 633.32it/s] 31%|███       | 20279/65855 [00:35<01:10, 643.34it/s] 31%|███       | 20344/65855 [00:35<01:11, 634.51it/s] 31%|███       | 20411/65855 [00:36<01:10, 642.49it/s] 31%|███       | 20478/65855 [00:36<01:09, 648.69it/s] 31%|███       | 20546/65855 [00:36<01:09, 655.58it/s] 31%|███▏      | 20613/65855 [00:36<01:08, 659.38it/s] 31%|███▏      | 20679/65855 [00:36<01:09, 647.71it/s] 32%|███▏      | 20745/65855 [00:36<01:09, 649.48it/s] 32%|███▏      | 20810/65855 [00:36<01:10, 641.98it/s] 32%|███▏      | 20875/65855 [00:36<01:10, 637.48it/s] 32%|███▏      | 20939/65855 [00:36<01:10, 635.10it/s] 32%|███▏      | 21003/65855 [00:36<01:10, 634.27it/s] 32%|███▏      | 21067/65855 [00:37<01:10, 632.52it/s] 32%|███▏      | 21131/65855 [00:37<01:10, 633.31it/s] 32%|███▏      | 21195/65855 [00:37<01:10, 633.29it/s] 32%|███▏      | 21259/65855 [00:37<01:10, 633.25it/s] 32%|███▏      | 21323/65855 [00:37<01:10, 632.94it/s] 32%|███▏      | 21387/65855 [00:37<01:10, 631.90it/s] 33%|███▎      | 21451/65855 [00:37<01:10, 628.77it/s] 33%|███▎      | 21515/65855 [00:37<01:10, 629.74it/s] 33%|███▎      | 21578/65855 [00:37<01:10, 628.07it/s] 33%|███▎      | 21642/65855 [00:38<01:10, 630.70it/s] 33%|███▎      | 21707/65855 [00:38<01:09, 636.19it/s] 33%|███▎      | 21774/65855 [00:38<01:08, 644.60it/s] 33%|███▎      | 21839/65855 [00:38<01:08, 646.07it/s] 33%|███▎      | 21904/65855 [00:38<01:08, 640.86it/s] 33%|███▎      | 21969/65855 [00:38<01:08, 637.66it/s] 33%|███▎      | 22033/65855 [00:38<01:09, 635.07it/s] 34%|███▎      | 22097/65855 [00:38<01:09, 631.95it/s] 34%|███▎      | 22162/65855 [00:38<01:08, 634.99it/s] 34%|███▍      | 22229/65855 [00:38<01:07, 644.36it/s] 34%|███▍      | 22296/65855 [00:39<01:06, 651.20it/s] 34%|███▍      | 22363/65855 [00:39<01:06, 655.77it/s] 34%|███▍      | 22429/65855 [00:39<01:07, 645.98it/s] 34%|███▍      | 22494/65855 [00:39<01:07, 642.48it/s] 34%|███▍      | 22559/65855 [00:39<01:07, 640.85it/s] 34%|███▍      | 22624/65855 [00:39<01:07, 636.55it/s] 34%|███▍      | 22688/65855 [00:39<01:08, 634.71it/s] 35%|███▍      | 22752/65855 [00:39<01:08, 633.84it/s] 35%|███▍      | 22816/65855 [00:39<01:08, 630.82it/s] 35%|███▍      | 22883/65855 [00:39<01:06, 641.94it/s] 35%|███▍      | 22948/65855 [00:40<01:07, 635.05it/s] 35%|███▍      | 23012/65855 [00:40<01:07, 634.89it/s] 35%|███▌      | 23076/65855 [00:40<01:07, 633.45it/s] 35%|███▌      | 23140/65855 [00:40<01:07, 635.05it/s] 35%|███▌      | 23207/65855 [00:40<01:06, 644.44it/s] 35%|███▌      | 23272/65855 [00:40<01:06, 642.11it/s] 35%|███▌      | 23337/65855 [00:40<01:06, 636.41it/s] 36%|███▌      | 23401/65855 [00:40<01:07, 633.50it/s] 36%|███▌      | 23465/65855 [00:40<01:06, 633.02it/s] 36%|███▌      | 23529/65855 [00:40<01:07, 630.62it/s] 36%|███▌      | 23593/65855 [00:41<01:06, 632.99it/s] 36%|███▌      | 23660/65855 [00:41<01:05, 643.81it/s] 36%|███▌      | 23726/65855 [00:41<01:05, 647.92it/s] 36%|███▌      | 23791/65855 [00:41<01:05, 638.42it/s] 36%|███▌      | 23855/65855 [00:41<01:06, 635.24it/s] 36%|███▋      | 23920/65855 [00:41<01:05, 636.79it/s] 36%|███▋      | 23987/65855 [00:41<01:04, 645.34it/s] 37%|███▋      | 24054/65855 [00:41<01:04, 652.16it/s] 37%|███▋      | 24120/65855 [00:41<01:04, 642.26it/s] 37%|███▋      | 24185/65855 [00:41<01:04, 642.50it/s] 37%|███▋      | 24250/65855 [00:42<01:05, 637.46it/s] 37%|███▋      | 24314/65855 [00:42<01:05, 633.74it/s] 37%|███▋      | 24378/65855 [00:42<01:05, 632.54it/s] 37%|███▋      | 24442/65855 [00:42<01:05, 630.95it/s] 37%|███▋      | 24506/65855 [00:42<01:05, 630.68it/s] 37%|███▋      | 24570/65855 [00:42<01:05, 631.73it/s] 37%|███▋      | 24636/65855 [00:42<01:04, 639.09it/s] 38%|███▊      | 24703/65855 [00:42<01:03, 646.33it/s] 38%|███▊      | 24769/65855 [00:42<01:03, 649.91it/s] 38%|███▊      | 24837/65855 [00:42<01:02, 656.09it/s] 38%|███▊      | 24905/65855 [00:43<01:01, 661.51it/s] 38%|███▊      | 24972/65855 [00:43<01:01, 663.57it/s] 38%|███▊      | 25039/65855 [00:43<01:02, 648.38it/s] 38%|███▊      | 25104/65855 [00:43<01:03, 643.03it/s] 38%|███▊      | 25169/65855 [00:43<01:03, 639.72it/s] 38%|███▊      | 25234/65855 [00:43<01:03, 640.52it/s] 38%|███▊      | 25299/65855 [00:43<01:03, 636.71it/s] 39%|███▊      | 25365/65855 [00:43<01:02, 643.40it/s] 39%|███▊      | 25432/65855 [00:43<01:02, 648.66it/s] 39%|███▊      | 25497/65855 [00:44<01:02, 644.65it/s] 39%|███▉      | 25562/65855 [00:44<01:03, 638.01it/s] 39%|███▉      | 25626/65855 [00:44<01:04, 625.83it/s] 39%|███▉      | 25690/65855 [00:44<01:03, 629.36it/s] 39%|███▉      | 25757/65855 [00:44<01:02, 640.55it/s] 39%|███▉      | 25824/65855 [00:44<01:01, 648.26it/s] 39%|███▉      | 25892/65855 [00:44<01:00, 655.67it/s] 39%|███▉      | 25959/65855 [00:44<01:00, 658.40it/s] 40%|███▉      | 26026/65855 [00:44<01:00, 661.15it/s] 40%|███▉      | 26093/65855 [00:44<01:01, 649.28it/s] 40%|███▉      | 26158/65855 [00:45<01:01, 643.00it/s] 40%|███▉      | 26223/65855 [00:45<01:02, 638.18it/s] 40%|███▉      | 26287/65855 [00:45<01:02, 636.99it/s] 40%|████      | 26351/65855 [00:45<01:01, 637.18it/s] 40%|████      | 26416/65855 [00:45<01:01, 640.53it/s] 40%|████      | 26481/65855 [00:45<01:01, 637.81it/s] 40%|████      | 26545/65855 [00:45<01:01, 634.27it/s] 40%|████      | 26610/65855 [00:45<01:01, 637.17it/s] 41%|████      | 26674/65855 [00:45<01:02, 629.95it/s] 41%|████      | 26738/65855 [00:45<01:02, 628.51it/s] 41%|████      | 26805/65855 [00:46<01:01, 638.67it/s] 41%|████      | 26872/65855 [00:46<01:00, 646.09it/s] 41%|████      | 26937/65855 [00:46<01:00, 642.32it/s] 41%|████      | 27002/65855 [00:46<01:00, 639.23it/s] 41%|████      | 27066/65855 [00:46<01:00, 637.55it/s] 41%|████      | 27130/65855 [00:46<01:00, 635.20it/s] 41%|████▏     | 27194/65855 [00:46<01:01, 632.46it/s] 41%|████▏     | 27259/65855 [00:46<01:00, 636.15it/s] 41%|████▏     | 27327/65855 [00:46<00:59, 646.27it/s] 42%|████▏     | 27394/65855 [00:46<00:58, 652.81it/s] 42%|████▏     | 27462/65855 [00:47<00:58, 659.04it/s] 42%|████▏     | 27529/65855 [00:47<00:57, 661.48it/s] 42%|████▏     | 27596/65855 [00:47<00:57, 661.84it/s] 42%|████▏     | 27664/65855 [00:47<00:57, 665.39it/s] 42%|████▏     | 27732/65855 [00:47<00:57, 668.33it/s] 42%|████▏     | 27800/65855 [00:47<00:56, 671.12it/s] 42%|████▏     | 27868/65855 [00:47<00:56, 671.48it/s] 42%|████▏     | 27936/65855 [00:47<00:56, 669.48it/s] 43%|████▎     | 28003/65855 [00:47<00:56, 666.65it/s] 43%|████▎     | 28070/65855 [00:47<00:56, 667.10it/s] 43%|████▎     | 28137/65855 [00:48<00:57, 654.74it/s] 43%|████▎     | 28203/65855 [00:48<00:58, 647.44it/s] 43%|████▎     | 28270/65855 [00:48<00:57, 651.87it/s] 43%|████▎     | 28338/65855 [00:48<00:57, 657.89it/s] 43%|████▎     | 28405/65855 [00:48<00:56, 659.40it/s] 43%|████▎     | 28472/65855 [00:48<00:56, 661.76it/s] 43%|████▎     | 28539/65855 [00:48<00:56, 663.44it/s] 43%|████▎     | 28606/65855 [00:48<00:56, 664.63it/s] 44%|████▎     | 28673/65855 [00:48<00:55, 664.84it/s] 44%|████▎     | 28740/65855 [00:49<00:55, 666.13it/s] 44%|████▎     | 28808/65855 [00:49<00:55, 668.00it/s] 44%|████▍     | 28875/65855 [00:49<00:55, 667.48it/s] 44%|████▍     | 28942/65855 [00:49<00:55, 664.11it/s] 44%|████▍     | 29009/65855 [00:49<00:55, 658.26it/s] 44%|████▍     | 29075/65855 [00:49<00:56, 647.73it/s] 44%|████▍     | 29140/65855 [00:49<00:57, 641.53it/s] 44%|████▍     | 29205/65855 [00:49<00:57, 637.25it/s] 44%|████▍     | 29269/65855 [00:49<00:57, 635.02it/s] 45%|████▍     | 29333/65855 [00:49<00:57, 631.41it/s] 45%|████▍     | 29399/65855 [00:50<00:57, 638.97it/s] 45%|████▍     | 29468/65855 [00:50<00:55, 651.39it/s] 45%|████▍     | 29535/65855 [00:50<00:55, 656.70it/s] 45%|████▍     | 29602/65855 [00:50<00:55, 658.57it/s] 45%|████▌     | 29668/65855 [00:50<00:55, 656.53it/s] 45%|████▌     | 29735/65855 [00:50<00:54, 660.46it/s] 45%|████▌     | 29802/65855 [00:50<00:55, 647.29it/s] 45%|████▌     | 29869/65855 [00:50<00:55, 652.04it/s] 45%|████▌     | 29937/65855 [00:50<00:54, 657.75it/s] 46%|████▌     | 30005/65855 [00:50<00:54, 662.30it/s] 46%|████▌     | 30072/65855 [00:51<00:53, 663.40it/s] 46%|████▌     | 30139/65855 [00:51<00:53, 662.90it/s] 46%|████▌     | 30206/65855 [00:51<00:54, 656.19it/s] 46%|████▌     | 30272/65855 [00:51<00:54, 648.85it/s] 46%|████▌     | 30337/65855 [00:51<00:55, 641.85it/s] 46%|████▌     | 30404/65855 [00:51<00:54, 650.00it/s] 46%|████▋     | 30472/65855 [00:51<00:53, 656.00it/s] 46%|████▋     | 30539/65855 [00:51<00:53, 659.05it/s] 46%|████▋     | 30605/65855 [00:51<00:53, 653.70it/s] 47%|████▋     | 30671/65855 [00:51<00:54, 644.94it/s] 47%|████▋     | 30736/65855 [00:52<00:54, 641.13it/s] 47%|████▋     | 30804/65855 [00:52<00:53, 650.47it/s] 47%|████▋     | 30871/65855 [00:52<00:53, 656.10it/s] 47%|████▋     | 30938/65855 [00:52<00:53, 658.11it/s] 47%|████▋     | 31004/65855 [00:52<00:53, 647.58it/s] 47%|████▋     | 31069/65855 [00:52<00:54, 640.41it/s] 47%|████▋     | 31134/65855 [00:52<00:54, 637.99it/s] 47%|████▋     | 31198/65855 [00:52<00:54, 634.51it/s] 47%|████▋     | 31264/65855 [00:52<00:53, 641.05it/s] 48%|████▊     | 31332/65855 [00:52<00:53, 649.73it/s] 48%|████▊     | 31397/65855 [00:53<00:53, 639.35it/s] 48%|████▊     | 31461/65855 [00:53<00:54, 635.61it/s] 48%|████▊     | 31525/65855 [00:53<00:53, 635.84it/s] 48%|████▊     | 31589/65855 [00:53<00:53, 635.41it/s] 48%|████▊     | 31653/65855 [00:53<00:54, 632.97it/s] 48%|████▊     | 31717/65855 [00:53<00:54, 631.83it/s] 48%|████▊     | 31781/65855 [00:53<00:54, 629.89it/s] 48%|████▊     | 31847/65855 [00:53<00:53, 636.13it/s] 48%|████▊     | 31915/65855 [00:53<00:52, 647.11it/s] 49%|████▊     | 31983/65855 [00:54<00:51, 654.35it/s] 49%|████▊     | 32049/65855 [00:54<00:52, 643.05it/s] 49%|████▉     | 32115/65855 [00:54<00:52, 647.75it/s] 49%|████▉     | 32181/65855 [00:54<00:51, 648.98it/s] 49%|████▉     | 32246/65855 [00:54<00:52, 646.16it/s] 49%|████▉     | 32312/65855 [00:54<00:51, 648.05it/s] 49%|████▉     | 32377/65855 [00:54<00:52, 640.86it/s] 49%|████▉     | 32442/65855 [00:54<00:52, 640.62it/s] 49%|████▉     | 32507/65855 [00:54<00:52, 635.01it/s] 49%|████▉     | 32571/65855 [00:54<00:52, 631.59it/s] 50%|████▉     | 32637/65855 [00:55<00:52, 637.14it/s] 50%|████▉     | 32704/65855 [00:55<00:51, 645.89it/s] 50%|████▉     | 32770/65855 [00:55<00:50, 649.37it/s] 50%|████▉     | 32835/65855 [00:55<00:51, 641.34it/s] 50%|████▉     | 32900/65855 [00:55<00:51, 639.33it/s] 50%|█████     | 32964/65855 [00:55<00:51, 637.83it/s] 50%|█████     | 33028/65855 [00:55<00:51, 635.55it/s] 50%|█████     | 33092/65855 [00:55<00:51, 632.79it/s] 50%|█████     | 33156/65855 [00:55<00:51, 632.13it/s] 50%|█████     | 33220/65855 [00:55<00:51, 632.91it/s] 51%|█████     | 33284/65855 [00:56<00:51, 633.32it/s] 51%|█████     | 33349/65855 [00:56<00:51, 635.94it/s] 51%|█████     | 33416/65855 [00:56<00:50, 646.00it/s] 51%|█████     | 33483/65855 [00:56<00:49, 651.13it/s] 51%|█████     | 33550/65855 [00:56<00:49, 655.40it/s] 51%|█████     | 33616/65855 [00:56<00:49, 654.37it/s] 51%|█████     | 33682/65855 [00:56<00:49, 655.36it/s] 51%|█████     | 33748/65855 [01:00<08:53, 60.18it/s]  51%|█████▏    | 33813/65855 [01:00<06:29, 82.33it/s] 51%|█████▏    | 33878/65855 [01:00<04:47, 111.17it/s] 52%|█████▏    | 33940/65855 [01:00<03:39, 145.59it/s] 52%|█████▏    | 34006/65855 [01:00<02:46, 190.76it/s] 52%|█████▏    | 34070/65855 [01:00<02:11, 240.96it/s] 52%|█████▏    | 34131/65855 [01:00<01:49, 290.79it/s] 52%|█████▏    | 34192/65855 [01:00<01:32, 342.32it/s] 52%|█████▏    | 34253/65855 [01:00<01:20, 392.24it/s] 52%|█████▏    | 34315/65855 [01:00<01:11, 439.78it/s] 52%|█████▏    | 34377/65855 [01:01<01:05, 480.28it/s] 52%|█████▏    | 34439/65855 [01:01<01:01, 513.32it/s] 52%|█████▏    | 34501/65855 [01:01<00:58, 539.56it/s] 52%|█████▏    | 34563/65855 [01:01<00:56, 556.86it/s] 53%|█████▎    | 34624/65855 [01:01<00:54, 570.62it/s] 53%|█████▎    | 34687/65855 [01:01<00:53, 585.17it/s] 53%|█████▎    | 34749/65855 [01:01<00:52, 589.26it/s] 53%|█████▎    | 34810/65855 [01:01<00:52, 595.12it/s] 53%|█████▎    | 34871/65855 [01:01<00:51, 597.92it/s] 53%|█████▎    | 34933/65855 [01:02<00:51, 601.94it/s] 53%|█████▎    | 34994/65855 [01:02<00:51, 602.82it/s] 53%|█████▎    | 35056/65855 [01:02<00:50, 606.35it/s] 53%|█████▎    | 35118/65855 [01:02<00:50, 608.13it/s] 53%|█████▎    | 35182/65855 [01:02<00:49, 616.01it/s] 54%|█████▎    | 35246/65855 [01:02<00:49, 623.06it/s] 54%|█████▎    | 35311/65855 [01:02<00:48, 629.13it/s] 54%|█████▎    | 35377/65855 [01:02<00:47, 636.46it/s] 54%|█████▍    | 35443/65855 [01:02<00:47, 642.96it/s] 54%|█████▍    | 35509/65855 [01:02<00:46, 646.72it/s] 54%|█████▍    | 35574/65855 [01:03<00:46, 646.34it/s] 54%|█████▍    | 35639/65855 [01:03<00:47, 631.09it/s] 54%|█████▍    | 35703/65855 [01:03<00:48, 625.16it/s] 54%|█████▍    | 35766/65855 [01:03<00:48, 620.19it/s] 54%|█████▍    | 35829/65855 [01:03<00:48, 618.92it/s] 55%|█████▍    | 35891/65855 [01:03<00:48, 617.90it/s] 55%|█████▍    | 35956/65855 [01:03<00:47, 626.77it/s] 55%|█████▍    | 36019/65855 [01:03<00:48, 618.13it/s] 55%|█████▍    | 36085/65855 [01:03<00:47, 629.78it/s] 55%|█████▍    | 36150/65855 [01:03<00:46, 634.27it/s] 55%|█████▍    | 36214/65855 [01:04<00:47, 630.55it/s] 55%|█████▌    | 36279/65855 [01:04<00:46, 634.36it/s] 55%|█████▌    | 36344/65855 [01:04<00:46, 637.43it/s] 55%|█████▌    | 36408/65855 [01:04<00:46, 630.40it/s] 55%|█████▌    | 36472/65855 [01:04<00:47, 620.31it/s] 55%|█████▌    | 36535/65855 [01:04<00:47, 616.97it/s] 56%|█████▌    | 36597/65855 [01:04<00:47, 611.82it/s] 56%|█████▌    | 36659/65855 [01:04<00:47, 608.76it/s] 56%|█████▌    | 36721/65855 [01:04<00:47, 610.60it/s] 56%|█████▌    | 36784/65855 [01:04<00:47, 615.77it/s] 56%|█████▌    | 36847/65855 [01:05<00:46, 617.74it/s] 56%|█████▌    | 36909/65855 [01:05<00:47, 610.35it/s] 56%|█████▌    | 36971/65855 [01:05<00:47, 608.82it/s] 56%|█████▌    | 37032/65855 [01:05<00:47, 608.95it/s] 56%|█████▋    | 37094/65855 [01:05<00:47, 610.79it/s] 56%|█████▋    | 37156/65855 [01:05<00:47, 608.71it/s] 57%|█████▋    | 37218/65855 [01:05<00:46, 609.61it/s] 57%|█████▋    | 37279/65855 [01:05<00:47, 608.00it/s] 57%|█████▋    | 37341/65855 [01:05<00:46, 610.37it/s] 57%|█████▋    | 37403/65855 [01:05<00:46, 610.05it/s] 57%|█████▋    | 37465/65855 [01:06<00:46, 609.07it/s] 57%|█████▋    | 37527/65855 [01:06<00:46, 609.49it/s] 57%|█████▋    | 37588/65855 [01:06<00:46, 608.43it/s] 57%|█████▋    | 37649/65855 [01:06<00:46, 607.82it/s] 57%|█████▋    | 37711/65855 [01:06<00:46, 609.25it/s] 57%|█████▋    | 37773/65855 [01:06<00:45, 611.34it/s] 57%|█████▋    | 37836/65855 [01:06<00:45, 615.01it/s] 58%|█████▊    | 37899/65855 [01:06<00:45, 616.86it/s] 58%|█████▊    | 37962/65855 [01:06<00:44, 619.85it/s] 58%|█████▊    | 38025/65855 [01:06<00:44, 621.52it/s] 58%|█████▊    | 38088/65855 [01:07<00:45, 615.00it/s] 58%|█████▊    | 38150/65855 [01:07<00:45, 609.52it/s] 58%|█████▊    | 38211/65855 [01:07<00:45, 609.00it/s] 58%|█████▊    | 38274/65855 [01:07<00:44, 614.42it/s] 58%|█████▊    | 38336/65855 [01:07<00:44, 615.88it/s] 58%|█████▊    | 38398/65855 [01:07<00:44, 613.61it/s] 58%|█████▊    | 38462/65855 [01:07<00:44, 621.07it/s] 58%|█████▊    | 38525/65855 [01:07<00:43, 622.62it/s] 59%|█████▊    | 38588/65855 [01:07<00:43, 623.74it/s] 59%|█████▊    | 38651/65855 [01:08<00:43, 619.75it/s] 59%|█████▉    | 38714/65855 [01:08<00:43, 622.49it/s] 59%|█████▉    | 38777/65855 [01:08<00:43, 624.63it/s] 59%|█████▉    | 38840/65855 [01:08<00:43, 623.31it/s] 59%|█████▉    | 38903/65855 [01:08<00:43, 624.18it/s] 59%|█████▉    | 38966/65855 [01:08<00:42, 625.46it/s] 59%|█████▉    | 39029/65855 [01:08<00:43, 616.98it/s] 59%|█████▉    | 39094/65855 [01:08<00:42, 624.97it/s] 59%|█████▉    | 39159/65855 [01:08<00:42, 631.72it/s] 60%|█████▉    | 39224/65855 [01:08<00:41, 636.46it/s] 60%|█████▉    | 39289/65855 [01:09<00:41, 638.72it/s] 60%|█████▉    | 39354/65855 [01:09<00:41, 639.69it/s] 60%|█████▉    | 39419/65855 [01:09<00:41, 640.94it/s] 60%|█████▉    | 39484/65855 [01:09<00:41, 642.77it/s] 60%|██████    | 39549/65855 [01:09<00:41, 638.52it/s] 60%|██████    | 39613/65855 [01:09<00:41, 627.71it/s] 60%|██████    | 39677/65855 [01:09<00:41, 628.53it/s] 60%|██████    | 39742/65855 [01:09<00:41, 632.73it/s] 60%|██████    | 39806/65855 [01:09<00:41, 633.30it/s] 61%|██████    | 39871/65855 [01:09<00:40, 637.11it/s] 61%|██████    | 39937/65855 [01:10<00:40, 643.23it/s] 61%|██████    | 40003/65855 [01:10<00:40, 645.81it/s] 61%|██████    | 40069/65855 [01:10<00:39, 648.78it/s] 61%|██████    | 40134/65855 [01:10<00:39, 645.36it/s] 61%|██████    | 40202/65855 [01:10<00:39, 653.19it/s] 61%|██████    | 40268/65855 [01:10<00:39, 651.56it/s] 61%|██████    | 40334/65855 [01:10<00:39, 641.93it/s] 61%|██████▏   | 40399/65855 [01:10<00:40, 633.94it/s] 61%|██████▏   | 40464/65855 [01:10<00:39, 637.69it/s] 62%|██████▏   | 40528/65855 [01:10<00:40, 632.88it/s] 62%|██████▏   | 40592/65855 [01:11<00:40, 630.36it/s] 62%|██████▏   | 40656/65855 [01:11<00:39, 630.87it/s] 62%|██████▏   | 40720/65855 [01:11<00:40, 624.19it/s] 62%|██████▏   | 40783/65855 [01:11<00:40, 624.77it/s] 62%|██████▏   | 40848/65855 [01:11<00:39, 631.44it/s] 62%|██████▏   | 40913/65855 [01:11<00:39, 634.29it/s] 62%|██████▏   | 40978/65855 [01:11<00:38, 638.40it/s] 62%|██████▏   | 41043/65855 [01:11<00:38, 641.67it/s] 62%|██████▏   | 41108/65855 [01:11<00:38, 640.63it/s] 63%|██████▎   | 41173/65855 [01:11<00:38, 637.46it/s] 63%|██████▎   | 41238/65855 [01:12<00:38, 639.40it/s] 63%|██████▎   | 41302/65855 [01:12<00:38, 634.78it/s] 63%|██████▎   | 41366/65855 [01:12<00:39, 626.72it/s] 63%|██████▎   | 41429/65855 [01:12<00:39, 620.40it/s] 63%|██████▎   | 41492/65855 [01:12<00:39, 622.65it/s] 63%|██████▎   | 41555/65855 [01:12<00:38, 623.55it/s] 63%|██████▎   | 41618/65855 [01:12<00:38, 623.68it/s] 63%|██████▎   | 41681/65855 [01:12<00:38, 624.81it/s] 63%|██████▎   | 41745/65855 [01:12<00:38, 629.20it/s] 63%|██████▎   | 41808/65855 [01:12<00:38, 620.54it/s] 64%|██████▎   | 41872/65855 [01:13<00:38, 626.21it/s] 64%|██████▎   | 41936/65855 [01:13<00:38, 628.71it/s] 64%|██████▍   | 42001/65855 [01:13<00:37, 632.60it/s] 64%|██████▍   | 42067/65855 [01:13<00:37, 639.21it/s] 64%|██████▍   | 42133/65855 [01:13<00:36, 643.56it/s] 64%|██████▍   | 42199/65855 [01:13<00:36, 646.84it/s] 64%|██████▍   | 42264/65855 [01:13<00:36, 641.78it/s] 64%|██████▍   | 42330/65855 [01:13<00:36, 645.59it/s] 64%|██████▍   | 42396/65855 [01:13<00:36, 647.07it/s] 64%|██████▍   | 42461/65855 [01:14<00:36, 638.73it/s] 65%|██████▍   | 42525/65855 [01:14<00:36, 630.62it/s] 65%|██████▍   | 42589/65855 [01:14<00:37, 628.70it/s] 65%|██████▍   | 42652/65855 [01:14<00:37, 625.76it/s] 65%|██████▍   | 42715/65855 [01:14<00:36, 626.02it/s] 65%|██████▍   | 42778/65855 [01:14<00:36, 626.66it/s] 65%|██████▌   | 42841/65855 [01:14<00:36, 623.92it/s] 65%|██████▌   | 42904/65855 [01:14<00:36, 623.57it/s] 65%|██████▌   | 42967/65855 [01:14<00:36, 623.63it/s] 65%|██████▌   | 43031/65855 [01:14<00:36, 625.58it/s] 65%|██████▌   | 43096/65855 [01:15<00:36, 630.96it/s] 66%|██████▌   | 43161/65855 [01:15<00:35, 634.05it/s] 66%|██████▌   | 43226/65855 [01:15<00:35, 638.14it/s] 66%|██████▌   | 43290/65855 [01:15<00:35, 630.08it/s] 66%|██████▌   | 43354/65855 [01:15<00:35, 628.19it/s] 66%|██████▌   | 43417/65855 [01:15<00:35, 625.86it/s] 66%|██████▌   | 43481/65855 [01:15<00:35, 629.24it/s] 66%|██████▌   | 43545/65855 [01:15<00:35, 630.25it/s] 66%|██████▌   | 43611/65855 [01:15<00:34, 638.59it/s] 66%|██████▋   | 43678/65855 [01:15<00:34, 646.53it/s] 66%|██████▋   | 43743/65855 [01:16<00:34, 646.98it/s] 67%|██████▋   | 43808/65855 [01:16<00:34, 646.73it/s] 67%|██████▋   | 43873/65855 [01:18<05:00, 73.18it/s]  67%|██████▋   | 43919/65855 [01:19<04:07, 88.67it/s] 67%|██████▋   | 43981/65855 [01:19<03:01, 120.62it/s] 67%|██████▋   | 44045/65855 [01:19<02:14, 161.56it/s] 67%|██████▋   | 44108/65855 [01:19<01:44, 209.08it/s] 67%|██████▋   | 44172/65855 [01:19<01:22, 263.08it/s] 67%|██████▋   | 44236/65855 [01:19<01:07, 320.06it/s] 67%|██████▋   | 44300/65855 [01:19<00:57, 377.15it/s] 67%|██████▋   | 44364/65855 [01:19<00:50, 429.26it/s] 67%|██████▋   | 44427/65855 [01:19<00:45, 473.11it/s] 68%|██████▊   | 44489/65855 [01:19<00:42, 506.33it/s] 68%|██████▊   | 44553/65855 [01:20<00:39, 538.99it/s] 68%|██████▊   | 44618/65855 [01:20<00:37, 568.26it/s] 68%|██████▊   | 44683/65855 [01:20<00:35, 590.59it/s] 68%|██████▊   | 44750/65855 [01:20<00:34, 612.54it/s] 68%|██████▊   | 44815/65855 [01:20<00:35, 595.36it/s] 68%|██████▊   | 44880/65855 [01:20<00:34, 610.43it/s] 68%|██████▊   | 44947/65855 [01:20<00:33, 626.04it/s] 68%|██████▊   | 45013/65855 [01:20<00:32, 635.58it/s] 68%|██████▊   | 45078/65855 [01:20<00:33, 626.29it/s] 69%|██████▊   | 45142/65855 [01:20<00:33, 625.94it/s] 69%|██████▊   | 45206/65855 [01:21<00:32, 627.58it/s] 69%|██████▊   | 45270/65855 [01:21<00:32, 627.03it/s] 69%|██████▉   | 45333/65855 [01:21<00:32, 626.41it/s] 69%|██████▉   | 45400/65855 [01:21<00:32, 637.68it/s] 69%|██████▉   | 45467/65855 [01:21<00:31, 645.86it/s] 69%|██████▉   | 45534/65855 [01:21<00:31, 650.68it/s] 69%|██████▉   | 45600/65855 [01:21<00:32, 632.79it/s] 69%|██████▉   | 45665/65855 [01:21<00:31, 635.70it/s] 69%|██████▉   | 45729/65855 [01:21<00:31, 629.35it/s] 70%|██████▉   | 45793/65855 [01:21<00:32, 623.01it/s] 70%|██████▉   | 45856/65855 [01:22<00:32, 623.88it/s] 70%|██████▉   | 45919/65855 [01:22<00:32, 613.58it/s] 70%|██████▉   | 45985/65855 [01:22<00:31, 624.24it/s] 70%|██████▉   | 46048/65855 [01:22<00:33, 586.70it/s] 70%|███████   | 46108/65855 [01:22<00:33, 581.58it/s] 70%|███████   | 46169/65855 [01:22<00:33, 589.27it/s] 70%|███████   | 46232/65855 [01:22<00:32, 600.69it/s] 70%|███████   | 46293/65855 [01:22<00:32, 593.85it/s] 70%|███████   | 46353/65855 [01:22<00:33, 589.34it/s] 70%|███████   | 46416/65855 [01:23<00:32, 599.16it/s] 71%|███████   | 46477/65855 [01:23<00:32, 599.97it/s] 71%|███████   | 46539/65855 [01:23<00:31, 604.30it/s] 71%|███████   | 46602/65855 [01:23<00:31, 609.88it/s] 71%|███████   | 46664/65855 [01:23<00:31, 606.88it/s] 71%|███████   | 46725/65855 [01:23<00:31, 598.20it/s] 71%|███████   | 46786/65855 [01:23<00:31, 599.99it/s] 71%|███████   | 46849/65855 [01:23<00:31, 608.11it/s] 71%|███████   | 46911/65855 [01:23<00:31, 608.86it/s] 71%|███████▏  | 46975/65855 [01:23<00:30, 616.25it/s] 71%|███████▏  | 47039/65855 [01:24<00:30, 622.34it/s] 72%|███████▏  | 47103/65855 [01:24<00:30, 624.41it/s] 72%|███████▏  | 47167/65855 [01:24<00:29, 626.84it/s] 72%|███████▏  | 47231/65855 [01:24<00:29, 628.09it/s] 72%|███████▏  | 47294/65855 [01:24<00:29, 623.59it/s] 72%|███████▏  | 47357/65855 [01:24<00:29, 624.26it/s] 72%|███████▏  | 47421/65855 [01:24<00:29, 626.43it/s] 72%|███████▏  | 47484/65855 [01:24<00:29, 615.76it/s] 72%|███████▏  | 47546/65855 [01:24<00:30, 607.17it/s] 72%|███████▏  | 47610/65855 [01:24<00:29, 614.85it/s] 72%|███████▏  | 47673/65855 [01:25<00:29, 617.84it/s] 72%|███████▏  | 47736/65855 [01:25<00:29, 620.65it/s] 73%|███████▎  | 47800/65855 [01:25<00:28, 623.41it/s] 73%|███████▎  | 47865/65855 [01:25<00:28, 629.92it/s] 73%|███████▎  | 47929/65855 [01:25<00:28, 632.59it/s] 73%|███████▎  | 47994/65855 [01:25<00:28, 636.17it/s] 73%|███████▎  | 48058/65855 [01:25<00:28, 630.47it/s] 73%|███████▎  | 48122/65855 [01:25<00:28, 630.60it/s] 73%|███████▎  | 48188/65855 [01:25<00:27, 639.01it/s] 73%|███████▎  | 48253/65855 [01:25<00:27, 640.81it/s] 73%|███████▎  | 48318/65855 [01:26<00:27, 640.57it/s] 73%|███████▎  | 48384/65855 [01:26<00:27, 645.47it/s] 74%|███████▎  | 48449/65855 [01:26<00:27, 640.42it/s] 74%|███████▎  | 48514/65855 [01:26<00:27, 640.27it/s] 74%|███████▍  | 48579/65855 [01:26<00:27, 636.11it/s] 74%|███████▍  | 48643/65855 [01:26<00:27, 630.81it/s] 74%|███████▍  | 48707/65855 [01:26<00:27, 628.01it/s] 74%|███████▍  | 48770/65855 [01:26<00:27, 627.31it/s] 74%|███████▍  | 48835/65855 [01:26<00:26, 633.40it/s] 74%|███████▍  | 48902/65855 [01:27<00:26, 642.21it/s] 74%|███████▍  | 48969/65855 [01:27<00:26, 647.67it/s] 74%|███████▍  | 49034/65855 [01:27<00:26, 646.81it/s] 75%|███████▍  | 49099/65855 [01:27<00:25, 647.31it/s] 75%|███████▍  | 49164/65855 [01:27<00:25, 648.10it/s] 75%|███████▍  | 49231/65855 [01:27<00:25, 653.21it/s] 75%|███████▍  | 49297/65855 [01:27<00:25, 654.99it/s] 75%|███████▍  | 49364/65855 [01:27<00:25, 646.43it/s] 75%|███████▌  | 49429/65855 [01:27<00:25, 639.43it/s] 75%|███████▌  | 49493/65855 [01:27<00:25, 636.02it/s] 75%|███████▌  | 49557/65855 [01:28<00:25, 633.27it/s] 75%|███████▌  | 49621/65855 [01:28<00:25, 632.94it/s] 75%|███████▌  | 49685/65855 [01:28<00:25, 633.71it/s] 76%|███████▌  | 49749/65855 [01:28<00:25, 631.93it/s] 76%|███████▌  | 49813/65855 [01:28<00:25, 630.88it/s] 76%|███████▌  | 49877/65855 [01:28<00:25, 630.56it/s] 76%|███████▌  | 49941/65855 [01:28<00:25, 629.93it/s] 76%|███████▌  | 50005/65855 [01:28<00:25, 630.73it/s] 76%|███████▌  | 50069/65855 [01:28<00:25, 630.70it/s] 76%|███████▌  | 50133/65855 [01:28<00:25, 628.51it/s] 76%|███████▌  | 50197/65855 [01:29<00:24, 629.72it/s] 76%|███████▋  | 50260/65855 [01:29<00:24, 627.63it/s] 76%|███████▋  | 50326/65855 [01:29<00:24, 637.12it/s] 77%|███████▋  | 50390/65855 [01:29<00:24, 632.69it/s] 77%|███████▋  | 50457/65855 [01:29<00:23, 642.23it/s] 77%|███████▋  | 50523/65855 [01:29<00:23, 646.38it/s] 77%|███████▋  | 50588/65855 [01:29<00:23, 646.30it/s] 77%|███████▋  | 50653/65855 [01:29<00:23, 641.14it/s] 77%|███████▋  | 50718/65855 [01:29<00:23, 637.27it/s] 77%|███████▋  | 50782/65855 [01:29<00:23, 637.58it/s] 77%|███████▋  | 50846/65855 [01:30<00:23, 633.26it/s] 77%|███████▋  | 50911/65855 [01:30<00:23, 636.32it/s] 77%|███████▋  | 50977/65855 [01:30<00:23, 641.93it/s] 78%|███████▊  | 51043/65855 [01:30<00:22, 645.94it/s] 78%|███████▊  | 51108/65855 [01:30<00:22, 646.07it/s] 78%|███████▊  | 51173/65855 [01:30<00:22, 646.62it/s] 78%|███████▊  | 51238/65855 [01:30<00:22, 647.59it/s] 78%|███████▊  | 51303/65855 [01:30<00:22, 644.78it/s] 78%|███████▊  | 51368/65855 [01:30<00:22, 642.42it/s] 78%|███████▊  | 51433/65855 [01:30<00:22, 643.48it/s] 78%|███████▊  | 51498/65855 [01:31<00:22, 644.89it/s] 78%|███████▊  | 51563/65855 [01:31<00:22, 636.49it/s] 78%|███████▊  | 51627/65855 [01:31<00:22, 628.18it/s] 78%|███████▊  | 51690/65855 [01:31<00:22, 627.52it/s] 79%|███████▊  | 51754/65855 [01:31<00:22, 629.35it/s] 79%|███████▊  | 51818/65855 [01:31<00:22, 630.64it/s] 79%|███████▉  | 51882/65855 [01:31<00:22, 627.82it/s] 79%|███████▉  | 51945/65855 [01:31<00:22, 623.73it/s] 79%|███████▉  | 52011/65855 [01:31<00:21, 632.20it/s] 79%|███████▉  | 52076/65855 [01:31<00:21, 636.15it/s] 79%|███████▉  | 52140/65855 [01:32<00:21, 633.93it/s] 79%|███████▉  | 52204/65855 [01:32<00:21, 631.56it/s] 79%|███████▉  | 52268/65855 [01:32<00:21, 624.31it/s] 79%|███████▉  | 52331/65855 [01:35<03:39, 61.66it/s]  80%|███████▉  | 52393/65855 [01:35<02:40, 83.84it/s] 80%|███████▉  | 52454/65855 [01:35<01:59, 112.04it/s] 80%|███████▉  | 52514/65855 [01:35<01:30, 146.77it/s] 80%|███████▉  | 52577/65855 [01:35<01:09, 191.22it/s] 80%|███████▉  | 52640/65855 [01:36<00:54, 242.04it/s] 80%|████████  | 52702/65855 [01:36<00:44, 295.70it/s] 80%|████████  | 52763/65855 [01:36<00:37, 348.77it/s] 80%|████████  | 52826/65855 [01:36<00:32, 403.22it/s] 80%|████████  | 52891/65855 [01:36<00:28, 455.90it/s] 80%|████████  | 52953/65855 [01:36<00:26, 491.71it/s] 81%|████████  | 53016/65855 [01:36<00:24, 525.46it/s] 81%|████████  | 53078/65855 [01:36<00:23, 549.30it/s] 81%|████████  | 53141/65855 [01:36<00:22, 570.81it/s] 81%|████████  | 53204/65855 [01:36<00:21, 586.97it/s] 81%|████████  | 53267/65855 [01:37<00:21, 592.07it/s] 81%|████████  | 53330/65855 [01:37<00:20, 602.80it/s] 81%|████████  | 53393/65855 [01:37<00:20, 606.62it/s] 81%|████████  | 53457/65855 [01:37<00:20, 615.96it/s] 81%|████████▏ | 53523/65855 [01:37<00:19, 628.55it/s] 81%|████████▏ | 53588/65855 [01:37<00:19, 634.05it/s] 81%|████████▏ | 53652/65855 [01:37<00:19, 634.60it/s] 82%|████████▏ | 53716/65855 [01:37<00:19, 628.07it/s] 82%|████████▏ | 53780/65855 [01:37<00:19, 622.05it/s] 82%|████████▏ | 53844/65855 [01:37<00:19, 624.78it/s] 82%|████████▏ | 53908/65855 [01:38<00:19, 628.48it/s] 82%|████████▏ | 53972/65855 [01:38<00:18, 630.49it/s] 82%|████████▏ | 54036/65855 [01:38<00:18, 630.10it/s] 82%|████████▏ | 54100/65855 [01:38<00:18, 628.94it/s] 82%|████████▏ | 54163/65855 [01:38<00:18, 623.44it/s] 82%|████████▏ | 54227/65855 [01:38<00:18, 626.94it/s] 82%|████████▏ | 54290/65855 [01:38<00:18, 625.42it/s] 83%|████████▎ | 54355/65855 [01:38<00:18, 631.15it/s] 83%|████████▎ | 54420/65855 [01:38<00:17, 636.37it/s] 83%|████████▎ | 54485/65855 [01:38<00:17, 639.95it/s] 83%|████████▎ | 54550/65855 [01:39<00:17, 639.22it/s] 83%|████████▎ | 54617/65855 [01:39<00:17, 646.81it/s] 83%|████████▎ | 54682/65855 [01:39<00:17, 642.74it/s] 83%|████████▎ | 54747/65855 [01:39<00:17, 635.05it/s] 83%|████████▎ | 54813/65855 [01:39<00:17, 640.96it/s] 83%|████████▎ | 54879/65855 [01:39<00:17, 643.68it/s] 83%|████████▎ | 54944/65855 [01:39<00:17, 633.63it/s] 84%|████████▎ | 55008/65855 [01:39<00:17, 628.99it/s] 84%|████████▎ | 55071/65855 [01:39<00:17, 627.10it/s] 84%|████████▎ | 55136/65855 [01:39<00:16, 633.60it/s] 84%|████████▍ | 55202/65855 [01:40<00:16, 639.96it/s] 84%|████████▍ | 55267/65855 [01:40<00:16, 642.74it/s] 84%|████████▍ | 55332/65855 [01:40<00:16, 643.45it/s] 84%|████████▍ | 55397/65855 [01:40<00:16, 645.08it/s] 84%|████████▍ | 55463/65855 [01:40<00:16, 646.84it/s] 84%|████████▍ | 55529/65855 [01:40<00:15, 648.44it/s] 84%|████████▍ | 55594/65855 [01:40<00:16, 638.45it/s] 85%|████████▍ | 55660/65855 [01:40<00:15, 643.04it/s] 85%|████████▍ | 55727/65855 [01:40<00:15, 648.30it/s] 85%|████████▍ | 55794/65855 [01:40<00:15, 652.68it/s] 85%|████████▍ | 55860/65855 [01:41<00:15, 651.51it/s] 85%|████████▍ | 55926/65855 [01:41<00:15, 651.61it/s] 85%|████████▌ | 55992/65855 [01:41<00:15, 648.12it/s] 85%|████████▌ | 56059/65855 [01:41<00:15, 652.06it/s] 85%|████████▌ | 56126/65855 [01:41<00:14, 655.14it/s] 85%|████████▌ | 56192/65855 [01:41<00:14, 650.93it/s] 85%|████████▌ | 56258/65855 [01:41<00:14, 653.54it/s] 86%|████████▌ | 56324/65855 [01:41<00:14, 653.01it/s] 86%|████████▌ | 56391/65855 [01:41<00:14, 656.17it/s] 86%|████████▌ | 56457/65855 [01:42<00:14, 647.55it/s] 86%|████████▌ | 56522/65855 [01:42<00:14, 637.74it/s] 86%|████████▌ | 56586/65855 [01:42<00:14, 630.12it/s] 86%|████████▌ | 56650/65855 [01:42<00:14, 627.42it/s] 86%|████████▌ | 56713/65855 [01:42<00:14, 622.09it/s] 86%|████████▌ | 56776/65855 [01:42<00:14, 621.53it/s] 86%|████████▋ | 56840/65855 [01:42<00:14, 626.94it/s] 86%|████████▋ | 56904/65855 [01:42<00:14, 630.73it/s] 87%|████████▋ | 56970/65855 [01:42<00:13, 637.71it/s] 87%|████████▋ | 57034/65855 [01:42<00:13, 635.00it/s] 87%|████████▋ | 57098/65855 [01:43<00:13, 631.23it/s] 87%|████████▋ | 57162/65855 [01:43<00:13, 626.87it/s] 87%|████████▋ | 57225/65855 [01:43<00:13, 625.65it/s] 87%|████████▋ | 57288/65855 [01:43<00:13, 625.05it/s] 87%|████████▋ | 57352/65855 [01:43<00:13, 629.29it/s] 87%|████████▋ | 57416/65855 [01:43<00:13, 631.39it/s] 87%|████████▋ | 57480/65855 [01:43<00:13, 632.78it/s] 87%|████████▋ | 57546/65855 [01:43<00:12, 639.62it/s] 87%|████████▋ | 57610/65855 [01:43<00:12, 636.20it/s] 88%|████████▊ | 57675/65855 [01:43<00:12, 639.11it/s] 88%|████████▊ | 57740/65855 [01:44<00:12, 640.46it/s] 88%|████████▊ | 57805/65855 [01:44<00:12, 637.61it/s] 88%|████████▊ | 57870/65855 [01:44<00:12, 640.77it/s] 88%|████████▊ | 57935/65855 [01:44<00:12, 637.36it/s] 88%|████████▊ | 57999/65855 [01:44<00:12, 635.93it/s] 88%|████████▊ | 58063/65855 [01:44<00:12, 623.39it/s] 88%|████████▊ | 58126/65855 [01:44<00:12, 620.42it/s] 88%|████████▊ | 58190/65855 [01:44<00:12, 624.79it/s] 88%|████████▊ | 58253/65855 [01:44<00:12, 621.86it/s] 89%|████████▊ | 58316/65855 [01:44<00:12, 621.27it/s] 89%|████████▊ | 58379/65855 [01:45<00:12, 622.82it/s] 89%|████████▊ | 58442/65855 [01:45<00:11, 623.66it/s] 89%|████████▉ | 58505/65855 [01:45<00:11, 624.69it/s] 89%|████████▉ | 58568/65855 [01:45<00:11, 622.21it/s] 89%|████████▉ | 58632/65855 [01:45<00:11, 624.86it/s] 89%|████████▉ | 58695/65855 [01:45<00:11, 622.76it/s] 89%|████████▉ | 58759/65855 [01:45<00:11, 624.97it/s] 89%|████████▉ | 58822/65855 [01:45<00:11, 623.65it/s] 89%|████████▉ | 58885/65855 [01:45<00:11, 624.29it/s] 90%|████████▉ | 58948/65855 [01:45<00:11, 625.02it/s] 90%|████████▉ | 59012/65855 [01:46<00:10, 626.80it/s] 90%|████████▉ | 59077/65855 [01:46<00:10, 631.76it/s] 90%|████████▉ | 59143/65855 [01:46<00:10, 639.08it/s] 90%|████████▉ | 59207/65855 [01:46<00:10, 634.75it/s] 90%|█████████ | 59271/65855 [01:46<00:10, 635.84it/s] 90%|█████████ | 59336/65855 [01:46<00:10, 638.83it/s] 90%|█████████ | 59401/65855 [01:46<00:10, 639.65it/s] 90%|█████████ | 59465/65855 [01:46<00:10, 638.47it/s] 90%|█████████ | 59529/65855 [01:46<00:09, 636.71it/s] 90%|█████████ | 59593/65855 [01:46<00:09, 631.73it/s] 91%|█████████ | 59657/65855 [01:47<00:09, 627.83it/s] 91%|█████████ | 59722/65855 [01:47<00:09, 632.74it/s] 91%|█████████ | 59786/65855 [01:47<00:09, 634.39it/s] 91%|█████████ | 59850/65855 [01:47<00:09, 630.65it/s] 91%|█████████ | 59914/65855 [01:47<00:09, 628.04it/s] 91%|█████████ | 59977/65855 [01:47<00:09, 626.02it/s] 91%|█████████ | 60040/65855 [01:47<00:09, 624.34it/s] 91%|█████████▏| 60105/65855 [01:47<00:09, 629.43it/s] 91%|█████████▏| 60169/65855 [01:47<00:08, 632.30it/s] 91%|█████████▏| 60233/65855 [01:48<00:08, 632.12it/s] 92%|█████████▏| 60298/65855 [01:48<00:08, 635.76it/s] 92%|█████████▏| 60362/65855 [01:48<00:08, 629.25it/s] 92%|█████████▏| 60426/65855 [01:48<00:08, 630.10it/s] 92%|█████████▏| 60491/65855 [01:48<00:08, 634.99it/s] 92%|█████████▏| 60556/65855 [01:48<00:08, 637.33it/s] 92%|█████████▏| 60622/65855 [01:48<00:08, 643.92it/s] 92%|█████████▏| 60688/65855 [01:48<00:07, 647.17it/s] 92%|█████████▏| 60753/65855 [01:48<00:07, 641.82it/s] 92%|█████████▏| 60818/65855 [01:48<00:07, 636.51it/s] 92%|█████████▏| 60882/65855 [01:49<00:07, 633.05it/s] 93%|█████████▎| 60946/65855 [01:49<00:07, 633.15it/s] 93%|█████████▎| 61010/65855 [01:49<00:07, 634.28it/s] 93%|█████████▎| 61075/65855 [01:49<00:07, 637.63it/s] 93%|█████████▎| 61141/65855 [01:49<00:07, 642.40it/s] 93%|█████████▎| 61208/65855 [01:49<00:07, 648.16it/s] 93%|█████████▎| 61275/65855 [01:49<00:07, 652.13it/s] 93%|█████████▎| 61341/65855 [01:49<00:06, 647.76it/s] 93%|█████████▎| 61406/65855 [01:49<00:07, 633.07it/s] 93%|█████████▎| 61471/65855 [01:49<00:06, 637.05it/s] 93%|█████████▎| 61535/65855 [01:50<00:06, 634.67it/s] 94%|█████████▎| 61599/65855 [01:50<00:06, 626.88it/s] 94%|█████████▎| 61662/65855 [01:50<00:06, 623.35it/s] 94%|█████████▎| 61725/65855 [01:50<00:06, 621.57it/s] 94%|█████████▍| 61788/65855 [01:50<00:06, 620.56it/s] 94%|█████████▍| 61851/65855 [01:50<00:06, 619.36it/s] 94%|█████████▍| 61914/65855 [01:50<00:06, 620.91it/s] 94%|█████████▍| 61977/65855 [01:50<00:06, 616.01it/s] 94%|█████████▍| 62040/65855 [01:50<00:06, 619.20it/s] 94%|█████████▍| 62102/65855 [01:50<00:06, 617.49it/s] 94%|█████████▍| 62164/65855 [01:51<00:05, 616.23it/s] 94%|█████████▍| 62228/65855 [01:51<00:05, 620.86it/s] 95%|█████████▍| 62291/65855 [01:51<00:05, 619.84it/s] 95%|█████████▍| 62355/65855 [01:51<00:05, 623.31it/s] 95%|█████████▍| 62422/65855 [01:51<00:05, 635.40it/s] 95%|█████████▍| 62488/65855 [01:51<00:05, 633.62it/s] 95%|█████████▍| 62552/65855 [01:51<00:05, 631.63it/s] 95%|█████████▌| 62616/65855 [01:51<00:05, 628.82it/s] 95%|█████████▌| 62680/65855 [01:51<00:05, 631.70it/s] 95%|█████████▌| 62745/65855 [01:51<00:04, 634.97it/s] 95%|█████████▌| 62810/65855 [01:52<00:04, 637.53it/s] 95%|█████████▌| 62874/65855 [01:52<00:04, 635.44it/s] 96%|█████████▌| 62939/65855 [01:52<00:04, 637.80it/s] 96%|█████████▌| 63003/65855 [01:52<00:04, 631.87it/s] 96%|█████████▌| 63067/65855 [01:52<00:04, 630.87it/s] 96%|█████████▌| 63131/65855 [01:52<00:04, 628.79it/s] 96%|█████████▌| 63195/65855 [01:52<00:04, 629.36it/s] 96%|█████████▌| 63258/65855 [01:52<00:04, 628.35it/s] 96%|█████████▌| 63321/65855 [01:52<00:04, 627.94it/s] 96%|█████████▌| 63384/65855 [01:52<00:03, 627.77it/s] 96%|█████████▋| 63447/65855 [01:53<00:03, 625.34it/s] 96%|█████████▋| 63510/65855 [01:53<00:03, 626.23it/s] 97%|█████████▋| 63574/65855 [01:53<00:03, 627.96it/s] 97%|█████████▋| 63637/65855 [01:53<00:03, 626.35it/s] 97%|█████████▋| 63701/65855 [01:53<00:03, 627.74it/s] 97%|█████████▋| 63765/65855 [01:53<00:03, 630.47it/s] 97%|█████████▋| 63829/65855 [01:53<00:03, 631.71it/s] 97%|█████████▋| 63893/65855 [01:53<00:03, 631.69it/s] 97%|█████████▋| 63957/65855 [01:53<00:03, 631.77it/s] 97%|█████████▋| 64021/65855 [01:54<00:02, 628.90it/s] 97%|█████████▋| 64084/65855 [01:54<00:02, 628.98it/s] 97%|█████████▋| 64148/65855 [01:54<00:02, 630.56it/s] 98%|█████████▊| 64212/65855 [01:54<00:02, 631.26it/s] 98%|█████████▊| 64276/65855 [01:54<00:02, 632.16it/s] 98%|█████████▊| 64340/65855 [01:54<00:02, 633.57it/s] 98%|█████████▊| 64404/65855 [01:54<00:02, 633.52it/s] 98%|█████████▊| 64468/65855 [01:54<00:02, 633.50it/s] 98%|█████████▊| 64534/65855 [01:54<00:02, 638.50it/s] 98%|█████████▊| 64599/65855 [01:54<00:01, 640.14it/s] 98%|█████████▊| 64667/65855 [01:55<00:01, 649.58it/s] 98%|█████████▊| 64736/65855 [01:55<00:01, 659.37it/s] 98%|█████████▊| 64803/65855 [01:55<00:01, 662.15it/s] 99%|█████████▊| 64870/65855 [01:55<00:01, 662.88it/s] 99%|█████████▊| 64937/65855 [01:55<00:01, 661.91it/s] 99%|█████████▊| 65005/65855 [01:55<00:01, 666.75it/s] 99%|█████████▉| 65073/65855 [01:55<00:01, 668.70it/s] 99%|█████████▉| 65140/65855 [01:55<00:01, 669.03it/s] 99%|█████████▉| 65207/65855 [01:55<00:00, 664.78it/s] 99%|█████████▉| 65274/65855 [01:55<00:00, 665.80it/s] 99%|█████████▉| 65341/65855 [01:56<00:00, 665.94it/s] 99%|█████████▉| 65408/65855 [01:56<00:00, 665.12it/s] 99%|█████████▉| 65475/65855 [01:56<00:00, 663.17it/s]100%|█████████▉| 65542/65855 [01:56<00:00, 661.40it/s]100%|█████████▉| 65609/65855 [01:56<00:00, 646.43it/s]100%|█████████▉| 65674/65855 [01:56<00:00, 642.31it/s]100%|█████████▉| 65739/65855 [01:56<00:00, 638.91it/s]100%|█████████▉| 65803/65855 [01:56<00:00, 634.40it/s]100%|██████████| 65855/65855 [01:56<00:00, 563.68it/s]
+  0%|          | 0/6584 [00:00<?, ?it/s]  0%|          | 2/6584 [00:00<05:44, 19.13it/s]  0%|          | 4/6584 [00:00<05:44, 19.08it/s]  1%|          | 54/6584 [00:00<00:28, 232.81it/s]  1%|          | 78/6584 [00:03<06:16, 17.26it/s]   2%|▏         | 144/6584 [00:03<02:32, 42.35it/s]  3%|▎         | 210/6584 [00:03<01:25, 74.97it/s]  4%|▍         | 276/6584 [00:03<00:54, 115.99it/s]  5%|▌         | 343/6584 [00:04<00:37, 166.35it/s]  6%|▌         | 408/6584 [00:04<00:27, 221.67it/s]  7%|▋         | 472/6584 [00:04<00:21, 280.08it/s]  8%|▊         | 535/6584 [00:04<00:17, 338.10it/s]  9%|▉         | 599/6584 [00:04<00:15, 395.72it/s] 10%|█         | 666/6584 [00:04<00:13, 454.19it/s] 11%|█         | 730/6584 [00:04<00:11, 496.61it/s] 12%|█▏        | 795/6584 [00:04<00:10, 533.21it/s] 13%|█▎        | 860/6584 [00:04<00:10, 563.78it/s] 14%|█▍        | 925/6584 [00:04<00:09, 586.38it/s] 15%|█▌        | 990/6584 [00:05<00:09, 602.12it/s] 16%|█▌        | 1057/6584 [00:05<00:08, 620.64it/s] 17%|█▋        | 1122/6584 [00:05<00:08, 626.76it/s] 18%|█▊        | 1187/6584 [00:05<00:08, 633.49it/s] 19%|█▉        | 1252/6584 [00:05<00:08, 626.96it/s] 20%|██        | 1318/6584 [00:05<00:08, 634.34it/s] 21%|██        | 1384/6584 [00:05<00:08, 638.57it/s] 22%|██▏       | 1450/6584 [00:05<00:07, 643.88it/s] 23%|██▎       | 1516/6584 [00:05<00:07, 647.30it/s] 24%|██▍       | 1583/6584 [00:05<00:07, 652.32it/s] 25%|██▌       | 1650/6584 [00:06<00:07, 654.73it/s] 26%|██▌       | 1716/6584 [00:06<00:07, 654.45it/s] 27%|██▋       | 1783/6584 [00:06<00:07, 657.10it/s] 28%|██▊       | 1849/6584 [00:06<00:07, 657.77it/s] 29%|██▉       | 1915/6584 [00:06<00:07, 657.91it/s] 30%|███       | 1981/6584 [00:06<00:06, 657.77it/s] 31%|███       | 2047/6584 [00:06<00:06, 656.90it/s] 32%|███▏      | 2114/6584 [00:06<00:06, 658.67it/s] 33%|███▎      | 2180/6584 [00:06<00:06, 658.93it/s] 34%|███▍      | 2246/6584 [00:06<00:06, 656.51it/s] 35%|███▌      | 2312/6584 [00:07<00:06, 653.66it/s] 36%|███▌      | 2378/6584 [00:07<00:06, 655.09it/s] 37%|███▋      | 2445/6584 [00:07<00:06, 656.18it/s] 38%|███▊      | 2511/6584 [00:07<00:06, 655.26it/s] 39%|███▉      | 2577/6584 [00:07<00:06, 654.56it/s] 40%|████      | 2643/6584 [00:07<00:06, 633.30it/s] 41%|████      | 2710/6584 [00:07<00:06, 641.37it/s] 42%|████▏     | 2777/6584 [00:07<00:05, 647.73it/s] 43%|████▎     | 2842/6584 [00:07<00:05, 646.08it/s] 44%|████▍     | 2908/6584 [00:08<00:05, 649.22it/s] 45%|████▌     | 2973/6584 [00:08<00:05, 642.87it/s] 46%|████▌     | 3038/6584 [00:08<00:05, 643.88it/s] 47%|████▋     | 3105/6584 [00:08<00:05, 649.85it/s] 48%|████▊     | 3172/6584 [00:08<00:05, 653.86it/s] 49%|████▉     | 3238/6584 [00:08<00:05, 649.64it/s] 50%|█████     | 3304/6584 [00:08<00:05, 650.82it/s] 51%|█████     | 3370/6584 [00:08<00:04, 653.38it/s] 52%|█████▏    | 3436/6584 [00:08<00:04, 652.48it/s] 53%|█████▎    | 3502/6584 [00:08<00:04, 654.68it/s] 54%|█████▍    | 3569/6584 [00:09<00:04, 657.25it/s] 55%|█████▌    | 3636/6584 [00:09<00:04, 659.55it/s] 56%|█████▌    | 3702/6584 [00:09<00:04, 658.53it/s] 57%|█████▋    | 3769/6584 [00:09<00:04, 658.84it/s] 58%|█████▊    | 3836/6584 [00:09<00:04, 660.11it/s] 59%|█████▉    | 3903/6584 [00:09<00:04, 660.92it/s] 60%|██████    | 3970/6584 [00:09<00:04, 650.00it/s] 61%|██████▏   | 4036/6584 [00:09<00:03, 637.04it/s] 62%|██████▏   | 4102/6584 [00:09<00:03, 642.35it/s] 63%|██████▎   | 4168/6584 [00:09<00:03, 646.85it/s] 64%|██████▍   | 4234/6584 [00:10<00:03, 649.11it/s] 65%|██████▌   | 4300/6584 [00:10<00:03, 651.01it/s] 66%|██████▋   | 4366/6584 [00:10<00:03, 648.01it/s] 67%|██████▋   | 4431/6584 [00:10<00:03, 647.85it/s] 68%|██████▊   | 4496/6584 [00:10<00:03, 638.85it/s] 69%|██████▉   | 4561/6584 [00:10<00:03, 642.12it/s] 70%|███████   | 4626/6584 [00:10<00:03, 642.99it/s] 71%|███████▏  | 4692/6584 [00:10<00:02, 646.50it/s] 72%|███████▏  | 4758/6584 [00:10<00:02, 648.24it/s] 73%|███████▎  | 4824/6584 [00:10<00:02, 650.70it/s] 74%|███████▍  | 4890/6584 [00:11<00:02, 646.79it/s] 75%|███████▌  | 4955/6584 [00:11<00:02, 644.15it/s] 76%|███████▌  | 5020/6584 [00:11<00:02, 641.28it/s] 77%|███████▋  | 5085/6584 [00:11<00:02, 639.88it/s] 78%|███████▊  | 5151/6584 [00:11<00:02, 643.09it/s] 79%|███████▉  | 5216/6584 [00:11<00:02, 642.99it/s] 80%|████████  | 5282/6584 [00:11<00:02, 647.59it/s] 81%|████████  | 5347/6584 [00:11<00:01, 624.12it/s] 82%|████████▏ | 5412/6584 [00:11<00:01, 630.17it/s] 83%|████████▎ | 5478/6584 [00:11<00:01, 638.16it/s] 84%|████████▍ | 5545/6584 [00:12<00:01, 645.36it/s] 85%|████████▌ | 5612/6584 [00:12<00:01, 649.94it/s] 86%|████████▌ | 5678/6584 [00:12<00:01, 652.55it/s] 87%|████████▋ | 5744/6584 [00:12<00:01, 651.45it/s] 88%|████████▊ | 5810/6584 [00:12<00:01, 653.75it/s] 89%|████████▉ | 5876/6584 [00:12<00:01, 654.12it/s] 90%|█████████ | 5942/6584 [00:12<00:00, 654.85it/s] 91%|█████████▏| 6008/6584 [00:12<00:00, 655.90it/s] 92%|█████████▏| 6074/6584 [00:12<00:00, 656.63it/s] 93%|█████████▎| 6140/6584 [00:13<00:00, 655.42it/s] 94%|█████████▍| 6206/6584 [00:13<00:00, 655.40it/s] 95%|█████████▌| 6272/6584 [00:13<00:00, 651.97it/s] 96%|█████████▋| 6338/6584 [00:13<00:00, 650.71it/s] 97%|█████████▋| 6405/6584 [00:13<00:00, 654.62it/s] 98%|█████████▊| 6471/6584 [00:13<00:00, 651.57it/s] 99%|█████████▉| 6537/6584 [00:13<00:00, 653.29it/s]100%|██████████| 6584/6584 [00:13<00:00, 481.09it/s]
+Extracting training set score for class tire:   0%|          | 0/210 [00:00<?, ?it/s]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4913)
+xyz tensor(0.0670)
+rgb tensor(11.2755)
+rgb tensor(15.8278)
+xyz tensor(1.8826)
+xyz tensor(3.3494)
+rgb tensor(11.4561)
+rgb tensor(16.8407)
+Extracting training set score for class tire:   0%|          | 1/210 [00:04<14:54,  4.28s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4931)
+xyz tensor(0.0922)
+rgb tensor(11.6036)
+rgb tensor(15.4673)
+xyz tensor(1.9411)
+xyz tensor(3.3483)
+rgb tensor(12.4578)
+rgb tensor(16.5642)
+Extracting training set score for class tire:   1%|          | 2/210 [00:06<09:50,  2.84s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4887)
+xyz tensor(0.1119)
+rgb tensor(11.3127)
+rgb tensor(15.3791)
+xyz tensor(1.8956)
+xyz tensor(3.3505)
+rgb tensor(11.6870)
+rgb tensor(16.4942)
+Extracting training set score for class tire:   1%|▏         | 3/210 [00:07<07:53,  2.29s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4898)
+xyz tensor(0.0950)
+rgb tensor(12.5478)
+rgb tensor(15.7315)
+xyz tensor(1.9161)
+xyz tensor(3.3515)
+rgb tensor(11.6970)
+rgb tensor(16.7184)
+Extracting training set score for class tire:   2%|▏         | 4/210 [00:09<07:09,  2.09s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4802)
+xyz tensor(0.0870)
+rgb tensor(12.5145)
+rgb tensor(15.6675)
+xyz tensor(1.8730)
+xyz tensor(3.3542)
+rgb tensor(12.7770)
+rgb tensor(16.6247)
+Extracting training set score for class tire:   2%|▏         | 5/210 [00:10<06:15,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4797)
+xyz tensor(0.0931)
+rgb tensor(11.6879)
+rgb tensor(15.6822)
+xyz tensor(1.8789)
+xyz tensor(3.3558)
+rgb tensor(11.9445)
+rgb tensor(16.6509)
+Extracting training set score for class tire:   3%|▎         | 6/210 [00:12<05:42,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4876)
+xyz tensor(0.0910)
+rgb tensor(11.3415)
+rgb tensor(15.5290)
+xyz tensor(1.8640)
+xyz tensor(3.3569)
+rgb tensor(11.7147)
+rgb tensor(16.5986)
+Extracting training set score for class tire:   3%|▎         | 7/210 [00:13<05:30,  1.63s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4857)
+xyz tensor(0.0964)
+rgb tensor(10.9334)
+rgb tensor(15.8152)
+xyz tensor(1.8876)
+xyz tensor(3.3502)
+rgb tensor(11.7453)
+rgb tensor(16.7192)
+Extracting training set score for class tire:   4%|▍         | 8/210 [00:15<05:09,  1.53s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4785)
+xyz tensor(0.0855)
+rgb tensor(11.6230)
+rgb tensor(15.4079)
+xyz tensor(1.9275)
+xyz tensor(3.3539)
+rgb tensor(11.4249)
+rgb tensor(16.5368)
+Extracting training set score for class tire:   4%|▍         | 9/210 [00:16<04:56,  1.48s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4961)
+xyz tensor(0.1093)
+rgb tensor(11.6229)
+rgb tensor(16.0038)
+xyz tensor(1.8620)
+xyz tensor(3.3496)
+rgb tensor(12.7801)
+rgb tensor(16.9401)
+Extracting training set score for class tire:   5%|▍         | 10/210 [00:17<04:47,  1.44s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4840)
+xyz tensor(0.1015)
+rgb tensor(11.2224)
+rgb tensor(15.8445)
+xyz tensor(1.9078)
+xyz tensor(3.3599)
+rgb tensor(11.3680)
+rgb tensor(16.7467)
+Extracting training set score for class tire:   5%|▌         | 11/210 [00:19<04:40,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4968)
+xyz tensor(0.1051)
+rgb tensor(11.8993)
+rgb tensor(15.9552)
+xyz tensor(1.9037)
+xyz tensor(3.3546)
+rgb tensor(12.2747)
+rgb tensor(16.8467)
+Extracting training set score for class tire:   6%|▌         | 12/210 [00:20<04:44,  1.44s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4938)
+xyz tensor(0.0957)
+rgb tensor(12.7395)
+rgb tensor(15.8644)
+xyz tensor(1.9232)
+xyz tensor(3.3544)
+rgb tensor(13.0943)
+rgb tensor(16.8143)
+Extracting training set score for class tire:   6%|▌         | 13/210 [00:22<04:38,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4781)
+xyz tensor(0.1125)
+rgb tensor(11.6941)
+rgb tensor(15.7471)
+xyz tensor(1.8758)
+xyz tensor(3.3546)
+rgb tensor(12.3181)
+rgb tensor(16.7820)
+Extracting training set score for class tire:   7%|▋         | 14/210 [00:26<07:55,  2.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4941)
+xyz tensor(0.1047)
+rgb tensor(11.5813)
+rgb tensor(15.8426)
+xyz tensor(1.8588)
+xyz tensor(3.3482)
+rgb tensor(11.9868)
+rgb tensor(16.8025)
+Extracting training set score for class tire:   7%|▋         | 15/210 [00:28<06:50,  2.10s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5026)
+xyz tensor(0.1094)
+rgb tensor(11.8091)
+rgb tensor(16.2486)
+xyz tensor(1.8570)
+xyz tensor(3.3519)
+rgb tensor(12.3606)
+rgb tensor(17.0254)
+Extracting training set score for class tire:   8%|▊         | 16/210 [00:29<06:05,  1.89s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4785)
+xyz tensor(0.1026)
+rgb tensor(11.2606)
+rgb tensor(15.9071)
+xyz tensor(1.8771)
+xyz tensor(3.3558)
+rgb tensor(12.2430)
+rgb tensor(16.7532)
+Extracting training set score for class tire:   8%|▊         | 17/210 [00:30<05:34,  1.73s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4772)
+xyz tensor(0.1196)
+rgb tensor(11.7520)
+rgb tensor(15.7333)
+xyz tensor(1.9265)
+xyz tensor(3.3543)
+rgb tensor(11.5049)
+rgb tensor(16.6928)
+Extracting training set score for class tire:   9%|▊         | 18/210 [00:32<05:10,  1.62s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4896)
+xyz tensor(0.1147)
+rgb tensor(11.0530)
+rgb tensor(16.0068)
+xyz tensor(1.8922)
+xyz tensor(3.3513)
+rgb tensor(11.8313)
+rgb tensor(16.7935)
+Extracting training set score for class tire:   9%|▉         | 19/210 [00:33<04:55,  1.54s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4815)
+xyz tensor(0.1055)
+rgb tensor(11.6973)
+rgb tensor(16.0960)
+xyz tensor(1.8935)
+xyz tensor(3.3556)
+rgb tensor(12.0232)
+rgb tensor(16.9622)
+Extracting training set score for class tire:  10%|▉         | 20/210 [00:35<04:45,  1.50s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4912)
+xyz tensor(0.1234)
+rgb tensor(12.2689)
+rgb tensor(15.8024)
+xyz tensor(1.8966)
+xyz tensor(3.3555)
+rgb tensor(12.6381)
+rgb tensor(16.7585)
+Extracting training set score for class tire:  10%|█         | 21/210 [00:36<04:35,  1.46s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4853)
+xyz tensor(0.0960)
+rgb tensor(12.4891)
+rgb tensor(15.6814)
+xyz tensor(1.9151)
+xyz tensor(3.3514)
+rgb tensor(12.8428)
+rgb tensor(16.6678)
+Extracting training set score for class tire:  10%|█         | 22/210 [00:37<04:32,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4977)
+xyz tensor(0.1051)
+rgb tensor(11.4505)
+rgb tensor(15.9508)
+xyz tensor(1.8783)
+xyz tensor(3.3595)
+rgb tensor(11.0818)
+rgb tensor(16.8336)
+Extracting training set score for class tire:  11%|█         | 23/210 [00:39<04:30,  1.44s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4858)
+xyz tensor(0.1032)
+rgb tensor(12.0522)
+rgb tensor(15.9822)
+xyz tensor(1.9332)
+xyz tensor(3.3512)
+rgb tensor(11.9636)
+rgb tensor(16.8837)
+Extracting training set score for class tire:  11%|█▏        | 24/210 [00:40<04:26,  1.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4730)
+xyz tensor(0.1051)
+rgb tensor(11.6400)
+rgb tensor(15.7091)
+xyz tensor(1.8860)
+xyz tensor(3.3498)
+rgb tensor(11.4140)
+rgb tensor(16.7258)
+Extracting training set score for class tire:  12%|█▏        | 25/210 [00:42<04:21,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4929)
+xyz tensor(0.1065)
+rgb tensor(11.6017)
+rgb tensor(15.5360)
+xyz tensor(1.8951)
+xyz tensor(3.3486)
+rgb tensor(12.7937)
+rgb tensor(16.5627)
+Extracting training set score for class tire:  12%|█▏        | 26/210 [00:43<04:16,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4916)
+xyz tensor(0.1008)
+rgb tensor(11.9081)
+rgb tensor(16.0304)
+xyz tensor(1.8766)
+xyz tensor(3.3559)
+rgb tensor(11.4137)
+rgb tensor(16.9302)
+Extracting training set score for class tire:  13%|█▎        | 27/210 [00:44<04:13,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4737)
+xyz tensor(0.1161)
+rgb tensor(11.2760)
+rgb tensor(15.9208)
+xyz tensor(1.8634)
+xyz tensor(3.3497)
+rgb tensor(11.0996)
+rgb tensor(16.8401)
+Extracting training set score for class tire:  13%|█▎        | 28/210 [00:46<04:10,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4850)
+xyz tensor(0.1056)
+rgb tensor(11.1178)
+rgb tensor(15.9220)
+xyz tensor(1.9384)
+xyz tensor(3.3480)
+rgb tensor(11.6469)
+rgb tensor(16.8694)
+Extracting training set score for class tire:  14%|█▍        | 29/210 [00:47<04:12,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4868)
+xyz tensor(0.1186)
+rgb tensor(11.5960)
+rgb tensor(15.6454)
+xyz tensor(1.8853)
+xyz tensor(3.3488)
+rgb tensor(12.1998)
+rgb tensor(16.5735)
+Extracting training set score for class tire:  14%|█▍        | 30/210 [00:48<04:09,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4920)
+xyz tensor(0.1096)
+rgb tensor(11.8500)
+rgb tensor(16.0580)
+xyz tensor(1.9142)
+xyz tensor(3.3528)
+rgb tensor(11.2516)
+rgb tensor(16.9052)
+Extracting training set score for class tire:  15%|█▍        | 31/210 [00:50<04:05,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4972)
+xyz tensor(0.1108)
+rgb tensor(11.9757)
+rgb tensor(15.6716)
+xyz tensor(1.9078)
+xyz tensor(3.3573)
+rgb tensor(11.9910)
+rgb tensor(16.6408)
+Extracting training set score for class tire:  15%|█▌        | 32/210 [00:51<04:05,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4898)
+xyz tensor(0.1231)
+rgb tensor(11.8585)
+rgb tensor(15.4362)
+xyz tensor(1.9213)
+xyz tensor(3.3591)
+rgb tensor(12.0739)
+rgb tensor(16.5024)
+Extracting training set score for class tire:  16%|█▌        | 33/210 [00:53<04:09,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4901)
+xyz tensor(0.0936)
+rgb tensor(11.8970)
+rgb tensor(15.4903)
+xyz tensor(1.8937)
+xyz tensor(3.3519)
+rgb tensor(12.2646)
+rgb tensor(16.5068)
+Extracting training set score for class tire:  16%|█▌        | 34/210 [00:54<04:10,  1.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4966)
+xyz tensor(0.1093)
+rgb tensor(11.8498)
+rgb tensor(15.9709)
+xyz tensor(1.9206)
+xyz tensor(3.3570)
+rgb tensor(11.6452)
+rgb tensor(16.9068)
+Extracting training set score for class tire:  17%|█▋        | 35/210 [00:55<04:04,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4817)
+xyz tensor(0.1040)
+rgb tensor(11.5486)
+rgb tensor(15.8876)
+xyz tensor(1.9019)
+xyz tensor(3.3554)
+rgb tensor(13.2042)
+rgb tensor(16.8230)
+Extracting training set score for class tire:  17%|█▋        | 36/210 [00:57<04:00,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4873)
+xyz tensor(0.1062)
+rgb tensor(10.8750)
+rgb tensor(15.6661)
+xyz tensor(1.9146)
+xyz tensor(3.3502)
+rgb tensor(11.8070)
+rgb tensor(16.6597)
+Extracting training set score for class tire:  18%|█▊        | 37/210 [01:01<06:50,  2.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4945)
+xyz tensor(0.1175)
+rgb tensor(12.6603)
+rgb tensor(15.4742)
+xyz tensor(1.8771)
+xyz tensor(3.3592)
+rgb tensor(13.2043)
+rgb tensor(16.4993)
+Extracting training set score for class tire:  18%|█▊        | 38/210 [01:03<05:56,  2.07s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5001)
+xyz tensor(0.1179)
+rgb tensor(11.7230)
+rgb tensor(15.5624)
+xyz tensor(1.8800)
+xyz tensor(3.3504)
+rgb tensor(11.5888)
+rgb tensor(16.5503)
+Extracting training set score for class tire:  19%|█▊        | 39/210 [01:04<05:18,  1.86s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5014)
+xyz tensor(0.1239)
+rgb tensor(12.0044)
+rgb tensor(15.3320)
+xyz tensor(1.8785)
+xyz tensor(3.3539)
+rgb tensor(12.7037)
+rgb tensor(16.4613)
+Extracting training set score for class tire:  19%|█▉        | 40/210 [01:06<04:50,  1.71s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4933)
+xyz tensor(0.1250)
+rgb tensor(12.0234)
+rgb tensor(15.7842)
+xyz tensor(1.9085)
+xyz tensor(3.3519)
+rgb tensor(11.9619)
+rgb tensor(16.7622)
+Extracting training set score for class tire:  20%|█▉        | 41/210 [01:07<04:33,  1.62s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4924)
+xyz tensor(0.1273)
+rgb tensor(11.7179)
+rgb tensor(15.4427)
+xyz tensor(1.8955)
+xyz tensor(3.3582)
+rgb tensor(11.9687)
+rgb tensor(16.5109)
+Extracting training set score for class tire:  20%|██        | 42/210 [01:08<04:18,  1.54s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5181)
+xyz tensor(0.1178)
+rgb tensor(11.8905)
+rgb tensor(15.2630)
+xyz tensor(1.9038)
+xyz tensor(3.3548)
+rgb tensor(12.3375)
+rgb tensor(16.4096)
+Extracting training set score for class tire:  20%|██        | 43/210 [01:10<04:08,  1.49s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4906)
+xyz tensor(0.1126)
+rgb tensor(11.6622)
+rgb tensor(15.6173)
+xyz tensor(1.8670)
+xyz tensor(3.3492)
+rgb tensor(12.0719)
+rgb tensor(16.5525)
+Extracting training set score for class tire:  21%|██        | 44/210 [01:11<04:01,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4890)
+xyz tensor(0.1038)
+rgb tensor(11.0259)
+rgb tensor(15.8013)
+xyz tensor(1.8848)
+xyz tensor(3.3481)
+rgb tensor(11.3202)
+rgb tensor(16.7559)
+Extracting training set score for class tire:  21%|██▏       | 45/210 [01:13<03:59,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4823)
+xyz tensor(0.1151)
+rgb tensor(11.6162)
+rgb tensor(15.5916)
+xyz tensor(1.8782)
+xyz tensor(3.3565)
+rgb tensor(12.4290)
+rgb tensor(16.6115)
+Extracting training set score for class tire:  22%|██▏       | 46/210 [01:14<03:53,  1.42s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4774)
+xyz tensor(0.0956)
+rgb tensor(10.7439)
+rgb tensor(15.7688)
+xyz tensor(1.8772)
+xyz tensor(3.3541)
+rgb tensor(12.7939)
+rgb tensor(16.6994)
+Extracting training set score for class tire:  22%|██▏       | 47/210 [01:15<03:49,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4989)
+xyz tensor(0.1246)
+rgb tensor(11.1657)
+rgb tensor(15.8302)
+xyz tensor(1.9098)
+xyz tensor(3.3495)
+rgb tensor(12.0594)
+rgb tensor(16.7853)
+Extracting training set score for class tire:  23%|██▎       | 48/210 [01:17<03:45,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4816)
+xyz tensor(0.1147)
+rgb tensor(11.4822)
+rgb tensor(16.0206)
+xyz tensor(1.8881)
+xyz tensor(3.3584)
+rgb tensor(11.9070)
+rgb tensor(16.8838)
+Extracting training set score for class tire:  23%|██▎       | 49/210 [01:18<03:43,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4920)
+xyz tensor(0.0991)
+rgb tensor(11.4393)
+rgb tensor(15.5977)
+xyz tensor(1.9346)
+xyz tensor(3.3550)
+rgb tensor(11.8079)
+rgb tensor(16.5927)
+Extracting training set score for class tire:  24%|██▍       | 50/210 [01:19<03:39,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4857)
+xyz tensor(0.0917)
+rgb tensor(11.5860)
+rgb tensor(15.2732)
+xyz tensor(1.8885)
+xyz tensor(3.3507)
+rgb tensor(13.1054)
+rgb tensor(16.4245)
+Extracting training set score for class tire:  24%|██▍       | 51/210 [01:21<03:37,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4834)
+xyz tensor(0.0923)
+rgb tensor(11.3200)
+rgb tensor(15.5289)
+xyz tensor(1.8700)
+xyz tensor(3.3528)
+rgb tensor(11.9291)
+rgb tensor(16.4932)
+Extracting training set score for class tire:  25%|██▍       | 52/210 [01:22<03:35,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4913)
+xyz tensor(0.0963)
+rgb tensor(12.3378)
+rgb tensor(15.7490)
+xyz tensor(1.8908)
+xyz tensor(3.3545)
+rgb tensor(12.0688)
+rgb tensor(16.7431)
+Extracting training set score for class tire:  25%|██▌       | 53/210 [01:23<03:33,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4882)
+xyz tensor(0.1200)
+rgb tensor(12.0772)
+rgb tensor(15.8373)
+xyz tensor(1.9033)
+xyz tensor(3.3482)
+rgb tensor(12.2410)
+rgb tensor(16.7383)
+Extracting training set score for class tire:  26%|██▌       | 54/210 [01:25<03:31,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4891)
+xyz tensor(0.0877)
+rgb tensor(11.4163)
+rgb tensor(15.3751)
+xyz tensor(1.8687)
+xyz tensor(3.3509)
+rgb tensor(12.1175)
+rgb tensor(16.4255)
+Extracting training set score for class tire:  26%|██▌       | 55/210 [01:26<03:31,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4780)
+xyz tensor(0.0923)
+rgb tensor(12.0045)
+rgb tensor(15.8181)
+xyz tensor(1.9039)
+xyz tensor(3.3542)
+rgb tensor(13.1984)
+rgb tensor(16.7742)
+Extracting training set score for class tire:  27%|██▋       | 56/210 [01:27<03:29,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4816)
+xyz tensor(0.1104)
+rgb tensor(11.6722)
+rgb tensor(15.7921)
+xyz tensor(1.9023)
+xyz tensor(3.3513)
+rgb tensor(12.1294)
+rgb tensor(16.7088)
+Extracting training set score for class tire:  27%|██▋       | 57/210 [01:29<03:27,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4797)
+xyz tensor(0.1089)
+rgb tensor(13.0844)
+rgb tensor(15.1036)
+xyz tensor(1.8829)
+xyz tensor(3.3547)
+rgb tensor(13.4930)
+rgb tensor(16.2906)
+Extracting training set score for class tire:  28%|██▊       | 58/210 [01:30<03:26,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5044)
+xyz tensor(0.1402)
+rgb tensor(11.3884)
+rgb tensor(15.3934)
+xyz tensor(1.8923)
+xyz tensor(3.3552)
+rgb tensor(11.5103)
+rgb tensor(16.4520)
+Extracting training set score for class tire:  28%|██▊       | 59/210 [01:32<03:25,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4795)
+xyz tensor(0.1304)
+rgb tensor(10.8405)
+rgb tensor(15.4481)
+xyz tensor(1.8807)
+xyz tensor(3.3515)
+rgb tensor(11.3648)
+rgb tensor(16.5273)
+Extracting training set score for class tire:  29%|██▊       | 60/210 [01:33<03:24,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4809)
+xyz tensor(0.1072)
+rgb tensor(12.4327)
+rgb tensor(15.6828)
+xyz tensor(1.8664)
+xyz tensor(3.3573)
+rgb tensor(13.0317)
+rgb tensor(16.7010)
+Extracting training set score for class tire:  29%|██▉       | 61/210 [01:38<05:58,  2.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5055)
+xyz tensor(0.0992)
+rgb tensor(11.3026)
+rgb tensor(15.7632)
+xyz tensor(1.8710)
+xyz tensor(3.3505)
+rgb tensor(11.4454)
+rgb tensor(16.6468)
+Extracting training set score for class tire:  30%|██▉       | 62/210 [01:39<05:09,  2.09s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4941)
+xyz tensor(0.1051)
+rgb tensor(11.6283)
+rgb tensor(15.7805)
+xyz tensor(1.8776)
+xyz tensor(3.3503)
+rgb tensor(12.0241)
+rgb tensor(16.7343)
+Extracting training set score for class tire:  30%|███       | 63/210 [01:40<04:34,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5028)
+xyz tensor(0.1077)
+rgb tensor(11.7418)
+rgb tensor(15.8376)
+xyz tensor(1.9006)
+xyz tensor(3.3468)
+rgb tensor(12.2527)
+rgb tensor(16.7786)
+Extracting training set score for class tire:  30%|███       | 64/210 [01:42<04:11,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4976)
+xyz tensor(0.1111)
+rgb tensor(12.6505)
+rgb tensor(16.0249)
+xyz tensor(1.9031)
+xyz tensor(3.3553)
+rgb tensor(12.9171)
+rgb tensor(16.9222)
+Extracting training set score for class tire:  31%|███       | 65/210 [01:43<03:54,  1.62s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4795)
+xyz tensor(0.1028)
+rgb tensor(12.0906)
+rgb tensor(15.9441)
+xyz tensor(1.8847)
+xyz tensor(3.3602)
+rgb tensor(12.4848)
+rgb tensor(16.7835)
+Extracting training set score for class tire:  31%|███▏      | 66/210 [01:45<03:41,  1.54s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4775)
+xyz tensor(0.0896)
+rgb tensor(12.2356)
+rgb tensor(15.5570)
+xyz tensor(1.8657)
+xyz tensor(3.3486)
+rgb tensor(12.5696)
+rgb tensor(16.5507)
+Extracting training set score for class tire:  32%|███▏      | 67/210 [01:46<03:32,  1.49s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4872)
+xyz tensor(0.0992)
+rgb tensor(11.9572)
+rgb tensor(15.9300)
+xyz tensor(1.9174)
+xyz tensor(3.3519)
+rgb tensor(12.2290)
+rgb tensor(16.8587)
+Extracting training set score for class tire:  32%|███▏      | 68/210 [01:47<03:25,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4984)
+xyz tensor(0.1103)
+rgb tensor(11.4068)
+rgb tensor(15.8811)
+xyz tensor(1.8705)
+xyz tensor(3.3533)
+rgb tensor(11.9413)
+rgb tensor(16.7433)
+Extracting training set score for class tire:  33%|███▎      | 69/210 [01:49<03:20,  1.42s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4907)
+xyz tensor(0.1112)
+rgb tensor(12.4055)
+rgb tensor(15.7594)
+xyz tensor(1.8991)
+xyz tensor(3.3572)
+rgb tensor(12.5875)
+rgb tensor(16.6345)
+Extracting training set score for class tire:  33%|███▎      | 70/210 [01:50<03:16,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5082)
+xyz tensor(0.1116)
+rgb tensor(12.1883)
+rgb tensor(15.7574)
+xyz tensor(1.8878)
+xyz tensor(3.3572)
+rgb tensor(12.4534)
+rgb tensor(16.6861)
+Extracting training set score for class tire:  34%|███▍      | 71/210 [01:51<03:14,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4885)
+xyz tensor(0.1363)
+rgb tensor(11.5534)
+rgb tensor(15.8473)
+xyz tensor(1.8983)
+xyz tensor(3.3535)
+rgb tensor(11.6182)
+rgb tensor(16.7934)
+Extracting training set score for class tire:  34%|███▍      | 72/210 [01:53<03:11,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4762)
+xyz tensor(0.1111)
+rgb tensor(11.3562)
+rgb tensor(15.9542)
+xyz tensor(1.8924)
+xyz tensor(3.3572)
+rgb tensor(12.0876)
+rgb tensor(16.8754)
+Extracting training set score for class tire:  35%|███▍      | 73/210 [01:54<03:08,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4884)
+xyz tensor(0.1195)
+rgb tensor(11.6558)
+rgb tensor(15.7144)
+xyz tensor(1.9194)
+xyz tensor(3.3554)
+rgb tensor(11.9519)
+rgb tensor(16.7763)
+Extracting training set score for class tire:  35%|███▌      | 74/210 [01:55<03:06,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4830)
+xyz tensor(0.1170)
+rgb tensor(11.6861)
+rgb tensor(15.8326)
+xyz tensor(1.8969)
+xyz tensor(3.3570)
+rgb tensor(12.0068)
+rgb tensor(16.7406)
+Extracting training set score for class tire:  36%|███▌      | 75/210 [01:57<03:04,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5147)
+xyz tensor(0.1072)
+rgb tensor(12.6604)
+rgb tensor(15.7613)
+xyz tensor(1.8985)
+xyz tensor(3.3525)
+rgb tensor(12.6043)
+rgb tensor(16.7687)
+Extracting training set score for class tire:  36%|███▌      | 76/210 [01:58<03:02,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4833)
+xyz tensor(0.1049)
+rgb tensor(12.2289)
+rgb tensor(15.5276)
+xyz tensor(1.9147)
+xyz tensor(3.3589)
+rgb tensor(12.8102)
+rgb tensor(16.5464)
+Extracting training set score for class tire:  37%|███▋      | 77/210 [02:00<03:00,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4835)
+xyz tensor(0.1267)
+rgb tensor(10.9163)
+rgb tensor(15.8499)
+xyz tensor(1.9110)
+xyz tensor(3.3547)
+rgb tensor(12.6943)
+rgb tensor(16.7791)
+Extracting training set score for class tire:  37%|███▋      | 78/210 [02:01<03:00,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4855)
+xyz tensor(0.1024)
+rgb tensor(11.1401)
+rgb tensor(15.7522)
+xyz tensor(1.8698)
+xyz tensor(3.3562)
+rgb tensor(11.5814)
+rgb tensor(16.7291)
+Extracting training set score for class tire:  38%|███▊      | 79/210 [02:02<02:59,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4768)
+xyz tensor(0.1052)
+rgb tensor(11.8505)
+rgb tensor(15.6510)
+xyz tensor(1.8788)
+xyz tensor(3.3525)
+rgb tensor(12.7264)
+rgb tensor(16.6539)
+Extracting training set score for class tire:  38%|███▊      | 80/210 [02:04<02:58,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4902)
+xyz tensor(0.1080)
+rgb tensor(11.8802)
+rgb tensor(15.7713)
+xyz tensor(1.9317)
+xyz tensor(3.3557)
+rgb tensor(12.0447)
+rgb tensor(16.6825)
+Extracting training set score for class tire:  39%|███▊      | 81/210 [02:05<02:57,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4822)
+xyz tensor(0.1116)
+rgb tensor(11.4195)
+rgb tensor(15.4990)
+xyz tensor(1.8812)
+xyz tensor(3.3549)
+rgb tensor(11.8000)
+rgb tensor(16.6056)
+Extracting training set score for class tire:  39%|███▉      | 82/210 [02:06<02:55,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5053)
+xyz tensor(0.1116)
+rgb tensor(13.0079)
+rgb tensor(15.7303)
+xyz tensor(1.8606)
+xyz tensor(3.3572)
+rgb tensor(13.2033)
+rgb tensor(16.6922)
+Extracting training set score for class tire:  40%|███▉      | 83/210 [02:08<02:55,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4790)
+xyz tensor(0.1052)
+rgb tensor(12.2308)
+rgb tensor(15.6659)
+xyz tensor(1.8955)
+xyz tensor(3.3514)
+rgb tensor(12.1063)
+rgb tensor(16.6136)
+Extracting training set score for class tire:  40%|████      | 84/210 [02:12<04:49,  2.30s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4858)
+xyz tensor(0.1255)
+rgb tensor(10.8361)
+rgb tensor(15.7174)
+xyz tensor(1.9226)
+xyz tensor(3.3602)
+rgb tensor(11.1990)
+rgb tensor(16.6517)
+Extracting training set score for class tire:  40%|████      | 85/210 [02:14<04:19,  2.08s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4923)
+xyz tensor(0.1311)
+rgb tensor(10.9522)
+rgb tensor(16.0806)
+xyz tensor(1.9248)
+xyz tensor(3.3562)
+rgb tensor(11.9353)
+rgb tensor(16.9852)
+Extracting training set score for class tire:  41%|████      | 86/210 [02:15<03:52,  1.87s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4814)
+xyz tensor(0.0984)
+rgb tensor(12.4884)
+rgb tensor(15.8894)
+xyz tensor(1.8852)
+xyz tensor(3.3509)
+rgb tensor(12.8134)
+rgb tensor(16.7700)
+Extracting training set score for class tire:  41%|████▏     | 87/210 [02:17<03:31,  1.72s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4805)
+xyz tensor(0.1005)
+rgb tensor(11.5675)
+rgb tensor(15.6227)
+xyz tensor(1.8991)
+xyz tensor(3.3536)
+rgb tensor(12.2244)
+rgb tensor(16.5965)
+Extracting training set score for class tire:  42%|████▏     | 88/210 [02:18<03:16,  1.61s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5159)
+xyz tensor(0.1162)
+rgb tensor(12.0859)
+rgb tensor(15.7573)
+xyz tensor(1.8981)
+xyz tensor(3.3561)
+rgb tensor(12.3542)
+rgb tensor(16.7381)
+Extracting training set score for class tire:  42%|████▏     | 89/210 [02:19<03:06,  1.54s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4885)
+xyz tensor(0.1177)
+rgb tensor(11.2953)
+rgb tensor(15.9733)
+xyz tensor(1.8720)
+xyz tensor(3.3557)
+rgb tensor(12.5013)
+rgb tensor(16.8671)
+Extracting training set score for class tire:  43%|████▎     | 90/210 [02:21<02:58,  1.49s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4669)
+xyz tensor(0.0954)
+rgb tensor(10.7206)
+rgb tensor(15.1304)
+xyz tensor(1.8866)
+xyz tensor(3.3533)
+rgb tensor(11.1817)
+rgb tensor(16.3097)
+Extracting training set score for class tire:  43%|████▎     | 91/210 [02:22<02:53,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4758)
+xyz tensor(0.1163)
+rgb tensor(11.7840)
+rgb tensor(15.8146)
+xyz tensor(1.9363)
+xyz tensor(3.3520)
+rgb tensor(11.4948)
+rgb tensor(16.7688)
+Extracting training set score for class tire:  44%|████▍     | 92/210 [02:23<02:48,  1.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4961)
+xyz tensor(0.1042)
+rgb tensor(12.5998)
+rgb tensor(16.1285)
+xyz tensor(1.8732)
+xyz tensor(3.3492)
+rgb tensor(12.8779)
+rgb tensor(16.9637)
+Extracting training set score for class tire:  44%|████▍     | 93/210 [02:25<02:46,  1.42s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4955)
+xyz tensor(0.1048)
+rgb tensor(11.7140)
+rgb tensor(15.6061)
+xyz tensor(1.8698)
+xyz tensor(3.3584)
+rgb tensor(12.1049)
+rgb tensor(16.6033)
+Extracting training set score for class tire:  45%|████▍     | 94/210 [02:26<02:44,  1.42s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4912)
+xyz tensor(0.1112)
+rgb tensor(12.5598)
+rgb tensor(15.9861)
+xyz tensor(1.8819)
+xyz tensor(3.3528)
+rgb tensor(12.7626)
+rgb tensor(16.8355)
+Extracting training set score for class tire:  45%|████▌     | 95/210 [02:28<02:40,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4899)
+xyz tensor(0.1059)
+rgb tensor(11.3331)
+rgb tensor(15.5089)
+xyz tensor(1.9239)
+xyz tensor(3.3564)
+rgb tensor(11.7327)
+rgb tensor(16.5128)
+Extracting training set score for class tire:  46%|████▌     | 96/210 [02:29<02:38,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4860)
+xyz tensor(0.1115)
+rgb tensor(11.9599)
+rgb tensor(15.6205)
+xyz tensor(1.8833)
+xyz tensor(3.3524)
+rgb tensor(12.4208)
+rgb tensor(16.6187)
+Extracting training set score for class tire:  46%|████▌     | 97/210 [02:30<02:37,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4926)
+xyz tensor(0.1031)
+rgb tensor(11.8919)
+rgb tensor(15.6102)
+xyz tensor(1.8651)
+xyz tensor(3.3524)
+rgb tensor(12.0998)
+rgb tensor(16.5748)
+Extracting training set score for class tire:  47%|████▋     | 98/210 [02:32<02:35,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4896)
+xyz tensor(0.1031)
+rgb tensor(12.2544)
+rgb tensor(15.6192)
+xyz tensor(1.8706)
+xyz tensor(3.3538)
+rgb tensor(12.6056)
+rgb tensor(16.6419)
+Extracting training set score for class tire:  47%|████▋     | 99/210 [02:33<02:33,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4958)
+xyz tensor(0.0975)
+rgb tensor(11.4987)
+rgb tensor(15.5980)
+xyz tensor(1.8870)
+xyz tensor(3.3547)
+rgb tensor(12.9124)
+rgb tensor(16.6489)
+Extracting training set score for class tire:  48%|████▊     | 100/210 [02:34<02:31,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4937)
+xyz tensor(0.1108)
+rgb tensor(11.1855)
+rgb tensor(15.5361)
+xyz tensor(1.9076)
+xyz tensor(3.3524)
+rgb tensor(11.8517)
+rgb tensor(16.5503)
+Extracting training set score for class tire:  48%|████▊     | 101/210 [02:36<02:29,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5060)
+xyz tensor(0.0997)
+rgb tensor(11.8852)
+rgb tensor(15.9929)
+xyz tensor(1.8926)
+xyz tensor(3.3558)
+rgb tensor(12.3528)
+rgb tensor(16.9120)
+Extracting training set score for class tire:  49%|████▊     | 102/210 [02:37<02:27,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4798)
+xyz tensor(0.1167)
+rgb tensor(12.3362)
+rgb tensor(15.3246)
+xyz tensor(1.9335)
+xyz tensor(3.3505)
+rgb tensor(12.5308)
+rgb tensor(16.4080)
+Extracting training set score for class tire:  49%|████▉     | 103/210 [02:39<02:25,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4893)
+xyz tensor(0.1064)
+rgb tensor(12.4685)
+rgb tensor(15.4865)
+xyz tensor(1.8805)
+xyz tensor(3.3512)
+rgb tensor(12.9711)
+rgb tensor(16.5426)
+Extracting training set score for class tire:  50%|████▉     | 104/210 [02:40<02:24,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4810)
+xyz tensor(0.0997)
+rgb tensor(11.4367)
+rgb tensor(15.7775)
+xyz tensor(1.8776)
+xyz tensor(3.3483)
+rgb tensor(12.0296)
+rgb tensor(16.7549)
+Extracting training set score for class tire:  50%|█████     | 105/210 [02:41<02:23,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4785)
+xyz tensor(0.1095)
+rgb tensor(12.7105)
+rgb tensor(15.4308)
+xyz tensor(1.8665)
+xyz tensor(3.3517)
+rgb tensor(11.6516)
+rgb tensor(16.5034)
+Extracting training set score for class tire:  50%|█████     | 106/210 [02:43<02:21,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4733)
+xyz tensor(0.0933)
+rgb tensor(11.3288)
+rgb tensor(15.7425)
+xyz tensor(1.8816)
+xyz tensor(3.3530)
+rgb tensor(11.5275)
+rgb tensor(16.7261)
+Extracting training set score for class tire:  51%|█████     | 107/210 [02:44<02:20,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4917)
+xyz tensor(0.1058)
+rgb tensor(11.8327)
+rgb tensor(15.7208)
+xyz tensor(1.8719)
+xyz tensor(3.3594)
+rgb tensor(11.7205)
+rgb tensor(16.6900)
+Extracting training set score for class tire:  51%|█████▏    | 108/210 [02:48<03:53,  2.29s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4935)
+xyz tensor(0.0901)
+rgb tensor(10.8274)
+rgb tensor(15.8483)
+xyz tensor(1.8802)
+xyz tensor(3.3473)
+rgb tensor(11.1169)
+rgb tensor(16.8160)
+Extracting training set score for class tire:  52%|█████▏    | 109/210 [02:50<03:23,  2.01s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4734)
+xyz tensor(0.0961)
+rgb tensor(12.0615)
+rgb tensor(15.5909)
+xyz tensor(1.8930)
+xyz tensor(3.3529)
+rgb tensor(11.8419)
+rgb tensor(16.5872)
+Extracting training set score for class tire:  52%|█████▏    | 110/210 [02:51<03:01,  1.81s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4874)
+xyz tensor(0.0926)
+rgb tensor(12.1143)
+rgb tensor(14.9893)
+xyz tensor(1.8949)
+xyz tensor(3.3531)
+rgb tensor(12.4017)
+rgb tensor(16.2055)
+Extracting training set score for class tire:  53%|█████▎    | 111/210 [02:53<02:46,  1.68s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4853)
+xyz tensor(0.1157)
+rgb tensor(11.7447)
+rgb tensor(16.0144)
+xyz tensor(1.8735)
+xyz tensor(3.3481)
+rgb tensor(11.9789)
+rgb tensor(16.8848)
+Extracting training set score for class tire:  53%|█████▎    | 112/210 [02:54<02:34,  1.58s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4788)
+xyz tensor(0.1066)
+rgb tensor(11.4934)
+rgb tensor(16.0647)
+xyz tensor(1.9060)
+xyz tensor(3.3595)
+rgb tensor(11.8975)
+rgb tensor(16.9308)
+Extracting training set score for class tire:  54%|█████▍    | 113/210 [02:55<02:26,  1.51s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4885)
+xyz tensor(0.1251)
+rgb tensor(11.3707)
+rgb tensor(15.5820)
+xyz tensor(1.9308)
+xyz tensor(3.3605)
+rgb tensor(11.7053)
+rgb tensor(16.5936)
+Extracting training set score for class tire:  54%|█████▍    | 114/210 [02:57<02:20,  1.47s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4974)
+xyz tensor(0.0877)
+rgb tensor(12.1116)
+rgb tensor(15.5478)
+xyz tensor(1.8906)
+xyz tensor(3.3575)
+rgb tensor(13.2242)
+rgb tensor(16.6084)
+Extracting training set score for class tire:  55%|█████▍    | 115/210 [02:58<02:16,  1.44s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4773)
+xyz tensor(0.1095)
+rgb tensor(11.8305)
+rgb tensor(15.5038)
+xyz tensor(1.8701)
+xyz tensor(3.3487)
+rgb tensor(12.2082)
+rgb tensor(16.4911)
+Extracting training set score for class tire:  55%|█████▌    | 116/210 [02:59<02:17,  1.47s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4843)
+xyz tensor(0.0836)
+rgb tensor(11.7504)
+rgb tensor(15.7776)
+xyz tensor(1.8541)
+xyz tensor(3.3590)
+rgb tensor(12.0838)
+rgb tensor(16.7230)
+Extracting training set score for class tire:  56%|█████▌    | 117/210 [03:01<02:14,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4951)
+xyz tensor(0.1174)
+rgb tensor(12.1225)
+rgb tensor(15.8597)
+xyz tensor(1.9545)
+xyz tensor(3.3525)
+rgb tensor(12.4623)
+rgb tensor(16.7670)
+Extracting training set score for class tire:  56%|█████▌    | 118/210 [03:02<02:11,  1.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4871)
+xyz tensor(0.1236)
+rgb tensor(11.6076)
+rgb tensor(15.7999)
+xyz tensor(1.8704)
+xyz tensor(3.3515)
+rgb tensor(12.2023)
+rgb tensor(16.8010)
+Extracting training set score for class tire:  57%|█████▋    | 119/210 [03:04<02:08,  1.42s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4914)
+xyz tensor(0.0958)
+rgb tensor(11.4429)
+rgb tensor(15.9089)
+xyz tensor(1.8660)
+xyz tensor(3.3519)
+rgb tensor(11.7625)
+rgb tensor(16.8423)
+Extracting training set score for class tire:  57%|█████▋    | 120/210 [03:05<02:06,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4885)
+xyz tensor(0.0984)
+rgb tensor(11.4280)
+rgb tensor(15.7614)
+xyz tensor(1.8846)
+xyz tensor(3.3538)
+rgb tensor(11.9349)
+rgb tensor(16.7000)
+Extracting training set score for class tire:  58%|█████▊    | 121/210 [03:06<02:05,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4788)
+xyz tensor(0.1085)
+rgb tensor(11.4959)
+rgb tensor(15.9535)
+xyz tensor(1.8926)
+xyz tensor(3.3579)
+rgb tensor(11.1004)
+rgb tensor(16.7904)
+Extracting training set score for class tire:  58%|█████▊    | 122/210 [03:08<02:04,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4920)
+xyz tensor(0.1076)
+rgb tensor(10.6829)
+rgb tensor(15.8736)
+xyz tensor(1.9194)
+xyz tensor(3.3553)
+rgb tensor(11.5357)
+rgb tensor(16.8101)
+Extracting training set score for class tire:  59%|█████▊    | 123/210 [03:09<02:01,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4761)
+xyz tensor(0.1123)
+rgb tensor(11.7055)
+rgb tensor(15.7450)
+xyz tensor(1.9141)
+xyz tensor(3.3586)
+rgb tensor(11.5796)
+rgb tensor(16.6851)
+Extracting training set score for class tire:  59%|█████▉    | 124/210 [03:11<01:59,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4847)
+xyz tensor(0.1088)
+rgb tensor(11.4714)
+rgb tensor(15.8878)
+xyz tensor(1.8980)
+xyz tensor(3.3588)
+rgb tensor(12.1693)
+rgb tensor(16.8327)
+Extracting training set score for class tire:  60%|█████▉    | 125/210 [03:12<01:57,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4943)
+xyz tensor(0.1094)
+rgb tensor(10.8934)
+rgb tensor(15.8065)
+xyz tensor(1.8651)
+xyz tensor(3.3545)
+rgb tensor(11.3364)
+rgb tensor(16.7577)
+Extracting training set score for class tire:  60%|██████    | 126/210 [03:13<01:55,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4724)
+xyz tensor(0.0934)
+rgb tensor(12.1403)
+rgb tensor(15.6215)
+xyz tensor(1.8738)
+xyz tensor(3.3509)
+rgb tensor(12.6375)
+rgb tensor(16.5876)
+Extracting training set score for class tire:  60%|██████    | 127/210 [03:15<01:54,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4931)
+xyz tensor(0.1032)
+rgb tensor(11.5248)
+rgb tensor(15.8848)
+xyz tensor(1.8719)
+xyz tensor(3.3527)
+rgb tensor(11.9496)
+rgb tensor(16.7772)
+Extracting training set score for class tire:  61%|██████    | 128/210 [03:16<01:52,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4802)
+xyz tensor(0.1148)
+rgb tensor(12.9314)
+rgb tensor(15.7672)
+xyz tensor(1.8818)
+xyz tensor(3.3533)
+rgb tensor(13.1923)
+rgb tensor(16.6964)
+Extracting training set score for class tire:  61%|██████▏   | 129/210 [03:17<01:51,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5064)
+xyz tensor(0.0970)
+rgb tensor(12.7470)
+rgb tensor(15.6026)
+xyz tensor(1.9040)
+xyz tensor(3.3495)
+rgb tensor(12.8699)
+rgb tensor(16.5826)
+Extracting training set score for class tire:  62%|██████▏   | 130/210 [03:19<01:50,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4715)
+xyz tensor(0.0990)
+rgb tensor(11.6748)
+rgb tensor(15.8436)
+xyz tensor(1.9024)
+xyz tensor(3.3570)
+rgb tensor(12.0366)
+rgb tensor(16.7200)
+Extracting training set score for class tire:  62%|██████▏   | 131/210 [03:23<03:02,  2.30s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5067)
+xyz tensor(0.1090)
+rgb tensor(12.3845)
+rgb tensor(15.8971)
+xyz tensor(1.8826)
+xyz tensor(3.3555)
+rgb tensor(12.9221)
+rgb tensor(16.8306)
+Extracting training set score for class tire:  63%|██████▎   | 132/210 [03:25<02:37,  2.03s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4894)
+xyz tensor(0.1266)
+rgb tensor(11.9546)
+rgb tensor(15.6933)
+xyz tensor(1.8783)
+xyz tensor(3.3519)
+rgb tensor(11.3876)
+rgb tensor(16.7184)
+Extracting training set score for class tire:  63%|██████▎   | 133/210 [03:26<02:20,  1.83s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4925)
+xyz tensor(0.1328)
+rgb tensor(12.1208)
+rgb tensor(15.9411)
+xyz tensor(1.9066)
+xyz tensor(3.3564)
+rgb tensor(11.7821)
+rgb tensor(16.8812)
+Extracting training set score for class tire:  64%|██████▍   | 134/210 [03:27<02:08,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4912)
+xyz tensor(0.0908)
+rgb tensor(11.3840)
+rgb tensor(15.8638)
+xyz tensor(1.8998)
+xyz tensor(3.3536)
+rgb tensor(12.4761)
+rgb tensor(16.7485)
+Extracting training set score for class tire:  64%|██████▍   | 135/210 [03:29<01:59,  1.59s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5067)
+xyz tensor(0.0901)
+rgb tensor(12.1666)
+rgb tensor(15.3958)
+xyz tensor(1.8778)
+xyz tensor(3.3476)
+rgb tensor(12.7008)
+rgb tensor(16.4014)
+Extracting training set score for class tire:  65%|██████▍   | 136/210 [03:30<01:52,  1.53s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4944)
+xyz tensor(0.1076)
+rgb tensor(11.4319)
+rgb tensor(15.9339)
+xyz tensor(1.8718)
+xyz tensor(3.3492)
+rgb tensor(11.8117)
+rgb tensor(16.7608)
+Extracting training set score for class tire:  65%|██████▌   | 137/210 [03:32<01:47,  1.48s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4901)
+xyz tensor(0.0926)
+rgb tensor(10.9650)
+rgb tensor(15.7960)
+xyz tensor(1.8920)
+xyz tensor(3.3589)
+rgb tensor(11.3008)
+rgb tensor(16.7510)
+Extracting training set score for class tire:  66%|██████▌   | 138/210 [03:33<01:44,  1.45s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5075)
+xyz tensor(0.1027)
+rgb tensor(13.1076)
+rgb tensor(15.7957)
+xyz tensor(1.8868)
+xyz tensor(3.3568)
+rgb tensor(13.3970)
+rgb tensor(16.7867)
+Extracting training set score for class tire:  66%|██████▌   | 139/210 [03:34<01:41,  1.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4992)
+xyz tensor(0.1198)
+rgb tensor(12.1373)
+rgb tensor(15.8080)
+xyz tensor(1.9195)
+xyz tensor(3.3556)
+rgb tensor(12.4331)
+rgb tensor(16.7960)
+Extracting training set score for class tire:  67%|██████▋   | 140/210 [03:36<01:38,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4869)
+xyz tensor(0.1073)
+rgb tensor(11.6766)
+rgb tensor(15.7015)
+xyz tensor(1.9004)
+xyz tensor(3.3532)
+rgb tensor(12.3945)
+rgb tensor(16.6850)
+Extracting training set score for class tire:  67%|██████▋   | 141/210 [03:37<01:36,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4730)
+xyz tensor(0.0975)
+rgb tensor(11.8381)
+rgb tensor(15.8855)
+xyz tensor(1.8809)
+xyz tensor(3.3588)
+rgb tensor(12.8376)
+rgb tensor(16.7163)
+Extracting training set score for class tire:  68%|██████▊   | 142/210 [03:38<01:33,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4865)
+xyz tensor(0.0886)
+rgb tensor(12.7056)
+rgb tensor(15.4860)
+xyz tensor(1.8565)
+xyz tensor(3.3485)
+rgb tensor(12.9385)
+rgb tensor(16.5064)
+Extracting training set score for class tire:  68%|██████▊   | 143/210 [03:40<01:31,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4862)
+xyz tensor(0.0913)
+rgb tensor(11.7935)
+rgb tensor(15.6814)
+xyz tensor(1.8817)
+xyz tensor(3.3548)
+rgb tensor(11.9430)
+rgb tensor(16.6129)
+Extracting training set score for class tire:  69%|██████▊   | 144/210 [03:41<01:30,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4989)
+xyz tensor(0.0877)
+rgb tensor(10.8228)
+rgb tensor(15.7229)
+xyz tensor(1.8435)
+xyz tensor(3.3526)
+rgb tensor(11.5721)
+rgb tensor(16.6567)
+Extracting training set score for class tire:  69%|██████▉   | 145/210 [03:42<01:28,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4867)
+xyz tensor(0.1084)
+rgb tensor(10.9379)
+rgb tensor(15.8464)
+xyz tensor(1.8814)
+xyz tensor(3.3510)
+rgb tensor(11.3004)
+rgb tensor(16.7504)
+Extracting training set score for class tire:  70%|██████▉   | 146/210 [03:44<01:27,  1.36s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4853)
+xyz tensor(0.0974)
+rgb tensor(11.5721)
+rgb tensor(15.7094)
+xyz tensor(1.8899)
+xyz tensor(3.3529)
+rgb tensor(11.9074)
+rgb tensor(16.7082)
+Extracting training set score for class tire:  70%|███████   | 147/210 [03:45<01:26,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4881)
+xyz tensor(0.0992)
+rgb tensor(11.1793)
+rgb tensor(16.0251)
+xyz tensor(1.8670)
+xyz tensor(3.3544)
+rgb tensor(11.6496)
+rgb tensor(16.8828)
+Extracting training set score for class tire:  70%|███████   | 148/210 [03:47<01:25,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4831)
+xyz tensor(0.1057)
+rgb tensor(11.2306)
+rgb tensor(16.1397)
+xyz tensor(1.8849)
+xyz tensor(3.3538)
+rgb tensor(11.6371)
+rgb tensor(16.9891)
+Extracting training set score for class tire:  71%|███████   | 149/210 [03:48<01:24,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4931)
+xyz tensor(0.1086)
+rgb tensor(11.4007)
+rgb tensor(15.7903)
+xyz tensor(1.9399)
+xyz tensor(3.3487)
+rgb tensor(12.1991)
+rgb tensor(16.7225)
+Extracting training set score for class tire:  71%|███████▏  | 150/210 [03:49<01:23,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4840)
+xyz tensor(0.1041)
+rgb tensor(12.1378)
+rgb tensor(15.6183)
+xyz tensor(1.9082)
+xyz tensor(3.3533)
+rgb tensor(12.5810)
+rgb tensor(16.5963)
+Extracting training set score for class tire:  72%|███████▏  | 151/210 [03:51<01:22,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4754)
+xyz tensor(0.1125)
+rgb tensor(11.8851)
+rgb tensor(15.4882)
+xyz tensor(1.8984)
+xyz tensor(3.3572)
+rgb tensor(12.5408)
+rgb tensor(16.5414)
+Extracting training set score for class tire:  72%|███████▏  | 152/210 [03:52<01:21,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5220)
+xyz tensor(0.1216)
+rgb tensor(12.1285)
+rgb tensor(15.3119)
+xyz tensor(1.8891)
+xyz tensor(3.3550)
+rgb tensor(12.4134)
+rgb tensor(16.4388)
+Extracting training set score for class tire:  73%|███████▎  | 153/210 [03:54<01:19,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4931)
+xyz tensor(0.1044)
+rgb tensor(11.9319)
+rgb tensor(15.4894)
+xyz tensor(1.8752)
+xyz tensor(3.3549)
+rgb tensor(12.2208)
+rgb tensor(16.5432)
+Extracting training set score for class tire:  73%|███████▎  | 154/210 [03:55<01:17,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4752)
+xyz tensor(0.0927)
+rgb tensor(11.7233)
+rgb tensor(15.5541)
+xyz tensor(1.8947)
+xyz tensor(3.3539)
+rgb tensor(11.9810)
+rgb tensor(16.6448)
+Extracting training set score for class tire:  74%|███████▍  | 155/210 [03:59<02:07,  2.31s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4860)
+xyz tensor(0.1074)
+rgb tensor(12.1062)
+rgb tensor(15.3587)
+xyz tensor(1.8845)
+xyz tensor(3.3498)
+rgb tensor(12.5900)
+rgb tensor(16.4829)
+Extracting training set score for class tire:  74%|███████▍  | 156/210 [04:01<01:49,  2.03s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4791)
+xyz tensor(0.0909)
+rgb tensor(11.2295)
+rgb tensor(14.7865)
+xyz tensor(1.8973)
+xyz tensor(3.3476)
+rgb tensor(11.6164)
+rgb tensor(16.0603)
+Extracting training set score for class tire:  75%|███████▍  | 157/210 [04:02<01:37,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4853)
+xyz tensor(0.1271)
+rgb tensor(11.5284)
+rgb tensor(15.5909)
+xyz tensor(1.9775)
+xyz tensor(3.3498)
+rgb tensor(12.3398)
+rgb tensor(16.6556)
+Extracting training set score for class tire:  75%|███████▌  | 158/210 [04:04<01:27,  1.69s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4822)
+xyz tensor(0.1235)
+rgb tensor(11.1546)
+rgb tensor(15.4856)
+xyz tensor(1.8891)
+xyz tensor(3.3524)
+rgb tensor(11.3866)
+rgb tensor(16.5783)
+Extracting training set score for class tire:  76%|███████▌  | 159/210 [04:05<01:21,  1.60s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4996)
+xyz tensor(0.1019)
+rgb tensor(12.3141)
+rgb tensor(15.3004)
+xyz tensor(1.8955)
+xyz tensor(3.3559)
+rgb tensor(12.6912)
+rgb tensor(16.4376)
+Extracting training set score for class tire:  76%|███████▌  | 160/210 [04:06<01:16,  1.53s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4923)
+xyz tensor(0.0849)
+rgb tensor(12.0237)
+rgb tensor(15.2278)
+xyz tensor(1.8752)
+xyz tensor(3.3557)
+rgb tensor(12.3406)
+rgb tensor(16.3646)
+Extracting training set score for class tire:  77%|███████▋  | 161/210 [04:08<01:12,  1.48s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5055)
+xyz tensor(0.1023)
+rgb tensor(11.7590)
+rgb tensor(15.1050)
+xyz tensor(1.8838)
+xyz tensor(3.3585)
+rgb tensor(11.8623)
+rgb tensor(16.2652)
+Extracting training set score for class tire:  77%|███████▋  | 162/210 [04:09<01:09,  1.44s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5094)
+xyz tensor(0.1085)
+rgb tensor(12.0348)
+rgb tensor(15.4000)
+xyz tensor(1.8847)
+xyz tensor(3.3557)
+rgb tensor(12.8452)
+rgb tensor(16.5184)
+Extracting training set score for class tire:  78%|███████▊  | 163/210 [04:10<01:06,  1.41s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5028)
+xyz tensor(0.0987)
+rgb tensor(11.1109)
+rgb tensor(15.6047)
+xyz tensor(1.9093)
+xyz tensor(3.3574)
+rgb tensor(11.5848)
+rgb tensor(16.6163)
+Extracting training set score for class tire:  78%|███████▊  | 164/210 [04:12<01:04,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4787)
+xyz tensor(0.1048)
+rgb tensor(12.8865)
+rgb tensor(15.6831)
+xyz tensor(1.8732)
+xyz tensor(3.3515)
+rgb tensor(11.6780)
+rgb tensor(16.6331)
+Extracting training set score for class tire:  79%|███████▊  | 165/210 [04:13<01:02,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4792)
+xyz tensor(0.1154)
+rgb tensor(11.8984)
+rgb tensor(15.7161)
+xyz tensor(1.9182)
+xyz tensor(3.3589)
+rgb tensor(12.2746)
+rgb tensor(16.6842)
+Extracting training set score for class tire:  79%|███████▉  | 166/210 [04:14<01:00,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4727)
+xyz tensor(0.1139)
+rgb tensor(12.6974)
+rgb tensor(15.9080)
+xyz tensor(1.8636)
+xyz tensor(3.3514)
+rgb tensor(12.8944)
+rgb tensor(16.7982)
+Extracting training set score for class tire:  80%|███████▉  | 167/210 [04:16<00:59,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4849)
+xyz tensor(0.1286)
+rgb tensor(10.6316)
+rgb tensor(15.7099)
+xyz tensor(1.8742)
+xyz tensor(3.3516)
+rgb tensor(11.2037)
+rgb tensor(16.6558)
+Extracting training set score for class tire:  80%|████████  | 168/210 [04:17<00:58,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4863)
+xyz tensor(0.1190)
+rgb tensor(10.9447)
+rgb tensor(15.7978)
+xyz tensor(1.8785)
+xyz tensor(3.3524)
+rgb tensor(11.2603)
+rgb tensor(16.7065)
+Extracting training set score for class tire:  80%|████████  | 169/210 [04:19<00:56,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4847)
+xyz tensor(0.1191)
+rgb tensor(12.3810)
+rgb tensor(15.9417)
+xyz tensor(1.9200)
+xyz tensor(3.3605)
+rgb tensor(12.6659)
+rgb tensor(16.8922)
+Extracting training set score for class tire:  81%|████████  | 170/210 [04:20<00:55,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4847)
+xyz tensor(0.1203)
+rgb tensor(10.5722)
+rgb tensor(15.3755)
+xyz tensor(1.9128)
+xyz tensor(3.3525)
+rgb tensor(11.2011)
+rgb tensor(16.3880)
+Extracting training set score for class tire:  81%|████████▏ | 171/210 [04:21<00:53,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4971)
+xyz tensor(0.1181)
+rgb tensor(12.0488)
+rgb tensor(15.4985)
+xyz tensor(1.8921)
+xyz tensor(3.3538)
+rgb tensor(12.3060)
+rgb tensor(16.4833)
+Extracting training set score for class tire:  82%|████████▏ | 172/210 [04:23<00:52,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4865)
+xyz tensor(0.0857)
+rgb tensor(11.8958)
+rgb tensor(15.5896)
+xyz tensor(1.8821)
+xyz tensor(3.3480)
+rgb tensor(12.9139)
+rgb tensor(16.5789)
+Extracting training set score for class tire:  82%|████████▏ | 173/210 [04:24<00:51,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4828)
+xyz tensor(0.0919)
+rgb tensor(10.7069)
+rgb tensor(15.9065)
+xyz tensor(1.8719)
+xyz tensor(3.3543)
+rgb tensor(10.8959)
+rgb tensor(16.7870)
+Extracting training set score for class tire:  83%|████████▎ | 174/210 [04:26<00:50,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4853)
+xyz tensor(0.1183)
+rgb tensor(12.0555)
+rgb tensor(15.7278)
+xyz tensor(1.9147)
+xyz tensor(3.3503)
+rgb tensor(11.3166)
+rgb tensor(16.6477)
+Extracting training set score for class tire:  83%|████████▎ | 175/210 [04:27<00:48,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4879)
+xyz tensor(0.1190)
+rgb tensor(12.3715)
+rgb tensor(15.6145)
+xyz tensor(1.9033)
+xyz tensor(3.3503)
+rgb tensor(12.8858)
+rgb tensor(16.5650)
+Extracting training set score for class tire:  84%|████████▍ | 176/210 [04:28<00:46,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4860)
+xyz tensor(0.0890)
+rgb tensor(12.3121)
+rgb tensor(15.7431)
+xyz tensor(1.9018)
+xyz tensor(3.3485)
+rgb tensor(12.7342)
+rgb tensor(16.6961)
+Extracting training set score for class tire:  84%|████████▍ | 177/210 [04:30<00:45,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4828)
+xyz tensor(0.1041)
+rgb tensor(12.0599)
+rgb tensor(15.2084)
+xyz tensor(1.8834)
+xyz tensor(3.3547)
+rgb tensor(11.6328)
+rgb tensor(16.3171)
+Extracting training set score for class tire:  85%|████████▍ | 178/210 [04:31<00:43,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4960)
+xyz tensor(0.0881)
+rgb tensor(11.6348)
+rgb tensor(15.1734)
+xyz tensor(1.9033)
+xyz tensor(3.3552)
+rgb tensor(12.0495)
+rgb tensor(16.2898)
+Extracting training set score for class tire:  85%|████████▌ | 179/210 [04:36<01:12,  2.33s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4843)
+xyz tensor(0.1187)
+rgb tensor(10.7975)
+rgb tensor(15.5426)
+xyz tensor(1.8773)
+xyz tensor(3.3552)
+rgb tensor(11.2024)
+rgb tensor(16.4979)
+Extracting training set score for class tire:  86%|████████▌ | 180/210 [04:37<01:01,  2.05s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4844)
+xyz tensor(0.1209)
+rgb tensor(10.8319)
+rgb tensor(15.9370)
+xyz tensor(1.9206)
+xyz tensor(3.3568)
+rgb tensor(13.0106)
+rgb tensor(16.8596)
+Extracting training set score for class tire:  86%|████████▌ | 181/210 [04:38<00:53,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4756)
+xyz tensor(0.0858)
+rgb tensor(12.2628)
+rgb tensor(15.7238)
+xyz tensor(1.9291)
+xyz tensor(3.3561)
+rgb tensor(12.5507)
+rgb tensor(16.6744)
+Extracting training set score for class tire:  87%|████████▋ | 182/210 [04:40<00:47,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4769)
+xyz tensor(0.1004)
+rgb tensor(12.5152)
+rgb tensor(15.6387)
+xyz tensor(1.8583)
+xyz tensor(3.3509)
+rgb tensor(13.0383)
+rgb tensor(16.6248)
+Extracting training set score for class tire:  87%|████████▋ | 183/210 [04:41<00:43,  1.60s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4796)
+xyz tensor(0.0916)
+rgb tensor(12.1500)
+rgb tensor(15.6346)
+xyz tensor(1.8835)
+xyz tensor(3.3499)
+rgb tensor(12.4558)
+rgb tensor(16.6373)
+Extracting training set score for class tire:  88%|████████▊ | 184/210 [04:42<00:39,  1.53s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5012)
+xyz tensor(0.0892)
+rgb tensor(10.6954)
+rgb tensor(15.3434)
+xyz tensor(1.8705)
+xyz tensor(3.3560)
+rgb tensor(11.1245)
+rgb tensor(16.4122)
+Extracting training set score for class tire:  88%|████████▊ | 185/210 [04:44<00:37,  1.49s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4748)
+xyz tensor(0.0922)
+rgb tensor(11.4492)
+rgb tensor(15.6440)
+xyz tensor(1.9095)
+xyz tensor(3.3562)
+rgb tensor(13.3652)
+rgb tensor(16.6666)
+Extracting training set score for class tire:  89%|████████▊ | 186/210 [04:45<00:35,  1.46s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4903)
+xyz tensor(0.1023)
+rgb tensor(12.2575)
+rgb tensor(15.8147)
+xyz tensor(1.9181)
+xyz tensor(3.3514)
+rgb tensor(11.5635)
+rgb tensor(16.7177)
+Extracting training set score for class tire:  89%|████████▉ | 187/210 [04:47<00:32,  1.43s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4886)
+xyz tensor(0.1135)
+rgb tensor(11.6232)
+rgb tensor(15.8032)
+xyz tensor(1.8962)
+xyz tensor(3.3555)
+rgb tensor(11.9315)
+rgb tensor(16.7041)
+Extracting training set score for class tire:  90%|████████▉ | 188/210 [04:48<00:30,  1.40s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4843)
+xyz tensor(0.1222)
+rgb tensor(10.9466)
+rgb tensor(15.8970)
+xyz tensor(1.8948)
+xyz tensor(3.3590)
+rgb tensor(12.1792)
+rgb tensor(16.8283)
+Extracting training set score for class tire:  90%|█████████ | 189/210 [04:49<00:29,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4746)
+xyz tensor(0.1354)
+rgb tensor(10.9062)
+rgb tensor(15.3729)
+xyz tensor(1.9036)
+xyz tensor(3.3543)
+rgb tensor(11.1781)
+rgb tensor(16.4499)
+Extracting training set score for class tire:  90%|█████████ | 190/210 [04:51<00:27,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4826)
+xyz tensor(0.0995)
+rgb tensor(12.0481)
+rgb tensor(15.5145)
+xyz tensor(1.9093)
+xyz tensor(3.3579)
+rgb tensor(12.4091)
+rgb tensor(16.5146)
+Extracting training set score for class tire:  91%|█████████ | 191/210 [04:52<00:26,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4870)
+xyz tensor(0.0984)
+rgb tensor(11.0185)
+rgb tensor(15.6267)
+xyz tensor(1.8910)
+xyz tensor(3.3491)
+rgb tensor(11.2303)
+rgb tensor(16.5873)
+Extracting training set score for class tire:  91%|█████████▏| 192/210 [04:53<00:24,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4926)
+xyz tensor(0.1003)
+rgb tensor(11.6150)
+rgb tensor(15.5718)
+xyz tensor(1.8687)
+xyz tensor(3.3547)
+rgb tensor(12.3554)
+rgb tensor(16.6169)
+Extracting training set score for class tire:  92%|█████████▏| 193/210 [04:55<00:23,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5102)
+xyz tensor(0.1011)
+rgb tensor(11.6499)
+rgb tensor(15.7237)
+xyz tensor(1.9273)
+xyz tensor(3.3566)
+rgb tensor(11.8749)
+rgb tensor(16.6481)
+Extracting training set score for class tire:  92%|█████████▏| 194/210 [04:56<00:21,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5095)
+xyz tensor(0.1174)
+rgb tensor(13.0517)
+rgb tensor(15.8829)
+xyz tensor(1.8744)
+xyz tensor(3.3530)
+rgb tensor(13.3559)
+rgb tensor(16.7962)
+Extracting training set score for class tire:  93%|█████████▎| 195/210 [04:57<00:20,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4838)
+xyz tensor(0.1178)
+rgb tensor(11.0576)
+rgb tensor(15.7039)
+xyz tensor(1.8947)
+xyz tensor(3.3550)
+rgb tensor(11.0071)
+rgb tensor(16.6171)
+Extracting training set score for class tire:  93%|█████████▎| 196/210 [04:59<00:19,  1.37s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4808)
+xyz tensor(0.0893)
+rgb tensor(12.1787)
+rgb tensor(15.4734)
+xyz tensor(1.8758)
+xyz tensor(3.3508)
+rgb tensor(11.7775)
+rgb tensor(16.5678)
+Extracting training set score for class tire:  94%|█████████▍| 197/210 [05:00<00:17,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4783)
+xyz tensor(0.0855)
+rgb tensor(11.7749)
+rgb tensor(15.2931)
+xyz tensor(1.9079)
+xyz tensor(3.3500)
+rgb tensor(12.2718)
+rgb tensor(16.4031)
+Extracting training set score for class tire:  94%|█████████▍| 198/210 [05:02<00:16,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4822)
+xyz tensor(0.0752)
+rgb tensor(12.0138)
+rgb tensor(14.8908)
+xyz tensor(1.8696)
+xyz tensor(3.3478)
+rgb tensor(11.7925)
+rgb tensor(16.1644)
+Extracting training set score for class tire:  95%|█████████▍| 199/210 [05:03<00:15,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5104)
+xyz tensor(0.0947)
+rgb tensor(12.4007)
+rgb tensor(15.2173)
+xyz tensor(1.8778)
+xyz tensor(3.3539)
+rgb tensor(12.8393)
+rgb tensor(16.3624)
+Extracting training set score for class tire:  95%|█████████▌| 200/210 [05:04<00:13,  1.39s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4970)
+xyz tensor(0.0920)
+rgb tensor(12.0935)
+rgb tensor(15.7627)
+xyz tensor(1.8740)
+xyz tensor(3.3503)
+rgb tensor(12.6668)
+rgb tensor(16.7482)
+Extracting training set score for class tire:  96%|█████████▌| 201/210 [05:06<00:12,  1.38s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4903)
+xyz tensor(0.0897)
+rgb tensor(11.3003)
+rgb tensor(15.6663)
+xyz tensor(1.8869)
+xyz tensor(3.3516)
+rgb tensor(11.5788)
+rgb tensor(16.5987)
+Extracting training set score for class tire:  96%|█████████▌| 202/210 [05:10<00:18,  2.32s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4850)
+xyz tensor(0.0980)
+rgb tensor(12.1246)
+rgb tensor(15.6623)
+xyz tensor(1.8948)
+xyz tensor(3.3598)
+rgb tensor(12.6089)
+rgb tensor(16.6429)
+Extracting training set score for class tire:  97%|█████████▋| 203/210 [05:12<00:14,  2.04s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4980)
+xyz tensor(0.1227)
+rgb tensor(11.6006)
+rgb tensor(16.0062)
+xyz tensor(1.9079)
+xyz tensor(3.3513)
+rgb tensor(11.9954)
+rgb tensor(16.8699)
+Extracting training set score for class tire:  97%|█████████▋| 204/210 [05:13<00:11,  1.84s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4930)
+xyz tensor(0.0973)
+rgb tensor(11.2695)
+rgb tensor(15.7807)
+xyz tensor(1.8883)
+xyz tensor(3.3539)
+rgb tensor(11.5649)
+rgb tensor(16.7383)
+Extracting training set score for class tire:  98%|█████████▊| 205/210 [05:14<00:08,  1.70s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4874)
+xyz tensor(0.0931)
+rgb tensor(11.4915)
+rgb tensor(15.6095)
+xyz tensor(1.8822)
+xyz tensor(3.3483)
+rgb tensor(12.0619)
+rgb tensor(16.6464)
+Extracting training set score for class tire:  98%|█████████▊| 206/210 [05:16<00:06,  1.59s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4784)
+xyz tensor(0.0897)
+rgb tensor(11.8812)
+rgb tensor(15.9889)
+xyz tensor(1.8735)
+xyz tensor(3.3508)
+rgb tensor(12.2425)
+rgb tensor(16.9117)
+Extracting training set score for class tire:  99%|█████████▊| 207/210 [05:17<00:04,  1.53s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.4891)
+xyz tensor(0.1138)
+rgb tensor(11.4820)
+rgb tensor(15.8409)
+xyz tensor(1.8909)
+xyz tensor(3.3543)
+rgb tensor(11.9097)
+rgb tensor(16.7377)
+Extracting training set score for class tire:  99%|█████████▉| 208/210 [05:18<00:02,  1.48s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5179)
+xyz tensor(0.1072)
+rgb tensor(12.5029)
+rgb tensor(15.9792)
+xyz tensor(1.8842)
+xyz tensor(3.3471)
+rgb tensor(12.9851)
+rgb tensor(16.8587)
+Extracting training set score for class tire: 100%|█████████▉| 209/210 [05:20<00:01,  1.44s/it]
+
+Running late fusion for DINO+Point_MAE on class tire...
+xyz tensor(0.5033)
+xyz tensor(0.1144)
+rgb tensor(12.0503)
+rgb tensor(15.6752)
+xyz tensor(1.8782)
+xyz tensor(3.3532)
+rgb tensor(12.6455)
+rgb tensor(16.6444)
+Extracting training set score for class tire: 100%|██████████| 210/210 [05:21<00:00,  1.42s/it]Extracting training set score for class tire: 100%|██████████| 210/210 [05:21<00:00,  1.53s/it]
+
+
+Training Dicision Layer Fusion for DINO+Point_MAE on class tire...
+Extracting test features for class tire:   0%|          | 0/112 [00:00<?, ?it/s]xyz tensor(1.0222)
+xyz tensor(0.1907)
+rgb tensor(16.8231)
+rgb tensor(16.6809)
+Extracting test features for class tire:   1%|          | 1/112 [00:01<02:57,  1.60s/it]xyz tensor(0.9357)
+xyz tensor(0.1849)
+rgb tensor(13.1332)
+rgb tensor(16.6150)
+Extracting test features for class tire:   2%|▏         | 2/112 [00:02<02:09,  1.18s/it]xyz tensor(0.8679)
+xyz tensor(0.1893)
+rgb tensor(16.8020)
+rgb tensor(16.7745)
+Extracting test features for class tire:   3%|▎         | 3/112 [00:03<01:56,  1.07s/it]xyz tensor(0.9189)
+xyz tensor(0.1994)
+rgb tensor(15.0296)
+rgb tensor(17.1221)
+Extracting test features for class tire:   4%|▎         | 4/112 [00:04<01:47,  1.00it/s]xyz tensor(0.7582)
+xyz tensor(0.2120)
+rgb tensor(14.1570)
+rgb tensor(16.7672)
+Extracting test features for class tire:   4%|▍         | 5/112 [00:05<01:47,  1.00s/it]xyz tensor(1.1026)
+xyz tensor(0.2183)
+rgb tensor(15.3165)
+rgb tensor(16.8744)
+Extracting test features for class tire:   5%|▌         | 6/112 [00:06<01:42,  1.03it/s]xyz tensor(1.0785)
+xyz tensor(0.1971)
+rgb tensor(13.1505)
+rgb tensor(16.5506)
+Extracting test features for class tire:   6%|▋         | 7/112 [00:07<01:39,  1.06it/s]xyz tensor(1.0437)
+xyz tensor(0.1946)
+rgb tensor(14.3281)
+rgb tensor(16.5382)
+Extracting test features for class tire:   7%|▋         | 8/112 [00:08<01:36,  1.08it/s]xyz tensor(0.8239)
+xyz tensor(0.1821)
+rgb tensor(15.9523)
+rgb tensor(16.8555)
+Extracting test features for class tire:   8%|▊         | 9/112 [00:08<01:34,  1.09it/s]xyz tensor(1.4474)
+xyz tensor(0.1904)
+rgb tensor(13.4421)
+rgb tensor(16.6101)
+Extracting test features for class tire:   9%|▉         | 10/112 [00:12<03:10,  1.87s/it]xyz tensor(1.2470)
+xyz tensor(0.2079)
+rgb tensor(20.9382)
+rgb tensor(16.7944)
+Extracting test features for class tire:  10%|▉         | 11/112 [00:13<02:38,  1.57s/it]xyz tensor(1.6657)
+xyz tensor(0.1920)
+rgb tensor(16.8154)
+rgb tensor(16.5922)
+Extracting test features for class tire:  11%|█         | 12/112 [00:14<02:16,  1.36s/it]xyz tensor(0.8478)
+xyz tensor(0.1911)
+rgb tensor(17.2748)
+rgb tensor(16.6644)
+Extracting test features for class tire:  12%|█▏        | 13/112 [00:15<02:00,  1.21s/it]xyz tensor(0.7546)
+xyz tensor(0.2008)
+rgb tensor(16.0622)
+rgb tensor(16.4691)
+Extracting test features for class tire:  12%|█▎        | 14/112 [00:16<01:48,  1.11s/it]xyz tensor(0.9373)
+xyz tensor(0.2066)
+rgb tensor(12.4215)
+rgb tensor(16.6846)
+Extracting test features for class tire:  13%|█▎        | 15/112 [00:17<01:40,  1.04s/it]xyz tensor(1.0151)
+xyz tensor(0.2249)
+rgb tensor(14.6975)
+rgb tensor(16.7762)
+Extracting test features for class tire:  14%|█▍        | 16/112 [00:18<01:36,  1.01s/it]xyz tensor(1.1061)
+xyz tensor(0.2096)
+rgb tensor(14.0314)
+rgb tensor(16.8032)
+Extracting test features for class tire:  15%|█▌        | 17/112 [00:19<01:31,  1.04it/s]xyz tensor(1.0325)
+xyz tensor(0.2008)
+rgb tensor(16.9592)
+rgb tensor(16.5258)
+Extracting test features for class tire:  16%|█▌        | 18/112 [00:19<01:28,  1.06it/s]xyz tensor(0.9508)
+xyz tensor(0.1955)
+rgb tensor(16.7009)
+rgb tensor(16.7435)
+Extracting test features for class tire:  17%|█▋        | 19/112 [00:20<01:25,  1.09it/s]xyz tensor(0.8925)
+xyz tensor(0.2096)
+rgb tensor(16.5973)
+rgb tensor(16.8750)
+Extracting test features for class tire:  18%|█▊        | 20/112 [00:22<01:33,  1.01s/it]xyz tensor(0.9008)
+xyz tensor(0.2284)
+rgb tensor(17.1162)
+rgb tensor(16.8671)
+Extracting test features for class tire:  19%|█▉        | 21/112 [00:23<01:32,  1.01s/it]xyz tensor(0.9797)
+xyz tensor(0.2004)
+rgb tensor(17.6168)
+rgb tensor(16.6791)
+Extracting test features for class tire:  20%|█▉        | 22/112 [00:24<01:29,  1.01it/s]xyz tensor(1.1809)
+xyz tensor(0.2239)
+rgb tensor(15.2423)
+rgb tensor(17.2520)
+Extracting test features for class tire:  21%|██        | 23/112 [00:24<01:25,  1.04it/s]xyz tensor(0.9476)
+xyz tensor(0.2489)
+rgb tensor(13.7784)
+rgb tensor(16.9610)
+Extracting test features for class tire:  21%|██▏       | 24/112 [00:25<01:23,  1.05it/s]xyz tensor(1.0744)
+xyz tensor(0.1927)
+rgb tensor(13.7712)
+rgb tensor(16.5986)
+Extracting test features for class tire:  22%|██▏       | 25/112 [00:26<01:22,  1.06it/s]xyz tensor(0.8298)
+xyz tensor(0.1975)
+rgb tensor(12.0953)
+rgb tensor(16.7449)
+Extracting test features for class tire:  23%|██▎       | 26/112 [00:27<01:21,  1.06it/s]xyz tensor(1.2633)
+xyz tensor(0.2099)
+rgb tensor(18.2256)
+rgb tensor(16.6302)
+Extracting test features for class tire:  24%|██▍       | 27/112 [00:28<01:18,  1.09it/s]xyz tensor(1.1380)
+xyz tensor(0.2482)
+rgb tensor(16.2060)
+rgb tensor(16.7954)
+Extracting test features for class tire:  25%|██▌       | 28/112 [00:29<01:17,  1.08it/s]xyz tensor(0.6976)
+xyz tensor(0.1889)
+rgb tensor(14.3077)
+rgb tensor(16.4395)
+Extracting test features for class tire:  26%|██▌       | 29/112 [00:30<01:15,  1.10it/s]xyz tensor(0.6659)
+xyz tensor(0.1816)
+rgb tensor(12.7833)
+rgb tensor(16.4549)
+Extracting test features for class tire:  27%|██▋       | 30/112 [00:31<01:14,  1.10it/s]xyz tensor(0.6564)
+xyz tensor(0.1914)
+rgb tensor(12.3821)
+rgb tensor(16.5320)
+Extracting test features for class tire:  28%|██▊       | 31/112 [00:32<01:13,  1.11it/s]xyz tensor(0.7136)
+xyz tensor(0.1980)
+rgb tensor(12.0173)
+rgb tensor(16.4530)
+Extracting test features for class tire:  29%|██▊       | 32/112 [00:33<01:11,  1.12it/s]xyz tensor(0.7150)
+xyz tensor(0.1963)
+rgb tensor(12.9300)
+rgb tensor(16.6492)
+Extracting test features for class tire:  29%|██▉       | 33/112 [00:34<01:11,  1.11it/s]xyz tensor(0.8028)
+xyz tensor(0.1992)
+rgb tensor(13.2164)
+rgb tensor(16.6281)
+Extracting test features for class tire:  30%|███       | 34/112 [00:34<01:09,  1.12it/s]xyz tensor(0.7073)
+xyz tensor(0.1962)
+rgb tensor(11.9362)
+rgb tensor(16.5123)
+Extracting test features for class tire:  31%|███▏      | 35/112 [00:35<01:08,  1.12it/s]xyz tensor(0.6628)
+xyz tensor(0.2068)
+rgb tensor(13.7784)
+rgb tensor(16.5199)
+Extracting test features for class tire:  32%|███▏      | 36/112 [00:36<01:08,  1.11it/s]xyz tensor(0.7011)
+xyz tensor(0.1978)
+rgb tensor(12.1311)
+rgb tensor(16.2064)
+Extracting test features for class tire:  33%|███▎      | 37/112 [00:37<01:07,  1.11it/s]xyz tensor(0.7711)
+xyz tensor(0.2008)
+rgb tensor(13.2647)
+rgb tensor(16.6459)
+Extracting test features for class tire:  34%|███▍      | 38/112 [00:38<01:06,  1.11it/s]xyz tensor(0.8258)
+xyz tensor(0.1876)
+rgb tensor(12.3473)
+rgb tensor(16.3374)
+Extracting test features for class tire:  35%|███▍      | 39/112 [00:39<01:05,  1.11it/s]xyz tensor(0.9775)
+xyz tensor(0.2254)
+rgb tensor(13.8063)
+rgb tensor(16.7226)
+Extracting test features for class tire:  36%|███▌      | 40/112 [00:40<01:05,  1.10it/s]xyz tensor(0.6597)
+xyz tensor(0.1989)
+rgb tensor(13.4786)
+rgb tensor(16.6179)
+Extracting test features for class tire:  37%|███▋      | 41/112 [00:41<01:03,  1.11it/s]xyz tensor(0.7019)
+xyz tensor(0.1968)
+rgb tensor(13.1029)
+rgb tensor(16.6954)
+Extracting test features for class tire:  38%|███▊      | 42/112 [00:42<01:02,  1.12it/s]xyz tensor(0.7205)
+xyz tensor(0.2050)
+rgb tensor(14.1034)
+rgb tensor(16.9818)
+Extracting test features for class tire:  38%|███▊      | 43/112 [00:42<01:01,  1.12it/s]xyz tensor(0.8080)
+xyz tensor(0.2146)
+rgb tensor(14.7853)
+rgb tensor(16.6580)
+Extracting test features for class tire:  39%|███▉      | 44/112 [00:43<01:00,  1.13it/s]xyz tensor(1.1023)
+xyz tensor(0.2437)
+rgb tensor(12.6593)
+rgb tensor(16.9585)
+Extracting test features for class tire:  40%|████      | 45/112 [00:44<00:59,  1.13it/s]xyz tensor(0.6843)
+xyz tensor(0.2004)
+rgb tensor(12.2871)
+rgb tensor(16.7238)
+Extracting test features for class tire:  41%|████      | 46/112 [00:48<01:59,  1.81s/it]xyz tensor(0.7472)
+xyz tensor(0.1837)
+rgb tensor(12.9733)
+rgb tensor(16.7139)
+Extracting test features for class tire:  42%|████▏     | 47/112 [00:49<01:39,  1.52s/it]xyz tensor(0.7113)
+xyz tensor(0.1966)
+rgb tensor(13.6194)
+rgb tensor(16.5848)
+Extracting test features for class tire:  43%|████▎     | 48/112 [00:50<01:25,  1.33s/it]xyz tensor(0.6989)
+xyz tensor(0.1942)
+rgb tensor(14.6654)
+rgb tensor(16.9787)
+Extracting test features for class tire:  44%|████▍     | 49/112 [00:51<01:15,  1.20s/it]xyz tensor(0.8174)
+xyz tensor(0.2186)
+rgb tensor(15.5323)
+rgb tensor(16.9221)
+Extracting test features for class tire:  45%|████▍     | 50/112 [00:52<01:08,  1.10s/it]xyz tensor(0.7152)
+xyz tensor(0.2238)
+rgb tensor(14.0220)
+rgb tensor(16.8736)
+Extracting test features for class tire:  46%|████▌     | 51/112 [00:53<01:02,  1.03s/it]xyz tensor(0.7422)
+xyz tensor(0.1932)
+rgb tensor(12.2452)
+rgb tensor(16.5228)
+Extracting test features for class tire:  46%|████▋     | 52/112 [00:53<00:59,  1.02it/s]xyz tensor(0.6919)
+xyz tensor(0.1946)
+rgb tensor(13.9360)
+rgb tensor(16.7175)
+Extracting test features for class tire:  47%|████▋     | 53/112 [00:54<00:56,  1.05it/s]xyz tensor(0.9533)
+xyz tensor(0.1980)
+rgb tensor(13.8196)
+rgb tensor(16.5954)
+Extracting test features for class tire:  48%|████▊     | 54/112 [00:55<00:53,  1.08it/s]xyz tensor(0.8759)
+xyz tensor(0.2170)
+rgb tensor(13.5557)
+rgb tensor(16.7909)
+Extracting test features for class tire:  49%|████▉     | 55/112 [00:56<00:52,  1.09it/s]xyz tensor(0.9024)
+xyz tensor(0.2044)
+rgb tensor(12.2305)
+rgb tensor(16.7785)
+Extracting test features for class tire:  50%|█████     | 56/112 [00:57<00:50,  1.10it/s]xyz tensor(0.9596)
+xyz tensor(0.1985)
+rgb tensor(14.2568)
+rgb tensor(16.6626)
+Extracting test features for class tire:  51%|█████     | 57/112 [00:58<00:50,  1.10it/s]xyz tensor(0.6968)
+xyz tensor(0.2004)
+rgb tensor(13.0548)
+rgb tensor(16.5677)
+Extracting test features for class tire:  52%|█████▏    | 58/112 [00:59<00:48,  1.11it/s]xyz tensor(0.8314)
+xyz tensor(0.2329)
+rgb tensor(13.4395)
+rgb tensor(16.9985)
+Extracting test features for class tire:  53%|█████▎    | 59/112 [01:00<00:47,  1.12it/s]xyz tensor(1.0577)
+xyz tensor(0.1935)
+rgb tensor(16.4636)
+rgb tensor(16.4296)
+Extracting test features for class tire:  54%|█████▎    | 60/112 [01:00<00:46,  1.13it/s]xyz tensor(1.1188)
+xyz tensor(0.1971)
+rgb tensor(13.6984)
+rgb tensor(16.7433)
+Extracting test features for class tire:  54%|█████▍    | 61/112 [01:01<00:45,  1.13it/s]xyz tensor(0.8626)
+xyz tensor(0.2352)
+rgb tensor(14.4113)
+rgb tensor(16.8825)
+Extracting test features for class tire:  55%|█████▌    | 62/112 [01:02<00:44,  1.12it/s]xyz tensor(0.9021)
+xyz tensor(0.1865)
+rgb tensor(13.8973)
+rgb tensor(16.8366)
+Extracting test features for class tire:  56%|█████▋    | 63/112 [01:03<00:43,  1.13it/s]xyz tensor(1.0811)
+xyz tensor(0.2070)
+rgb tensor(12.9842)
+rgb tensor(16.4169)
+Extracting test features for class tire:  57%|█████▋    | 64/112 [01:04<00:42,  1.14it/s]xyz tensor(0.8089)
+xyz tensor(0.1954)
+rgb tensor(13.1123)
+rgb tensor(16.5442)
+Extracting test features for class tire:  58%|█████▊    | 65/112 [01:05<00:41,  1.14it/s]xyz tensor(0.9114)
+xyz tensor(0.2002)
+rgb tensor(12.7802)
+rgb tensor(16.6017)
+Extracting test features for class tire:  59%|█████▉    | 66/112 [01:06<00:40,  1.14it/s]xyz tensor(1.0541)
+xyz tensor(0.2082)
+rgb tensor(12.7790)
+rgb tensor(16.5817)
+Extracting test features for class tire:  60%|█████▉    | 67/112 [01:07<00:39,  1.14it/s]xyz tensor(1.1308)
+xyz tensor(0.1892)
+rgb tensor(12.1918)
+rgb tensor(16.3764)
+Extracting test features for class tire:  61%|██████    | 68/112 [01:07<00:38,  1.15it/s]xyz tensor(0.8884)
+xyz tensor(0.1949)
+rgb tensor(14.1473)
+rgb tensor(16.8506)
+Extracting test features for class tire:  62%|██████▏   | 69/112 [01:08<00:37,  1.14it/s]xyz tensor(0.9301)
+xyz tensor(0.2027)
+rgb tensor(14.2536)
+rgb tensor(16.5245)
+Extracting test features for class tire:  62%|██████▎   | 70/112 [01:09<00:36,  1.14it/s]xyz tensor(0.8987)
+xyz tensor(0.2174)
+rgb tensor(13.4651)
+rgb tensor(16.5496)
+Extracting test features for class tire:  63%|██████▎   | 71/112 [01:10<00:36,  1.13it/s]xyz tensor(1.1204)
+xyz tensor(0.1982)
+rgb tensor(12.3943)
+rgb tensor(16.3176)
+Extracting test features for class tire:  64%|██████▍   | 72/112 [01:11<00:35,  1.13it/s]xyz tensor(0.9517)
+xyz tensor(0.2062)
+rgb tensor(16.4573)
+rgb tensor(16.6384)
+Extracting test features for class tire:  65%|██████▌   | 73/112 [01:12<00:34,  1.13it/s]xyz tensor(0.8776)
+xyz tensor(0.1969)
+rgb tensor(13.7780)
+rgb tensor(16.3968)
+Extracting test features for class tire:  66%|██████▌   | 74/112 [01:13<00:33,  1.14it/s]xyz tensor(0.9344)
+xyz tensor(0.2072)
+rgb tensor(13.4107)
+rgb tensor(16.2840)
+Extracting test features for class tire:  67%|██████▋   | 75/112 [01:14<00:32,  1.15it/s]xyz tensor(0.9170)
+xyz tensor(0.2120)
+rgb tensor(13.8330)
+rgb tensor(16.3250)
+Extracting test features for class tire:  68%|██████▊   | 76/112 [01:15<00:31,  1.14it/s]xyz tensor(1.1903)
+xyz tensor(0.2076)
+rgb tensor(13.0687)
+rgb tensor(16.6222)
+Extracting test features for class tire:  69%|██████▉   | 77/112 [01:15<00:30,  1.15it/s]xyz tensor(0.8461)
+xyz tensor(0.2197)
+rgb tensor(13.2345)
+rgb tensor(16.7570)
+Extracting test features for class tire:  70%|██████▉   | 78/112 [01:16<00:29,  1.14it/s]xyz tensor(1.1236)
+xyz tensor(0.2095)
+rgb tensor(13.8191)
+rgb tensor(16.5605)
+Extracting test features for class tire:  71%|███████   | 79/112 [01:17<00:28,  1.14it/s]xyz tensor(1.1098)
+xyz tensor(0.1982)
+rgb tensor(11.8803)
+rgb tensor(16.5523)
+Extracting test features for class tire:  71%|███████▏  | 80/112 [01:18<00:27,  1.15it/s]xyz tensor(0.9602)
+xyz tensor(0.1963)
+rgb tensor(14.7414)
+rgb tensor(16.6861)
+Extracting test features for class tire:  72%|███████▏  | 81/112 [01:19<00:27,  1.15it/s]xyz tensor(1.2909)
+xyz tensor(0.2206)
+rgb tensor(17.0537)
+rgb tensor(16.8200)
+Extracting test features for class tire:  73%|███████▎  | 82/112 [01:23<00:54,  1.81s/it]xyz tensor(0.9972)
+xyz tensor(0.1958)
+rgb tensor(12.5804)
+rgb tensor(16.5935)
+Extracting test features for class tire:  74%|███████▍  | 83/112 [01:24<00:44,  1.53s/it]xyz tensor(1.0872)
+xyz tensor(0.1929)
+rgb tensor(12.6501)
+rgb tensor(16.4439)
+Extracting test features for class tire:  75%|███████▌  | 84/112 [01:25<00:37,  1.35s/it]xyz tensor(1.0900)
+xyz tensor(0.2061)
+rgb tensor(13.9311)
+rgb tensor(16.7118)
+Extracting test features for class tire:  76%|███████▌  | 85/112 [01:26<00:32,  1.22s/it]xyz tensor(0.8568)
+xyz tensor(0.1870)
+rgb tensor(14.2747)
+rgb tensor(16.4949)
+Extracting test features for class tire:  77%|███████▋  | 86/112 [01:26<00:28,  1.11s/it]xyz tensor(1.2045)
+xyz tensor(0.2077)
+rgb tensor(14.3494)
+rgb tensor(16.5585)
+Extracting test features for class tire:  78%|███████▊  | 87/112 [01:27<00:25,  1.04s/it]xyz tensor(1.2029)
+xyz tensor(0.2040)
+rgb tensor(12.9474)
+rgb tensor(16.6764)
+Extracting test features for class tire:  79%|███████▊  | 88/112 [01:28<00:23,  1.02it/s]xyz tensor(1.6446)
+xyz tensor(0.1983)
+rgb tensor(15.1812)
+rgb tensor(16.5410)
+Extracting test features for class tire:  79%|███████▉  | 89/112 [01:29<00:21,  1.05it/s]xyz tensor(1.0109)
+xyz tensor(0.2062)
+rgb tensor(16.2821)
+rgb tensor(16.8155)
+Extracting test features for class tire:  80%|████████  | 90/112 [01:30<00:20,  1.08it/s]xyz tensor(0.9772)
+xyz tensor(0.1981)
+rgb tensor(14.2442)
+rgb tensor(16.5634)
+Extracting test features for class tire:  81%|████████▏ | 91/112 [01:31<00:19,  1.10it/s]xyz tensor(0.8870)
+xyz tensor(0.2084)
+rgb tensor(12.9696)
+rgb tensor(16.7292)
+Extracting test features for class tire:  82%|████████▏ | 92/112 [01:32<00:17,  1.12it/s]xyz tensor(0.9524)
+xyz tensor(0.2151)
+rgb tensor(15.3456)
+rgb tensor(17.1204)
+Extracting test features for class tire:  83%|████████▎ | 93/112 [01:33<00:16,  1.12it/s]xyz tensor(0.9443)
+xyz tensor(0.2270)
+rgb tensor(12.7270)
+rgb tensor(16.8612)
+Extracting test features for class tire:  84%|████████▍ | 94/112 [01:33<00:16,  1.11it/s]xyz tensor(0.9286)
+xyz tensor(0.2066)
+rgb tensor(12.4398)
+rgb tensor(16.5311)
+Extracting test features for class tire:  85%|████████▍ | 95/112 [01:34<00:15,  1.11it/s]xyz tensor(1.2183)
+xyz tensor(0.1981)
+rgb tensor(15.2136)
+rgb tensor(16.6144)
+Extracting test features for class tire:  86%|████████▌ | 96/112 [01:35<00:14,  1.13it/s]xyz tensor(1.1234)
+xyz tensor(0.1981)
+rgb tensor(13.6154)
+rgb tensor(16.8055)
+Extracting test features for class tire:  87%|████████▋ | 97/112 [01:36<00:13,  1.13it/s]xyz tensor(1.1143)
+xyz tensor(0.2058)
+rgb tensor(15.3082)
+rgb tensor(16.9210)
+Extracting test features for class tire:  88%|████████▊ | 98/112 [01:37<00:12,  1.14it/s]xyz tensor(1.2756)
+xyz tensor(0.1939)
+rgb tensor(17.0979)
+rgb tensor(16.8484)
+Extracting test features for class tire:  88%|████████▊ | 99/112 [01:38<00:11,  1.14it/s]xyz tensor(1.0679)
+xyz tensor(0.2136)
+rgb tensor(14.4793)
+rgb tensor(17.0312)
+Extracting test features for class tire:  89%|████████▉ | 100/112 [01:39<00:10,  1.14it/s]xyz tensor(1.1416)
+xyz tensor(0.2032)
+rgb tensor(14.2271)
+rgb tensor(16.9099)
+Extracting test features for class tire:  90%|█████████ | 101/112 [01:40<00:09,  1.14it/s]xyz tensor(0.8469)
+xyz tensor(0.1847)
+rgb tensor(14.0391)
+rgb tensor(16.6758)
+Extracting test features for class tire:  91%|█████████ | 102/112 [01:40<00:08,  1.14it/s]xyz tensor(0.8980)
+xyz tensor(0.2041)
+rgb tensor(13.7932)
+rgb tensor(16.4207)
+Extracting test features for class tire:  92%|█████████▏| 103/112 [01:41<00:07,  1.14it/s]xyz tensor(0.8114)
+xyz tensor(0.2039)
+rgb tensor(14.6540)
+rgb tensor(16.6602)
+Extracting test features for class tire:  93%|█████████▎| 104/112 [01:42<00:06,  1.14it/s]xyz tensor(1.1527)
+xyz tensor(0.1955)
+rgb tensor(15.3637)
+rgb tensor(16.8299)
+Extracting test features for class tire:  94%|█████████▍| 105/112 [01:43<00:06,  1.14it/s]xyz tensor(1.1620)
+xyz tensor(0.1961)
+rgb tensor(15.4995)
+rgb tensor(16.5061)
+Extracting test features for class tire:  95%|█████████▍| 106/112 [01:44<00:05,  1.15it/s]xyz tensor(1.0045)
+xyz tensor(0.1712)
+rgb tensor(13.2103)
+rgb tensor(16.3036)
+Extracting test features for class tire:  96%|█████████▌| 107/112 [01:45<00:04,  1.15it/s]xyz tensor(1.0322)
+xyz tensor(0.2046)
+rgb tensor(13.4663)
+rgb tensor(16.7080)
+Extracting test features for class tire:  96%|█████████▋| 108/112 [01:46<00:03,  1.15it/s]xyz tensor(1.4428)
+xyz tensor(0.1893)
+rgb tensor(14.4226)
+rgb tensor(16.6613)
+Extracting test features for class tire:  97%|█████████▋| 109/112 [01:47<00:02,  1.15it/s]xyz tensor(0.9497)
+xyz tensor(0.1812)
+rgb tensor(14.0167)
+rgb tensor(16.5592)
+Extracting test features for class tire:  98%|█████████▊| 110/112 [01:47<00:01,  1.15it/s]xyz tensor(1.2226)
+xyz tensor(0.2002)
+rgb tensor(14.9402)
+rgb tensor(16.8158)
+Extracting test features for class tire:  99%|█████████▉| 111/112 [01:48<00:00,  1.14it/s]xyz tensor(1.0502)
+xyz tensor(0.2011)
+rgb tensor(13.2771)
+rgb tensor(16.9415)
+Extracting test features for class tire: 100%|██████████| 112/112 [01:49<00:00,  1.15it/s]Extracting test features for class tire: 100%|██████████| 112/112 [01:49<00:00,  1.02it/s]
+Class: tire, DINO+Point_MAE Image ROCAUC: 0.876, DINO+Point_MAE Pixel ROCAUC: 0.995, DINO+Point_MAE AU-PRO: 0.972
+
+Finished running on class tire
+################################################################################
+
+
+
+
+################################################################################
+############################# Image ROCAUC Results #############################
+################################################################################
+
+| Method         |   Tire |   Mean |
+|:---------------|-------:|-------:|
+| DINO+Point_MAE |  0.876 |  0.876 |
+
+
+################################################################################
+############################# Pixel ROCAUC Results #############################
+################################################################################
+
+| Method         |   Tire |   Mean |
+|:---------------|-------:|-------:|
+| DINO+Point_MAE |  0.995 |  0.995 |
+
+
+##########################################################################
+############################# AU PRO Results #############################
+##########################################################################
+
+| Method         |   Tire |   Mean |
+|:---------------|-------:|-------:|
+| DINO+Point_MAE |  0.972 |  0.972 |

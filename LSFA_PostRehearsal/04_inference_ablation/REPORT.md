@@ -108,5 +108,3 @@ conda run --no-capture-output -n LSFA_4090 python 04_inference_ablation/summariz
 | INF7 | — | 99.24% | 96.85% |
 
 INF7 相對同次 Inference 的 paired INF0，P-AUROC 提升 0.29 pp、AUPRO 提升 1.17 pp。Image-level 分數沿用原結果。已驗證全部 30 組類別執行的 Configuration、Adapter Hash 與輸出完整性。
-
-公開資料包含 Metrics、案例索引、參數和效率表。含 Dataset RGB／GT 的案例圖與 Raw NPZ 保留在本機。
